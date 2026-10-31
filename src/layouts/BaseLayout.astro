@@ -198,6 +198,12 @@ const markdownUrl = `https://lankawayfinder.tours${markdownPath}`;
               url: href,
               page: window.location.pathname
             });
+          } else if (href.indexOf('lankawayfinder.com') !== -1) {
+            posthog.capture('lead_click', {
+              channel: 'lankawayfinder_com_transfer',
+              url: href,
+              page: window.location.pathname
+            });
           }
         });
       }

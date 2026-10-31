@@ -224,14 +224,26 @@ const currentFaqs = regionalFaqs[region.slug] || [];
               : "If you are connecting this tour with a private chauffeur transfer between hotels, your luggage remains safely locked inside our vehicle at the national park gate or train station while you complete your game drive or rail segment."}
           </p>
         </div>
-        <a
-          href={region.slug === "ella-hill-country" ? "/getting-around/#transit-safari" : "/getting-around/"}
-          class="btn btn--amber"
-          style="white-space:nowrap;"
-        >
-          <span>{region.slug === "ella-hill-country" ? "Explore Transit Safari" : "Chauffeur Details"}</span>
-          <span>→</span>
-        </a>
+        <div style="display:flex;flex-wrap:wrap;gap:0.75rem;align-items:center;">
+          <a
+            href="/getting-around/#vehicle-categories"
+            class="btn btn--amber"
+            style="white-space:nowrap;"
+          >
+            <span>Vehicle + Driver Categories (~$50–$110/day)</span>
+            <span>→</span>
+          </a>
+          <a
+            href="https://www.lankawayfinder.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn--secondary"
+            style="white-space:nowrap;"
+          >
+            <span>Single Transfer: LankaWayfinder.com</span>
+            <span>↗</span>
+          </a>
+        </div>
       </div>
     </div>
   </section>
@@ -333,12 +345,21 @@ const currentFaqs = regionalFaqs[region.slug] || [];
               <p style="font-size:0.875rem;color:var(--ink-muted);margin-bottom:1.5rem;">
                 Duration: {route.duration} • Via {route.via}
               </p>
-              <div style="margin-top:auto;">
+              <div style="margin-top:auto;display:flex;flex-direction:column;gap:0.5rem;">
                 <a
-                  href="/getting-around/#pricing"
+                  href="https://www.lankawayfinder.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn--sm btn--amber btn--block"
+                >
+                  <span>Book Transfer on LankaWayfinder.com</span>
+                  <span>↗</span>
+                </a>
+                <a
+                  href="/getting-around/#vehicle-categories"
                   class="btn btn--sm btn--teal btn--block"
                 >
-                  <span>View Highway Ledger</span>
+                  <span>Multi-Day Vehicle + Driver Categories</span>
                   <span>→</span>
                 </a>
               </div>

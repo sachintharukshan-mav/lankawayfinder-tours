@@ -1,0 +1,128 @@
+---
+import { defaultLang, type SupportedLanguage } from "../i18n/languages";
+
+interface Props {
+  lang?: SupportedLanguage;
+}
+
+const { lang = defaultLang } = Astro.props;
+
+const charterItems = [
+  {
+    badge: "01 • Strictly Vehicle & Driver Only",
+    title: "You Book Your Own Hotels (Zero Agency Markups)",
+    desc: "We never force you into partner hotels. Book any resort, boutique villa, or Airbnb you like—your driver's own overnight accommodation and meals are already built into your approximate daily vehicle rate."
+  },
+  {
+    badge: "02 • Scenic Rail Hack",
+    title: "Kandy / Nanu Oya → Ella Train Luggage Relay",
+    desc: "Don't wrestle heavy suitcases onto crowded train carriages. Board the scenic train carrying only a small daypack while your driver transports your locked luggage by road and meets you directly on the Ella Station platform."
+  },
+  {
+    badge: "03 • Anti-Kickback Guarantee",
+    title: "Zero Spice Gardens + Real Supermarket Stops",
+    desc: "Strictly no unsolicited detours to Matale herbal spice gardens, gem factories, or overpriced tourist buffets. Want authentic Ceylon tea or spices? Your driver will gladly stop at a local Keells or Cargills FoodCity supermarket."
+  },
+  {
+    badge: "04 • No Beach Idle Fees",
+    title: "The 'Smart Split' Beach Drop-Off + LankaWayfinder.com",
+    desc: "Finishing your trip with 3–4 days relaxing on the South Coast? End your multi-day driver hire when we drop you at your Mirissa, Weligama, or Galle beach hotel, then book a single fixed-rate airport transfer back to CMB on LankaWayfinder.com."
+  },
+  {
+    badge: "05 • Evening Flexibility",
+    title: "No '6:00 PM Disappearing Driver' Curfew",
+    desc: "Your daily vehicle hire covers a flexible 10-hour window, including short evening drop-offs and pickups for dinner in hill-country towns like Ella, Nuwara Eliya, and Kandy."
+  },
+  {
+    badge: "06 • Family & Solo Safety",
+    title: "SLTDA Verified ID & Pre-Installed Child Car Seats",
+    desc: "Receive your driver's SLTDA registration, photo, and vehicle plate via WhatsApp 24 hours before arrival. Traveling with toddlers? Request a clean child safety seat pre-fitted inside our Toyota KDH vans."
+  }
+];
+---
+
+<section class="section section--cream" id="chauffeur-charter">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-pill">Transparent Field Charter</span>
+      <h2 class="section-title">Why Travelers Choose Vehicle + Driver Only</h2>
+      <p class="section-subtitle">
+        Engineered to solve the 6 most common traveler frustrations with Sri Lanka private drivers, train luggage, and airport transfers.
+      </p>
+    </div>
+
+    <div class="grid-3" data-ui>
+      {charterItems.map((item) => (
+        <div style="background:#FFFFFF;border-radius:var(--radius-lg);border:1px solid var(--border-subtle);padding:1.75rem;display:flex;flex-direction:column;">
+          <span style="display:inline-block;align-self:flex-start;font-size:0.75rem;font-weight:800;text-transform:uppercase;letter-spacing:0.05em;color:#B26A06;background:#FEF9E7;padding:0.25rem 0.65rem;border-radius:9999px;margin-bottom:0.85rem;">
+            {item.badge}
+          </span>
+          <h3 style="font-size:1.15rem;font-weight:700;color:var(--ink-primary);margin-bottom:0.6rem;line-height:1.3;">
+            {item.title}
+          </h3>
+          <p style="font-size:0.9rem;color:var(--ink-body);line-height:1.6;margin:0;">
+            {item.desc}
+          </p>
+        </div>
+      ))}
+    </div>
+
+    <!-- Smart Split & Point-to-Point Transfer Bridge Box (Promoting LankaWayfinder.com) -->
+    <div
+      style="margin-top:2.5rem;background:#16252B;color:#FFFFFF;border-radius:var(--radius-lg);padding:clamp(1.75rem, 3.5vw, 2.5rem);display:grid;grid-template-columns:1fr;gap:2rem;align-items:center;"
+      class="md:grid-cols-[1.35fr_1fr]"
+      data-ui
+    >
+      <div>
+        <span class="section-pill" style="background:rgba(220,139,25,0.2);color:#F3B755;border-color:rgba(220,139,25,0.35);">
+          Point-to-Point vs. Multi-Day Strategy
+        </span>
+        <h3 style="font-size:clamp(1.4rem, 2.3vw, 1.95rem);color:#FFFFFF;margin-bottom:0.75rem;line-height:1.25;">
+          Why PickMe &amp; Uber Fail on Inter-City Routes (And How to Save on Beach Days)
+        </h3>
+        <p style="font-size:0.95rem;color:var(--ink-muted-on-dark);line-height:1.65;margin-bottom:1.25rem;">
+          While ride-hailing apps work well for 10-minute hops inside Colombo, inter-city rides (such as CMB Airport &rarr; Galle/Sigiriya or Kandy &rarr; Ella) frequently result in driver cancellations or off-app cash demands to cover their empty return journey.
+        </p>
+        <ul style="list-style:none;padding:0;margin:0 0 1.5rem 0;display:flex;flex-direction:column;gap:0.6rem;font-size:0.9rem;color:#EAE6DF;">
+          <li style="display:flex;align-items:flex-start;gap:0.6rem;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#F3B755" stroke-width="2.5" style="margin-top:0.15rem;flex-shrink:0;"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            <span><strong>For Multi-Day Inland Touring (3–14 Days):</strong> Hire a dedicated vehicle &amp; driver above (~$50–$110/day by category) so your luggage stays locked in the car during temples, hikes, and train rides.</span>
+          </li>
+          <li style="display:flex;align-items:flex-start;gap:0.6rem;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#F3B755" stroke-width="2.5" style="margin-top:0.15rem;flex-shrink:0;"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            <span><strong>For Single Airport or Beach-to-Airport Transfers:</strong> Don't pay daily hold fees while surfing in Mirissa or Hiriketiya—book a guaranteed fixed-price A-to-B transfer directly on <strong>LankaWayfinder.com</strong>.</span>
+          </li>
+        </ul>
+      </div>
+
+      <div style="background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.14);border-radius:var(--radius);padding:1.5rem;display:flex;flex-direction:column;gap:0.85rem;">
+        <div style="font-size:0.8125rem;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:#F3B755;">
+          Direct Transfer Booking Platform
+        </div>
+        <div style="font-size:1.15rem;font-weight:700;color:#FFFFFF;">
+          Need Only a Single Airport or City Transfer?
+        </div>
+        <p style="font-size:0.875rem;color:var(--ink-muted-on-dark);margin:0;line-height:1.5;">
+          Fixed expressway rates for CMB Airport &harr; Colombo, Galle, Mirissa, Sigiriya, Kandy &amp; Ella across all vehicle categories.
+        </p>
+        <a
+          href="https://www.lankawayfinder.com"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn--amber"
+          style="width:100%;justify-content:center;margin-top:0.25rem;"
+        >
+          <span>Book Transfers on LankaWayfinder.com</span>
+          <span>↗</span>
+        </a>
+        <a
+          href="#driver-calc"
+          class="btn btn--ghost-white"
+          style="width:100%;justify-content:center;font-size:0.875rem;"
+        >
+          <span>Calculate Multi-Day Vehicle + Driver Rate &darr;</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

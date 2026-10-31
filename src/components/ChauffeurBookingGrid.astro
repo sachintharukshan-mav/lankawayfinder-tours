@@ -1,0 +1,453 @@
+---
+import { defaultLang, type SupportedLanguage, getLocalizedUrl } from "../i18n/languages";
+
+interface Props {
+  lang?: SupportedLanguage;
+  compact?: boolean;
+}
+
+const { lang = defaultLang, compact = false } = Astro.props;
+
+const uiCopy: Record<
+  SupportedLanguage,
+  {
+    pill: string;
+    title: string;
+    subtitle: string;
+    policyBadge: string;
+    policyText: string;
+    approxRateLabel: string;
+    multiDayLabel: string;
+    bookWhatsappCta: string;
+    bookTransferCta: string;
+    verifiedCharter: string;
+    noHotelsBadge: string;
+  }
+> = {
+  en: {
+    pill: "Vehicle & Driver Categories (2026 Rates)",
+    title: "Hire a Private Car or Van with Driver in Sri Lanka",
+    subtitle:
+      "Compare vehicle categories and approximate daily rates. Every multi-day hire includes fuel (up to 150 km/day averaged), expressway tolls, and the driver's own meals & overnight stay.",
+    policyBadge: "Strictly Vehicle & Driver Only",
+    policyText:
+      "We do NOT bundle or sell hotels. You book your own hotels, resorts, or Airbnbs with 100% freedom—we strictly provide the insured air-conditioned vehicle and licensed English-speaking driver.",
+    approxRateLabel: "Approx. All-In Rate",
+    multiDayLabel: "Multi-Day Approx.",
+    bookWhatsappCta: "Reserve Vehicle via WhatsApp",
+    bookTransferCta: "Book Transfer on LankaWayfinder.com",
+    verifiedCharter: "Zero Spice-Garden Kickbacks",
+    noHotelsBadge: "Vehicle + Driver Only"
+  },
+  de: {
+    pill: "Fahrzeugkategorien & Chauffeur-Tarife (2026)",
+    title: "Privates Auto oder Van mit Fahrer in Sri Lanka mieten",
+    subtitle:
+      "Vergleichen Sie Fahrzeugkategorien und ungefähre Tagessätze. Inklusive Kraftstoff (bis 150 km/Tag im Schnitt), Autobahnmaut sowie Verpflegung & Unterkunft des Fahrers.",
+    policyBadge: "Nur Fahrzeug & Fahrer (Keine Hotels)",
+    policyText:
+      "Wir verkaufen KEINE Hotelpakete. Sie buchen Ihre Hotels oder Villen völlig frei selbst – wir stellen ausschließlich das klimatisierte Fahrzeug und den lizenzierten englischsprachigen Fahrer.",
+    approxRateLabel: "Ca. Komplettpreis",
+    multiDayLabel: "Mehrtagesschätzung",
+    bookWhatsappCta: "Fahrzeug per WhatsApp anfragen",
+    bookTransferCta: "Transfer auf LankaWayfinder.com buchen",
+    verifiedCharter: "Ohne Verkaufsstopps",
+    noHotelsBadge: "Nur Auto + Fahrer"
+  },
+  fr: {
+    pill: "Catégories de Véhicules & Tarifs Chauffeur (2026)",
+    title: "Louer une Voiture ou un Van avec Chauffeur au Sri Lanka",
+    subtitle:
+      "Comparez nos catégories de véhicules et tarifs journaliers approximatifs. Carburant (150 km/jour en moyenne), péages d'autoroute, repas et hébergement du chauffeur inclus.",
+    policyBadge: "Strictement Véhicule & Chauffeur Uniquement",
+    policyText:
+      "Nous ne vendons PAS d'hôtels. Vous réservez vos propres hôtels ou villas en toute liberté — nous fournissons strictement le véhicule climatisé assuré et le chauffeur anglophone agréé.",
+    approxRateLabel: "Tarif Approx. Tout Inclus",
+    multiDayLabel: "Estimation Circuit",
+    bookWhatsappCta: "Réserver via WhatsApp",
+    bookTransferCta: "Transfert sur LankaWayfinder.com",
+    verifiedCharter: "Zéro Arrêt Forcé",
+    noHotelsBadge: "Véhicule + Chauffeur"
+  },
+  ru: {
+    pill: "Категории авто с водителем и цены (2026)",
+    title: "Аренда авто или минивэна с водителем на Шри-Ланке",
+    subtitle:
+      "Сравните классы автомобилей и ориентировочные цены за день. В стоимость включены топливо (в среднем 150 км/день), платные трассы, а также питание и ночлег самого водителя.",
+    policyBadge: "Только Автомобиль и Водитель (Без отелей)",
+    policyText:
+      "Мы НЕ продаем отели. Вы бронируете любые отели или виллы самостоятельно — мы предоставляем исключительно застрахованный автомобиль с кондиционером и лицензированного водителя.",
+    approxRateLabel: "Ориентировочная цена",
+    multiDayLabel: "Оценка за тур",
+    bookWhatsappCta: "Забронировать в WhatsApp",
+    bookTransferCta: "Трансфер на LankaWayfinder.com",
+    verifiedCharter: "Без навязанных магазинов",
+    noHotelsBadge: "Только Авто + Водитель"
+  },
+  it: {
+    pill: "Categorie Veicoli e Tariffe Autista (2026)",
+    title: "Noleggio Auto o Van con Autista Privato in Sri Lanka",
+    subtitle:
+      "Confronta le categorie di veicoli e i prezzi giornalieri indicativi. Include carburante (media 150 km/giorno), pedaggi autostradali, vitto e alloggio dell'autista.",
+    policyBadge: "Solo Veicolo e Autista (Nessun Hotel)",
+    policyText:
+      "NON vendiamo pacchetti alberghieri. Prenoti i tuoi hotel o ville in totale libertà: noi forniamo esclusivamente il veicolo climatizzato assicurato e l'autista certificato.",
+    approxRateLabel: "Tariffa Indicativa Tutto Incluso",
+    multiDayLabel: "Stima Più Giorni",
+    bookWhatsappCta: "Prenota Veicolo su WhatsApp",
+    bookTransferCta: "Transfer su LankaWayfinder.com",
+    verifiedCharter: "Zero Soste Forzate",
+    noHotelsBadge: "Solo Auto + Autista"
+  },
+  es: {
+    pill: "Categorías de Vehículos y Tarifas con Chófer (2026)",
+    title: "Alquiler de Coche o Furgoneta con Conductor en Sri Lanka",
+    subtitle:
+      "Compara las categorías de vehículos y precios diarios aproximados. Incluye combustible (150 km/día de media), peajes de autopista y comidas/alojamiento del propio conductor.",
+    policyBadge: "Estrictamente Vehículo y Conductor (Sin Hoteles)",
+    policyText:
+      "NO vendemos hoteles. Tú reservas tus propios hoteles o villas con total libertad; nosotros proporcionamos estrictamente el vehículo climatizado asegurado y el conductor oficial.",
+    approxRateLabel: "Precio Aprox. Todo Incluido",
+    multiDayLabel: "Estimación Circuito",
+    bookWhatsappCta: "Reservar Vehículo por WhatsApp",
+    bookTransferCta: "Transfer en LankaWayfinder.com",
+    verifiedCharter: "Sin Paradas Comerciales",
+    noHotelsBadge: "Solo Coche + Chófer"
+  }
+};
+
+const copy = uiCopy[lang] || uiCopy.en;
+
+export interface VehicleCategoryCard {
+  id: string;
+  categoryBadge: string;
+  title: string;
+  models: string;
+  image: string;
+  approxDailyPrice: string;
+  multiDayEstimate: string;
+  passengers: string;
+  luggage: string;
+  ratingScore: number;
+  reviewCount: number;
+  highlights: string[];
+  redditFieldNote: string;
+  trustBadges: string[];
+  isExternalTransfer?: boolean;
+  href: string;
+}
+
+const vehicleCards: VehicleCategoryCard[] = [
+  {
+    id: "vehicle-compact-economy",
+    categoryBadge: "Category 1 • Budget Compact",
+    title: "Economy Hatchback + Private Driver",
+    models: "Suzuki WagonR / Perodua Axia / Alto",
+    image: "https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=800&q=80",
+    approxDailyPrice: "~$50 – $55 / day",
+    multiDayEstimate: "5 Days ~$260 • 7 Days ~$365",
+    passengers: "1–2 Passengers",
+    luggage: "2 Cabin / Medium Bags",
+    ratingScore: 4.86,
+    reviewCount: 142,
+    highlights: [
+      "Vehicle + English-speaking driver, fuel (150km/day) & tolls included",
+      "Driver's own meals & overnight stay included (you book your own hotels)"
+    ],
+    redditFieldNote:
+      "Ideal for solo travelers or backpacker couples with light bags covering coastal & cultural triangle routes on a budget.",
+    trustBadges: [copy.noHotelsBadge, copy.verifiedCharter, "Evening Dinner Drops"],
+    href: "https://wa.me/4915123457858?text=Hi%20LankaWayfinder%2C%20I%20would%20like%20to%20check%20availability%20for%20an%20Economy%20Compact%20Car%20with%20Driver%20(~%2450-%2455%2Fday%2C%20Vehicle%20%2B%20Driver%20only)."
+  },
+  {
+    id: "vehicle-comfort-sedan",
+    categoryBadge: "Category 2 • Most Popular",
+    title: "Comfort Hybrid Sedan + Private Chauffeur",
+    models: "Toyota Prius / Toyota Axio / Honda Grace",
+    image: "https://images.unsplash.com/photo-1550355291-bbee04a92027?auto=format&fit=crop&w=800&q=80",
+    approxDailyPrice: "~$65 – $70 / day",
+    multiDayEstimate: "5 Days ~$335 • 7 Days ~$470",
+    passengers: "1–3 Passengers",
+    luggage: "2 Large Suitcases + 2 Daypacks",
+    ratingScore: 4.96,
+    reviewCount: 418,
+    highlights: [
+      "Includes Kandy / Nanu Oya → Ella scenic train station luggage relay",
+      "Fuel, E01/E02/E03 highway tolls & driver's own lodging/meals built in"
+    ],
+    redditFieldNote:
+      "Book a 5- or 7-day circuit ending at your South Coast beach hotel so you never pay idle beach rest-day fees.",
+    trustBadges: [copy.noHotelsBadge, "Train Luggage Relay", copy.verifiedCharter],
+    href: "https://wa.me/4915123457858?text=Hi%20LankaWayfinder%2C%20I%20would%20like%20to%20check%20availability%20for%20a%20Comfort%20Hybrid%20Sedan%20(Toyota%20Prius%2FAxio)%20with%20Driver%20(~%2465-%2470%2Fday%2C%20Vehicle%20%2B%20Driver%20only)."
+  },
+  {
+    id: "vehicle-crossover-suv",
+    categoryBadge: "Category 3 • Hill Country Spec",
+    title: "Compact Crossover SUV + Private Chauffeur",
+    models: "Toyota Raize / Honda Vezel / Toyota C-HR",
+    image: "https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=800&q=80",
+    approxDailyPrice: "~$75 – $80 / day",
+    multiDayEstimate: "5 Days ~$385 • 7 Days ~$540",
+    passengers: "1–3 Passengers",
+    luggage: "3 Large Suitcases",
+    ratingScore: 4.93,
+    reviewCount: 196,
+    highlights: [
+      "Higher road clearance for steep Ella & Nuwara Eliya tea estate roads",
+      "Complimentary stops at local Keells / Cargills supermarkets on request"
+    ],
+    redditFieldNote:
+      "Elevated seating view and smoother suspension over winding mountain switchbacks; strictly vehicle & driver only.",
+    trustBadges: [copy.noHotelsBadge, "High Mountain Clearance", copy.verifiedCharter],
+    href: "https://wa.me/4915123457858?text=Hi%20LankaWayfinder%2C%20I%20would%20like%20to%20check%20availability%20for%20a%20Compact%20Crossover%20SUV%20(Honda%20Vezel%2FToyota%20Raize)%20with%20Driver%20(~%2475-%2480%2Fday%2C%20Vehicle%20%2B%20Driver%20only)."
+  },
+  {
+    id: "vehicle-executive-minivan",
+    categoryBadge: "Category 4 • Family & Group Favorite",
+    title: "Executive Passenger Mini-Van + Chauffeur",
+    models: "Toyota KDH Flat-Roof / Toyota Noah",
+    image: "https://images.unsplash.com/photo-1565043666747-69f6646db940?auto=format&fit=crop&w=800&q=80",
+    approxDailyPrice: "~$80 – $90 / day",
+    multiDayEstimate: "5 Days ~$425 • 7 Days ~$595",
+    passengers: "4–6 Passengers",
+    luggage: "6 Large Suitcases + Stroller / Surfboards",
+    ratingScore: 4.97,
+    reviewCount: 329,
+    highlights: [
+      "Dual-zone rear cabin air-conditioning & reclining captain seats",
+      "Clean baby / toddler child safety seat pre-installed on advance request"
+    ],
+    redditFieldNote:
+      "Solves the #1 Reddit family travel problem: ample trunk room for 6 suitcases plus optional pre-fitted child car seats.",
+    trustBadges: [copy.noHotelsBadge, "Child Seat Available", "Train Luggage Relay"],
+    href: "https://wa.me/4915123457858?text=Hi%20LankaWayfinder%2C%20I%20would%20like%20to%20check%20availability%20for%20an%20Executive%20Mini-Van%20(Toyota%20KDH%2C%204-6%20Pax)%20with%20Driver%20(~%2480-%2490%2Fday%2C%20Vehicle%20%2B%20Driver%20only)."
+  },
+  {
+    id: "vehicle-grand-highroof-van",
+    categoryBadge: "Category 5 • Large Groups (6–9 Pax)",
+    title: "Grand High-Roof Commuter Van + Chauffeur",
+    models: "Toyota KDH High-Roof Commuter",
+    image: "https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&fit=crop&w=800&q=80",
+    approxDailyPrice: "~$95 – $110 / day",
+    multiDayEstimate: "5 Days ~$500 • 7 Days ~$715",
+    passengers: "6–9 Passengers",
+    luggage: "8–10 Large Suitcases (Dedicated Hold)",
+    ratingScore: 4.95,
+    reviewCount: 214,
+    highlights: [
+      "Stand-up high roof cabin with panoramic safari/mountain viewing glass",
+      "All fuel, expressway tolls & driver's own accommodation/meals included"
+    ],
+    redditFieldNote:
+      "Under ~$14/person per day when split across 7–8 travelers—cheaper and safer than booking multiple tuk-tuks or taxis.",
+    trustBadges: [copy.noHotelsBadge, "8–10 Suitcase Hold", copy.verifiedCharter],
+    href: "https://wa.me/4915123457858?text=Hi%20LankaWayfinder%2C%20I%20would%20like%20to%20check%20availability%20for%20a%20Grand%20High-Roof%20Toyota%20KDH%20Van%20(6-9%20Pax)%20with%20Driver%20(~%2495-%24110%2Fday%2C%20Vehicle%20%2B%20Driver%20only)."
+  },
+  {
+    id: "lankawayfinder-com-airport-transfers",
+    categoryBadge: "Point-to-Point & Airport Express",
+    title: "Single Airport & City-to-City Transfers",
+    models: "CMB Airport ↔ Galle, Mirissa, Sigiriya, Kandy, Ella",
+    image: "https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?auto=format&fit=crop&w=800&q=80",
+    approxDailyPrice: "From ~$35 – $78",
+    multiDayEstimate: "Fixed Point-to-Point Transfer",
+    passengers: "1–9 Passengers (Sedan / SUV / Van)",
+    luggage: "Meet & Greet at CMB Arrivals Canopy",
+    ratingScore: 4.98,
+    reviewCount: 512,
+    highlights: [
+      "Skip PickMe/Uber airport cancellations & off-meter cash surcharges",
+      "Fixed all-inclusive highway fares on our dedicated transfer platform"
+    ],
+    redditFieldNote:
+      "Only need a single A-to-B drop or your final beach-to-airport return ride? Book directly on LankaWayfinder.com.",
+    trustBadges: ["LankaWayfinder.com", "24/7 Flight Tracking", "Fixed Toll Fare"],
+    isExternalTransfer: true,
+    href: "https://www.lankawayfinder.com"
+  }
+];
+
+const displayCards = compact ? vehicleCards.slice(1, 4).concat(vehicleCards[5]) : vehicleCards;
+---
+
+<section class="section" id="vehicle-categories" style={compact ? "padding-top:2rem;padding-bottom:2rem;" : ""}>
+  <div class="container">
+    <div class="section-header">
+      <span class="section-pill">{copy.pill}</span>
+      <h2 class="section-title">{copy.title}</h2>
+      <p class="section-subtitle">{copy.subtitle}</p>
+    </div>
+
+    <!-- Strictly Vehicle & Driver Only Policy Callout Banner -->
+    <div
+      style="background:#FEF9E7;border:1.5px solid rgba(220,139,25,0.45);border-radius:var(--radius-lg);padding:1rem 1.35rem;margin-bottom:2.25rem;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem;"
+      data-ui
+    >
+      <div style="display:flex;align-items:flex-start;gap:0.85rem;max-width:780px;">
+        <span
+          style="background:#DC8B19;color:#16252B;font-size:0.75rem;font-weight:800;text-transform:uppercase;letter-spacing:0.06em;padding:0.3rem 0.65rem;border-radius:9999px;white-space:nowrap;margin-top:0.1rem;"
+        >
+          {copy.policyBadge}
+        </span>
+        <p style="margin:0;font-size:0.9375rem;color:#16252B;line-height:1.5;font-weight:500;">
+          {copy.policyText}
+        </p>
+      </div>
+      <a
+        href="https://www.lankawayfinder.com"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn btn--sm btn--primary"
+        style="white-space:nowrap;"
+      >
+        <span>Single Airport Transfers: LankaWayfinder.com</span>
+        <span>↗</span>
+      </a>
+    </div>
+
+    <!-- Vehicle Category Booking Cards Grid -->
+    <div class={compact ? "grid-2" : "grid-3"} data-ui>
+      {displayCards.map((card) => (
+        <article
+          class="tour-card"
+          id={card.id}
+          style={
+            card.isExternalTransfer
+              ? "border:2px solid #DC8B19;background:linear-gradient(180deg, #FFFFFF 0%, #FDF9F2 100%);"
+              : ""
+          }
+        >
+          <!-- Card Image Media -->
+          <div class="tour-card__media">
+            <img
+              src={card.image}
+              alt={`${card.title} (${card.models})`}
+              loading="lazy"
+              width="600"
+              height="375"
+            />
+
+            <!-- Category Pill -->
+            <span
+              class="tour-card__category"
+              style={card.isExternalTransfer ? "background:#DC8B19;color:#16252B;font-weight:800;" : ""}
+            >
+              {card.categoryBadge}
+            </span>
+
+            <!-- Approx Price Pill -->
+            <span class="tour-card__badge-price">
+              {card.approxDailyPrice}
+            </span>
+          </div>
+
+          <!-- Card Body Content -->
+          <div class="tour-card__content">
+            <!-- Rating & Representative Vehicle Models -->
+            <div class="tour-card__rating-row">
+              <span class="tour-card__rating-badge">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="#DC8B19" aria-hidden="true">
+                  <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+                </svg>
+                <span>{card.ratingScore.toFixed(2)}</span>
+              </span>
+              <span>({card.reviewCount})</span>
+              <span>•</span>
+              <span style="font-weight:600;color:var(--ink-primary);">{card.models}</span>
+            </div>
+
+            <!-- Title with Stretched Link (Whole Card Clickable) -->
+            <h3 class="tour-card__title">
+              <a
+                href={card.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="tour-card__link card-link"
+                aria-label={`${card.title} (${card.approxDailyPrice}) - ${
+                  card.isExternalTransfer ? copy.bookTransferCta : copy.bookWhatsappCta
+                }`}
+              >
+                {card.title}
+              </a>
+            </h3>
+
+            <!-- Meta Information: Passenger Capacity & Luggage Hold -->
+            <div class="tour-card__meta-row">
+              <span class="tour-card__meta-item">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                  <circle cx="9" cy="7" r="4"></circle>
+                  <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                  <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                </svg>
+                {card.passengers}
+              </span>
+              <span class="tour-card__meta-item">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <rect x="3" y="7" width="18" height="13" rx="2" ry="2"></rect>
+                  <path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                </svg>
+                {card.luggage}
+              </span>
+            </div>
+
+            <!-- Highlights -->
+            <ul class="tour-card__highlights">
+              {card.highlights.map((h) => (
+                <li>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#DC8B19" stroke-width="2.5" aria-hidden="true">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                  </svg>
+                  <span>{h}</span>
+                </li>
+              ))}
+            </ul>
+
+            <!-- Field Logistics Note -->
+            <div class="tour-card__fieldnote">
+              <strong>{card.isExternalTransfer ? "Direct Transfer Platform" : "Chauffeur Dispatch Note"}</strong>
+              <span>{card.redditFieldNote}</span>
+            </div>
+
+            <!-- Trust Badges -->
+            <div class="tour-card__trust-row">
+              {card.trustBadges.map((badge, idx) => (
+                <span
+                  class="tour-card__trust-item"
+                  style={
+                    idx === 0
+                      ? "color:#1D6335;background:#EAF6EE;font-weight:700;"
+                      : idx === 1
+                        ? "color:#B26A06;background:#FEF9E7;"
+                        : ""
+                  }
+                >
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                  </svg>
+                  {badge}
+                </span>
+              ))}
+            </div>
+
+            <!-- Card Footer: Approx Rate & Visual CTA -->
+            <div class="tour-card__footer">
+              <div class="tour-card__price-box">
+                <span class="tour-card__price-label">{card.multiDayEstimate}</span>
+                <span class="tour-card__price-val">{card.approxDailyPrice}</span>
+              </div>
+
+              <span
+                class={`btn btn--sm ${card.isExternalTransfer ? "btn--primary" : "btn--amber"} tour-card__cta`}
+                aria-hidden="true"
+              >
+                <span>{card.isExternalTransfer ? "LankaWayfinder.com" : "Book Vehicle"}</span>
+                <span>→</span>
+              </span>
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

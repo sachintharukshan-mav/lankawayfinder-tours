@@ -1,5 +1,8 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import ChauffeurBookingGrid from "../../components/ChauffeurBookingGrid.astro";
+import DriverFareCalculator from "../../components/DriverFareCalculator.astro";
+import RedditDriverAeoSection from "../../components/RedditDriverAeoSection.astro";
 import siteData from "../../data/sites/lankawayfinder.json";
 import { nonDefaultLanguages, languages, type SupportedLanguage, getLocalizedUrl } from "../../i18n/languages";
 import { useTranslations } from "../../i18n/ui";
@@ -93,17 +96,45 @@ const fleets = [
   <!-- Page Hero -->
   <section class="section section--cream" style="padding-top:clamp(4rem, 6vw, 5.5rem);padding-bottom:clamp(3rem, 5vw, 4.5rem);">
     <div class="container">
-      <div class="section-header section-header--left" style="max-width:820px;margin-bottom:0;">
+      <div class="section-header section-header--left" style="max-width:840px;margin-bottom:0;">
         <span class="section-pill">{t("nav.transport")}</span>
         <h1 style="margin-bottom:1rem;">{meta.title.split(":")[0]}</h1>
-        <p class="section-subtitle">
+        <p class="section-subtitle" style="margin-bottom:1.75rem;">
           {meta.desc}
         </p>
+        <div style="display:flex;flex-wrap:wrap;gap:0.85rem;align-items:center;" data-ui>
+          <a href="#vehicle-categories" class="btn btn--amber">
+            <span>Compare Vehicle Categories</span>
+            <span>&darr;</span>
+          </a>
+          <a
+            href="https://www.lankawayfinder.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn--secondary"
+          >
+            <span>Airport Transfers: LankaWayfinder.com</span>
+            <span>↗</span>
+          </a>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- 3-Step Handover Protocol -->
+  <!-- 1. Vehicle Category Booking Cards + LankaWayfinder.com Transfer Card -->
+  <ChauffeurBookingGrid lang={lang} />
+
+  <!-- 2. Interactive Vehicle Category & Duration Fare Calculator -->
+  <section class="section section--cream" style="padding-top:1rem;padding-bottom:2rem;">
+    <div class="container">
+      <DriverFareCalculator />
+    </div>
+  </section>
+
+  <!-- 3. Reddit-Targeted Field Charter & Smart Split Strategy -->
+  <RedditDriverAeoSection lang={lang} />
+
+  <!-- 4. 3-Step Handover Protocol -->
   <section class="section">
     <div class="container">
       <div class="section-header">
@@ -132,7 +163,7 @@ const fleets = [
     </div>
   </section>
 
-  <!-- Route Pricing Ledger -->
+  <!-- 5. Route Pricing Ledger -->
   <section class="section section--cream" id="pricing">
     <div class="container">
       <div class="section-header">
@@ -171,20 +202,20 @@ const fleets = [
 
       <div style="text-align:center;" data-ui>
         <p style="font-size:0.9375rem;color:var(--ink-muted);margin-bottom:1.5rem;">
-          Need assistance with tour reservations or 24/7 customer care?
+          Book single point-to-point airport &amp; hotel transfers online or message our chauffeur desk for multi-day vehicles:
         </p>
         <div style="display:flex;flex-wrap:wrap;gap:1rem;justify-content:center;">
           <a
-            href={`https://www.getyourguide.com/contact/?partner_id=${site.partnerId}&utm_medium=online_publisher&cmp=${site.campaignPrefix}_pricing_help&locale=${langMeta.gygLocale}`}
+            href="https://www.lankawayfinder.com"
             target="_blank"
             rel="noopener noreferrer"
             class="btn btn--amber"
           >
-            <span>GetYourGuide 24/7 Help Centre</span>
+            <span>Book Transfer on LankaWayfinder.com</span>
             <span>↗</span>
           </a>
           <a
-            href="https://wa.me/4915123457858"
+            href="https://wa.me/4915123457858?text=Hi%20LankaWayfinder%2C%20I%20would%20like%20to%20check%20vehicle%20%2B%20driver%20availability."
             target="_blank"
             rel="noopener noreferrer"
             class="btn btn--secondary"

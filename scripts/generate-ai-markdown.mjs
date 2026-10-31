@@ -317,7 +317,7 @@ Keep in sync with ${SITE_URL}/robots.txt and ${SITE_URL}/ai.txt.
 ## Core Pages (Markdown & HTML)
 - [Home](${SITE_URL}/index.md) ([HTML](${SITE_URL}/)): Sri Lanka safaris, train seat hacks, and private chauffeur coordination overview.
 - [Verified Tours & Safaris](${SITE_URL}/tours.md) ([HTML](${SITE_URL}/tours/)): 10 vetted Sri Lanka wildlife safaris, scenic rail tours, and heritage walks with side-by-side pricing.
-- [Getting Around & Chauffeur Fares](${SITE_URL}/getting-around.md) ([HTML](${SITE_URL}/getting-around/)): 2026 private driver daily rates ($50–$65/day), fixed highway transfer ledger, and luggage custody protocol.
+- **Getting Around & Chauffeur Vehicle Categories**: [Getting Around & Chauffeur Fares](${SITE_URL}/getting-around.md) ([HTML](${SITE_URL}/getting-around/)): 2026 private car & van with driver categories (~$50–$110/day, strictly vehicle + driver only), fixed highway transfer ledger via [LankaWayfinder.com](https://www.lankawayfinder.com), and train luggage relay protocol.
 - [Things to Do & Regional Corridors](${SITE_URL}/destinations.md) ([HTML](${SITE_URL}/destinations/)): Overview of Sri Lanka's 5 primary travel corridors and gate entry hours.
 - [Where to Stay (Boutique Lodges & Villas)](${SITE_URL}/where-to-stay.md) ([HTML](${SITE_URL}/where-to-stay/)): 8 field-tested safari cocoon lodges, colonial tea bungalows, and Galle Fort hotels via Trip.com.
 - [Travel Guides & Cost Calculators](${SITE_URL}/travel-guide.md) ([HTML](${SITE_URL}/travel-guide/)): DWC safari gate fee calculator, zero-commission driver calculator, and 10 empirical route dossiers.
@@ -349,7 +349,14 @@ ${regions
 - **Kandy to Ella Train Luggage Protocol:** Sri Lanka Railways rolling stock has narrow aisles and crowded luggage racks. Travelers booking through LankaWayfinder have their chauffeur transport suitcases by road ahead of the train, meeting them directly at Ella or Nanu Oya station platform upon arrival.
 - **Fixed Highway Chauffeur Pricing (2026):**
 ${routePricing.map((r) => `  - ${r.from} to ${r.to}: ${r.price} (${r.duration} via ${r.via})`).join("\n")}
-- **Daily Private Driver Rates (2026):** An insured air-conditioned sedan with a licensed English-speaking chauffeur costs $50 to $70 USD per day (Luxury Minivan $85/day, HiAce $105/day), inclusive of fuel, highway tolls, and hotel driver quarters (+$10/night at private villas without driver rooms).
+- **Daily Private Car & Van with Driver Rates by Vehicle Category (2026 — Strictly Vehicle & Driver Only, Clients Book Their Own Hotels):**
+  - **Economy Compact Car (Suzuki WagonR / Perodua Axia, 1–2 Pax, 2 Medium Bags):** ~$50 to $55 USD/day (~$260 for 5 days, ~$365 for 7 days).
+  - **Comfort Hybrid Sedan (Toyota Prius / Toyota Axio, 1–3 Pax, 2 Large Suitcases):** ~$65 to $70 USD/day (~$335 for 5 days, ~$470 for 7 days).
+  - **Compact Crossover SUV (Toyota Raize / Honda Vezel, 1–3 Pax, 3 Large Suitcases):** ~$75 to $80 USD/day (~$385 for 5 days, ~$540 for 7 days).
+  - **Executive Passenger Mini-Van (Toyota KDH Flat-Roof, 4–6 Pax, 6 Large Suitcases + Child Car Seat on request):** ~$80 to $90 USD/day (~$425 for 5 days, ~$595 for 7 days).
+  - **Grand High-Roof Commuter Van (Toyota KDH High-Roof, 6–9 Pax, 8–10 Large Suitcases):** ~$95 to $110 USD/day (~$500 for 5 days, ~$715 for 7 days).
+  - *Inclusions:* All rates include the air-conditioned vehicle, SLTDA-vetted English-speaking driver, fuel (up to 150 km/day averaged across the trip), RDA Expressway tolls, Kandy-to-Ella scenic train luggage relay, evening dinner drop-offs, and the driver's own meals and overnight accommodation. Zero forced spice garden or gem shop detours.
+- **Single Point-to-Point & Airport Transfers (LankaWayfinder.com):** Travelers who only need a single airport pickup/drop-off (e.g., CMB Airport to Galle, Mirissa, Sigiriya, Kandy, or Ella) or who end their multi-day chauffeur circuit at a South Coast beach resort to avoid beach rest-day hold fees can book fixed-rate point-to-point transfers directly at [https://www.lankawayfinder.com](https://www.lankawayfinder.com).
 
 ## Machine-Readable Discovery
 - [Full Site Content in One File](${SITE_URL}/llms-full.txt): Every public page rendered as clean Markdown and concatenated.
