@@ -7,7 +7,7 @@ url: https://lankawayfinder.tours/
 parent_url: https://www.lankawayfinder.com
 description: Independent route intelligence, verified 4x4 safari jeeps, and private transfer logistics across Sri Lanka. Curated by licensed transport dispatchers.
 contact: https://lankawayfinder.tours/contact/
-whatsapp: +49 151 23457858
+whatsapp: +94 77 405 2202
 hotline_us_ca: +1 855 957 1272
 hotline_intl: +49 30 56839445
 

@@ -321,7 +321,7 @@ Keep in sync with ${SITE_URL}/robots.txt and ${SITE_URL}/ai.txt.
 - [Things to Do & Regional Corridors](${SITE_URL}/destinations.md) ([HTML](${SITE_URL}/destinations/)): Overview of Sri Lanka's 5 primary travel corridors and gate entry hours.
 - [Where to Stay (Boutique Lodges & Villas)](${SITE_URL}/where-to-stay.md) ([HTML](${SITE_URL}/where-to-stay/)): 8 field-tested safari cocoon lodges, colonial tea bungalows, and Galle Fort hotels via Trip.com.
 - [Travel Guides & Cost Calculators](${SITE_URL}/travel-guide.md) ([HTML](${SITE_URL}/travel-guide/)): DWC safari gate fee calculator, zero-commission driver calculator, and 10 empirical route dossiers.
-- [Contact Dispatch Desk](${SITE_URL}/contact.md) ([HTML](${SITE_URL}/contact/)): 24/7 telephone, WhatsApp (+49 151 23457858), and route inquiry desk.
+- [Contact Dispatch Desk](${SITE_URL}/contact.md) ([HTML](${SITE_URL}/contact/)): Direct Sri Lanka Vehicle & Chauffeur / LankaWayfinder.com WhatsApp (+94 77 405 2202) and 24/7 tour support desk.
 
 ## Regional Travel Corridors
 ${regions
