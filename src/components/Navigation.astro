@@ -11,22 +11,90 @@ interface Props {
 const { currentPath = "/", currentLang = defaultLang } = Astro.props;
 const t = useTranslations(currentLang);
 
-const navItems = [
-  { name: t("nav.tours"), href: getLocalizedUrl(currentLang, "/tours/") },
-  { name: t("nav.destinations"), href: getLocalizedUrl(currentLang, "/destinations/") },
-  { name: t("nav.stay"), href: getLocalizedUrl(currentLang, "/where-to-stay/") },
-  { name: t("nav.transport"), href: getLocalizedUrl(currentLang, "/getting-around/") },
-  { name: t("nav.guides"), href: getLocalizedUrl(currentLang, "/travel-guide/") },
+const whatsappDirectUrl =
+  "https://wa.me/94774052202?text=Hi%20LankaWayfinder%2C%20I%20would%20like%20to%20check%20availability%20for%20a%20private%20vehicle%20and%20driver%20in%20Sri%20Lanka%20(Vehicle%20%2B%20Driver%20only).";
+
+const driverDropdownItems = [
+  {
+    title: t("nav.driver_fleet_title"),
+    sub: t("nav.driver_fleet_sub"),
+    href: getLocalizedUrl(currentLang, "/getting-around/#vehicle-categories"),
+    external: false,
+    badge: "5 Tiers",
+  },
+  {
+    title: t("nav.driver_calc_title"),
+    sub: t("nav.driver_calc_sub"),
+    href: getLocalizedUrl(currentLang, "/getting-around/#driver-calc"),
+    external: false,
+    badge: "2026 Rates",
+  },
+  {
+    title: t("nav.driver_transfer_title"),
+    sub: t("nav.driver_transfer_sub"),
+    href: "https://www.lankawayfinder.com",
+    external: true,
+    badge: "A-to-B",
+  },
+  {
+    title: t("nav.driver_wa_title"),
+    sub: t("nav.driver_wa_sub"),
+    href: whatsappDirectUrl,
+    external: true,
+    badge: "WhatsApp",
+  },
 ];
+
+// Option 1: Commercial Labels + Revenue-First Ordering (Tours #1, Car & Driver #2)
+const navItems = [
+  {
+    id: "tours",
+    name: t("nav.tours"),
+    href: getLocalizedUrl(currentLang, "/tours/"),
+    hasDropdown: false,
+  },
+  {
+    id: "transport",
+    name: t("nav.transport"),
+    href: getLocalizedUrl(currentLang, "/getting-around/"),
+    hasDropdown: true,
+  },
+  {
+    id: "destinations",
+    name: t("nav.destinations"),
+    href: getLocalizedUrl(currentLang, "/destinations/"),
+    hasDropdown: false,
+  },
+  {
+    id: "stay",
+    name: t("nav.stay"),
+    href: getLocalizedUrl(currentLang, "/where-to-stay/"),
+    hasDropdown: false,
+  },
+  {
+    id: "guides",
+    name: t("nav.guides"),
+    href: getLocalizedUrl(currentLang, "/travel-guide/"),
+    hasDropdown: false,
+  },
+];
+
+// Smart Context-Aware Right CTA Button:
+// On /getting-around/ (and localized equivalents), switch to direct 1-click WhatsApp dispatch (+94 77 405 2202).
+// On all other pages, route directly to the #vehicle-categories storefront with "Hire Car & Driver".
+const isTransportPage = currentPath.includes("/getting-around");
+const ctaHref = isTransportPage
+  ? whatsappDirectUrl
+  : getLocalizedUrl(currentLang, "/getting-around/#vehicle-categories");
+const ctaLabel = isTransportPage ? t("nav.cta_whatsapp") : t("nav.cta");
 ---
 
 <header class="site-header" id="site-header" data-ui>
   <div class="container header-container">
-    <!-- Brand Logo Tile (Matching Target Header Image) -->
+    <!-- Brand Logo Tile -->
     <a href={getLocalizedUrl(currentLang, "/")} class="brand-link" aria-label="LankaWayfinder.tours Home">
       <div class="brand-icon" aria-hidden="true">
-        <!-- Elegant Compass / Island motif -->
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <circle cx="12" cy="12" r="10" stroke="#FDF9F2" stroke-width="1.75"/>
           <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" fill="#DC8B19" stroke="#DC8B19"/>
         </svg>
@@ -36,14 +104,70 @@ const navItems = [
       </span>
     </a>
 
-    <!-- Desktop Navigation Links -->
-    <nav class="nav-desktop" aria-label="Primary Navigation">
+    <!-- Desktop Navigation Links with Magnetic Sliding Pill + Car & Driver Fast-Action Dropdown -->
+    <nav class="nav-desktop" id="nav-desktop" aria-label="Primary">
+      <span class="nav-magnetic-pill" id="nav-magnetic-pill" aria-hidden="true"></span>
       {navItems.map((item) => {
-        const isActive = currentPath === item.href || (item.href !== "/" && currentPath.startsWith(item.href));
+        const isActive =
+          currentPath === item.href ||
+          (item.href !== "/" && currentPath.startsWith(item.href));
+
+        if (item.hasDropdown) {
+          return (
+            <div class="nav-item-dropdown-wrap" data-nav-target>
+              <a
+                href={item.href}
+                class={`nav-link nav-link--dropdown ${isActive ? "active" : ""}`}
+              >
+                <span>{item.name}</span>
+                <svg
+                  class="nav-caret"
+                  width="13"
+                  height="13"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.4"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </a>
+
+              <div class="nav-dropdown-panel">
+                <div class="nav-dropdown-header">
+                  <span class="nav-dropdown-eyebrow">Strictly Vehicle + Driver Only • No Hotel Markup</span>
+                </div>
+                <div class="nav-dropdown-list">
+                  {driverDropdownItems.map((subItem) => (
+                    <a
+                      href={subItem.href}
+                      class="nav-dropdown-item"
+                      target={subItem.external ? "_blank" : undefined}
+                      rel={subItem.external ? "noopener noreferrer" : undefined}
+                    >
+                      <div class="nav-dropdown-item-top">
+                        <span class="nav-dropdown-item-title">{subItem.title}</span>
+                        <span class={`nav-dropdown-badge ${subItem.badge === "WhatsApp" ? "nav-dropdown-badge--wa" : ""}`}>
+                          {subItem.badge}
+                        </span>
+                      </div>
+                      <span class="nav-dropdown-item-sub">{subItem.sub}</span>
+                    </a>
+                  ))}
+                </div>
+              </div>
+            </div>
+          );
+        }
+
         return (
           <a
             href={item.href}
             class={`nav-link ${isActive ? "active" : ""}`}
+            data-nav-target
           >
             {item.name}
           </a>
@@ -51,12 +175,17 @@ const navItems = [
       })}
     </nav>
 
-    <!-- Header Actions (Language Picker + Amber Pill CTA Button + Mobile Toggle) -->
+    <!-- Header Actions (Language Picker + Smart Context-Aware Amber CTA Button + Mobile Toggle) -->
     <div class="header-actions">
       <LanguagePicker currentLang={currentLang} currentPath={currentPath} />
 
-      <a href={getLocalizedUrl(currentLang, "/tours/")} class="btn btn--sm btn--amber">
-        {t("nav.cta")}
+      <a
+        href={ctaHref}
+        class={`btn btn--sm btn--amber ${isTransportPage ? "btn--wa-context" : ""}`}
+        target={isTransportPage ? "_blank" : undefined}
+        rel={isTransportPage ? "noopener noreferrer" : undefined}
+      >
+        {ctaLabel}
       </a>
 
       <button
@@ -66,12 +195,12 @@ const navItems = [
         aria-label="Toggle navigation menu"
         aria-expanded="false"
       >
-        <svg class="menu-open-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <svg class="menu-open-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
           <line x1="3" y1="6" x2="21" y2="6"></line>
           <line x1="3" y1="12" x2="21" y2="12"></line>
           <line x1="3" y1="18" x2="21" y2="18"></line>
         </svg>
-        <svg class="menu-close-icon" style="display:none;" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <svg class="menu-close-icon" style="display:none;" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
           <line x1="18" y1="6" x2="6" y2="18"></line>
           <line x1="6" y1="6" x2="18" y2="18"></line>
         </svg>
@@ -83,7 +212,7 @@ const navItems = [
   <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
     <ul class="mobile-nav-list">
       {navItems.map((item) => {
-        const isActive = currentPath === item.href;
+        const isActive = currentPath === item.href || (item.href !== "/" && currentPath.startsWith(item.href));
         return (
           <li>
             <a
@@ -92,6 +221,21 @@ const navItems = [
             >
               {item.name}
             </a>
+            {item.hasDropdown && (
+              <div class="mobile-driver-shortcuts">
+                {driverDropdownItems.map((subItem) => (
+                  <a
+                    href={subItem.href}
+                    class="mobile-driver-chip"
+                    target={subItem.external ? "_blank" : undefined}
+                    rel={subItem.external ? "noopener noreferrer" : undefined}
+                  >
+                    <span class="mobile-driver-chip-title">{subItem.title}</span>
+                    <span class="mobile-driver-chip-sub">{subItem.sub}</span>
+                  </a>
+                ))}
+              </div>
+            )}
           </li>
         );
       })}
@@ -106,8 +250,13 @@ const navItems = [
       <LanguagePicker currentLang={currentLang} currentPath={currentPath} isMobile={true} />
     </div>
 
-    <a href={getLocalizedUrl(currentLang, "/tours/")} class="btn btn--amber btn--block">
-      {t("nav.cta")}
+    <a
+      href={ctaHref}
+      class="btn btn--amber btn--block"
+      target={isTransportPage ? "_blank" : undefined}
+      rel={isTransportPage ? "noopener noreferrer" : undefined}
+    >
+      {ctaLabel}
     </a>
   </div>
 </header>
@@ -149,5 +298,40 @@ const navItems = [
     };
     window.addEventListener("scroll", onScroll, { passive: true });
     onScroll();
+  }
+
+  // Magnetic Sliding Pill Hover Effect on Desktop Navigation
+  const navDesktop = document.getElementById("nav-desktop");
+  const navPill = document.getElementById("nav-magnetic-pill");
+  if (navDesktop && navPill) {
+    const targets = Array.from(navDesktop.querySelectorAll<HTMLElement>("[data-nav-target]"));
+
+    const movePillTo = (el: HTMLElement | null) => {
+      if (!el) {
+        navPill.style.opacity = "0";
+        return;
+      }
+      const navRect = navDesktop.getBoundingClientRect();
+      const elRect = el.getBoundingClientRect();
+      const offsetX = elRect.left - navRect.left;
+      navPill.style.width = `${elRect.width}px`;
+      navPill.style.transform = `translate3d(${offsetX}px, -50%, 0)`;
+      navPill.style.opacity = "1";
+    };
+
+    targets.forEach((target) => {
+      target.addEventListener("pointerenter", () => movePillTo(target));
+      target.addEventListener("focusin", () => movePillTo(target));
+    });
+
+    navDesktop.addEventListener("pointerleave", () => {
+      navPill.style.opacity = "0";
+    });
+
+    navDesktop.addEventListener("focusout", (e: FocusEvent) => {
+      if (!navDesktop.contains(e.relatedTarget as Node)) {
+        navPill.style.opacity = "0";
+      }
+    });
   }
 </script>
