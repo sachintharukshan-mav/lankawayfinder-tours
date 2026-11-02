@@ -20,28 +20,32 @@ const driverDropdownItems = [
     sub: t("nav.driver_fleet_sub"),
     href: getLocalizedUrl(currentLang, "/getting-around/#vehicle-categories"),
     external: false,
-    badge: "5 Tiers",
+    badge: t("nav.driver_badge_tiers"),
+    isWa: false,
   },
   {
     title: t("nav.driver_calc_title"),
     sub: t("nav.driver_calc_sub"),
     href: getLocalizedUrl(currentLang, "/getting-around/#driver-calc"),
     external: false,
-    badge: "2026 Rates",
+    badge: t("nav.driver_badge_rates"),
+    isWa: false,
   },
   {
     title: t("nav.driver_transfer_title"),
     sub: t("nav.driver_transfer_sub"),
     href: "https://www.lankawayfinder.com",
     external: true,
-    badge: "A-to-B",
+    badge: t("nav.driver_badge_atob"),
+    isWa: false,
   },
   {
     title: t("nav.driver_wa_title"),
     sub: t("nav.driver_wa_sub"),
     href: whatsappDirectUrl,
     external: true,
-    badge: "WhatsApp",
+    badge: t("nav.driver_badge_wa"),
+    isWa: true,
   },
 ];
 
@@ -114,12 +118,25 @@ const ctaLabel = isTransportPage ? t("nav.cta_whatsapp") : t("nav.cta");
 
         if (item.hasDropdown) {
           return (
-            <div class="nav-item-dropdown-wrap" data-nav-target>
+            <div
+              class={`nav-item-dropdown-wrap ${isActive ? "is-active-target" : ""}`}
+              id="nav-driver-wrap"
+              data-nav-target
+            >
               <a
                 href={item.href}
                 class={`nav-link nav-link--dropdown ${isActive ? "active" : ""}`}
               >
                 <span>{item.name}</span>
+              </a>
+              <button
+                type="button"
+                class="nav-dropdown-toggle"
+                id="nav-driver-toggle"
+                aria-expanded="false"
+                aria-controls="nav-driver-dropdown"
+                aria-label={t("nav.driver_toggle_label")}
+              >
                 <svg
                   class="nav-caret"
                   width="13"
@@ -134,11 +151,11 @@ const ctaLabel = isTransportPage ? t("nav.cta_whatsapp") : t("nav.cta");
                 >
                   <polyline points="6 9 12 15 18 9"></polyline>
                 </svg>
-              </a>
+              </button>
 
-              <div class="nav-dropdown-panel">
+              <div class="nav-dropdown-panel" id="nav-driver-dropdown">
                 <div class="nav-dropdown-header">
-                  <span class="nav-dropdown-eyebrow">Strictly Vehicle + Driver Only • No Hotel Markup</span>
+                  <span class="nav-dropdown-eyebrow">{t("nav.driver_eyebrow")}</span>
                 </div>
                 <div class="nav-dropdown-list">
                   {driverDropdownItems.map((subItem) => (
@@ -150,7 +167,7 @@ const ctaLabel = isTransportPage ? t("nav.cta_whatsapp") : t("nav.cta");
                     >
                       <div class="nav-dropdown-item-top">
                         <span class="nav-dropdown-item-title">{subItem.title}</span>
-                        <span class={`nav-dropdown-badge ${subItem.badge === "WhatsApp" ? "nav-dropdown-badge--wa" : ""}`}>
+                        <span class={`nav-dropdown-badge ${subItem.isWa ? "nav-dropdown-badge--wa" : ""}`}>
                           {subItem.badge}
                         </span>
                       </div>
@@ -166,7 +183,7 @@ const ctaLabel = isTransportPage ? t("nav.cta_whatsapp") : t("nav.cta");
         return (
           <a
             href={item.href}
-            class={`nav-link ${isActive ? "active" : ""}`}
+            class={`nav-link ${isActive ? "active is-active-target" : ""}`}
             data-nav-target
           >
             {item.name}
@@ -181,7 +198,7 @@ const ctaLabel = isTransportPage ? t("nav.cta_whatsapp") : t("nav.cta");
 
       <a
         href={ctaHref}
-        class={`btn btn--sm btn--amber ${isTransportPage ? "btn--wa-context" : ""}`}
+        class={`btn btn--sm btn--amber header-cta-btn ${isTransportPage ? "btn--wa-context" : ""}`}
         target={isTransportPage ? "_blank" : undefined}
         rel={isTransportPage ? "noopener noreferrer" : undefined}
       >
@@ -300,24 +317,124 @@ const ctaLabel = isTransportPage ? t("nav.cta_whatsapp") : t("nav.cta");
     onScroll();
   }
 
-  // Magnetic Sliding Pill Hover Effect on Desktop Navigation
+  // Touch & Keyboard Toggle + WCAG 1.4.13 Escape Dismissal for Car & Driver Dropdown
+  const driverWrap = document.getElementById("nav-driver-wrap");
+  const driverToggle = document.getElementById("nav-driver-toggle");
+
+  if (driverWrap && driverToggle) {
+    driverToggle.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const willOpen = !driverWrap.classList.contains("is-open");
+      driverWrap.classList.remove("is-dismissed");
+      driverWrap.classList.toggle("is-open", willOpen);
+      driverToggle.setAttribute("aria-expanded", willOpen ? "true" : "false");
+    });
+
+    driverWrap.addEventListener("pointerenter", () => {
+      driverWrap.classList.remove("is-dismissed");
+    });
+
+    document.addEventListener("click", (e) => {
+      if (!driverWrap.contains(e.target as Node)) {
+        driverWrap.classList.remove("is-open");
+        driverToggle.setAttribute("aria-expanded", "false");
+      }
+    });
+  }
+
+  // Global Escape key dismissal for both Car & Driver dropdown and Language Picker (WCAG 1.4.13)
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
+      if (driverWrap && driverToggle) {
+        driverWrap.classList.remove("is-open");
+        driverWrap.classList.add("is-dismissed");
+        driverToggle.setAttribute("aria-expanded", "false");
+      }
+      document.querySelectorAll(".lang-picker").forEach((picker) => {
+        picker.classList.remove("is-open");
+        picker.classList.add("is-dismissed");
+        const btn = picker.querySelector(".lang-picker__btn");
+        if (btn) btn.setAttribute("aria-expanded", "false");
+      });
+      if (
+        document.activeElement instanceof HTMLElement &&
+        (driverWrap?.contains(document.activeElement) ||
+          document.activeElement.closest(".lang-picker"))
+      ) {
+        document.activeElement.blur();
+      }
+    }
+  });
+
+  // Reset .is-dismissed on LanguagePicker when pointer re-enters
+  document.querySelectorAll(".lang-picker").forEach((picker) => {
+    const btn = picker.querySelector(".lang-picker__btn");
+    picker.addEventListener("pointerenter", () => {
+      picker.classList.remove("is-dismissed");
+    });
+    if (btn) {
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const willOpen = !picker.classList.contains("is-open");
+        picker.classList.remove("is-dismissed");
+        picker.classList.toggle("is-open", willOpen);
+        btn.setAttribute("aria-expanded", willOpen ? "true" : "false");
+      });
+    }
+  });
+  document.addEventListener("click", (e) => {
+    document.querySelectorAll(".lang-picker.is-open").forEach((picker) => {
+      if (!picker.contains(e.target as Node)) {
+        picker.classList.remove("is-open");
+        const btn = picker.querySelector(".lang-picker__btn");
+        if (btn) btn.setAttribute("aria-expanded", "false");
+      }
+    });
+  });
+
+  // Magnetic Sliding Pill Hover Effect + Active-Item Rest State
   const navDesktop = document.getElementById("nav-desktop");
   const navPill = document.getElementById("nav-magnetic-pill");
   if (navDesktop && navPill) {
     const targets = Array.from(navDesktop.querySelectorAll<HTMLElement>("[data-nav-target]"));
+    const activeTarget = navDesktop.querySelector<HTMLElement>("[data-nav-target].is-active-target");
+    let isPillVisible = false;
 
-    const movePillTo = (el: HTMLElement | null) => {
+    const movePillTo = (el: HTMLElement | null, immediate = false) => {
+      targets.forEach((t) => t.classList.toggle("is-pill-anchor", t === el));
       if (!el) {
         navPill.style.opacity = "0";
+        isPillVisible = false;
         return;
       }
       const navRect = navDesktop.getBoundingClientRect();
       const elRect = el.getBoundingClientRect();
+      if (elRect.width === 0) return;
       const offsetX = elRect.left - navRect.left;
-      navPill.style.width = `${elRect.width}px`;
-      navPill.style.transform = `translate3d(${offsetX}px, -50%, 0)`;
+
+      if (immediate || !isPillVisible) {
+        navPill.style.transition = "none";
+        navPill.style.width = `${elRect.width}px`;
+        navPill.style.transform = `translate3d(${offsetX}px, -50%, 0)`;
+        void navPill.offsetWidth; // Force reflow before re-enabling smooth transition
+        navPill.style.transition = "";
+      } else {
+        navPill.style.width = `${elRect.width}px`;
+        navPill.style.transform = `translate3d(${offsetX}px, -50%, 0)`;
+      }
       navPill.style.opacity = "1";
+      isPillVisible = true;
     };
+
+    // Park on active item initially if one exists
+    if (activeTarget) {
+      requestAnimationFrame(() => movePillTo(activeTarget, true));
+      window.addEventListener("resize", () => {
+        if (activeTarget && !navDesktop.matches(":hover")) {
+          movePillTo(activeTarget, true);
+        }
+      }, { passive: true });
+    }
 
     targets.forEach((target) => {
       target.addEventListener("pointerenter", () => movePillTo(target));
@@ -325,12 +442,12 @@ const ctaLabel = isTransportPage ? t("nav.cta_whatsapp") : t("nav.cta");
     });
 
     navDesktop.addEventListener("pointerleave", () => {
-      navPill.style.opacity = "0";
+      movePillTo(activeTarget || null);
     });
 
     navDesktop.addEventListener("focusout", (e: FocusEvent) => {
       if (!navDesktop.contains(e.relatedTarget as Node)) {
-        navPill.style.opacity = "0";
+        movePillTo(activeTarget || null);
       }
     });
   }

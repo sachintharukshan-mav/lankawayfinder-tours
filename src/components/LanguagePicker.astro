@@ -117,15 +117,20 @@ const current = languages[currentLang] || languages[defaultLang];
     color: #6B7280;
   }
 
-  .lang-picker:focus-within .lang-picker__arrow,
-  .lang-picker:hover .lang-picker__arrow {
+  .lang-picker:not(.is-dismissed):is(:focus-within, .is-open) .lang-picker__arrow {
     transform: rotate(180deg);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .lang-picker:not(.is-dismissed):hover .lang-picker__arrow {
+      transform: rotate(180deg);
+    }
   }
 
   .lang-picker__menu {
     position: absolute;
     top: calc(100% + 0.4rem);
-    right: 0;
+    inset-inline-end: 0;
     min-width: 155px;
     background: #FFFFFF;
     border: 1px solid rgba(22, 37, 43, 0.12);
@@ -139,10 +144,16 @@ const current = languages[currentLang] || languages[defaultLang];
     backdrop-filter: blur(8px);
   }
 
-  .lang-picker:focus-within .lang-picker__menu,
-  .lang-picker:hover .lang-picker__menu {
+  .lang-picker:not(.is-dismissed):is(:focus-within, .is-open) .lang-picker__menu {
     display: flex;
     animation: fadeIn 0.15s ease-out;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .lang-picker:not(.is-dismissed):hover .lang-picker__menu {
+      display: flex;
+      animation: fadeIn 0.15s ease-out;
+    }
   }
 
   @keyframes fadeIn {
