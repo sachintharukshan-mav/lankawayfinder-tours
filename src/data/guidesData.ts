@@ -717,7 +717,7 @@ In Sri Lanka, the hospitality sector has an established driver quarters infrastr
     publishedDate: "2026-02-10",
     updatedDate: "2026-11-03",
     image: "https://images.unsplash.com/photo-1557050543-4d5f4e07ef46?auto=format&fit=crop&w=1200&q=80",
-    summary: "The famous 'Elephant Gathering' of the Cultural Triangle shifts between three interconnected national parks. Avoid empty reservoir beds by knowing which park gate to book for your travel month.",
+    summary: "The famous Elephant Gathering of the Cultural Triangle shifts between three interconnected national parks. Avoid empty reservoir beds by knowing which park gate to book for your travel month.",
     verifiedProof: {
       threadUrl: "https://www.reddit.com/r/SriLankaTravel/comments/1p29z1a/minneriya_vs_kaudulla_safari_which_one_has_the/",
       sourceLabel: "Reddit r/SriLankaTravel & Sigiriya Jeep Driver Dispatch",

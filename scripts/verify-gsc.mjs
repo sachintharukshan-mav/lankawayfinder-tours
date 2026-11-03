@@ -86,8 +86,9 @@ async function runGscAudit() {
     if (page.body.includes('application/ld+json')) schemaCount++;
 
     const titleMatch = page.body.match(/<title>([^<]+)<\/title>/i);
-    const descMatch = page.body.match(/<meta\s+name=["']description["']\s+content=["']([^"']+)["']/i);
-    if (titleMatch && descMatch && descMatch[1].length > 40) titleDescCount++;
+    const descMatch = page.body.match(/<meta\s+name=["']description["']\s+content=(["'])([\s\S]*?)\1/i);
+    const descContent = descMatch ? descMatch[2] : "";
+    if (titleMatch && descContent.length > 40) titleDescCount++;
   }
 
   assert(`Zero 301/302 Redirect Errors (${noRedirectCount}/${urls.length})`, noRedirectCount === urls.length, 'Every sitemap URL directly responds with HTTP 200 OK');
