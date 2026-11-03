@@ -1,0 +1,164 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import DriverFareCalculator from "../../../components/DriverFareCalculator.astro";
+import { itinerariesData } from "../../../data/itinerariesData";
+import { nonDefaultLanguages, type SupportedLanguage, getLocalizedUrl } from "../../../i18n/languages";
+import { useTranslations } from "../../../i18n/ui";
+
+export function getStaticPaths() {
+  return nonDefaultLanguages.map((lang) => ({
+    params: { lang },
+  }));
+}
+
+const { lang } = Astro.params as { lang: SupportedLanguage };
+const t = useTranslations(lang);
+
+const titles: Record<SupportedLanguage, { title: string; desc: string }> = {
+  en: {
+    title: "Sri Lanka Multi-Day Car & Driver Itineraries (2026–27) | LankaWayfinder",
+    desc: "Field-tested 5, 7, and 10-day Sri Lanka private car and driver itineraries. Realistic driving hours, zero hotel lock-in, all expressway tolls included."
+  },
+  de: {
+    title: "Mehrtägige Sri Lanka Rundreisen mit Chauffeur (2026–27) | LankaWayfinder",
+    desc: "Geprüfte Routenpläne für 5, 7 und 10 Tage mit privatem Fahrer. Realistische Fahrzeiten, freie Hotelwahl und garantierte Festpreise inklusive Maut."
+  },
+  fr: {
+    title: "Circuits avec Chauffeur Privé au Sri Lanka (2026–27) : Itinéraires & Tarifs",
+    desc: "Itinéraires de 5, 7 et 10 jours avec voiture et chauffeur au Sri Lanka. Temps de route réels, hôtels réservés par vous-même, péages inclus."
+  },
+  ru: {
+    title: "Маршруты с водителем по Шри-Ланке на 5, 7 и 10 дней (2026–27)",
+    desc: "Проверенные маршруты на автомобиле с водителем: Сигирия, Канди, чайные плантации, поезд в Эллу и сафари. Честные цены без навязанных отелей."
+  },
+  it: {
+    title: "Itinerari di Più Giorni con Autista in Sri Lanka (2026–27) | LankaWayfinder",
+    desc: "Itinerari collaudati di 5, 7 e 10 giorni con auto e autista privato. Tempi di percorrenza realistici, piena libertà di alloggio e pedaggi inclusi."
+  },
+  es: {
+    title: "Rutas de Varios Días con Chófer en Sri Lanka (2026–27) | LankaWayfinder",
+    desc: "Itinerarios de 5, 7 y 10 días con coche y conductor privado en Sri Lanka. Tiempos de conducción realistas, hoteles a tu elección y peajes incluidos."
+  }
+};
+
+const meta = titles[lang] || titles.en;
+---
+
+<BaseLayout
+  title={meta.title}
+  description={meta.desc}
+  currentPath={`/${lang}/itineraries/`}
+  lang={lang}
+>
+  <!-- Page Hero -->
+  <section class="section section--cream" style="padding-top:clamp(4rem, 6vw, 5.5rem);padding-bottom:clamp(3rem, 5vw, 4.5rem);">
+    <div class="container">
+      <div class="section-header section-header--left" style="max-width:880px;margin-bottom:0;">
+        <span class="section-pill">{t("nav.driver_eyebrow")}</span>
+        <h1 style="margin-bottom:1rem;">{meta.title.split("|")[0].trim()}</h1>
+        <p class="section-subtitle" style="margin-bottom:1.75rem;">
+          {meta.desc}
+        </p>
+        <div style="display:flex;flex-wrap:wrap;gap:0.85rem;align-items:center;">
+          <a href="#itinerary-cards" class="btn btn--amber">
+            <span>{t("btn.view_all_tours")}</span>
+            <span>&darr;</span>
+          </a>
+          <a href={getLocalizedUrl(lang, "/getting-around/#driver-calc")} class="btn btn--secondary">
+            <span>{t("btn.calc_driver")}</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Itinerary Grid -->
+  <section class="section section--white" id="itinerary-cards">
+    <div class="container">
+      <div style="display:flex;flex-direction:column;gap:2.5rem;">
+        {itinerariesData.map((itin) => (
+          <article class="itin-card" style="background:#FFFFFF;border-radius:var(--radius-lg);border:1px solid var(--border-subtle);overflow:hidden;box-shadow:0 6px 24px rgba(22, 37, 43, 0.05);display:grid;grid-template-columns:repeat(auto-fit, minmax(320px, 1fr));gap:0;">
+            <!-- Left Image & Quick Stats -->
+            <div style="position:relative;min-height:260px;background:#16252B;">
+              <img
+                src={itin.image}
+                alt={itin.title}
+                loading="lazy"
+                style="width:100%;height:100%;object-fit:cover;opacity:0.9;"
+              />
+              <div style="position:absolute;top:1rem;left:1rem;background:rgba(22, 37, 43, 0.85);backdrop-filter:blur(8px);color:#FFFFFF;padding:0.4rem 0.85rem;border-radius:9999px;font-size:0.8125rem;font-weight:700;">
+                {itin.durationDays} Touring Days • {itin.totalKm}
+              </div>
+            </div>
+
+            <!-- Right Content & Pricing -->
+            <div style="padding:clamp(1.5rem, 3vw, 2.25rem);display:flex;flex-direction:column;justify-content:space-between;">
+              <div>
+                <div style="font-size:0.8125rem;font-weight:700;color:var(--accent-amber);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:0.4rem;">
+                  {itin.routeCorridor}
+                </div>
+                <h2 style="font-size:clamp(1.35rem, 2vw, 1.75rem);margin-bottom:0.75rem;color:var(--ink-primary);">
+                  <a href={getLocalizedUrl(lang, `/itineraries/${itin.slug}/`)} style="color:inherit;text-decoration:none;">
+                    {itin.title}
+                  </a>
+                </h2>
+                <p style="font-size:0.95rem;color:var(--ink-body);line-height:1.6;margin-bottom:1.25rem;">
+                  {itin.overview}
+                </p>
+
+                <!-- Highlights Bullet List -->
+                <ul style="list-style:none;padding:0;margin:0 0 1.5rem 0;display:grid;grid-template-columns:repeat(auto-fit, minmax(220px, 1fr));gap:0.5rem;font-size:0.875rem;color:var(--ink-muted);">
+                  {itin.highlights.slice(0, 4).map((h) => (
+                    <li style="display:flex;align-items:flex-start;gap:0.45rem;">
+                      <span style="color:#0E6A3B;font-weight:700;">✓</span>
+                      <span>{h}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <!-- Rates Snapshot & Action Buttons -->
+              <div style="border-top:1px solid var(--border-subtle);padding-top:1.25rem;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem;">
+                <div>
+                  <div style="font-size:0.78rem;color:var(--ink-muted);text-transform:uppercase;font-weight:600;">Approx. Driver Cost</div>
+                  <div style="font-size:1.15rem;font-weight:700;color:var(--accent-amber);">
+                    {itin.vehicleRates.sedan}
+                  </div>
+                  <div style="font-size:0.75rem;color:#0E6A3B;font-weight:600;">Sedan (1–3 Pax) • Fuel &amp; Tolls Included</div>
+                </div>
+                <div style="display:flex;gap:0.65rem;flex-wrap:wrap;">
+                  <a href={getLocalizedUrl(lang, `/itineraries/${itin.slug}/`)} class="btn btn--primary" style="font-size:0.875rem;padding:0.65rem 1.25rem;">
+                    <span>View Day-by-Day Route &rarr;</span>
+                  </a>
+                  <a
+                    href={`https://wa.me/94774052202?text=${encodeURIComponent(`Hi LankaWayfinder, I would like to check chauffeur availability for the ${itin.title}.`)}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="btn btn--secondary"
+                    style="font-size:0.875rem;padding:0.65rem 1.25rem;"
+                  >
+                    <span>{t("btn.contact_dispatch")} ↗</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Driver Fare Calculator -->
+  <section class="section section--cream">
+    <div class="container">
+      <div class="section-header" style="max-width:760px;margin:0 auto 2.5rem auto;text-align:center;">
+        <span class="section-pill">{t("btn.calc_driver")}</span>
+        <h2 class="section-title">Need a Custom Day Count or Vehicle?</h2>
+        <p class="section-subtitle">
+          Calculate your exact vehicle category quote across all 5 vehicle tiers. Our private drivers cover up to 150 km per day averaged across your journey with zero hidden fees.
+        </p>
+      </div>
+      <DriverFareCalculator />
+    </div>
+  </section>
+</BaseLayout>

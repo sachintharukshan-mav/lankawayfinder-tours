@@ -4,6 +4,7 @@ import SafariCostCalculator from "../../../components/SafariCostCalculator.astro
 import DriverFareCalculator from "../../../components/DriverFareCalculator.astro";
 import HighlandRailElevationProfile from "../../../components/HighlandRailElevationProfile.astro";
 import { guidesData, type GuideData } from "../../../data/guidesData";
+import { getLocalizedGuide } from "../../../data/guidesTranslations";
 import { nonDefaultLanguages, languages, type SupportedLanguage, getLocalizedUrl } from "../../../i18n/languages";
 import { useTranslations } from "../../../i18n/ui";
 
@@ -21,8 +22,9 @@ interface Props {
   allGuides: GuideData[];
 }
 
-const { guide, allGuides } = Astro.props;
+const { guide: rawGuide, allGuides } = Astro.props;
 const { lang } = Astro.params as { lang: SupportedLanguage; slug: string };
+const guide = getLocalizedGuide(rawGuide, lang);
 const t = useTranslations(lang);
 const langMeta = languages[lang] || languages.en;
 

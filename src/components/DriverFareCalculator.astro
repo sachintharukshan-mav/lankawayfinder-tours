@@ -159,6 +159,19 @@
           <span>Check Vehicle Availability on WhatsApp</span>
           <span>↗</span>
         </a>
+        <button
+          type="button"
+          id="driver-share-btn"
+          class="btn btn--secondary"
+          style="width:100%;justify-content:center;font-size:0.875rem;"
+        >
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8" />
+            <polyline points="16 6 12 2 8 6" />
+            <line x1="12" y1="2" x2="12" y2="15" />
+          </svg>
+          <span id="driver-share-text">Copy Shareable Quote Link (Reddit / WhatsApp)</span>
+        </button>
         <a
           href="https://www.lankawayfinder.com"
           target="_blank"
@@ -243,7 +256,9 @@
     const form = document.getElementById("driver-calc-form") as HTMLFormElement | null;
     if (!form) return;
 
-    const contactBtn = document.getElementById("driver-contact-btn") as HTMLAnchorElement;
+    const contactBtn = document.getElementById("driver-contact-btn") as HTMLAnchorElement | null;
+    const shareBtn = document.getElementById("driver-share-btn") as HTMLButtonElement | null;
+    const shareText = document.getElementById("driver-share-text") as HTMLElement | null;
     const outVehicleName = document.getElementById("out-vehicle-name")!;
     const outDriverDays = document.getElementById("out-driver-days")!;
     const outDailyRate = document.getElementById("out-daily-rate")!;
@@ -258,9 +273,30 @@
       hiace: { label: "Grand High-Roof KDH Van", min: 95, max: 110 }
     };
 
-    function recalculate() {
-      const itinRadio = form?.querySelector('input[name="itinerary"]:checked') as HTMLInputElement;
-      const vehRadio = form?.querySelector('input[name="vehicle"]:checked') as HTMLInputElement;
+    // Parse URL search params (e.g. ?itinerary=7day&vehicle=sedan or ?days=10&tier=suv)
+    try {
+      const searchParams = new URLSearchParams(window.location.search);
+      const rawItin = searchParams.get("itinerary") || searchParams.get("days");
+      const rawVeh = searchParams.get("vehicle") || searchParams.get("tier");
+
+      if (rawItin) {
+        const cleanItin = rawItin.endsWith("day") ? rawItin : `${rawItin}day`;
+        const matchedRadio = form.querySelector(`input[name="itinerary"][value="${cleanItin}"]`) as HTMLInputElement | null;
+        if (matchedRadio) matchedRadio.checked = true;
+      }
+
+      if (rawVeh) {
+        const cleanVeh = rawVeh.toLowerCase();
+        const matchedRadio = form.querySelector(`input[name="vehicle"][value="${cleanVeh}"]`) as HTMLInputElement | null;
+        if (matchedRadio) matchedRadio.checked = true;
+      }
+    } catch (e) {
+      // Non-blocking in older contexts
+    }
+
+    function recalculate(updateUrl = false) {
+      const itinRadio = form?.querySelector('input[name="itinerary"]:checked') as HTMLInputElement | null;
+      const vehRadio = form?.querySelector('input[name="vehicle"]:checked') as HTMLInputElement | null;
 
       const itin = itinRadio ? itinRadio.value : "7day";
       const vehicleKey = vehRadio ? vehRadio.value : "sedan";
@@ -287,10 +323,50 @@
         );
         contactBtn.href = `https://wa.me/94774052202?text=${msg}`;
       }
+
+      if (updateUrl && typeof window !== "undefined" && window.history && window.history.replaceState) {
+        try {
+          const currentUrl = new URL(window.location.href);
+          currentUrl.searchParams.set("itinerary", itin);
+          currentUrl.searchParams.set("vehicle", vehicleKey);
+          currentUrl.hash = "driver-calc";
+          window.history.replaceState({}, "", currentUrl.toString());
+        } catch (e) {}
+      }
     }
 
-    form.addEventListener("change", recalculate);
-    recalculate();
+    if (shareBtn && shareText) {
+      shareBtn.addEventListener("click", () => {
+        try {
+          const itinRadio = form?.querySelector('input[name="itinerary"]:checked') as HTMLInputElement | null;
+          const vehRadio = form?.querySelector('input[name="vehicle"]:checked') as HTMLInputElement | null;
+          const itin = itinRadio ? itinRadio.value : "7day";
+          const vehicleKey = vehRadio ? vehRadio.value : "sedan";
+
+          const shareUrl = new URL(window.location.href);
+          shareUrl.searchParams.set("itinerary", itin);
+          shareUrl.searchParams.set("vehicle", vehicleKey);
+          shareUrl.hash = "driver-calc";
+
+          navigator.clipboard.writeText(shareUrl.toString()).then(() => {
+            const originalText = shareText.textContent;
+            shareText.textContent = "Quote Link Copied to Clipboard! ✓";
+            shareBtn.style.borderColor = "#0E6A3B";
+            shareBtn.style.color = "#0E6A3B";
+            setTimeout(() => {
+              shareText.textContent = originalText;
+              shareBtn.style.borderColor = "";
+              shareBtn.style.color = "";
+            }, 2500);
+          });
+        } catch (err) {
+          // Fallback if clipboard API not available
+        }
+      });
+    }
+
+    form.addEventListener("change", () => recalculate(true));
+    recalculate(false);
   }
 
   document.addEventListener("DOMContentLoaded", initDriverCalc);

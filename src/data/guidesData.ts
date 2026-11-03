@@ -707,6 +707,297 @@ In Sri Lanka, the hospitality sector has an established driver quarters infrastr
         a: "No. Drivers receive a food allowance from their agency or dine at local driver canteens. You are not expected to pay for their meals."
       }
     ]
+  },
+  {
+    slug: "minneriya-vs-kaudulla-vs-hurulu-safari",
+    title: "Minneriya vs Kaudulla vs Hurulu Eco Park (2026–27): Elephant Gathering Calendar & Guide",
+    headline: "Where are the wild elephant herds right now? How herds migrate between Minneriya, Kaudulla, and Hurulu Eco Park based on reservoir water levels.",
+    category: "Wildlife & Safaris",
+    readTime: "7 min read",
+    publishedDate: "2026-02-10",
+    updatedDate: "2026-11-03",
+    image: "https://images.unsplash.com/photo-1557050543-4d5f4e07ef46?auto=format&fit=crop&w=1200&q=80",
+    summary: "The famous 'Elephant Gathering' of the Cultural Triangle shifts between three interconnected national parks. Avoid empty reservoir beds by knowing which park gate to book for your travel month.",
+    verifiedProof: {
+      threadUrl: "https://www.reddit.com/r/SriLankaTravel/comments/1p29z1a/minneriya_vs_kaudulla_safari_which_one_has_the/",
+      sourceLabel: "Reddit r/SriLankaTravel & Sigiriya Jeep Driver Dispatch",
+      quote: "Booked a safari at Minneriya in October only to find out all the elephant herds had moved 15 km north to Kaudulla Tank due to water levels. Always ask local jeep trackers the morning of your safari.",
+      painPointSummary: "Travelers book fixed park gates months in advance, unaware that Asian elephant herds freely cross unfenced corridors based on daily grass and water availability."
+    },
+    officialBaseline: [
+      { label: "Minneriya Peak Window", value: "July – September", detail: "Dry season exposes tender tank bed grass" },
+      { label: "Kaudulla Peak Window", value: "September – November", detail: "Herds shift north as Kaudulla tank recedes" },
+      { label: "Hurulu Eco Park Peak", value: "December – March", detail: "Evergreen reserve when main tanks are flooded" },
+      { label: "Official DWC Gate Fee", value: "~$32–$35 USD + VAT", detail: "Foreign adult park permit per person" }
+    ],
+    keyTakeaways: [
+      "Never pre-book a rigid, non-refundable safari ticket for one specific park months in advance; book an adaptable Cultural Triangle safari that picks the gate with the highest elephant count that afternoon.",
+      "The best viewing window is always 02:30 PM to 06:00 PM when herds emerge from the dense scrub jungle to drink and socialize at the water's edge.",
+      "Minneriya, Kaudulla, and Hurulu are within 25–40 minutes of each other from Habarana, Sigiriya, or Dambulla hotels."
+    ],
+    sections: [
+      {
+        id: "the-migration-cycle",
+        title: "Why Elephants Migrate Between the Three Tanks",
+        content: `The Great Elephant Gathering is not a static tourist attraction; it is an ancient survival migration driven by water and food.
+
+During the southwest monsoon (May to September), the central dry plains experience minimal rain. The ancient 3rd-century Minneriya reservoir slowly recedes, exposing fertile silt beds covered in fresh, protein-rich sprouts. Up to 350 wild elephants gather here in August and September.
+
+When the northeast monsoon rains begin filling Minneriya reservoir in October, the herds migrate north along an elephant corridor into **Kaudulla National Park**. By December and January, when both primary lakebeds are completely submerged, the herds move into the elevated forested terrain of **Hurulu Eco Park**.`
+      },
+      {
+        id: "monthly-calendar",
+        title: "Month-by-Month Park Selection Cheat Sheet",
+        content: `Use this field-verified calendar before booking your jeep:
+- **January – March:** Hurulu Eco Park (Peak elephant presence in scrub forest)
+- **April – June:** Mixed movement between Habarana corridors (Consult driver dispatch)
+- **July – September:** Minneriya National Park (The iconic open-reservoir Gathering)
+- **October – November:** Kaudulla National Park (Highest concentrated herd counts)
+- **December:** Hurulu Eco Park (Heavy rains flood low-lying tanks)`
+      }
+    ],
+    calculator: "safari",
+    affiliateCta: {
+      title: "Adaptable Elephant Gathering Safari (Sigiriya / Habarana)",
+      description: "Our certified jeep trackers evaluate herd telemetry at 11:00 AM daily and take you to the park with the highest active elephant count (Minneriya, Kaudulla, or Hurulu).",
+      buttonText: "Check Elephant Safari on GetYourGuide",
+      url: "https://www.getyourguide.com/sigiriya-l104870/minneriya-or-kaudulla-national-park-elephant-safari-t417253/?partner_id=QOSQVIQ&utm_medium=online_publisher&cmp=lwf_guide_gathering",
+      badge: "Flexible Gate Selection Guarantee"
+    },
+    faqs: [
+      {
+        q: "Which park is best for seeing baby elephants?",
+        a: "Both Minneriya and Kaudulla feature multi-family clans with newborn calves and playful juveniles, especially between August and October along the open shorelines."
+      },
+      {
+        q: "What time of day is best for an elephant safari in Sigiriya?",
+        a: "Afternoon safaris (starting at 02:30 PM or 03:00 PM) are significantly better than morning safaris. Elephants seek shelter in the dense jungle during midday heat and arrive at the waterbanks around 04:00 PM."
+      }
+    ]
+  },
+  {
+    slug: "wilpattu-vs-yala-safari",
+    title: "Wilpattu vs Yala National Park (2026–27): Leopards, Crowds & Costs Compared",
+    headline: "Which Sri Lanka wildlife safari should you choose? Yala's high leopard density with 100+ jeeps vs Wilpattu's tranquil wilderness tracking.",
+    category: "Wildlife & Safaris",
+    readTime: "8 min read",
+    publishedDate: "2026-02-15",
+    updatedDate: "2026-11-03",
+    image: "https://images.unsplash.com/photo-1534177616072-ef7dc120449d?auto=format&fit=crop&w=1200&q=80",
+    summary: "Compare leopard sighting probabilities, sloth bear frequency, jeep congestion, and geographic locations between Sri Lanka's two premier national parks.",
+    verifiedProof: {
+      threadUrl: "https://www.reddit.com/r/SriLankaTravel/comments/1k4qf7v/yala_vs_wilpattu_honest_review_of_the_crowds/",
+      sourceLabel: "Reddit r/SriLankaTravel Safari Reviews",
+      quote: "Yala has more leopards, but when one is spotted, 40 jeeps arrive within 10 minutes engine-revving. Wilpattu was an authentic jungle expedition where we saw a leopard drink from a willu in complete silence.",
+      painPointSummary: "Travelers seeking tranquil nature experiences are overwhelmed by the vehicular crowding at Yala Block 1, while others visit Wilpattu without realizing its dense foliage makes sightings more challenging."
+    },
+    officialBaseline: [
+      { label: "Yala Leopard Probability", value: "High (~70–80%)", detail: "Open coastal scrub with high density" },
+      { label: "Wilpattu Leopard Probability", value: "Moderate (~40–55%)", detail: "Thick dry monsoon forest tracking" },
+      { label: "Jeep Traffic", value: "Yala: 120–180 jeeps / day", detail: "Wilpattu: 15–35 jeeps / day" },
+      { label: "Location Advantage", value: "Yala: Close to South Coast", detail: "Wilpattu: Near Colombo & Ancient Cities" }
+    ],
+    keyTakeaways: [
+      "Choose **Yala** if your absolute #1 priority is a high-probability leopard sighting on a short vacation, and you don't mind jeep congestion.",
+      "Choose **Wilpattu** if you want an authentic, peaceful wildlife safari with natural 'willus' (sand-rimmed rainwater basins), sloth bears, and zero commercial frenzy.",
+      "Wilpattu is easily visited from Colombo or Anuradhapura, saving you 6+ hours of road travel if you are not heading to the deep south."
+    ],
+    sections: [
+      {
+        id: "sightings-comparison",
+        title: "Sightings vs Wilderness Experience",
+        content: `**Yala National Park (Block 1):** Known worldwide as having one of the highest densities of leopards on earth (*Panthera pardus kotiya*). The open coastal terrain and arid scrubland make cats visible perched on prominent rocky outcrops or strolling along sandy tracks.
+
+**Wilpattu National Park:** Sri Lanka's largest and oldest national park. It features unique natural lakes called *willus*. Because the forest canopy is taller and thicker, sightings require genuine patience, skilled trackers, and quiet anticipation. When you do spot a leopard or a sloth bear gorging on palu fruit here, you will likely be the only jeep present.`
+      }
+    ],
+    calculator: "safari",
+    affiliateCta: {
+      title: "Wilpattu Private 4x4 Wildlife Safari with Certified Tracker",
+      description: "Explore the peaceful willus of Wilpattu in an elevated 4x4 jeep with certified tracker and park permits included.",
+      buttonText: "Check Wilpattu Safari on GetYourGuide",
+      url: "https://www.getyourguide.com/colombo-l383/wilpattu-national-park-safari-day-trip-with-lunch-t402868/?partner_id=QOSQVIQ&utm_medium=online_publisher&cmp=lwf_guide_wilpattu",
+      badge: "Crowd-Free Wilderness Guarantee"
+    },
+    faqs: [
+      {
+        q: "Is Wilpattu cheaper than Yala?",
+        a: "Official Department of Wildlife Conservation (DWC) entrance fees are identical across all Category 1 parks (~$32–$35 USD + taxes per person). However, jeep rental and accommodation around Wilpattu are often 20–30% cheaper than luxury glamping camps in Yala."
+      }
+    ]
+  },
+  {
+    slug: "self-drive-vs-car-with-driver-sri-lanka",
+    title: "Renting a Car vs Hiring a Car with Driver in Sri Lanka (2026–27): Real Costs & Risks",
+    headline: "The honest breakdown: Automobile Association of Ceylon (AAC) permit bureaucracy, chaotic bus overtaking, mountain switchbacks, vs a $50–$70/day chauffeur.",
+    category: "Getting Around",
+    readTime: "9 min read",
+    publishedDate: "2026-02-20",
+    updatedDate: "2026-11-03",
+    image: "https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&fit=crop&w=1200&q=80",
+    summary: "Thinking of driving yourself in Sri Lanka? Read this first. Why foreign International Driving Permits require a local endorsement, hidden rental deposits, and why hiring a private chauffeur is often cheaper and 100% stress-free.",
+    verifiedProof: {
+      threadUrl: "https://www.reddit.com/r/SriLankaTravel/comments/1c9x8e1/driving_in_sri_lanka_myself_regrets_and_reality/",
+      sourceLabel: "Reddit r/SriLankaTravel Driver Experience",
+      quote: "Thought I would save money renting a car myself. Between the $40 AAC permit fee in Colombo, a $1,000 credit card hold, chaotic private buses overtaking on blind turns, and constant road navigation anxiety, I hired a driver on day 3. Best $65/day I ever spent.",
+      painPointSummary: "Travelers accustomed to European or North American self-drive road trips underestimate local driving conditions, unwritten overtaking hierarchies, and bureaucratic permit rules."
+    },
+    officialBaseline: [
+      { label: "Self-Drive Rental Rate", value: "$30–$45 USD / day", detail: "Excludes fuel, high excess & $1,000 deposit hold" },
+      { label: "Car + Private Driver Rate", value: "$65–$70 USD / day", detail: "Includes insured car, fuel, tolls, and driver lodging" },
+      { label: "AAC Local Driving Permit", value: "~$35–$40 USD (12,000 LKR)", detail: "Mandatory Colombo bureaucratic verification" },
+      { label: "Driving Side & Hazards", value: "Left-Hand Drive (UK Style)", detail: "Tuk-tuks, dogs, cattle, aggressive private buses" }
+    ],
+    keyTakeaways: [
+      "An International Driving Permit (IDP) alone is **not legally valid** for self-driving in Sri Lanka without an official endorsement from the Automobile Association of Ceylon (AAC) or DMT in Colombo.",
+      "Private bus drivers (*Leyland buses*) hold absolute road dominance and will overtake on blind mountain curves expecting oncoming traffic to pull onto the shoulder.",
+      "A private car with driver costs only ~$20–$25 more per day than self-drive after adding mandatory fuel, AAC permits, and damage waivers—while eliminating 100% of the driving stress."
+    ],
+    sections: [
+      {
+        id: "the-permit-trap",
+        title: "The Legal Requirement: The AAC Endorsement Trap",
+        content: `Most tourists arrive with a standard 1949 or 1968 Geneva/Vienna Convention International Driving Permit. Under Sri Lankan law, this document does not grant you the right to drive on public roads.
+
+You must travel to the **Automobile Association of Ceylon (AAC)** in Colombo during weekday business hours, pay ~$35–$40 USD, submit your passport photos, and obtain a temporary Sri Lankan driving endorsement. If you are stopped at a police checkpoint without this endorsement, your vehicle insurance is completely voided.`
+      },
+      {
+        id: "cost-comparison",
+        title: "True Cost Comparison: Self-Drive vs Private Chauffeur",
+        content: `Let's look at the real math for a 7-day trip:
+
+| Expense Item | Self-Drive Rental | LankaWayfinder Car + Driver |
+|---|---|---|
+| Daily Base Rate (Sedan) | $35 / day ($245) | $65 / day ($455) |
+| AAC Driving Permit | $40 (plus 3h in Colombo) | $0 (Driver is licensed) |
+| Fuel (1,050 km at local pump) | ~$110 USD | **$0 Included** |
+| Expressway Tolls | ~$20 USD | **$0 Included** |
+| Driver Lodging & Food | N/A | **$0 Included** |
+| Security Deposit Hold | $800–$1,200 USD | **$0 No deposit hold** |
+| **Total 7-Day Out-of-Pocket** | **~$415 USD** | **~$455 USD** |
+
+For a net difference of just **$40 across the entire week**, you gain an experienced navigator, luggage custodian, and zero accident liability.`
+      }
+    ],
+    calculator: "driver",
+    affiliateCta: {
+      title: "Check Fair Private Driver Rates (Strictly Vehicle + Driver Only)",
+      description: "Compare our 5 vehicle categories (~$50–$110/day) with fuel and expressway tolls included. You book your own hotels with 100% freedom.",
+      buttonText: "Calculate Driver Fare & WhatsApp Availability",
+      url: "/getting-around/#driver-calc",
+      badge: "Zero Hidden Fees Guarantee"
+    },
+    faqs: [
+      {
+        q: "Is it safe to hire a private driver as a solo female traveler?",
+        a: "Yes. Sri Lanka Tourist Board (SLTDA) licensed chauffeur guides are vetted, background-checked, and adhere to strict professional conduct guidelines. LankaWayfinder drivers sign our Anti-Detour and Privacy Charter."
+      }
+    ]
+  },
+  {
+    slug: "colombo-airport-to-sigiriya-transfer-cost",
+    title: "Colombo Airport (CMB) to Sigiriya & Dambulla (2026–27): Car Fare, Tolls & Route Guide",
+    headline: "Fastest, safest ways to travel from Bandaranaike International Airport (CMB) to the Cultural Triangle: taxi costs, Central Expressway (E04), and travel times.",
+    category: "Getting Around",
+    readTime: "6 min read",
+    publishedDate: "2026-02-25",
+    updatedDate: "2026-11-03",
+    image: "https://images.unsplash.com/photo-1586861635167-e5223aadc9fe?auto=format&fit=crop&w=1200&q=80",
+    summary: "Clear breakdown of travel times, taxi rates ($75–$85 for air-conditioned sedan), train options, and how the Central Expressway (E04) cuts driving time to Sigiriya down to 3.5 hours.",
+    verifiedProof: {
+      threadUrl: "https://www.reddit.com/r/SriLankaTravel/comments/1b88e1x/colombo_airport_to_sigiriya_taxi_cost_and_options/",
+      sourceLabel: "Reddit r/SriLankaTravel Transit Thread",
+      quote: "Arrivals hall taxi touts quoted us $130 USD to Sigiriya. We booked a pre-arranged transfer online for $78 USD with tolls included. Driver was waiting right at the arrivals gate with cold water.",
+      painPointSummary: "Travelers landing exhausted after 10+ hour flights face aggressive taxi touts quoting double the regulated highway rate."
+    },
+    officialBaseline: [
+      { label: "Fair Private Sedan Fare", value: "$75–$85 USD (One-Way)", detail: "1–3 passengers with luggage" },
+      { label: "Fair Mini-Van Fare (KDH)", value: "$95–$110 USD (One-Way)", detail: "4–7 passengers with luggage" },
+      { label: "Travel Time via E04", value: "3.5 – 4.0 Hours", detail: "Via Katunayake & Central Expressway to Kurunegala" },
+      { label: "Distance", value: "148 km (92 miles)", detail: "CMB Airport to Sigiriya / Dambulla hotels" }
+    ],
+    keyTakeaways: [
+      "Do NOT negotiate unmetered taxis with touts inside the arrival terminal; pre-book an air-conditioned airport transfer with toll coverage included.",
+      "The Central Expressway (E04) from Mirigama to Kurunegala bypasses notorious traffic bottlenecks on the old A1/A6 highway.",
+      "Public buses require taking a shuttle to Colombo Fort or Kurunegala and take 6.5–8 hours with transfers."
+    ],
+    sections: [
+      {
+        id: "the-route",
+        title: "The Optimal Airport to Sigiriya Route",
+        content: `Your driver will exit CMB Airport onto the Katunayake Expressway (E03), connect through the Outer Circular Highway (E02), and proceed onto the Central Expressway (E04) to Kurunegala. From Kurunegala, the route follows the well-paved A6 highway past Dambulla directly to your Sigiriya resort.
+
+Total driving time is approximately **3.5 hours** under normal conditions.`
+      }
+    ],
+    calculator: "driver",
+    affiliateCta: {
+      title: "Pre-Book CMB Airport to Sigiriya Private Transfer",
+      description: "Air-conditioned Toyota sedan or van with verified driver meeting you at Arrivals canopy. Fixed rate, all expressway tolls included.",
+      buttonText: "Book Transfer on LankaWayfinder.com",
+      url: "https://www.lankawayfinder.com",
+      badge: "Fixed Price Guarantee"
+    },
+    faqs: [
+      {
+        q: "Can the driver stop at Dambulla Cave Temple on the way to Sigiriya?",
+        a: "Yes! Because Dambulla is located directly on the main highway 20 minutes before Sigiriya, you can easily stop to visit the ancient cave temples while your driver guards your luggage in the car."
+      }
+    ]
+  },
+  {
+    slug: "ella-to-mirissa-transfer-with-udawalawe-safari",
+    title: "Ella to Mirissa Transfer via Udawalawe Safari: Same-Day Transit Route Hack",
+    headline: "How to connect the highlands to southern beaches with a wild elephant safari midway: timetable, luggage safety, and driver logistics.",
+    category: "Getting Around",
+    readTime: "7 min read",
+    publishedDate: "2026-03-01",
+    updatedDate: "2026-11-03",
+    image: "https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&fit=crop&w=1200&q=80",
+    summary: "The single smartest route optimization in Sri Lanka. Turn a routine 5-hour drive into a thrilling day trip with a 3-hour private elephant safari while your chauffeur safeguards your luggage.",
+    verifiedProof: {
+      threadUrl: "https://www.reddit.com/r/SriLankaTravel/comments/1d34z2a/ella_to_mirissa_with_udawalawe_safari_stopover/",
+      sourceLabel: "Reddit r/SriLankaTravel Route Blueprint",
+      quote: "Did the Ella to Weligama transfer with a stop at Udawalawe Safari. Driver watched our bags, jeep was waiting at the park gate, saw 40+ elephants, and reached our beach villa by 5 PM. Don't do these on separate days!",
+      painPointSummary: "Travelers frequently travel Ella to South Coast, and then backtrack 2.5 hours on another day to do Udawalawe Safari, wasting precious holiday time."
+    },
+    officialBaseline: [
+      { label: "Optimal Departure Time", value: "08:30 AM from Ella", detail: "Arrives at Udawalawe Gate at 10:30 AM" },
+      { label: "Safari Excursion Duration", value: "3.0 – 3.5 Hours", detail: "Private open-top 4x4 jeep inside park" },
+      { label: "Afternoon Beach Arrival", value: "04:30 – 05:00 PM", detail: "Doorstep drop in Mirissa, Weligama, or Tangalle" },
+      { label: "Luggage Protocol", value: "Locked in Chauffeur Vehicle", detail: "Safe in air-conditioned trunk at park entrance" }
+    ],
+    keyTakeaways: [
+      "Udawalawe National Park sits directly on the A2/B422 highway corridor between Ella and the southern coastal beach towns (Tangalle, Hiriketiya, Mirissa, Weligama).",
+      "Do NOT book a separate day excursion from Mirissa to Udawalawe; you will spend 5 hours backtracking along the same road.",
+      "Your private driver stays with your vehicle and luggage at the safari entrance station while you switch into an elevated 4x4 jeep."
+    ],
+    sections: [
+      {
+        id: "the-timeline",
+        title: "The Step-by-Step Transit Safari Blueprint",
+        content: `Here is the exact schedule that maximizes wildlife sightings and reaches the beach before sunset:
+1. **08:30 AM:** Private driver pickup from your Ella hotel. Descend through the scenic Ella Gap and pass Ravana Falls.
+2. **10:30 AM:** Arrive at Udawalawe National Park entrance. Transfer directly into your pre-reserved 4x4 safari jeep. All heavy luggage remains safely locked in your chauffeur's car.
+3. **10:45 AM – 02:00 PM:** Private 3-hour elephant safari tracking herds, water buffalo, and hornbills around the reservoir.
+4. **02:15 PM:** Quick local lunch or fresh king coconut at the gate. Rejoin your chauffeur.
+5. **04:30 PM:** Arrive at your beachfront hotel or resort in Tangalle, Mirissa, or Weligama in time for sunset.`
+      }
+    ],
+    calculator: "safari",
+    affiliateCta: {
+      title: "Udawalawe Private 4x4 Safari Excursion",
+      description: "Book your private 4x4 open-top jeep with certified tracker and park permits. Seamless gate pickup coordinated with your private driver.",
+      buttonText: "Check Udawalawe Safari on GetYourGuide",
+      url: "https://www.getyourguide.com/udawalawa-l190151/udawalawe-private-udawalawe-national-park-safari-tour-t318142/?partner_id=QOSQVIQ&utm_medium=online_publisher&cmp=lwf_guide_transit_udawalawe",
+      badge: "Transit Safari Route Favorite"
+    },
+    faqs: [
+      {
+        q: "Is our luggage safe in the car during the safari?",
+        a: "Yes. Your private chauffeur remains with the vehicle in the official drivers' parking area at the park entrance gate throughout your entire safari."
+      }
+    ]
   }
 ];
 

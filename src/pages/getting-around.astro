@@ -4,6 +4,7 @@ import ChauffeurBookingGrid from "../components/ChauffeurBookingGrid.astro";
 import DriverFareCalculator from "../components/DriverFareCalculator.astro";
 import RedditDriverAeoSection from "../components/RedditDriverAeoSection.astro";
 import siteData from "../data/sites/lankawayfinder.json";
+import { getLocalizedUrl } from "../i18n/languages";
 
 const { site, routePricing } = siteData;
 
@@ -90,6 +91,33 @@ const fleets = [
   <section class="section section--cream" style="padding-top:1rem;padding-bottom:2rem;">
     <div class="container">
       <DriverFareCalculator />
+    </div>
+  </section>
+
+  <!-- 2.5 Multi-Day Itinerary Hub Showcase Banner -->
+  <section class="section" style="padding-top:1.5rem;padding-bottom:1.5rem;background:#FBF7F0;">
+    <div class="container">
+      <div style="background:linear-gradient(135deg, #16252B 0%, #243B45 100%);border-radius:var(--radius-lg);padding:clamp(1.75rem, 3.5vw, 2.5rem);color:#FFFFFF;display:flex;flex-direction:column;gap:1.5rem;" class="md:flex-row md:items-center md:justify-between" data-ui>
+        <div style="max-width:44rem;">
+          <div style="display:inline-flex;align-items:center;gap:0.5rem;background:rgba(220,139,25,0.2);color:#F3B755;border:1px solid rgba(220,139,25,0.35);padding:0.25rem 0.75rem;border-radius:9999px;font-size:0.75rem;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:0.75rem;">
+            <span>Chauffeur Route Blueprints</span>
+            <span>•</span>
+            <span>5, 7 &amp; 10 Days</span>
+          </div>
+          <h2 style="font-size:clamp(1.35rem, 2.2vw, 1.75rem);color:#FFFFFF;margin-bottom:0.5rem;line-height:1.25;">
+            Need a day-by-day road trip blueprint for your driver?
+          </h2>
+          <p style="font-size:0.95rem;color:var(--ink-muted-on-dark);line-height:1.6;margin:0;">
+            Explore our curated 5, 7, and 10-day private chauffeur circuits complete with driving times, highway segments, train luggage relays, vehicle tier cost breakdowns, and instant WhatsApp booking.
+          </p>
+        </div>
+        <div style="flex-shrink:0;">
+          <a href={getLocalizedUrl("en", "/itineraries/")} class="btn btn--amber" style="white-space:nowrap;padding:0.85rem 1.6rem;font-size:0.95rem;">
+            <span>View Driver Itineraries</span>
+            <span>&rarr;</span>
+          </a>
+        </div>
+      </div>
     </div>
   </section>
 

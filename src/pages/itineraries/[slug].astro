@@ -1,0 +1,308 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import DriverFareCalculator from "../../components/DriverFareCalculator.astro";
+import { itinerariesData, type ItineraryData } from "../../data/itinerariesData";
+import { defaultLang } from "../../i18n/languages";
+
+export function getStaticPaths() {
+  return itinerariesData.map((itinerary) => ({
+    params: { slug: itinerary.slug },
+    props: { itinerary },
+  }));
+}
+
+interface Props {
+  itinerary: ItineraryData;
+}
+
+const { itinerary } = Astro.props;
+const currentLang = defaultLang;
+
+const waBookingUrl = `https://wa.me/94774052202?text=${encodeURIComponent(
+  `Hi LankaWayfinder, I would like to check vehicle and driver availability for the ${itinerary.title} (Strictly Vehicle + Driver only, I book my own hotels).`
+)}`;
+---
+
+<BaseLayout
+  title={`${itinerary.title} | LankaWayfinder`}
+  description={`${itinerary.title}: ${itinerary.routeCorridor}. Estimated chauffeur cost: ${itinerary.vehicleRates.sedan}. Realistic driving times, day-by-day stops, and zero hotel lock-in.`}
+  currentPath={`/itineraries/${itinerary.slug}/`}
+  ogImage={itinerary.image}
+  ogType="article"
+  lang={currentLang}
+>
+  <!-- Schema.org Graph -->
+  <script type="application/ld+json" set:html={JSON.stringify({
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://lankawayfinder.tours/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Itineraries",
+            "item": "https://lankawayfinder.tours/itineraries/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": itinerary.title,
+            "item": `https://lankawayfinder.tours/itineraries/${itinerary.slug}/`
+          }
+        ]
+      },
+      {
+        "@type": "Article",
+        "headline": itinerary.title,
+        "description": itinerary.overview,
+        "image": itinerary.image,
+        "author": {
+          "@type": "Organization",
+          "name": "LankaWayfinder Route Intelligence Desk",
+          "url": "https://lankawayfinder.tours/"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "LankaWayfinder",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://lankawayfinder.tours/favicon.svg"
+          }
+        },
+        "mainEntityOfPage": {
+          "@type": "WebPage",
+          "@id": `https://lankawayfinder.tours/itineraries/${itinerary.slug}/`
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": itinerary.faqs.map((f) => ({
+          "@type": "Question",
+          "name": f.q,
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": f.a
+          }
+        }))
+      }
+    ]
+  })} />
+
+  <!-- Hero Header -->
+  <header class="section section--cream" style="padding-top:clamp(3.5rem, 5vw, 5rem);padding-bottom:clamp(2.5rem, 4vw, 3.5rem);">
+    <div class="container">
+      <nav aria-label="Breadcrumb" style="font-size:0.875rem;margin-bottom:1rem;color:var(--ink-muted);">
+        <a href="/" style="color:var(--ink-muted);text-decoration:none;">Home</a>
+        <span style="margin:0 0.4rem;">/</span>
+        <a href="/itineraries/" style="color:var(--ink-muted);text-decoration:none;">Itineraries</a>
+        <span style="margin:0 0.4rem;">/</span>
+        <span style="color:var(--ink-primary);font-weight:600;">{itinerary.shortTitle}</span>
+      </nav>
+
+      <div style="max-width:920px;">
+        <div style="display:inline-flex;gap:0.5rem;align-items:center;background:#EAF6EE;color:#0E6A3B;padding:0.35rem 0.85rem;border-radius:9999px;font-size:0.8125rem;font-weight:700;margin-bottom:0.75rem;">
+          <span>Strictly Vehicle + Driver Only • You Book Your Own Hotels</span>
+        </div>
+        <h1 style="font-size:clamp(1.85rem, 3.2vw, 2.75rem);color:var(--ink-primary);margin-bottom:1rem;">
+          {itinerary.title}
+        </h1>
+        <p style="font-size:1.125rem;color:var(--ink-muted);line-height:1.6;margin-bottom:1.5rem;">
+          {itinerary.overview}
+        </p>
+
+        <!-- Route Badges & Quick Action -->
+        <div style="display:flex;flex-wrap:wrap;gap:1.25rem;align-items:center;background:#FFFFFF;border:1px solid var(--border-subtle);padding:1rem 1.5rem;border-radius:var(--radius-lg);box-shadow:0 4px 16px rgba(22, 37, 43, 0.04);">
+          <div>
+            <div style="font-size:0.75rem;color:var(--ink-muted);text-transform:uppercase;font-weight:700;">Duration</div>
+            <div style="font-size:1.05rem;font-weight:700;color:var(--ink-primary);">{itinerary.durationDays} Days / {itinerary.durationDays - 1} Nights</div>
+          </div>
+          <div style="border-left:1px solid var(--border-subtle);padding-left:1.25rem;">
+            <div style="font-size:0.75rem;color:var(--ink-muted);text-transform:uppercase;font-weight:700;">Distance</div>
+            <div style="font-size:1.05rem;font-weight:700;color:var(--ink-primary);">{itinerary.totalKm}</div>
+          </div>
+          <div style="border-left:1px solid var(--border-subtle);padding-left:1.25rem;">
+            <div style="font-size:0.75rem;color:var(--ink-muted);text-transform:uppercase;font-weight:700;">Sedan Rate</div>
+            <div style="font-size:1.05rem;font-weight:700;color:var(--accent-amber);">{itinerary.vehicleRates.sedan}</div>
+          </div>
+          <div style="margin-left:auto;">
+            <a href={waBookingUrl} target="_blank" rel="noopener noreferrer" class="btn btn--primary" style="font-size:0.875rem;">
+              <span>Reserve with Chauffeur via WhatsApp ↗</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Layout -->
+  <div class="section" style="padding-top:2.5rem;">
+    <div class="container" style="display:grid;grid-template-columns:repeat(auto-fit, minmax(320px, 1fr));gap:2.5rem;align-items:start;">
+      <!-- Left Column: Day-by-Day Timeline -->
+      <div style="grid-column: span 2;">
+        <div style="margin-bottom:2rem;">
+          <h2 style="font-size:1.65rem;color:var(--ink-primary);margin-bottom:0.5rem;">Day-by-Day Route &amp; Travel Blueprint</h2>
+          <p style="color:var(--ink-muted);font-size:0.95rem;line-height:1.6;margin:0;">
+            Estimated driving times reflect real-world Sri Lankan road speeds (35–45 km/h average) factoring in mountain switchbacks and town crossings.
+          </p>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:1.75rem;">
+          {itinerary.days.map((day) => (
+            <div style="background:#FFFFFF;border:1px solid var(--border-subtle);border-radius:var(--radius-lg);padding:clamp(1.25rem, 2.5vw, 2rem);box-shadow:0 4px 16px rgba(22, 37, 43, 0.03);">
+              <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0.75rem;border-bottom:1px solid var(--border-subtle);padding-bottom:1rem;margin-bottom:1.25rem;">
+                <div style="display:flex;align-items:center;gap:0.75rem;">
+                  <span style="background:var(--accent-amber);color:#FFFFFF;font-weight:700;font-size:0.875rem;padding:0.35rem 0.75rem;border-radius:9999px;">
+                    Day {day.day}
+                  </span>
+                  <h3 style="font-size:1.2rem;color:var(--ink-primary);margin:0;">{day.title}</h3>
+                </div>
+                <div style="display:flex;align-items:center;gap:1rem;font-size:0.8125rem;color:var(--ink-muted);font-weight:600;">
+                  <span>🕒 Drive Time: {day.driveTime}</span>
+                  <span>📍 {day.distance}</span>
+                </div>
+              </div>
+
+              <div style="font-size:0.8125rem;font-weight:700;color:var(--accent-teal);text-transform:uppercase;letter-spacing:0.04em;margin-bottom:0.75rem;">
+                Segment: {day.route}
+              </div>
+
+              <div style="display:flex;flex-direction:column;gap:0.75rem;font-size:0.9375rem;color:var(--ink-body);line-height:1.6;">
+                <div>
+                  <strong style="color:var(--ink-primary);">Morning:</strong> {day.morning}
+                </div>
+                <div>
+                  <strong style="color:var(--ink-primary);">Afternoon:</strong> {day.afternoon}
+                </div>
+                <div>
+                  <strong style="color:var(--ink-primary);">Evening:</strong> {day.evening}
+                </div>
+              </div>
+
+              {day.highlightExcursion && (
+                <div style="margin-top:1.25rem;background:var(--bg-page);border:1px solid var(--border-subtle);padding:0.85rem 1.15rem;border-radius:var(--radius);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0.75rem;">
+                  <div>
+                    <span style="font-size:0.75rem;font-weight:700;background:var(--accent-amber);color:#FFFFFF;padding:0.2rem 0.5rem;border-radius:4px;margin-right:0.5rem;">
+                      {day.highlightExcursion.badge}
+                    </span>
+                    <strong style="font-size:0.875rem;color:var(--ink-primary);">{day.highlightExcursion.title}</strong>
+                  </div>
+                  <a
+                    href={day.highlightExcursion.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="btn btn--sm btn--primary"
+                    style="font-size:0.8125rem;padding:0.45rem 0.95rem;"
+                  >
+                    <span>Check Excursion &rarr;</span>
+                  </a>
+                </div>
+              )}
+            </div>
+          ))}
+        </div>
+
+        <!-- Road Intelligence & Driver Rules Box -->
+        <div style="margin-top:2.5rem;background:#FDF9F2;border:1.5px solid rgba(220, 139, 25, 0.3);border-radius:var(--radius-lg);padding:1.75rem 2rem;">
+          <h3 style="font-size:1.25rem;color:var(--ink-primary);margin-bottom:0.75rem;">
+            Chauffeur Logistics &amp; Travel Rules for This Route
+          </h3>
+          <ul style="padding-left:1.25rem;margin:0;display:flex;flex-direction:column;gap:0.5rem;color:var(--ink-body);font-size:0.9375rem;line-height:1.6;">
+            {itinerary.roadAdvice.map((advice) => (
+              <li>{advice}</li>
+            ))}
+          </ul>
+        </div>
+      </div>
+
+      <!-- Right Column: Vehicle Pricing & Booking Box -->
+      <aside style="display:flex;flex-direction:column;gap:1.75rem;">
+        <div style="background:#FFFFFF;border:1px solid var(--border-subtle);border-radius:var(--radius-lg);padding:1.75rem;box-shadow:0 4px 20px rgba(22, 37, 43, 0.05);position:sticky;top:90px;">
+          <span style="font-size:0.75rem;font-weight:700;color:#0E6A3B;background:#EAF6EE;padding:0.3rem 0.7rem;border-radius:9999px;">
+            Strictly Vehicle + Driver Only
+          </span>
+          <h3 style="font-size:1.35rem;margin:0.75rem 0 0.5rem 0;color:var(--ink-primary);">
+            2026–27 Vehicle Rates ({itinerary.durationDays} Days)
+          </h3>
+          <p style="font-size:0.875rem;color:var(--ink-muted);line-height:1.5;margin-bottom:1.25rem;">
+            Includes modern air-conditioned vehicle, licensed English-speaking chauffeur, fuel, all expressway tolls, and the driver's own food &amp; lodging.
+          </p>
+
+          <div style="display:flex;flex-direction:column;gap:0.65rem;border-top:1px solid var(--border-subtle);border-bottom:1px solid var(--border-subtle);padding:1rem 0;margin-bottom:1.25rem;">
+            <div style="display:flex;justify-content:space-between;font-size:0.875rem;">
+              <span>1. Economy Compact</span>
+              <strong style="color:var(--ink-primary);">{itinerary.vehicleRates.compact}</strong>
+            </div>
+            <div style="display:flex;justify-content:space-between;font-size:0.875rem;background:#FDF9F2;padding:0.35rem 0.5rem;border-radius:6px;">
+              <span style="font-weight:600;color:var(--ink-primary);">2. Hybrid Sedan (Most Popular)</span>
+              <strong style="color:var(--accent-amber);">{itinerary.vehicleRates.sedan}</strong>
+            </div>
+            <div style="display:flex;justify-content:space-between;font-size:0.875rem;">
+              <span>3. Crossover SUV</span>
+              <strong style="color:var(--ink-primary);">{itinerary.vehicleRates.suv}</strong>
+            </div>
+            <div style="display:flex;justify-content:space-between;font-size:0.875rem;">
+              <span>4. Executive Mini-Van (KDH)</span>
+              <strong style="color:var(--ink-primary);">{itinerary.vehicleRates.minivan}</strong>
+            </div>
+            <div style="display:flex;justify-content:space-between;font-size:0.875rem;">
+              <span>5. High-Roof Van (Commuter)</span>
+              <strong style="color:var(--ink-primary);">{itinerary.vehicleRates.hiace}</strong>
+            </div>
+          </div>
+
+          <a href={waBookingUrl} target="_blank" rel="noopener noreferrer" class="btn btn--primary btn--block" style="margin-bottom:0.65rem;">
+            <span>Check Availability on WhatsApp</span>
+            <span>↗</span>
+          </a>
+          <a href="/getting-around/#driver-calc" class="btn btn--secondary btn--block" style="font-size:0.8125rem;">
+            <span>Customise Dates in Fare Calculator &rarr;</span>
+          </a>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- Interactive Driver Calculator Section -->
+  <section class="section section--cream">
+    <div class="container">
+      <div class="section-header" style="max-width:760px;margin:0 auto 2.5rem auto;text-align:center;">
+        <span class="section-pill">Custom Fare Quoting</span>
+        <h2 class="section-title">Calculate Exact Fare for Your Dates</h2>
+        <p class="section-subtitle">
+          Customize active touring days and vehicle category to see live pricing and copy a shareable quote link.
+        </p>
+      </div>
+      <DriverFareCalculator />
+    </div>
+  </section>
+
+  <!-- FAQ Section -->
+  <section class="section section--white">
+    <div class="container" style="max-width:860px;">
+      <div class="section-header">
+        <span class="section-pill">Trip Planning FAQs</span>
+        <h2 class="section-title">Frequently Asked Questions</h2>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:1.25rem;">
+        {itinerary.faqs.map((faq) => (
+          <details style="background:#FDF9F2;border:1px solid var(--border-subtle);border-radius:var(--radius);padding:1.25rem;" open>
+            <summary style="font-weight:700;font-size:1.05rem;color:var(--ink-primary);cursor:pointer;">
+              {faq.q}
+            </summary>
+            <p style="margin-top:0.75rem;margin-bottom:0;color:var(--ink-body);line-height:1.6;font-size:0.95rem;">
+              {faq.a}
+            </p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

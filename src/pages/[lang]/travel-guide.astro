@@ -3,6 +3,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import SafariCostCalculator from "../../components/SafariCostCalculator.astro";
 import DriverFareCalculator from "../../components/DriverFareCalculator.astro";
 import { guidesData } from "../../data/guidesData";
+import { getLocalizedGuide } from "../../data/guidesTranslations";
 import { nonDefaultLanguages, type SupportedLanguage, getLocalizedUrl } from "../../i18n/languages";
 import { useTranslations } from "../../i18n/ui";
 
@@ -17,34 +18,35 @@ const t = useTranslations(lang);
 
 const titles: Record<SupportedLanguage, { title: string; desc: string }> = {
   en: {
-    title: "Sri Lanka Travel Guides & Cost Calculators (2026) | LankaWayfinder",
+    title: "Sri Lanka Travel Guides & Cost Calculators (2026–27) | LankaWayfinder",
     desc: "Verified Sri Lanka travel intelligence: solve sold-out Kandy to Ella train tickets, calculate real private driver fares, and check Yala DWC gate fees."
   },
   de: {
-    title: "Sri Lanka Reiseführer & Kostenrechner (2026) | LankaWayfinder",
+    title: "Sri Lanka Reiseführer & Kostenrechner (2026–27) | LankaWayfinder",
     desc: "Geprüfte Sri Lanka Reise-Tipps: Kandy-Ella Zugtickets bei Ausverkauf, echte Chauffeurpreise und Safari-Genehmigungen im Detail."
   },
   fr: {
-    title: "Guides de Voyage Sri Lanka & Simulateurs de Prix (2026) | LankaWayfinder",
+    title: "Guides de Voyage Sri Lanka & Simulateurs de Prix (2026–27) | LankaWayfinder",
     desc: "Conseils vérifiés : billets de train Kandy-Ella complets, tarifs réels des chauffeurs privés et permis DWC pour les parcs nationaux."
   },
   ru: {
-    title: "Путеводители по Шри-Ланке и калькуляторы цен (2026) | LankaWayfinder",
+    title: "Путеводители по Шри-Ланке и калькуляторы цен (2026–27) | LankaWayfinder",
     desc: "Проверенные советы: что делать при отсутствии билетов на поезд Канди — Элла, калькулятор водителя и входные билеты в парки DWC."
   },
   it: {
-    title: "Guide di Viaggio Sri Lanka & Calcolatori Tariffe (2026) | LankaWayfinder",
+    title: "Guide di Viaggio Sri Lanka & Calcolatori Tariffe (2026–27) | LankaWayfinder",
     desc: "Consigli pratici verificati: biglietti treno Kandy-Ella esauriti, tariffe trasparenti per autisti privati e permessi safari a Yala."
   },
   es: {
-    title: "Guías de Viaje de Sri Lanka y Calculadoras (2026) | LankaWayfinder",
+    title: "Guías de Viaje de Sri Lanka y Calculadoras (2026–27) | LankaWayfinder",
     desc: "Consejos prácticos comprobados: qué hacer si el tren Kandy-Ella está agotado, precios reales de chóferes y tarifas de safaris DWC."
   }
 };
 
 const meta = titles[lang] || titles.en;
-const frictionGuides = guidesData.slice(0, 6);
-const generalGuides = guidesData.slice(6);
+const localizedGuides = guidesData.map((g) => getLocalizedGuide(g, lang));
+const frictionGuides = localizedGuides.slice(0, 6);
+const generalGuides = localizedGuides.slice(6);
 ---
 
 <BaseLayout
