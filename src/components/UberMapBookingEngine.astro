@@ -84,8 +84,13 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
                 </select>
                 <!-- Live Google Maps Geofenced Pickup Hotel Search (Restricted to Colombo/Negombo/CMB Bounds) -->
                 <div id="gmp-pickup-autocomplete-wrap" class="gmp-autocomplete-slot" hidden>
-                  <span class="uber-hint" style="margin-top:0.45rem;">Search exact hotel/terminal within Colombo, Negombo or CMB Airport (Google Maps Geofenced):</span>
+                  <span class="uber-hint" style="margin-top:0.45rem;color:#0E6A3B;font-weight:600;">
+                    🔒 Google Maps Geoblock Active (Point-to-Point): Search any hotel or terminal strictly inside CMB Airport, Negombo, or Colombo:
+                  </span>
                   <div id="gmp-pickup-autocomplete-slot"></div>
+                  <div id="gmp-pickup-geoblock-error" class="lwf-error-msg" role="alert" style="margin-top:0.35rem;" hidden>
+                    🚫 Point-to-Point transfers can only start from Bandaranaike Int'l Airport (CMB), Negombo, or Colombo. Please select a pickup within these 3 zones.
+                  </div>
                 </div>
               </div>
 
@@ -151,6 +156,11 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
                   <option value="arugam-bay">Arugam Bay (East Coast)</option>
                   <option value="anuradhapura">Anuradhapura Ancient City</option>
                 </select>
+                <!-- Live Google Maps Island-Wide Drop-off Hotel Search -->
+                <div id="gmp-dest-autocomplete-wrap" class="gmp-autocomplete-slot" hidden>
+                  <span class="uber-hint" style="margin-top:0.45rem;">Or search exact drop-off hotel/villa anywhere in Sri Lanka on Google Maps:</span>
+                  <div id="gmp-dest-autocomplete-slot"></div>
+                </div>
               </div>
             </div>
           </fieldset>
@@ -767,7 +777,7 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
 
   const USD_TO_LKR = 300;
 
-  function haversineKm(a: HubSpec, b: HubSpec): number {
+  function haversineKm(a: { lat: number; lng: number }, b: { lat: number; lng: number }): number {
     const R = 6371;
     const dLat = ((b.lat - a.lat) * Math.PI) / 180;
     const dLng = ((b.lng - a.lng) * Math.PI) / 180;
@@ -775,7 +785,30 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
       Math.sin(dLat / 2) * Math.sin(dLat / 2) +
       Math.cos((a.lat * Math.PI) / 180) * Math.cos((b.lat * Math.PI) / 180) * Math.sin(dLng / 2) * Math.sin(dLng / 2);
     const c = 2 * Math.atan2(Math.sqrt(s1), Math.sqrt(1 - s1));
-    return Math.max(12, Math.round(R * c * 1.34)); // 1.34 winding factor for Sri Lankan roads
+    return Math.max(1, Math.round(R * c * 1.34)); // 1.34 winding factor for Sri Lankan roads
+  }
+
+  // Strict Coordinate Geoblock Checker for Point-to-Point Transfer Starting Points:
+  // Only allows Bandaranaike Int'l Airport (CMB), Negombo, or Colombo
+  function verifyWesternPickupGeoblock(lat: number, lng: number): { allowed: boolean; matchedHubKey: string } {
+    if (
+      lat < WESTERN_PICKUP_GEOFENCE.south ||
+      lat > WESTERN_PICKUP_GEOFENCE.north ||
+      lng < WESTERN_PICKUP_GEOFENCE.west ||
+      lng > WESTERN_PICKUP_GEOFENCE.east
+    ) {
+      return { allowed: false, matchedHubKey: "cmb-airport" };
+    }
+    const pt = { lat, lng };
+    const distCmb = haversineKm(pt, HUBS["cmb-airport"]) / 1.34;
+    const distNegombo = haversineKm(pt, HUBS["negombo"]) / 1.34;
+    const distColombo = haversineKm(pt, HUBS["colombo-city"]) / 1.34;
+
+    if (distCmb <= 10) return { allowed: true, matchedHubKey: "cmb-airport" };
+    if (distNegombo <= 14) return { allowed: true, matchedHubKey: "negombo" };
+    if (distColombo <= 20) return { allowed: true, matchedHubKey: "colombo-city" };
+
+    return { allowed: false, matchedHubKey: "cmb-airport" };
   }
 
   function getRouteMetrics(originKey: string, destKey: string): { km: number; mins: number; corridor: string } {
@@ -944,7 +977,11 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
       submitPayText.textContent = `Pay LKR ${chargeLkr.toLocaleString()} (~$${chargeUsd} USD) via Dialog Pay →`;
     }
 
-    function updateBookingState() {
+    let customGmpOrigin: HubSpec | null = null;
+    let customGmpDest: HubSpec | null = null;
+    let liveGmpRouteMetrics: { km: number; mins: number } | null = null;
+
+    function updateBookingState(skipGoogleMapRefresh = false) {
       const modeRadio = routeForm?.querySelector('input[name="tripMode"]:checked') as HTMLInputElement | null;
       const vehRadio = routeForm?.querySelector('input[name="vehicleTier"]:checked') as HTMLInputElement | null;
 
@@ -965,10 +1002,13 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
         daysGroup.hidden = true;
       }
 
-      const originHub = HUBS[originKey] || HUBS["cmb-airport"];
-      const destHub = HUBS[destKey] || HUBS["sigiriya"];
+      const originHub = customGmpOrigin || HUBS[originKey] || HUBS["cmb-airport"];
+      const destHub = customGmpDest || HUBS[destKey] || HUBS["sigiriya"];
       const wpAddon = WAYPOINT_ADDONS[waypointKey] || WAYPOINT_ADDONS.none;
-      const baseMetrics = getRouteMetrics(originKey, destKey);
+      const fallbackMetrics = getRouteMetrics(originKey, destKey);
+      const baseMetrics = liveGmpRouteMetrics
+        ? { km: liveGmpRouteMetrics.km, mins: liveGmpRouteMetrics.mins, corridor: "Google Maps Live Highway Route" }
+        : fallbackMetrics;
 
       const totalKm = tripMode === "multiday" ? tourDays * 150 : baseMetrics.km + (wpAddon.extraUsd > 0 ? 18 : 0);
       const totalMins = baseMetrics.mins + (tripMode === "multiday" ? 0 : wpAddon.extraMins);
@@ -1062,12 +1102,22 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
       updateModalPaymentButton();
 
       // If Google Maps Platform live canvas is active, compute real route via Routes API
-      if (typeof (window as any).__lwfUpdateGoogleMapRoute === "function") {
+      if (!skipGoogleMapRefresh && typeof (window as any).__lwfUpdateGoogleMapRoute === "function") {
         (window as any).__lwfUpdateGoogleMapRoute(originHub, destHub, tripMode === "transfer" ? wpHub : undefined);
       }
     }
 
-    routeForm.addEventListener("change", updateBookingState);
+    originSelect.addEventListener("change", () => {
+      customGmpOrigin = null;
+      liveGmpRouteMetrics = null;
+      const geoErr = document.getElementById("gmp-pickup-geoblock-error");
+      if (geoErr) geoErr.hidden = true;
+    });
+    destSelect.addEventListener("change", () => {
+      customGmpDest = null;
+      liveGmpRouteMetrics = null;
+    });
+    routeForm.addEventListener("change", () => updateBookingState(false));
 
     // Open Modal Dialog using showModal() per modern-web-guidance `dialog`
     openCheckoutBtn.addEventListener("click", () => {
@@ -1280,6 +1330,7 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
         // Initialize Geofenced PlaceAutocompleteElement restricted strictly to CMB Airport, Negombo & Colombo
         const pickupWrap = document.getElementById("gmp-pickup-autocomplete-wrap");
         const pickupSlot = document.getElementById("gmp-pickup-autocomplete-slot");
+        const geoblockError = document.getElementById("gmp-pickup-geoblock-error");
         if (pickupWrap && pickupSlot && PlaceAutocompleteElement) {
           pickupWrap.hidden = false;
           const pickupAuto = new PlaceAutocompleteElement({
@@ -1296,18 +1347,69 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
               if (loc) {
                 const lat = typeof loc.lat === "function" ? loc.lat() : loc.lat;
                 const lng = typeof loc.lng === "function" ? loc.lng() : loc.lng;
-                // Double-verify coordinate geofence (6.78..7.30 N, 79.80..80.02 E)
-                if (
-                  lat >= WESTERN_PICKUP_GEOFENCE.south &&
-                  lat <= WESTERN_PICKUP_GEOFENCE.north &&
-                  lng >= WESTERN_PICKUP_GEOFENCE.west &&
-                  lng <= WESTERN_PICKUP_GEOFENCE.east
-                ) {
-                  const flightHotelInput = document.getElementById("flight-hotel") as HTMLInputElement | null;
-                  if (flightHotelInput && place.displayName) {
-                    flightHotelInput.value = place.displayName;
+                const check = verifyWesternPickupGeoblock(lat, lng);
+
+                if (!check.allowed) {
+                  if (geoblockError) {
+                    geoblockError.hidden = false;
+                    geoblockError.style.display = "block";
                   }
+                  return;
                 }
+
+                if (geoblockError) {
+                  geoblockError.hidden = true;
+                  geoblockError.style.display = "none";
+                }
+                originSelect.value = check.matchedHubKey;
+                const baseHub = HUBS[check.matchedHubKey] || HUBS["cmb-airport"];
+                const placeLabel = place.displayName || baseHub.name;
+                customGmpOrigin = {
+                  name: `${placeLabel} (${baseHub.shortName})`,
+                  shortName: placeLabel,
+                  lat,
+                  lng,
+                  svgX: baseHub.svgX,
+                  svgY: baseHub.svgY
+                };
+                const flightHotelInput = document.getElementById("flight-hotel") as HTMLInputElement | null;
+                if (flightHotelInput && place.displayName) {
+                  flightHotelInput.value = place.displayName;
+                }
+                updateBookingState(false);
+              }
+            } catch {}
+          });
+        }
+
+        // Initialize Drop-off PlaceAutocompleteElement (Island-Wide across Sri Lanka)
+        const destWrap = document.getElementById("gmp-dest-autocomplete-wrap");
+        const destSlot = document.getElementById("gmp-dest-autocomplete-slot");
+        if (destWrap && destSlot && PlaceAutocompleteElement) {
+          destWrap.hidden = false;
+          const destAuto = new PlaceAutocompleteElement({
+            includedRegionCodes: ["lk"]
+          });
+          destSlot.innerHTML = "";
+          destSlot.appendChild(destAuto);
+          destAuto.addEventListener("gmp-select", async (ev: any) => {
+            try {
+              const place = ev.placePrediction.toPlace();
+              await place.fetchFields({ fields: ["displayName", "formattedAddress", "location"] });
+              const loc = place.location;
+              if (loc) {
+                const lat = typeof loc.lat === "function" ? loc.lat() : loc.lat;
+                const lng = typeof loc.lng === "function" ? loc.lng() : loc.lng;
+                const placeLabel = place.displayName || "Selected Destination";
+                customGmpDest = {
+                  name: placeLabel,
+                  shortName: placeLabel,
+                  lat,
+                  lng,
+                  svgX: 215,
+                  svgY: 252
+                };
+                updateBookingState(false);
               }
             } catch {}
           });
@@ -1361,6 +1463,13 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
                 activePolylines.push(p);
               });
               if (routes[0].viewport) map.fitBounds(routes[0].viewport);
+              if (routes[0].distanceMeters && routes[0].durationMillis) {
+                liveGmpRouteMetrics = {
+                  km: Math.max(10, Math.round(routes[0].distanceMeters / 1000)),
+                  mins: Math.max(15, Math.round(routes[0].durationMillis / 60000))
+                };
+                updateBookingState(true);
+              }
             }
           } catch {
             // Fallback bounds if Routes API is not enabled on key yet
