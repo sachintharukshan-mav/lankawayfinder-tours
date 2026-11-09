@@ -1,0 +1,12 @@
+name = "lankawayfinder-tours"
+compatibility_date = "2025-04-01"
+pages_build_output_dir = "dist"
+
+[vars]
+ADMIN_EMAIL = "lankawayfinder@gmail.com"
+GENIE_CURRENCY = "LKR"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "lankawayfinder-bookings"
+database_id = "4b9ae070-7346-4594-93cd-717d18764330"
