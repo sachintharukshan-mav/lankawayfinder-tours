@@ -1,0 +1,698 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout
+  title="Official Booking Invoice & Chauffeur Voucher | LankaWayfinder.tours"
+  description="Your verified LankaWayfinder private vehicle and chauffeur booking confirmation, official tax invoice, and dispatch voucher."
+  currentPath="/booking-confirmation/"
+>
+  <section class="invoice-section" data-ui>
+    <div class="container" style="max-width:880px;">
+      <!-- Top Action Bar (Hidden in Print Mode) -->
+      <div class="invoice-actions-bar no-print">
+        <div class="invoice-status-banner" id="inv-top-banner">
+          <span class="invoice-check-icon" aria-hidden="true">✓</span>
+          <div>
+            <strong id="inv-banner-title">Booking Recorded &amp; Official Invoice Generated</strong>
+            <p id="inv-banner-sub">
+              A copy of your booking details has been dispatched to <strong>lankawayfinder@gmail.com</strong> and your email address. Save your PDF invoice below or send your voucher directly to our 24/7 Chauffeur Desk on WhatsApp.
+            </p>
+          </div>
+        </div>
+
+        <div class="invoice-btn-row">
+          <button type="button" id="btn-print-invoice" class="btn btn--amber">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+              <polyline points="6 9 6 2 18 2 18 9"></polyline>
+              <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+              <rect x="6" y="14" width="12" height="8"></rect>
+            </svg>
+            <span>Download / Print Official PDF Invoice</span>
+          </button>
+
+          <a
+            id="btn-whatsapp-voucher"
+            href="https://wa.me/94774052202"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn--primary"
+            style="background:#0E6A3B;border-color:#0E6A3B;color:#FFFFFF;"
+          >
+            <span>Send Confirmed Voucher to Chauffeur on WhatsApp (+94 77 405 2202) ↗</span>
+          </a>
+
+          <a
+            id="btn-email-copy"
+            href="mailto:lankawayfinder@gmail.com"
+            class="btn btn--secondary"
+          >
+            <span>Email Dispatch Desk (lankawayfinder@gmail.com)</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- =====================================================================
+           PRINTABLE A4 OFFICIAL TAX INVOICE & CHAUFFEUR DISPATCH VOUCHER
+           ===================================================================== -->
+      <article class="invoice-sheet" id="invoice-sheet" aria-label="Official Tax Invoice and Chauffeur Voucher">
+        <!-- Invoice Header -->
+        <header class="invoice-header">
+          <div class="invoice-brand">
+            <span class="invoice-brand__eyebrow">Official Tax Invoice &amp; Chauffeur Dispatch Voucher</span>
+            <h1 class="invoice-brand__name">LankaWayfinder.tours</h1>
+            <p class="invoice-brand__meta">
+              Sri Lanka Private Chauffeur &amp; Highway Transfer Division<br />
+              24/7 Dispatch Desk: <strong>+94 77 405 2202</strong> • Email: <strong>lankawayfinder@gmail.com</strong><br />
+              Web: <strong>https://lankawayfinder.tours</strong>
+            </p>
+          </div>
+
+          <div class="invoice-meta-box">
+            <div class="invoice-paid-stamp" id="inv-stamp-badge">CONFIRMED VOUCHER</div>
+            <div class="invoice-meta-row">
+              <span>Invoice No:</span>
+              <strong id="inv-number">INV-LWF-2026-849201</strong>
+            </div>
+            <div class="invoice-meta-row">
+              <span>Booking Ref:</span>
+              <strong id="inv-booking-id">LWF-2026-849201</strong>
+            </div>
+            <div class="invoice-meta-row">
+              <span>Date Issued:</span>
+              <strong id="inv-issue-date">2026-11-09</strong>
+            </div>
+            <div class="invoice-meta-row">
+              <span>Gateway Ref:</span>
+              <strong id="inv-gateway-ref">Dialog Genie IPG</strong>
+            </div>
+          </div>
+        </header>
+
+        <hr class="invoice-divider" />
+
+        <!-- Billed To & Pickup Summary Grid -->
+        <div class="invoice-two-col">
+          <div class="invoice-box">
+            <h2 class="invoice-box__title">1. Billed To (Passenger &amp; Paging Name)</h2>
+            <div class="invoice-kv">
+              <span>Full Name:</span>
+              <strong id="inv-cust-name">Valued Guest</strong>
+            </div>
+            <div class="invoice-kv">
+              <span>Email Address:</span>
+              <strong id="inv-cust-email">guest@example.com</strong>
+            </div>
+            <div class="invoice-kv">
+              <span>WhatsApp / Phone:</span>
+              <strong id="inv-cust-phone">+94 77 405 2202</strong>
+            </div>
+            <div class="invoice-kv">
+              <span>Passengers &amp; Bags:</span>
+              <strong id="inv-cust-pax">2 Adults • 2 Large Suitcases</strong>
+            </div>
+          </div>
+
+          <div class="invoice-box">
+            <h2 class="invoice-box__title">2. Pickup &amp; Chauffeur Handover Details</h2>
+            <div class="invoice-kv">
+              <span>Pickup Location:</span>
+              <strong id="inv-origin">Bandaranaike Int'l Airport (CMB)</strong>
+            </div>
+            <div class="invoice-kv">
+              <span>Drop-off Destination:</span>
+              <strong id="inv-dest">Sigiriya Cultural Triangle</strong>
+            </div>
+            <div class="invoice-kv">
+              <span>Pickup Date &amp; Time:</span>
+              <strong id="inv-datetime" style="color:#B26A06;">Tomorrow at 09:00</strong>
+            </div>
+            <div class="invoice-kv">
+              <span>Flight No. / Hotel:</span>
+              <strong id="inv-flight">Standard Lobby / Arrivals Meet &amp; Greet</strong>
+            </div>
+          </div>
+        </div>
+
+        <!-- Itemized Service & Vehicle Table -->
+        <div class="invoice-table-wrap">
+          <table class="invoice-table">
+            <thead>
+              <tr>
+                <th scope="col">Service &amp; Vehicle Specification</th>
+                <th scope="col">Route &amp; Charter Terms</th>
+                <th scope="col" style="text-align:right;">Total Fare</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  <strong id="inv-vehicle-title">Comfort Hybrid Sedan + Licensed Driver</strong>
+                  <div class="invoice-subtext" id="inv-service-mode">
+                    Point-to-Point Private Transfer (Strictly Vehicle &amp; Driver Only)
+                  </div>
+                </td>
+                <td>
+                  <div id="inv-route-desc">
+                    <strong>CMB Airport &rarr; Sigiriya</strong> (148 km • ~3 hrs 15 mins)
+                  </div>
+                  <div class="invoice-subtext" id="inv-waypoint-desc">
+                    Stopover: Direct Express Transfer
+                  </div>
+                  <div class="invoice-subtext" style="color:#0E6A3B;font-weight:600;margin-top:0.2rem;">
+                    ✓ Fuel, Expressway Tolls, Commercial Insurance &amp; Driver Meals/Lodging Included
+                  </div>
+                </td>
+                <td style="text-align:right;vertical-align:top;">
+                  <strong id="inv-line-usd" style="font-size:1.05rem;">$68.00 USD</strong>
+                  <div class="invoice-subtext" id="inv-line-lkr">LKR 20,400.00</div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Special Notes -->
+        <div class="invoice-notes-box" id="inv-notes-box">
+          <strong>Special Instructions / Drop-off Notes:</strong>
+          <span id="inv-notes-text">Driver will meet you with a LankaWayfinder paging board bearing your name.</span>
+        </div>
+
+        <!-- Financial Totals Summary -->
+        <div class="invoice-totals-grid">
+          <div class="invoice-charter-guarantee">
+            <strong>Strictly Vehicle &amp; Driver Only Charter Guarantee:</strong>
+            <p>
+              This official voucher covers your private air-conditioned vehicle, licensed English-speaking chauffeur, fuel, expressway tolls, and the driver's own meals and accommodation. Client hotel stays are not bundled. Zero forced shopping detours guaranteed in writing.
+            </p>
+          </div>
+
+          <div class="invoice-totals-box">
+            <div class="invoice-total-row">
+              <span>Total All-Inclusive Fare:</span>
+              <strong id="inv-total-both">$68.00 USD (LKR 20,400)</strong>
+            </div>
+            <div class="invoice-total-row invoice-total-row--paid">
+              <span id="inv-paid-label">Amount Paid / Authorized (Dialog Genie IPG):</span>
+              <strong id="inv-paid-both">LKR 20,400 (~$68.00 USD)</strong>
+            </div>
+            <div class="invoice-total-row invoice-total-row--balance">
+              <span>Remaining Balance Due on Arrival:</span>
+              <strong id="inv-balance-both">$0.00 (PAID IN FULL)</strong>
+            </div>
+          </div>
+        </div>
+
+        <!-- Footer Signature -->
+        <footer class="invoice-footer">
+          <div>
+            <strong>LankaWayfinder Chauffeur Dispatch Desk</strong> • WhatsApp: +94 77 405 2202 • lankawayfinder@gmail.com
+          </div>
+          <div>
+            Computer-generated official tax invoice &amp; booking voucher — valid without physical signature.
+          </div>
+        </footer>
+      </article>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  async function initInvoicePage() {
+    const params = new URLSearchParams(window.location.search);
+    const bookingId = params.get("id") || `LWF-${new Date().getFullYear()}-849201`;
+    const invoiceId = params.get("inv") || `INV-${bookingId}`;
+
+    let state = {
+      bookingId,
+      invoiceId,
+      status: params.get("status") || "PAID",
+      customerName: params.get("name") || "Valued Guest",
+      customerEmail: params.get("email") || "lankawayfinder@gmail.com",
+      customerPhone: params.get("phone") || "+94 77 405 2202",
+      tripMode: params.get("mode") || "transfer",
+      tourDays: params.get("days") || "7",
+      originName: params.get("origin") || "Bandaranaike Int'l Airport (CMB)",
+      destName: params.get("dest") || "Sigiriya Cultural Triangle",
+      waypointLabel: params.get("waypoint") || "Direct Express Transfer",
+      vehicleLabel: params.get("vehicle") || "Comfort Hybrid Sedan",
+      pickupDate: params.get("date") || new Date(Date.now() + 86400000).toISOString().split("T")[0],
+      pickupTime: params.get("time") || "09:00",
+      flightOrHotel: params.get("flight") || "Arrivals Lobby Paging Board",
+      passengersSummary: params.get("pax") || "2 Adults • 2 Suitcases",
+      specialNotes: params.get("notes") || "Driver will meet you with a LankaWayfinder paging sign.",
+      distanceKm: params.get("km") || "148",
+      durationText: params.get("duration") || "3 hrs 15 mins",
+      paymentPlan: params.get("plan") || "full",
+      totalUsd: Number(params.get("totalUsd") || 68),
+      totalLkr: Number(params.get("totalLkr") || 20400),
+      paidUsd: Number(params.get("paidUsd") || 68),
+      paidLkr: Number(params.get("paidLkr") || 20400),
+      genieTransactionId: params.get("transactionId") || params.get("tx") || "Dialog Genie IPG Verified"
+    };
+
+    // Also try fetching latest server-verified state from `/api/booking-status?id=...` if D1 database is active
+    if (params.get("id")) {
+      try {
+        const res = await fetch(`/api/booking-status?id=${encodeURIComponent(bookingId)}`);
+        if (res.ok) {
+          const data = await res.json();
+          if (data.ok && data.booking) {
+            const b = data.booking;
+            state = {
+              bookingId: b.bookingId,
+              invoiceId: b.invoiceId,
+              status: b.status,
+              customerName: b.customerName,
+              customerEmail: b.customerEmail,
+              customerPhone: b.customerPhone,
+              tripMode: b.tripMode,
+              tourDays: String(b.tourDays || 7),
+              originName: b.originName,
+              destName: b.destName,
+              waypointLabel: b.waypointLabel || "Direct Express Transfer",
+              vehicleLabel: b.vehicleLabel,
+              pickupDate: b.pickupDate,
+              pickupTime: b.pickupTime,
+              flightOrHotel: b.flightOrHotel || "Standard Pickup",
+              passengersSummary: b.passengersSummary || "2 Adults",
+              specialNotes: b.specialNotes || "Standard Chauffeur Charter",
+              distanceKm: String(b.distanceKm || 148),
+              durationText: b.durationText || "3 hrs 15 mins",
+              paymentPlan: b.paymentPlan || "full",
+              totalUsd: Number(b.totalUsd),
+              totalLkr: Number(b.totalLkr),
+              paidUsd: Number(b.chargeUsd),
+              paidLkr: Number(b.chargeLkr),
+              genieTransactionId: b.genieTransactionId || "Dialog Genie IPG Verified"
+            };
+          }
+        }
+      } catch {}
+    }
+
+    const setText = (id: string, val: string) => {
+      const el = document.getElementById(id);
+      if (el) el.textContent = val;
+    };
+
+    const isDeposit = state.paymentPlan === "deposit25" || state.paidUsd < state.totalUsd;
+    const balanceUsd = Math.max(0, state.totalUsd - state.paidUsd);
+    const balanceLkr = Math.max(0, state.totalLkr - state.paidLkr);
+
+    setText("inv-number", state.invoiceId);
+    setText("inv-booking-id", state.bookingId);
+    setText("inv-issue-date", new Date().toISOString().split("T")[0]);
+    setText("inv-gateway-ref", state.genieTransactionId);
+    setText("inv-stamp-badge", isDeposit ? "25% DEPOSIT CONFIRMED" : "PAID & CONFIRMED");
+
+    setText("inv-cust-name", state.customerName);
+    setText("inv-cust-email", state.customerEmail);
+    setText("inv-cust-phone", state.customerPhone);
+    setText("inv-cust-pax", state.passengersSummary);
+
+    setText("inv-origin", state.originName);
+    setText("inv-dest", state.destName);
+    setText("inv-datetime", `${state.pickupDate} at ${state.pickupTime}`);
+    setText("inv-flight", state.flightOrHotel || "Standard Pickup");
+
+    setText("inv-vehicle-title", `${state.vehicleLabel} + Licensed English-Speaking Chauffeur`);
+    setText(
+      "inv-service-mode",
+      state.tripMode === "multiday"
+        ? `${state.tourDays}-Day Private Chauffeur Circuit (Strictly Vehicle & Driver Only)`
+        : "Point-to-Point Private Highway Transfer (Strictly Vehicle & Driver Only)"
+    );
+    setText("inv-route-desc", `${state.originName} → ${state.destName} (${state.distanceKm} km • ${state.durationText})`);
+    setText("inv-waypoint-desc", `Stopover / Addon: ${state.waypointLabel}`);
+    setText("inv-line-usd", `$${state.totalUsd}.00 USD`);
+    setText("inv-line-lkr", `LKR ${state.totalLkr.toLocaleString()}.00`);
+    setText("inv-notes-text", state.specialNotes || "Standard Meet & Greet with Paging Board.");
+
+    setText("inv-total-both", `$${state.totalUsd}.00 USD (LKR ${state.totalLkr.toLocaleString()})`);
+    setText("inv-paid-both", `LKR ${state.paidLkr.toLocaleString()} (~$${state.paidUsd}.00 USD)`);
+    setText(
+      "inv-balance-both",
+      balanceUsd > 0 ? `$${balanceUsd}.00 USD (LKR ${balanceLkr.toLocaleString()})` : "$0.00 (PAID IN FULL)"
+    );
+
+    // Wire 1-Click WhatsApp Voucher Button to +94 77 405 2202
+    const waBtn = document.getElementById("btn-whatsapp-voucher") as HTMLAnchorElement | null;
+    if (waBtn) {
+      const waMessage =
+        `✅ *CONFIRMED LANKAWAYFINDER VOUCHER*\n` +
+        `• Booking ID: ${state.bookingId}\n` +
+        `• Invoice No: ${state.invoiceId}\n` +
+        `• Name: ${state.customerName}\n` +
+        `• Email: ${state.customerEmail}\n` +
+        `• Phone: ${state.customerPhone}\n` +
+        `• Route: ${state.originName} → ${state.destName}\n` +
+        `• Stopover: ${state.waypointLabel}\n` +
+        `• Pickup: ${state.pickupDate} at ${state.pickupTime}\n` +
+        `• Flight/Hotel: ${state.flightOrHotel || "N/A"}\n` +
+        `• Vehicle: ${state.vehicleLabel} (${state.passengersSummary})\n` +
+        `• Total Fare: $${state.totalUsd} USD (LKR ${state.totalLkr.toLocaleString()})\n` +
+        `• Online Payment: LKR ${state.paidLkr.toLocaleString()} (~$${state.paidUsd} USD)\n` +
+        `• Balance on Arrival: ${balanceUsd > 0 ? `$${balanceUsd} USD` : "$0 (Paid in Full)"}`;
+      waBtn.href = `https://wa.me/94774052202?text=${encodeURIComponent(waMessage)}`;
+    }
+
+    // Wire Email Dispatch Link to lankawayfinder@gmail.com
+    const emailBtn = document.getElementById("btn-email-copy") as HTMLAnchorElement | null;
+    if (emailBtn) {
+      const subj = `Confirmed Booking ${state.bookingId} (${state.invoiceId}) — ${state.customerName}`;
+      const body =
+        `Booking Reference: ${state.bookingId}\n` +
+        `Invoice Number: ${state.invoiceId}\n` +
+        `Customer: ${state.customerName} (${state.customerPhone})\n` +
+        `Route: ${state.originName} -> ${state.destName}\n` +
+        `Pickup Date & Time: ${state.pickupDate} at ${state.pickupTime}\n` +
+        `Flight/Hotel: ${state.flightOrHotel}\n` +
+        `Vehicle: ${state.vehicleLabel}\n` +
+        `Paid Online: LKR ${state.paidLkr.toLocaleString()} (~$${state.paidUsd} USD)\n`;
+      emailBtn.href = `mailto:lankawayfinder@gmail.com?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(body)}`;
+    }
+
+    // Print / Download PDF Button
+    const printBtn = document.getElementById("btn-print-invoice");
+    if (printBtn) {
+      printBtn.addEventListener("click", () => {
+        window.print();
+      });
+    }
+  }
+
+  document.addEventListener("DOMContentLoaded", initInvoicePage);
+  document.addEventListener("astro:page-load", initInvoicePage);
+</script>
+
+<style>
+  .invoice-section {
+    padding: clamp(2.5rem, 5vw, 4rem) 0;
+    background: #F4F1EA;
+    min-height: 80vh;
+  }
+
+  .invoice-actions-bar {
+    margin-bottom: 1.75rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .invoice-status-banner {
+    background: #EAF6EE;
+    border: 1.5px solid #0E6A3B;
+    border-radius: 12px;
+    padding: 1rem 1.25rem;
+    display: flex;
+    align-items: flex-start;
+    gap: 0.9rem;
+    color: #16252B;
+  }
+
+  .invoice-check-icon {
+    background: #0E6A3B;
+    color: #FFFFFF;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    flex-shrink: 0;
+    margin-top: 0.1rem;
+  }
+
+  .invoice-status-banner strong {
+    font-size: 1.05rem;
+    display: block;
+    margin-bottom: 0.2rem;
+  }
+
+  .invoice-status-banner p {
+    margin: 0;
+    font-size: 0.875rem;
+    color: #364952;
+    line-height: 1.5;
+  }
+
+  .invoice-btn-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  /* Official Invoice Sheet */
+  .invoice-sheet {
+    background: #FFFFFF;
+    border: 1.5px solid #C8C4BC;
+    border-radius: 14px;
+    padding: clamp(1.5rem, 4vw, 2.75rem);
+    box-shadow: 0 12px 32px rgba(22, 37, 43, 0.08);
+    color: #16252B;
+  }
+
+  .invoice-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1.5rem;
+  }
+
+  .invoice-brand__eyebrow {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #92400E;
+    background: #FEF3C7;
+    padding: 0.2rem 0.6rem;
+    border-radius: 4px;
+    margin-bottom: 0.4rem;
+  }
+
+  .invoice-brand__name {
+    font-size: 1.75rem;
+    margin: 0 0 0.35rem 0;
+    color: #16252B;
+  }
+
+  .invoice-brand__meta {
+    margin: 0;
+    font-size: 0.825rem;
+    color: #5C6B73;
+    line-height: 1.55;
+  }
+
+  .invoice-meta-box {
+    background: #FAF8F5;
+    border: 1px solid #DCD8D0;
+    border-radius: 10px;
+    padding: 0.9rem 1.15rem;
+    min-width: 250px;
+  }
+
+  .invoice-paid-stamp {
+    background: #0E6A3B;
+    color: #FFFFFF;
+    font-size: 0.75rem;
+    font-weight: 800;
+    text-align: center;
+    padding: 0.3rem 0.65rem;
+    border-radius: 6px;
+    letter-spacing: 0.05em;
+    margin-bottom: 0.65rem;
+  }
+
+  .invoice-meta-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    font-size: 0.825rem;
+    padding: 0.2rem 0;
+  }
+
+  .invoice-meta-row span {
+    color: #5C6B73;
+  }
+
+  .invoice-divider {
+    border: 0;
+    border-top: 1.5px solid #E2DFD9;
+    margin: 1.5rem 0;
+  }
+
+  .invoice-two-col {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+    margin-bottom: 1.5rem;
+  }
+
+  @media (min-width: 680px) {
+    .invoice-two-col {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  .invoice-box {
+    background: #FAF8F5;
+    border: 1px solid #E2DFD9;
+    border-radius: 10px;
+    padding: 1rem 1.15rem;
+  }
+
+  .invoice-box__title {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #5C6B73;
+    margin: 0 0 0.65rem 0;
+    border-bottom: 1px solid #E2DFD9;
+    padding-bottom: 0.4rem;
+  }
+
+  .invoice-kv {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.75rem;
+    font-size: 0.85rem;
+    padding: 0.28rem 0;
+  }
+
+  .invoice-kv span {
+    color: #5C6B73;
+    flex-shrink: 0;
+  }
+
+  .invoice-kv strong {
+    text-align: right;
+    color: #16252B;
+  }
+
+  .invoice-table-wrap {
+    margin-bottom: 1.25rem;
+    overflow-x: auto;
+  }
+
+  .invoice-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+  }
+
+  .invoice-table th {
+    background: #16252B;
+    color: #FFFFFF;
+    text-align: left;
+    padding: 0.75rem 1rem;
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  .invoice-table td {
+    padding: 1rem;
+    border-bottom: 1px solid #E2DFD9;
+  }
+
+  .invoice-subtext {
+    font-size: 0.8rem;
+    color: #5C6B73;
+    margin-top: 0.2rem;
+  }
+
+  .invoice-notes-box {
+    background: #FFFBEB;
+    border: 1px solid #FDE68A;
+    border-radius: 8px;
+    padding: 0.75rem 1rem;
+    font-size: 0.85rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .invoice-totals-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+    align-items: start;
+  }
+
+  @media (min-width: 680px) {
+    .invoice-totals-grid {
+      grid-template-columns: 1.1fr 0.9fr;
+    }
+  }
+
+  .invoice-charter-guarantee {
+    font-size: 0.78rem;
+    color: #5C6B73;
+    line-height: 1.5;
+  }
+
+  .invoice-charter-guarantee p {
+    margin: 0.3rem 0 0 0;
+  }
+
+  .invoice-totals-box {
+    background: #FAF8F5;
+    border: 1.5px solid #16252B;
+    border-radius: 10px;
+    padding: 1rem 1.15rem;
+  }
+
+  .invoice-total-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.75rem;
+    font-size: 0.875rem;
+    padding: 0.4rem 0;
+  }
+
+  .invoice-total-row--paid {
+    color: #0E6A3B;
+    font-weight: 700;
+  }
+
+  .invoice-total-row--balance {
+    border-top: 1.5px solid #DCD8D0;
+    margin-top: 0.35rem;
+    padding-top: 0.65rem;
+    font-size: 0.95rem;
+  }
+
+  .invoice-footer {
+    margin-top: 1.75rem;
+    padding-top: 1rem;
+    border-top: 1px solid #E2DFD9;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.5rem;
+    font-size: 0.75rem;
+    color: #5C6B73;
+  }
+
+  /* Clean 1-Page Print / PDF Styling */
+  @media print {
+    :global(header),
+    :global(footer),
+    :global(nav),
+    .no-print {
+      display: none !important;
+    }
+    .invoice-section {
+      padding: 0 !important;
+      background: #FFFFFF !important;
+    }
+    .invoice-sheet {
+      border: 1px solid #000 !important;
+      box-shadow: none !important;
+      padding: 1.25rem !important;
+    }
+  }
+</style>

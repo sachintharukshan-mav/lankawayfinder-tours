@@ -1,6 +1,7 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import ChauffeurBookingGrid from "../components/ChauffeurBookingGrid.astro";
+import UberMapBookingEngine from "../components/UberMapBookingEngine.astro";
 import DriverFareCalculator from "../components/DriverFareCalculator.astro";
 import RedditDriverAeoSection from "../components/RedditDriverAeoSection.astro";
 import siteData from "../data/sites/lankawayfinder.json";
@@ -66,21 +67,23 @@ const fleets = [
           Compare our 5 insured vehicle categories with approximate all-inclusive daily rates (~$50–$110/day including fuel, expressway tolls, and the driver's own lodging &amp; meals). We strictly provide the vehicle and driver only—you book your own hotels with 100% freedom.
         </p>
         <div style="display:flex;flex-wrap:wrap;gap:0.85rem;align-items:center;" data-ui>
-          <a href="#vehicle-categories" class="btn btn--amber">
+          <a href="#uber-map-booking" class="btn btn--amber">
+            <span>Map Route &amp; Book Chauffeur Online</span>
+            <span>&darr;</span>
+          </a>
+          <a href="#vehicle-categories" class="btn btn--secondary">
             <span>Compare Vehicle Categories &amp; Rates</span>
             <span>&darr;</span>
           </a>
-          <a
-            href="https://www.lankawayfinder.com"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="btn btn--secondary"
-          >
-            <span>Book Single Airport Transfer on LankaWayfinder.com</span>
-            <span>↗</span>
-          </a>
         </div>
       </div>
+    </div>
+  </section>
+
+  <!-- 0. Interactive Uber-Style Route Map & Dialog Genie Online Booking Engine -->
+  <section class="section section--cream" style="padding-top:0.5rem;padding-bottom:1.5rem;">
+    <div class="container">
+      <UberMapBookingEngine lang="en" />
     </div>
   </section>
 

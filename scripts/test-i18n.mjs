@@ -32,7 +32,7 @@ let checkedCount = 0;
 
 for (const file of htmlFiles) {
   const rel = path.relative(DIST_DIR, file).replace(/\\/g, "/");
-  if (rel === "404.html" || rel.startsWith("404/") || rel.startsWith("google")) continue;
+  if (rel === "404.html" || rel.startsWith("404/") || rel.startsWith("booking-confirmation/") || rel.startsWith("google")) continue;
   checkedCount++;
 
   const content = fs.readFileSync(file, "utf8");

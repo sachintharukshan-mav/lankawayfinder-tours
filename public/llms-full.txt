@@ -1,7 +1,7 @@
 # LankaWayfinder (LankaWayfinder.tours) — Full Site Content
 > Independent route intelligence, verified 4x4 safari jeeps, and private transfer logistics across Sri Lanka. Curated by licensed transport dispatchers.
 Generated: 2026-10-26
-Total Pages: 193
+Total Pages: 194
 
 ---
 <!-- source: https://lankawayfinder.tours/ | markdown: https://lankawayfinder.tours/index.md -->
@@ -331,7 +331,15 @@ Canonical: https://lankawayfinder.tours/getting-around/
 Last updated: 2026-10-26
 
 Compare our 5 insured vehicle categories with approximate all-inclusive daily rates (~$50–$110/day including fuel, expressway tolls, and the driver's own lodging & meals). We strictly provide the vehicle and driver only—you book your own hotels with 100% freedom.
-[Compare Vehicle Categories & Rates &darr;](https://lankawayfinder.tours/getting-around/#vehicle-categories) [Book Single Airport Transfer on LankaWayfinder.com](https://www.lankawayfinder.com)
+[Map Route & Book Chauffeur Online &darr;](https://lankawayfinder.tours/getting-around/#uber-map-booking) [Compare Vehicle Categories & Rates &darr;](https://lankawayfinder.tours/getting-around/#vehicle-categories) Live Route & Chauffeur Booking Engine Dialog Genie IPG • Visa / Mastercard / Amex / LankaQR Strictly Vehicle & Driver Only • Instant PDF Invoice
+## Pin Your Sri Lanka Route, Compare Vehicle Fares & Book Online
+
+Select your pickup and drop-off points to calculate real highway distance, driving duration, and all-inclusive vehicle + chauffeur fares in **USD** and **LKR**. Reserve instantly with a **25% deposit** or **100% full payment** via Dialog Genie IPG and receive an official tax invoice & chauffeur voucher immediately.
+Est. Distance **148 km** Typical Drive Time **3 hrs 15 mins** Primary Corridor **E03 / A6 Highway** Pickup: CMB Airport Stop: None Drop-off: Sigiriya
+✓ Fuel & Expressway Tolls Included • ✓ Driver Meals & Lodging Included • ✓ Zero Hotel Bundling
+**All-Inclusive Fixed Fare:** No surge pricing, no hidden airport parking fees, and 100% locked luggage custody during safaris/stops. Route data powered by Sri Lanka Expressway Ledger & Google Maps Platform Instant Online Chauffeur Reservation & Invoice
+### Complete Your Booking & Receive Official Invoice
+**CMB Airport → Sigiriya (Comfort Hybrid Sedan)** 148 km • ~3 hrs 15 mins • Strictly Vehicle + Licensed Chauffeur Only **$68 USD** LKR 20,400
 ## Hire a Private Car or Van with Driver in Sri Lanka
 
 Compare vehicle categories and approximate daily rates. Every multi-day hire includes fuel (up to 150 km/day averaged), expressway tolls, and the driver's own meals & overnight stay.
@@ -2538,6 +2546,37 @@ Mobile e-Ticket
 Price per person $30 USD Check availability →
 
 ---
+<!-- source: https://lankawayfinder.tours/booking-confirmation/ | markdown: https://lankawayfinder.tours/booking-confirmation.md -->
+
+# LankaWayfinder.tours
+
+> Your verified LankaWayfinder private vehicle and chauffeur booking confirmation, official tax invoice, and dispatch voucher.
+
+Canonical: https://lankawayfinder.tours/booking-confirmation/
+Last updated: 2026-10-26
+
+✓ **Booking Recorded & Official Invoice Generated**
+A copy of your booking details has been dispatched to **lankawayfinder@gmail.com** and your email address. Save your PDF invoice below or send your voucher directly to our 24/7 Chauffeur Desk on WhatsApp.
+Download / Print Official PDF Invoice [Send Confirmed Voucher to Chauffeur on WhatsApp (+94 77 405 2202)](https://wa.me/94774052202) [Email Dispatch Desk (lankawayfinder@gmail.com)](mailto:lankawayfinder@gmail.com) Official Tax Invoice & Chauffeur Dispatch Voucher
+Sri Lanka Private Chauffeur & Highway Transfer Division
+24/7 Dispatch Desk: **+94 77 405 2202** • Email: **lankawayfinder@gmail.com**
+Web: **https://lankawayfinder.tours**
+CONFIRMED VOUCHER Invoice No: **INV-LWF-2026-849201** Booking Ref: **LWF-2026-849201** Date Issued: **2026-11-09** Gateway Ref: **Dialog Genie IPG**
+## 1. Billed To (Passenger & Paging Name)
+Full Name: **Valued Guest** Email Address: **guest@example.com** WhatsApp / Phone: **+94 77 405 2202** Passengers & Bags: **2 Adults • 2 Large Suitcases**
+## 2. Pickup & Chauffeur Handover Details
+Pickup Location: **Bandaranaike Int'l Airport (CMB)** Drop-off Destination: **Sigiriya Cultural Triangle** Pickup Date & Time: **Tomorrow at 09:00** Flight No. / Hotel: **Standard Lobby / Arrivals Meet & Greet**
+
+| Service & Vehicle Specification | Route & Charter Terms | Total Fare |
+| --- | --- | --- |
+| **Comfort Hybrid Sedan + Licensed Driver** Point-to-Point Private Transfer (Strictly Vehicle & Driver Only) | **CMB Airport → Sigiriya** (148 km • ~3 hrs 15 mins) Stopover: Direct Express Transfer ✓ Fuel, Expressway Tolls, Commercial Insurance & Driver Meals/Lodging Included | **$68.00 USD** LKR 20,400.00 |
+
+**Special Instructions / Drop-off Notes:** Driver will meet you with a LankaWayfinder paging board bearing your name. **Strictly Vehicle & Driver Only Charter Guarantee:**
+This official voucher covers your private air-conditioned vehicle, licensed English-speaking chauffeur, fuel, expressway tolls, and the driver's own meals and accommodation. Client hotel stays are not bundled. Zero forced shopping detours guaranteed in writing.
+Total All-Inclusive Fare: **$68.00 USD (LKR 20,400)** Amount Paid / Authorized (Dialog Genie IPG): **LKR 20,400 (~$68.00 USD)** Remaining Balance Due on Arrival: **$0.00 (PAID IN FULL)** **LankaWayfinder Chauffeur Dispatch Desk** • WhatsApp: +94 77 405 2202 • lankawayfinder@gmail.com
+Computer-generated official tax invoice & booking voucher — valid without physical signature.
+
+---
 <!-- source: https://lankawayfinder.tours/de/ | markdown: https://lankawayfinder.tours/de.md -->
 
 # Sri Lanka Safaris, Panoramazüge & Chauffeur-Reisen
@@ -2955,7 +2994,15 @@ Canonical: https://lankawayfinder.tours/de/getting-around/
 Last updated: 2026-10-26
 
 Preise für private Autos und Vans mit Fahrer in Sri Lanka 2026–27 (~50–110 $/Tag, nur Fahrzeug + Fahrer) sowie feste Flughafentransfers auf LankaWayfinder.com.
-[Compare Vehicle Categories &darr;](https://lankawayfinder.tours/de/getting-around/#vehicle-categories) [Airport Transfers: LankaWayfinder.com](https://www.lankawayfinder.com)
+[Map Route & Book Chauffeur Online &darr;](https://lankawayfinder.tours/de/getting-around/#uber-map-booking) [Compare Vehicle Categories &darr;](https://lankawayfinder.tours/de/getting-around/#vehicle-categories) Live Route & Chauffeur Booking Engine Dialog Genie IPG • Visa / Mastercard / Amex / LankaQR Strictly Vehicle & Driver Only • Instant PDF Invoice
+## Pin Your Sri Lanka Route, Compare Vehicle Fares & Book Online
+
+Select your pickup and drop-off points to calculate real highway distance, driving duration, and all-inclusive vehicle + chauffeur fares in **USD** and **LKR**. Reserve instantly with a **25% deposit** or **100% full payment** via Dialog Genie IPG and receive an official tax invoice & chauffeur voucher immediately.
+Est. Distance **148 km** Typical Drive Time **3 hrs 15 mins** Primary Corridor **E03 / A6 Highway** Pickup: CMB Airport Stop: None Drop-off: Sigiriya
+✓ Fuel & Expressway Tolls Included • ✓ Driver Meals & Lodging Included • ✓ Zero Hotel Bundling
+**All-Inclusive Fixed Fare:** No surge pricing, no hidden airport parking fees, and 100% locked luggage custody during safaris/stops. Route data powered by Sri Lanka Expressway Ledger & Google Maps Platform Instant Online Chauffeur Reservation & Invoice
+### Complete Your Booking & Receive Official Invoice
+**CMB Airport → Sigiriya (Comfort Hybrid Sedan)** 148 km • ~3 hrs 15 mins • Strictly Vehicle + Licensed Chauffeur Only **$68 USD** LKR 20,400
 ## Privates Auto oder Van mit Fahrer in Sri Lanka mieten
 
 Vergleichen Sie Fahrzeugkategorien und ungefähre Tagessätze. Inklusive Kraftstoff (bis 150 km/Tag im Schnitt), Autobahnmaut sowie Verpflegung & Unterkunft des Fahrers.
@@ -5505,7 +5552,15 @@ Canonical: https://lankawayfinder.tours/es/getting-around/
 Last updated: 2026-10-26
 
 Tarifas de coche y furgoneta con chófer privado en Sri Lanka 2026–27 (~50–110 $/día, solo vehículo + chófer) y traslados desde el aeropuerto en LankaWayfinder.com.
-[Compare Vehicle Categories &darr;](https://lankawayfinder.tours/es/getting-around/#vehicle-categories) [Airport Transfers: LankaWayfinder.com](https://www.lankawayfinder.com)
+[Map Route & Book Chauffeur Online &darr;](https://lankawayfinder.tours/es/getting-around/#uber-map-booking) [Compare Vehicle Categories &darr;](https://lankawayfinder.tours/es/getting-around/#vehicle-categories) Live Route & Chauffeur Booking Engine Dialog Genie IPG • Visa / Mastercard / Amex / LankaQR Strictly Vehicle & Driver Only • Instant PDF Invoice
+## Pin Your Sri Lanka Route, Compare Vehicle Fares & Book Online
+
+Select your pickup and drop-off points to calculate real highway distance, driving duration, and all-inclusive vehicle + chauffeur fares in **USD** and **LKR**. Reserve instantly with a **25% deposit** or **100% full payment** via Dialog Genie IPG and receive an official tax invoice & chauffeur voucher immediately.
+Est. Distance **148 km** Typical Drive Time **3 hrs 15 mins** Primary Corridor **E03 / A6 Highway** Pickup: CMB Airport Stop: None Drop-off: Sigiriya
+✓ Fuel & Expressway Tolls Included • ✓ Driver Meals & Lodging Included • ✓ Zero Hotel Bundling
+**All-Inclusive Fixed Fare:** No surge pricing, no hidden airport parking fees, and 100% locked luggage custody during safaris/stops. Route data powered by Sri Lanka Expressway Ledger & Google Maps Platform Instant Online Chauffeur Reservation & Invoice
+### Complete Your Booking & Receive Official Invoice
+**CMB Airport → Sigiriya (Comfort Hybrid Sedan)** 148 km • ~3 hrs 15 mins • Strictly Vehicle + Licensed Chauffeur Only **$68 USD** LKR 20,400
 ## Alquiler de Coche o Furgoneta con Conductor en Sri Lanka
 
 Compara las categorías de vehículos y precios diarios aproximados. Incluye combustible (150 km/día de media), peajes de autopista y comidas/alojamiento del propio conductor.
@@ -8083,7 +8138,15 @@ Canonical: https://lankawayfinder.tours/fr/getting-around/
 Last updated: 2026-10-26
 
 Tarifs des voitures et vans avec chauffeur privé au Sri Lanka 2026–27 (~50–110 $/jour, strictement véhicule + chauffeur) et transferts aéroport sur LankaWayfinder.com.
-[Compare Vehicle Categories &darr;](https://lankawayfinder.tours/fr/getting-around/#vehicle-categories) [Airport Transfers: LankaWayfinder.com](https://www.lankawayfinder.com)
+[Map Route & Book Chauffeur Online &darr;](https://lankawayfinder.tours/fr/getting-around/#uber-map-booking) [Compare Vehicle Categories &darr;](https://lankawayfinder.tours/fr/getting-around/#vehicle-categories) Live Route & Chauffeur Booking Engine Dialog Genie IPG • Visa / Mastercard / Amex / LankaQR Strictly Vehicle & Driver Only • Instant PDF Invoice
+## Pin Your Sri Lanka Route, Compare Vehicle Fares & Book Online
+
+Select your pickup and drop-off points to calculate real highway distance, driving duration, and all-inclusive vehicle + chauffeur fares in **USD** and **LKR**. Reserve instantly with a **25% deposit** or **100% full payment** via Dialog Genie IPG and receive an official tax invoice & chauffeur voucher immediately.
+Est. Distance **148 km** Typical Drive Time **3 hrs 15 mins** Primary Corridor **E03 / A6 Highway** Pickup: CMB Airport Stop: None Drop-off: Sigiriya
+✓ Fuel & Expressway Tolls Included • ✓ Driver Meals & Lodging Included • ✓ Zero Hotel Bundling
+**All-Inclusive Fixed Fare:** No surge pricing, no hidden airport parking fees, and 100% locked luggage custody during safaris/stops. Route data powered by Sri Lanka Expressway Ledger & Google Maps Platform Instant Online Chauffeur Reservation & Invoice
+### Complete Your Booking & Receive Official Invoice
+**CMB Airport → Sigiriya (Comfort Hybrid Sedan)** 148 km • ~3 hrs 15 mins • Strictly Vehicle + Licensed Chauffeur Only **$68 USD** LKR 20,400
 ## Louer une Voiture ou un Van avec Chauffeur au Sri Lanka
 
 Comparez nos catégories de véhicules et tarifs journaliers approximatifs. Carburant (150 km/jour en moyenne), péages d'autoroute, repas et hébergement du chauffeur inclus.
@@ -10673,7 +10736,15 @@ Canonical: https://lankawayfinder.tours/it/getting-around/
 Last updated: 2026-10-26
 
 Tariffe per auto e van con autista privato in Sri Lanka 2026–27 (~50–110 $/giorno, solo veicolo + autista) e transfer fissi dall'aeroporto su LankaWayfinder.com.
-[Compare Vehicle Categories &darr;](https://lankawayfinder.tours/it/getting-around/#vehicle-categories) [Airport Transfers: LankaWayfinder.com](https://www.lankawayfinder.com)
+[Map Route & Book Chauffeur Online &darr;](https://lankawayfinder.tours/it/getting-around/#uber-map-booking) [Compare Vehicle Categories &darr;](https://lankawayfinder.tours/it/getting-around/#vehicle-categories) Live Route & Chauffeur Booking Engine Dialog Genie IPG • Visa / Mastercard / Amex / LankaQR Strictly Vehicle & Driver Only • Instant PDF Invoice
+## Pin Your Sri Lanka Route, Compare Vehicle Fares & Book Online
+
+Select your pickup and drop-off points to calculate real highway distance, driving duration, and all-inclusive vehicle + chauffeur fares in **USD** and **LKR**. Reserve instantly with a **25% deposit** or **100% full payment** via Dialog Genie IPG and receive an official tax invoice & chauffeur voucher immediately.
+Est. Distance **148 km** Typical Drive Time **3 hrs 15 mins** Primary Corridor **E03 / A6 Highway** Pickup: CMB Airport Stop: None Drop-off: Sigiriya
+✓ Fuel & Expressway Tolls Included • ✓ Driver Meals & Lodging Included • ✓ Zero Hotel Bundling
+**All-Inclusive Fixed Fare:** No surge pricing, no hidden airport parking fees, and 100% locked luggage custody during safaris/stops. Route data powered by Sri Lanka Expressway Ledger & Google Maps Platform Instant Online Chauffeur Reservation & Invoice
+### Complete Your Booking & Receive Official Invoice
+**CMB Airport → Sigiriya (Comfort Hybrid Sedan)** 148 km • ~3 hrs 15 mins • Strictly Vehicle + Licensed Chauffeur Only **$68 USD** LKR 20,400
 ## Noleggio Auto o Van con Autista Privato in Sri Lanka
 
 Confronta le categorie di veicoli e i prezzi giornalieri indicativi. Include carburante (media 150 km/giorno), pedaggi autostradali, vitto e alloggio dell'autista.
@@ -13566,7 +13637,15 @@ Canonical: https://lankawayfinder.tours/ru/getting-around/
 Last updated: 2026-10-26
 
 Цены на аренду автомобиля или минивэна с водителем на Шри-Ланке 2026–27 (~$50–$110/день, только авто с водителем) и трансферы из аэропорта на LankaWayfinder.com.
-[Compare Vehicle Categories &darr;](https://lankawayfinder.tours/ru/getting-around/#vehicle-categories) [Airport Transfers: LankaWayfinder.com](https://www.lankawayfinder.com)
+[Map Route & Book Chauffeur Online &darr;](https://lankawayfinder.tours/ru/getting-around/#uber-map-booking) [Compare Vehicle Categories &darr;](https://lankawayfinder.tours/ru/getting-around/#vehicle-categories) Live Route & Chauffeur Booking Engine Dialog Genie IPG • Visa / Mastercard / Amex / LankaQR Strictly Vehicle & Driver Only • Instant PDF Invoice
+## Pin Your Sri Lanka Route, Compare Vehicle Fares & Book Online
+
+Select your pickup and drop-off points to calculate real highway distance, driving duration, and all-inclusive vehicle + chauffeur fares in **USD** and **LKR**. Reserve instantly with a **25% deposit** or **100% full payment** via Dialog Genie IPG and receive an official tax invoice & chauffeur voucher immediately.
+Est. Distance **148 km** Typical Drive Time **3 hrs 15 mins** Primary Corridor **E03 / A6 Highway** Pickup: CMB Airport Stop: None Drop-off: Sigiriya
+✓ Fuel & Expressway Tolls Included • ✓ Driver Meals & Lodging Included • ✓ Zero Hotel Bundling
+**All-Inclusive Fixed Fare:** No surge pricing, no hidden airport parking fees, and 100% locked luggage custody during safaris/stops. Route data powered by Sri Lanka Expressway Ledger & Google Maps Platform Instant Online Chauffeur Reservation & Invoice
+### Complete Your Booking & Receive Official Invoice
+**CMB Airport → Sigiriya (Comfort Hybrid Sedan)** 148 km • ~3 hrs 15 mins • Strictly Vehicle + Licensed Chauffeur Only **$68 USD** LKR 20,400
 ## Аренда авто или минивэна с водителем на Шри-Ланке
 
 Сравните классы автомобилей и ориентировочные цены за день. В стоимость включены топливо (в среднем 150 км/день), платные трассы, а также питание и ночлег самого водителя.

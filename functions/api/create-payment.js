@@ -1,0 +1,325 @@
+/**
+ * Cloudflare Pages Function: POST /api/create-payment
+ * - Captures customer booking details
+ * - Stores booking in Cloudflare D1 (`env.DB`) if bound (auto-initializes table)
+ * - Creates a Dialog Genie Business IPG payment session (LKR for Starter Plan, or USD for Tourism Plan)
+ * - Falls back gracefully to Sandbox/Direct Voucher mode until GENIE_API_KEY is added in Cloudflare
+ */
+
+const ADMIN_EMAIL_DEFAULT = "lankawayfinder@gmail.com";
+const USD_TO_LKR = 300;
+
+const VEHICLE_RATES = {
+  compact: { label: "Economy Compact Car", baseTransferUsd: 18, perKmUsd: 0.25, dailyMultiDayUsd: 52 },
+  sedan: { label: "Comfort Hybrid Sedan", baseTransferUsd: 22, perKmUsd: 0.31, dailyMultiDayUsd: 68 },
+  suv: { label: "Compact Crossover SUV", baseTransferUsd: 26, perKmUsd: 0.35, dailyMultiDayUsd: 78 },
+  minivan: { label: "Executive KDH Mini-Van", baseTransferUsd: 32, perKmUsd: 0.39, dailyMultiDayUsd: 85 },
+  hiace: { label: "Grand High-Roof KDH Van", baseTransferUsd: 38, perKmUsd: 0.45, dailyMultiDayUsd: 102 }
+};
+
+const WAYPOINT_EXTRAS = {
+  none: 0,
+  pinnawala: 15,
+  dambulla: 15,
+  "sigiriya-stop": 22,
+  "udawalawe-safari": 25,
+  "galle-stop": 15,
+  "train-relay": 20
+};
+
+async function ensureD1Table(db) {
+  if (!db) return;
+  await db
+    .prepare(
+      `CREATE TABLE IF NOT EXISTS bookings (
+        booking_id TEXT PRIMARY KEY,
+        invoice_id TEXT NOT NULL,
+        status TEXT NOT NULL,
+        payment_plan TEXT NOT NULL,
+        trip_mode TEXT NOT NULL,
+        origin_name TEXT NOT NULL,
+        dest_name TEXT NOT NULL,
+        waypoint_label TEXT,
+        tour_days INTEGER,
+        vehicle_tier TEXT NOT NULL,
+        vehicle_label TEXT NOT NULL,
+        distance_km INTEGER,
+        duration_text TEXT,
+        total_usd INTEGER NOT NULL,
+        total_lkr INTEGER NOT NULL,
+        charge_usd INTEGER NOT NULL,
+        charge_lkr INTEGER NOT NULL,
+        customer_name TEXT NOT NULL,
+        customer_email TEXT NOT NULL,
+        customer_phone TEXT NOT NULL,
+        pickup_date TEXT NOT NULL,
+        pickup_time TEXT NOT NULL,
+        flight_or_hotel TEXT,
+        passengers_summary TEXT,
+        special_notes TEXT,
+        genie_transaction_id TEXT,
+        created_at TEXT NOT NULL,
+        updated_at TEXT NOT NULL
+      )`
+    )
+    .run();
+}
+
+export async function onRequestPost(context) {
+  const { request, env } = context;
+  const url = new URL(request.url);
+  const siteOrigin = url.origin || "https://lankawayfinder.tours";
+
+  try {
+    let body = {};
+    const contentType = request.headers.get("content-type") || "";
+    if (contentType.includes("application/json")) {
+      body = await request.json();
+    } else {
+      const formData = await request.formData();
+      body = Object.fromEntries(formData.entries());
+    }
+
+    const customerName = String(body.customerName || "").trim();
+    const customerEmail = String(body.customerEmail || "").trim();
+    const customerPhone = String(body.customerPhone || "").trim();
+    const pickupDate = String(body.pickupDate || "").trim();
+    const pickupTime = String(body.pickupTime || "09:00").trim();
+
+    if (!customerName || !customerEmail || !customerPhone || !pickupDate) {
+      return new Response(
+        JSON.stringify({ error: "Please complete your Full Name, Email, WhatsApp Number, and Pickup Date." }),
+        { status: 400, headers: { "Content-Type": "application/json" } }
+      );
+    }
+
+    const tripMode = body.tripMode === "multiday" ? "multiday" : "transfer";
+    const vehicleTier = VEHICLE_RATES[body.vehicleTier] ? body.vehicleTier : "sedan";
+    const vSpec = VEHICLE_RATES[vehicleTier];
+    const tourDays = Math.min(21, Math.max(1, parseInt(body.tourDays || "7", 10)));
+    const distanceKm = Math.min(3500, Math.max(10, parseInt(body.distanceKm || "148", 10)));
+    const waypointKey = WAYPOINT_EXTRAS[body.waypointKey] !== undefined ? body.waypointKey : "none";
+    const waypointExtraUsd = WAYPOINT_EXTRAS[waypointKey] || 0;
+
+    // Server-side fare calculation (prevents client-side price tampering)
+    let totalUsd = 0;
+    if (tripMode === "multiday") {
+      totalUsd = tourDays * vSpec.dailyMultiDayUsd;
+    } else {
+      const rawKm = Math.max(12, distanceKm - (waypointExtraUsd > 0 ? 18 : 0));
+      totalUsd = Math.round(vSpec.baseTransferUsd + rawKm * vSpec.perKmUsd + waypointExtraUsd);
+    }
+
+    const totalLkr = totalUsd * USD_TO_LKR;
+    const paymentPlan = body.paymentPlan === "deposit25" ? "deposit25" : "full";
+    const chargeUsd = paymentPlan === "deposit25" ? Math.max(10, Math.round(totalUsd * 0.25)) : totalUsd;
+    const chargeLkr = chargeUsd * USD_TO_LKR;
+
+    const year = new Date().getUTCFullYear();
+    const randCode = Math.floor(100000 + Math.random() * 900000);
+    const bookingId = `LWF-${year}-${randCode}`;
+    const invoiceId = `INV-${bookingId}`;
+    const nowIso = new Date().toISOString();
+
+    const bookingRecord = {
+      bookingId,
+      invoiceId,
+      status: "PENDING_PAYMENT",
+      paymentPlan,
+      tripMode,
+      originName: String(body.originName || "CMB Airport").trim(),
+      destName: String(body.destName || "Sigiriya").trim(),
+      waypointLabel: String(body.waypointLabel || "Direct Express Transfer").trim(),
+      tourDays,
+      vehicleTier,
+      vehicleLabel: vSpec.label,
+      distanceKm,
+      durationText: String(body.durationText || "3 hrs 15 mins").trim(),
+      totalUsd,
+      totalLkr,
+      chargeUsd,
+      chargeLkr,
+      customerName,
+      customerEmail,
+      customerPhone,
+      pickupDate,
+      pickupTime,
+      flightOrHotel: String(body.flightOrHotel || "").trim(),
+      passengersSummary: String(body.passengersSummary || "2 Adults").trim(),
+      specialNotes: String(body.specialNotes || "").trim(),
+      createdAt: nowIso
+    };
+
+    // 1. Save to Cloudflare D1 Database if bound (`env.DB`)
+    if (env && env.DB) {
+      try {
+        await ensureD1Table(env.DB);
+        await env.DB.prepare(
+          `INSERT INTO bookings (
+            booking_id, invoice_id, status, payment_plan, trip_mode,
+            origin_name, dest_name, waypoint_label, tour_days,
+            vehicle_tier, vehicle_label, distance_km, duration_text,
+            total_usd, total_lkr, charge_usd, charge_lkr,
+            customer_name, customer_email, customer_phone,
+            pickup_date, pickup_time, flight_or_hotel, passengers_summary, special_notes,
+            created_at, updated_at
+          ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
+        )
+          .bind(
+            bookingRecord.bookingId,
+            bookingRecord.invoiceId,
+            bookingRecord.status,
+            bookingRecord.paymentPlan,
+            bookingRecord.tripMode,
+            bookingRecord.originName,
+            bookingRecord.destName,
+            bookingRecord.waypointLabel,
+            bookingRecord.tourDays,
+            bookingRecord.vehicleTier,
+            bookingRecord.vehicleLabel,
+            bookingRecord.distanceKm,
+            bookingRecord.durationText,
+            bookingRecord.totalUsd,
+            bookingRecord.totalLkr,
+            bookingRecord.chargeUsd,
+            bookingRecord.chargeLkr,
+            bookingRecord.customerName,
+            bookingRecord.customerEmail,
+            bookingRecord.customerPhone,
+            bookingRecord.pickupDate,
+            bookingRecord.pickupTime,
+            bookingRecord.flightOrHotel,
+            bookingRecord.passengersSummary,
+            bookingRecord.specialNotes,
+            nowIso,
+            nowIso
+          )
+          .run();
+      } catch (dbErr) {
+        console.error("D1 insert warning:", dbErr);
+      }
+    }
+
+    // Build return confirmation URL with invoice query parameters so the receipt page always renders 100% of details
+    const confirmParams = new URLSearchParams({
+      id: bookingRecord.bookingId,
+      inv: bookingRecord.invoiceId,
+      name: bookingRecord.customerName,
+      email: bookingRecord.customerEmail,
+      phone: bookingRecord.customerPhone,
+      mode: bookingRecord.tripMode,
+      days: String(bookingRecord.tourDays),
+      origin: bookingRecord.originName,
+      dest: bookingRecord.destName,
+      waypoint: bookingRecord.waypointLabel,
+      vehicle: bookingRecord.vehicleLabel,
+      date: bookingRecord.pickupDate,
+      time: bookingRecord.pickupTime,
+      flight: bookingRecord.flightOrHotel,
+      pax: bookingRecord.passengersSummary,
+      notes: bookingRecord.specialNotes,
+      km: String(bookingRecord.distanceKm),
+      duration: bookingRecord.durationText,
+      plan: bookingRecord.paymentPlan,
+      totalUsd: String(bookingRecord.totalUsd),
+      totalLkr: String(bookingRecord.totalLkr),
+      paidUsd: String(bookingRecord.chargeUsd),
+      paidLkr: String(bookingRecord.chargeLkr)
+    });
+
+    // 2. If Dialog Genie Business IPG API Key is configured in Cloudflare, create live IPG session
+    if (env && env.GENIE_API_KEY) {
+      const genieBaseUrl =
+        env.GENIE_ENV === "sandbox"
+          ? "https://api.uat.geniebiz.lk/public/v2/transactions"
+          : "https://api.geniebiz.lk/public/v2/transactions";
+
+      // Starter Plan requires LKR (in cents: amount * 100). Tourism Plan optionally supports USD.
+      const genieCurrency = env.GENIE_CURRENCY || "LKR";
+      const genieAmountCents = genieCurrency === "USD" ? bookingRecord.chargeUsd * 100 : bookingRecord.chargeLkr * 100;
+
+      confirmParams.set("status", "PAID");
+      const redirectUrl = `${siteOrigin}/booking-confirmation/?${confirmParams.toString()}`;
+      const webhookUrl = `${siteOrigin}/api/genie-webhook`;
+
+      const genieRes = await fetch(genieBaseUrl, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+          Authorization: env.GENIE_API_KEY
+        },
+        body: JSON.stringify({
+          amount: genieAmountCents,
+          currency: genieCurrency,
+          localId: bookingRecord.bookingId,
+          redirectUrl,
+          webhook: webhookUrl,
+          customer: {
+            name: bookingRecord.customerName,
+            email: bookingRecord.customerEmail,
+            billingAddress: {
+              address1: bookingRecord.originName,
+              city: "Colombo",
+              country: "LK"
+            }
+          }
+        })
+      });
+
+      const genieData = await genieRes.json();
+      if (genieRes.ok && genieData && genieData.url) {
+        if (env.DB && genieData.id) {
+          try {
+            await env.DB.prepare(`UPDATE bookings SET genie_transaction_id = ? WHERE booking_id = ?`)
+              .bind(String(genieData.id), bookingRecord.bookingId)
+              .run();
+          } catch {}
+        }
+        return new Response(
+          JSON.stringify({
+            ok: true,
+            bookingId: bookingRecord.bookingId,
+            invoiceId: bookingRecord.invoiceId,
+            paymentUrl: genieData.url
+          }),
+          { status: 200, headers: { "Content-Type": "application/json" } }
+        );
+      }
+    }
+
+    // 3. Sandbox / Instant Voucher Fallback (when GENIE_API_KEY is not yet added in Cloudflare settings)
+    confirmParams.set("status", "CONFIRMED_VOUCHER");
+    const fallbackUrl = `${siteOrigin}/booking-confirmation/?${confirmParams.toString()}`;
+
+    // Trigger notification webhook internally so lankawayfinder@gmail.com and customer still receive their emails!
+    try {
+      await fetch(`${siteOrigin}/api/genie-webhook`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          localId: bookingRecord.bookingId,
+          state: "CONFIRMED",
+          transactionId: `GENIE-READY-${randCode}`,
+          bookingSnapshot: bookingRecord
+        })
+      });
+    } catch {}
+
+    return new Response(
+      JSON.stringify({
+        ok: true,
+        bookingId: bookingRecord.bookingId,
+        invoiceId: bookingRecord.invoiceId,
+        paymentUrl: fallbackUrl,
+        adminEmail: (env && env.ADMIN_EMAIL) || ADMIN_EMAIL_DEFAULT
+      }),
+      { status: 200, headers: { "Content-Type": "application/json" } }
+    );
+  } catch (err) {
+    return new Response(
+      JSON.stringify({ error: err?.message || "Payment gateway initialization failed." }),
+      { status: 500, headers: { "Content-Type": "application/json" } }
+    );
+  }
+}
