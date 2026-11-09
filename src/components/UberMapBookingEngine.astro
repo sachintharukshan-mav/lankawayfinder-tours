@@ -70,44 +70,23 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
             <div id="gmp-autocomplete-slot" class="gmp-autocomplete-slot" hidden></div>
 
             <div class="uber-route-timeline">
-              <!-- Pickup Field -->
+              <!-- Pickup Field (Strictly locked to CMB Airport, Negombo, or Colombo) -->
               <div class="uber-field-group">
                 <label for="uber-origin-select" class="uber-label">
                   <span class="uber-pin uber-pin--origin" aria-hidden="true">●</span>
-                  <span>Pickup Location (Airport, City or Hotel) <span class="req-star" aria-hidden="true">*</span></span>
+                  <span>Starting Pickup Zone (CMB Airport, Negombo or Colombo Only) <span class="req-star" aria-hidden="true">*</span></span>
                 </label>
-                <span id="origin-hint" class="uber-hint">Select a major hub or type your custom hotel name during checkout.</span>
+                <span id="origin-hint" class="uber-hint">Dispatch Zone Rule: All transfers &amp; tours depart strictly from Bandaranaike Int'l Airport (CMB), Negombo, or Colombo.</span>
                 <select id="uber-origin-select" name="originHub" class="uber-select" aria-describedby="origin-hint" required>
-                  <option value="cmb-airport" selected>Bandaranaike Int'l Airport (CMB) — Katunayake</option>
-                  <option value="colombo-city">Colombo City Hotels (Fort / Galle Face / Cinnamon Gardens)</option>
-                  <option value="negombo">Negombo Beach Hotels</option>
-                  <option value="sigiriya">Sigiriya / Habarana / Dambulla</option>
-                  <option value="kandy">Kandy City &amp; Hill Resorts</option>
-                  <option value="nuwara-eliya">Nuwara Eliya / Nanu Oya Railway Station</option>
-                  <option value="ella">Ella Town / Nine Arch Bridge Area</option>
-                  <option value="udawalawe">Udawalawe National Park Gate / Hotels</option>
-                  <option value="yala">Yala / Tissamaharama / Kataragama</option>
-                  <option value="mirissa">Mirissa / Weligama Beach</option>
-                  <option value="galle">Galle Fort / Unawatuna</option>
-                  <option value="bentota">Bentota / Ahungalla / Kalutara</option>
-                  <option value="hiriketiya">Hiriketiya / Tangalle</option>
-                  <option value="trincomalee">Trincomalee / Nilaveli (East Coast)</option>
-                  <option value="arugam-bay">Arugam Bay (East Coast)</option>
-                  <option value="anuradhapura">Anuradhapura Ancient City</option>
+                  <option value="cmb-airport" selected>1. Bandaranaike Int'l Airport (CMB) — Katunayake Arrivals</option>
+                  <option value="negombo">2. Negombo (Beach Resort Strip &amp; Negombo Town Hotels)</option>
+                  <option value="colombo-city">3. Colombo City Hotels (Fort, Galle Face, Kollupitiya, Mount Lavinia)</option>
                 </select>
-              </div>
-
-              <!-- Swap Button -->
-              <div class="uber-swap-row">
-                <button type="button" id="uber-swap-btn" class="uber-swap-btn" aria-label="Swap pickup and drop-off locations">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
-                    <polyline points="17 1 21 5 17 9"></polyline>
-                    <path d="M3 11V9a4 4 0 0 1 4-4h14"></path>
-                    <polyline points="7 23 3 19 7 15"></polyline>
-                    <path d="M21 13v2a4 4 0 0 1-4 4H3"></path>
-                  </svg>
-                  <span>Swap Direction</span>
-                </button>
+                <!-- Live Google Maps Geofenced Pickup Hotel Search (Restricted to Colombo/Negombo/CMB Bounds) -->
+                <div id="gmp-pickup-autocomplete-wrap" class="gmp-autocomplete-slot" hidden>
+                  <span class="uber-hint" style="margin-top:0.45rem;">Search exact hotel/terminal within Colombo, Negombo or CMB Airport (Google Maps Geofenced):</span>
+                  <div id="gmp-pickup-autocomplete-slot"></div>
+                </div>
               </div>
 
               <!-- Optional En-Route Stopover / Sightseeing Waypoint -->
@@ -710,7 +689,17 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
     "anuradhapura": { name: "Anuradhapura Sacred City", shortName: "Anuradhapura", lat: 8.3114, lng: 80.4037, svgX: 175, svgY: 196 }
   };
 
-  // Curated exact road distances (km), drive durations (mins), and highway corridors for key pairs
+  // Curated exact road distances (km), drive durations (mins), and highway corridors from CMB Airport, Negombo & Colombo
+  const ALLOWED_PICKUP_HUBS = new Set(["cmb-airport", "negombo", "colombo-city"]);
+
+  // Strict Google Maps Bounding Box covering ONLY Colombo, CMB International Airport & Negombo
+  const WESTERN_PICKUP_GEOFENCE = {
+    south: 6.78, // Mount Lavinia / South Colombo limit
+    north: 7.30, // North Negombo limit
+    west: 79.80, // Western Coastline
+    east: 80.02  // Katunayake / Kelaniya East limit
+  };
+
   const EXACT_ROUTES: Record<string, { km: number; mins: number; corridor: string }> = {
     "cmb-airport->sigiriya": { km: 148, mins: 195, corridor: "E04 Central Exp / A6 Highway" },
     "cmb-airport->kandy": { km: 114, mins: 165, corridor: "E04 Central Exp / A1 Kadugannawa" },
@@ -725,14 +714,28 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
     "cmb-airport->nuwara-eliya": { km: 168, mins: 255, corridor: "Kitulgala / Hatton Tea Corridor" },
     "cmb-airport->trincomalee": { km: 245, mins: 275, corridor: "A6 Kurunegala–Habarana Highway" },
     "cmb-airport->arugam-bay": { km: 345, mins: 370, corridor: "E01 / Wellawaya–Monaragala" },
-    "ella->mirissa": { km: 192, mins: 210, corridor: "Wellawaya + E01 Southern Exp" },
-    "ella->galle": { km: 215, mins: 225, corridor: "Wellawaya + E01 Southern Exp" },
-    "ella->yala": { km: 102, mins: 120, corridor: "B35 Buttala–Kataragama Road" },
-    "ella->udawalawe": { km: 96, mins: 115, corridor: "Wellawaya–Thanamalwila Corridor" },
-    "kandy->ella": { km: 138, mins: 225, corridor: "A5 Nuwara Eliya Highland Pass" },
-    "kandy->sigiriya": { km: 90, mins: 135, corridor: "A9 Matale–Dambulla Corridor" },
-    "sigiriya->kandy": { km: 90, mins: 135, corridor: "A9 Dambulla–Matale Corridor" },
-    "sigiriya->trincomalee": { km: 104, mins: 110, corridor: "A6 Habarana–Kanthale Highway" }
+    "cmb-airport->hiriketiya": { km: 212, mins: 175, corridor: "E03 + E01 Beliatta Exit" },
+    "cmb-airport->anuradhapura": { km: 182, mins: 220, corridor: "A3 Puttalam–Anuradhapura Highway" },
+    "negombo->sigiriya": { km: 142, mins: 185, corridor: "E04 Mirigama / A6 Highway" },
+    "negombo->kandy": { km: 112, mins: 165, corridor: "E04 Mirigama / A1 Highway" },
+    "negombo->ella": { km: 210, mins: 315, corridor: "E04 / A5 Highland Switchbacks" },
+    "negombo->galle": { km: 162, mins: 140, corridor: "E03 + E01 Southern Expressway" },
+    "negombo->mirissa": { km: 188, mins: 160, corridor: "E03 + E01 Southern Expressway" },
+    "negombo->bentota": { km: 118, mins: 105, corridor: "E03 + E01 Welipenna Exit" },
+    "negombo->yala": { km: 298, mins: 255, corridor: "E03 + E01 Mattala Expressway" },
+    "negombo->udawalawe": { km: 235, mins: 225, corridor: "E03 + E01 Southern Expressway" },
+    "negombo->colombo-city": { km: 40, mins: 45, corridor: "E03 Airport Expressway" },
+    "negombo->cmb-airport": { km: 14, mins: 22, corridor: "A3 Airport Approach Road" },
+    "colombo-city->sigiriya": { km: 172, mins: 215, corridor: "E02 / E04 Central Exp + A6" },
+    "colombo-city->kandy": { km: 122, mins: 180, corridor: "A1 / E04 Central Expressway" },
+    "colombo-city->ella": { km: 212, mins: 310, corridor: "Ratnapura / Balangoda Highland Pass" },
+    "colombo-city->galle": { km: 126, mins: 105, corridor: "E01 Southern Expressway" },
+    "colombo-city->mirissa": { km: 152, mins: 125, corridor: "E01 Southern Expressway" },
+    "colombo-city->bentota": { km: 82, mins: 70, corridor: "E01 Welipenna Exit" },
+    "colombo-city->yala": { km: 262, mins: 215, corridor: "E01 Mattala Expressway" },
+    "colombo-city->udawalawe": { km: 198, mins: 190, corridor: "E01 Southern Expressway" },
+    "colombo-city->cmb-airport": { km: 34, mins: 40, corridor: "E03 Airport Expressway" },
+    "colombo-city->negombo": { km: 40, mins: 45, corridor: "E03 Airport Expressway" }
   };
 
   const WAYPOINT_ADDONS: Record<string, { label: string; extraUsd: number; extraMins: number; hubKey?: string }> = {
@@ -812,7 +815,6 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
     const tourDaysSelect = document.getElementById("uber-tour-days") as HTMLSelectElement;
     const waypointGroup = document.getElementById("uber-waypoint-group") as HTMLElement;
     const daysGroup = document.getElementById("uber-days-group") as HTMLElement;
-    const swapBtn = document.getElementById("uber-swap-btn") as HTMLButtonElement;
 
     const outDistance = document.getElementById("uber-out-distance")!;
     const outDuration = document.getElementById("uber-out-duration")!;
@@ -948,7 +950,8 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
 
       const tripMode = modeRadio ? modeRadio.value : "transfer";
       const vehicleKey = vehRadio ? vehRadio.value : "sedan";
-      const originKey = originSelect.value;
+      const originKey = ALLOWED_PICKUP_HUBS.has(originSelect.value) ? originSelect.value : "cmb-airport";
+      if (originSelect.value !== originKey) originSelect.value = originKey;
       const destKey = destSelect.value;
       const waypointKey = waypointSelect.value;
       const tourDays = parseInt(tourDaysSelect.value || "7", 10);
@@ -1063,14 +1066,6 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
         (window as any).__lwfUpdateGoogleMapRoute(originHub, destHub, tripMode === "transfer" ? wpHub : undefined);
       }
     }
-
-    // Swap origin and destination
-    swapBtn.addEventListener("click", () => {
-      const tmp = originSelect.value;
-      originSelect.value = destSelect.value;
-      destSelect.value = tmp;
-      updateBookingState();
-    });
 
     routeForm.addEventListener("change", updateBookingState);
 
@@ -1280,6 +1275,43 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
         const { Map } = await (window as any).google.maps.importLibrary("maps");
         const { AdvancedMarkerElement, PinElement } = await (window as any).google.maps.importLibrary("marker");
         const { Route } = await (window as any).google.maps.importLibrary("routes");
+        const { PlaceAutocompleteElement } = await (window as any).google.maps.importLibrary("places");
+
+        // Initialize Geofenced PlaceAutocompleteElement restricted strictly to CMB Airport, Negombo & Colombo
+        const pickupWrap = document.getElementById("gmp-pickup-autocomplete-wrap");
+        const pickupSlot = document.getElementById("gmp-pickup-autocomplete-slot");
+        if (pickupWrap && pickupSlot && PlaceAutocompleteElement) {
+          pickupWrap.hidden = false;
+          const pickupAuto = new PlaceAutocompleteElement({
+            includedRegionCodes: ["lk"],
+            locationRestriction: WESTERN_PICKUP_GEOFENCE
+          });
+          pickupSlot.innerHTML = "";
+          pickupSlot.appendChild(pickupAuto);
+          pickupAuto.addEventListener("gmp-select", async (ev: any) => {
+            try {
+              const place = ev.placePrediction.toPlace();
+              await place.fetchFields({ fields: ["displayName", "formattedAddress", "location"] });
+              const loc = place.location;
+              if (loc) {
+                const lat = typeof loc.lat === "function" ? loc.lat() : loc.lat;
+                const lng = typeof loc.lng === "function" ? loc.lng() : loc.lng;
+                // Double-verify coordinate geofence (6.78..7.30 N, 79.80..80.02 E)
+                if (
+                  lat >= WESTERN_PICKUP_GEOFENCE.south &&
+                  lat <= WESTERN_PICKUP_GEOFENCE.north &&
+                  lng >= WESTERN_PICKUP_GEOFENCE.west &&
+                  lng <= WESTERN_PICKUP_GEOFENCE.east
+                ) {
+                  const flightHotelInput = document.getElementById("flight-hotel") as HTMLInputElement | null;
+                  if (flightHotelInput && place.displayName) {
+                    flightHotelInput.value = place.displayName;
+                  }
+                }
+              }
+            } catch {}
+          });
+        }
 
         const gmapCanvas = document.getElementById("lwf-google-map-canvas")!;
         const vectorWrap = document.getElementById("lwf-vector-map-wrap")!;

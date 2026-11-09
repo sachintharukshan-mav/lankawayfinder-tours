@@ -94,6 +94,22 @@ export async function onRequestPost(context) {
     }
 
     const tripMode = body.tripMode === "multiday" ? "multiday" : "transfer";
+    const allowedOrigins = {
+      "cmb-airport": "Bandaranaike Int'l Airport (CMB)",
+      "negombo": "Negombo Beach Resort Zone",
+      "colombo-city": "Colombo City Center"
+    };
+    const originKey = String(body.originKey || "cmb-airport").trim();
+    if (!allowedOrigins[originKey]) {
+      return new Response(
+        JSON.stringify({
+          error: "Starting pickup location must be Bandaranaike International Airport (CMB), Negombo, or Colombo."
+        }),
+        { status: 400, headers: { "Content-Type": "application/json" } }
+      );
+    }
+    const verifiedOriginName = allowedOrigins[originKey];
+
     const vehicleTier = VEHICLE_RATES[body.vehicleTier] ? body.vehicleTier : "sedan";
     const vSpec = VEHICLE_RATES[vehicleTier];
     const tourDays = Math.min(21, Math.max(1, parseInt(body.tourDays || "7", 10)));
@@ -127,7 +143,7 @@ export async function onRequestPost(context) {
       status: "PENDING_PAYMENT",
       paymentPlan,
       tripMode,
-      originName: String(body.originName || "CMB Airport").trim(),
+      originName: verifiedOriginName,
       destName: String(body.destName || "Sigiriya").trim(),
       waypointLabel: String(body.waypointLabel || "Direct Express Transfer").trim(),
       tourDays,
