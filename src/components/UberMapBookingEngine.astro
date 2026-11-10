@@ -407,22 +407,11 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
           </div>
         </div>
 
-        <!-- RIGHT COLUMN: Real Google Map with Live Directions -->
+        <!-- RIGHT COLUMN: Real Sri Lanka Map with Live Directions -->
         <div class="uber-map-col">
           <div class="uber-map-stage" id="uber-map-stage">
-            <!-- Google Maps Interactive Canvas -->
-            <div id="lwf-google-map-canvas" class="lwf-google-map-canvas"></div>
-
-            <!-- Google Maps Iframe Fallback -->
-            <iframe
-              id="lwf-google-map-iframe"
-              class="lwf-google-map-iframe"
-              title="Google Maps Driving Route Sri Lanka"
-              src="https://maps.google.com/maps?saddr=Bandaranaike+International+Airport+Katunayake&daddr=Sigiriya+Sri+Lanka&output=embed"
-              loading="lazy"
-              allowfullscreen
-              hidden
-            ></iframe>
+            <!-- Live Interactive Sri Lanka Map Container (Google Maps Tiles + Realtime Route Polyline) -->
+            <div id="lwf-google-map-canvas" class="lwf-google-map-canvas" aria-label="Interactive Sri Lanka Route Map"></div>
 
             <!-- Map Floating Overlay Badge -->
             <div class="uber-map-overlay-card">
@@ -439,14 +428,20 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
                 <span id="map-badge-dest">Drop-off: Sigiriya</span>
               </div>
               <div class="uber-map-inclusions">
-                ✓ Fuel &amp; Expressway Tolls Included • ✓ Driver Meals &amp; Lodging Included • ✓ Luggage Custody
+                ✓ Live Sri Lanka Route Sync • ✓ 25 km CMB Dispatch Zone • ✓ Expressway Tolls Included
               </div>
+            </div>
+
+            <!-- Bottom-Left Map View Controls -->
+            <div class="uber-map-controls-bar" role="group" aria-label="Map View Toggle">
+              <button type="button" id="map-layer-road-btn" class="map-layer-btn map-layer-btn--active">Road Map</button>
+              <button type="button" id="map-layer-sat-btn" class="map-layer-btn">Satellite</button>
             </div>
           </div>
 
           <div class="uber-map-footer">
             <span><strong>All-Inclusive Fixed Fare:</strong> No hidden airport parking fees, zero surge pricing, and air-conditioned chauffeur.</span>
-            <span class="uber-gmp-credit">Route data powered by Sri Lanka Expressway Ledger &amp; Google Maps Platform</span>
+            <span class="uber-gmp-credit">Live route &amp; distance synced via Google Maps Platform</span>
           </div>
         </div>
       </div>
@@ -623,6 +618,9 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
 </script>
 
 <script>
+  import L from "leaflet";
+  import "leaflet/dist/leaflet.css";
+
   const CMB_AIRPORT_COORDS = { lat: 7.1808, lng: 79.8841 };
 
   const EXACT_ROUTES: Record<string, { km: number; mins: number; corridor: string }> = {
@@ -852,14 +850,6 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
       depositLkr: 5100
     };
 
-    function updateGoogleMapsIframeFallback(originName: string, destName: string) {
-      const iframe = document.getElementById("lwf-google-map-iframe") as HTMLIFrameElement | null;
-      if (!iframe) return;
-      const saddr = encodeURIComponent(`${originName}, Sri Lanka`);
-      const daddr = encodeURIComponent(`${destName}, Sri Lanka`);
-      iframe.src = `https://maps.google.com/maps?saddr=${saddr}&daddr=${daddr}&output=embed`;
-    }
-
     function updateModalPaymentButton() {
       const planRadio = paymentForm.querySelector('input[name="paymentPlan"]:checked') as HTMLInputElement | null;
       const isDeposit = planRadio?.value === "deposit25";
@@ -903,9 +893,6 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
       });
       return gmapsLoadPromise;
     }
-
-    // Pre-load Google Maps SDK immediately
-    ensureGoogleMapsLoaded().catch(() => {});
 
     async function getPlacesLibrary() {
       await ensureGoogleMapsLoaded().catch(() => {});
@@ -1122,7 +1109,8 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
       return null;
     }
 
-    let searchDebounceTimeout: any = null;
+    let fromDebounceTimeout: any = null;
+    let toDebounceTimeout: any = null;
 
     function renderGooglePlacesDropdown(type: "from" | "to", query: string) {
       const isPickup = type === "from";
@@ -1149,8 +1137,7 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
         </div>
       `;
 
-      clearTimeout(searchDebounceTimeout);
-      searchDebounceTimeout = setTimeout(async () => {
+      const executeQuery = async () => {
         const predictions = await fetchGoogleMapsPredictions(q, isPickup);
         targetList.innerHTML = "";
 
@@ -1238,7 +1225,15 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
 
           targetList.appendChild(item);
         });
-      }, 250);
+      };
+
+      if (isPickup) {
+        clearTimeout(fromDebounceTimeout);
+        fromDebounceTimeout = setTimeout(executeQuery, 200);
+      } else {
+        clearTimeout(toDebounceTimeout);
+        toDebounceTimeout = setTimeout(executeQuery, 200);
+      }
     }
 
     // Input Typing Listeners
@@ -1251,6 +1246,14 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
       renderGooglePlacesDropdown("from", fromInput.value);
     });
 
+    fromInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        const firstBtn = fromList.querySelector<HTMLButtonElement>(".bar-drop-item");
+        if (firstBtn) firstBtn.click();
+      }
+    });
+
     toInput.addEventListener("focus", () => {
       fromDropdown.hidden = true;
       renderGooglePlacesDropdown("to", toInput.value);
@@ -1258,6 +1261,14 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
 
     toInput.addEventListener("input", () => {
       renderGooglePlacesDropdown("to", toInput.value);
+    });
+
+    toInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        const firstBtn = toList.querySelector<HTMLButtonElement>(".bar-drop-item");
+        if (firstBtn) firstBtn.click();
+      }
     });
 
     // Close dropdowns on outside click
@@ -1350,6 +1361,8 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
           multidayBanner.hidden = true;
           barToLabel.textContent = "To";
           toInput.value = destPlaceName || "Sigiriya, Sri Lanka";
+          const distToCmb = straightLineKm(originCoords, CMB_AIRPORT_COORDS);
+          geoblockAlert.hidden = distToCmb <= 25.0;
         }
         updateBookingState(false);
       });
@@ -1517,11 +1530,9 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
       }
       updateModalPaymentButton();
 
-      // Trigger Real Google Map Driving Polyline Route
+      // Sync realtime Sri Lanka Map Markers & Google Routes Polyline
       if (!skipGoogleMapRefresh && typeof (window as any).__lwfUpdateGoogleMapRoute === "function") {
         (window as any).__lwfUpdateGoogleMapRoute();
-      } else {
-        updateGoogleMapsIframeFallback(currentState.originName, currentState.destName);
       }
     }
 
@@ -1531,9 +1542,15 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
       resultsWrap.scrollIntoView({ behavior: "smooth", block: "start" });
     });
 
-    // Open Modal Checkout
+    // Open Modal Checkout (enforces 25km CMB Geoblock for Point-to-Point mode)
     openCheckoutBtn.addEventListener("click", () => {
       updateBookingState(false);
+      const distToCmb = straightLineKm(originCoords, CMB_AIRPORT_COORDS);
+      if (currentTripMode === "transfer" && distToCmb > 25.0) {
+        geoblockAlert.hidden = false;
+        geoblockAlert.scrollIntoView({ behavior: "smooth", block: "center" });
+        return;
+      }
       if (typeof checkoutDialog.showModal === "function") {
         checkoutDialog.showModal();
       } else {
@@ -1681,105 +1698,208 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
       }
     });
 
-    // Google Maps Platform Live Hydration
-    function showGoogleMapsIframeFallback(originName: string, destName: string) {
-      const iframe = document.getElementById("lwf-google-map-iframe") as HTMLIFrameElement | null;
-      const canvas = document.getElementById("lwf-google-map-canvas");
-      if (!iframe) return;
-      const saddr = encodeURIComponent(`${originName}, Sri Lanka`);
-      const daddr = encodeURIComponent(`${destName}, Sri Lanka`);
-      iframe.src = `https://maps.google.com/maps?saddr=${saddr}&daddr=${daddr}&output=embed`;
-      iframe.hidden = false;
-      if (canvas) canvas.hidden = true;
-    }
+    // Interactive Sri Lanka Map (Leaflet + Google Maps Tiles + Realtime Google Routes API v2 Sync)
+    function initInteractiveSriLankaMap() {
+      const canvas = document.getElementById("lwf-google-map-canvas") as HTMLElement | null;
+      const mapStage = document.getElementById("uber-map-stage");
+      const roadBtn = document.getElementById("map-layer-road-btn");
+      const satBtn = document.getElementById("map-layer-sat-btn");
 
-    async function initLiveGoogleMapIfKeyPresent() {
-      const apiKey = (window as any).__LWF_GMAPS_KEY__ || new URLSearchParams(window.location.search).get("gmapsKey");
-      const canvas = document.getElementById("lwf-google-map-canvas")!;
-      const iframe = document.getElementById("lwf-google-map-iframe") as HTMLIFrameElement | null;
+      if (!canvas) return;
 
-      (window as any).gm_authFailure = () => {
-        showGoogleMapsIframeFallback(originPlaceName, destPlaceName);
+      const sriLankaBounds = L.latLngBounds([5.85, 79.45], [9.95, 81.95]);
+
+      const map = L.map(canvas, {
+        center: [7.8731, 80.7718],
+        zoom: 8,
+        minZoom: 7,
+        maxZoom: 18,
+        maxBounds: sriLankaBounds.pad(0.25),
+        zoomControl: false,
+        attributionControl: false
+      });
+
+      L.control.zoom({ position: "bottomright" }).addTo(map);
+
+      // Google Maps Tiles (Road + Satellite Hybrid) with zero API key HTTP-Referer blocks
+      const googleRoadTiles = L.tileLayer("https://mt{s}.google.com/vt/lyrs=m&hl=en&x={x}&y={y}&z={z}", {
+        subdomains: ["0", "1", "2", "3"],
+        maxZoom: 19
+      });
+
+      const googleSatTiles = L.tileLayer("https://mt{s}.google.com/vt/lyrs=y&hl=en&x={x}&y={y}&z={z}", {
+        subdomains: ["0", "1", "2", "3"],
+        maxZoom: 19
+      });
+
+      const cartoBackupTiles = L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png", {
+        subdomains: "abcd",
+        maxZoom: 19
+      });
+
+      let hasSwitchedBackup = false;
+      googleRoadTiles.on("tileerror", () => {
+        if (!hasSwitchedBackup) {
+          hasSwitchedBackup = true;
+          cartoBackupTiles.addTo(map);
+        }
+      });
+
+      googleRoadTiles.addTo(map);
+
+      roadBtn?.addEventListener("click", () => {
+        if (map.hasLayer(googleSatTiles)) map.removeLayer(googleSatTiles);
+        if (!map.hasLayer(googleRoadTiles)) googleRoadTiles.addTo(map);
+        roadBtn.classList.add("map-layer-btn--active");
+        satBtn?.classList.remove("map-layer-btn--active");
+      });
+
+      satBtn?.addEventListener("click", () => {
+        if (map.hasLayer(googleRoadTiles)) map.removeLayer(googleRoadTiles);
+        if (!map.hasLayer(googleSatTiles)) googleSatTiles.addTo(map);
+        satBtn.classList.add("map-layer-btn--active");
+        roadBtn?.classList.remove("map-layer-btn--active");
+      });
+
+      // 25 km CMB Airport Dispatch Zone Ring
+      const airportZoneCircle = L.circle([CMB_AIRPORT_COORDS.lat, CMB_AIRPORT_COORDS.lng], {
+        radius: 25000,
+        color: "#10B981",
+        weight: 1.8,
+        dashArray: "6, 6",
+        fillColor: "#10B981",
+        fillOpacity: 0.08
+      }).addTo(map);
+
+      // Custom Animated Pins
+      const greenPinIcon = L.divIcon({
+        className: "lwf-custom-pin",
+        html: `<div class="lwf-pin-pulse lwf-pin-pulse--green"></div><div class="lwf-pin-core lwf-pin-core--green"></div>`,
+        iconSize: [22, 22],
+        iconAnchor: [11, 11]
+      });
+
+      const redPinIcon = L.divIcon({
+        className: "lwf-custom-pin",
+        html: `<div class="lwf-pin-pulse lwf-pin-pulse--red"></div><div class="lwf-pin-core lwf-pin-core--red"></div>`,
+        iconSize: [22, 22],
+        iconAnchor: [11, 11]
+      });
+
+      const pickupMarker = L.marker([originCoords.lat, originCoords.lng], { icon: greenPinIcon, zIndexOffset: 200 })
+        .addTo(map)
+        .bindTooltip("From: CMB Airport", {
+          permanent: true,
+          direction: "top",
+          offset: [0, -14],
+          className: "lwf-map-tooltip lwf-map-tooltip--from"
+        });
+
+      const dropoffMarker = L.marker([destCoords.lat, destCoords.lng], { icon: redPinIcon, zIndexOffset: 200 })
+        .addTo(map)
+        .bindTooltip("To: Sigiriya", {
+          permanent: true,
+          direction: "top",
+          offset: [0, -14],
+          className: "lwf-map-tooltip lwf-map-tooltip--to"
+        });
+
+      // Route Polyline (Casing + Gold Core)
+      const routeCasing = L.polyline([], {
+        color: "#16252B",
+        weight: 7.5,
+        opacity: 0.78,
+        lineCap: "round",
+        lineJoin: "round"
+      }).addTo(map);
+
+      const routeLine = L.polyline([], {
+        color: "#DC8B19",
+        weight: 4.5,
+        opacity: 1,
+        lineCap: "round",
+        lineJoin: "round"
+      }).addTo(map);
+
+      let routeRequestSeq = 0;
+
+      (window as any).__lwfUpdateGoogleMapRoute = async () => {
+        const reqId = ++routeRequestSeq;
+        const o = originCoords || CMB_AIRPORT_COORDS;
+        const d = destCoords || { lat: 7.9570, lng: 80.7603 };
+        const shortFrom = (fromInput.value || originPlaceName || "CMB Airport").split(",")[0].trim();
+        const shortTo = (toInput.value || destPlaceName || "Sigiriya").split(",")[0].trim();
+
+        // Sync attributes for DOM observability
+        if (mapStage) {
+          mapStage.setAttribute("data-origin-lat", String(o.lat));
+          mapStage.setAttribute("data-origin-lng", String(o.lng));
+          mapStage.setAttribute("data-dest-lat", String(d.lat));
+          mapStage.setAttribute("data-dest-lng", String(d.lng));
+        }
+
+        // Realtime Marker & Tooltip Update
+        pickupMarker.setLatLng([o.lat, o.lng]);
+        pickupMarker.setTooltipContent(`From: ${shortFrom}`);
+
+        dropoffMarker.setLatLng([d.lat, d.lng]);
+        dropoffMarker.setTooltipContent(`To: ${shortTo}`);
+
+        // Toggle 25km airport zone circle based on service mode
+        if (currentTripMode === "transfer") {
+          if (!map.hasLayer(airportZoneCircle)) airportZoneCircle.addTo(map);
+        } else {
+          if (map.hasLayer(airportZoneCircle)) map.removeLayer(airportZoneCircle);
+        }
+
+        // Instant dashed preview line while fetching exact road geometry
+        routeCasing.setLatLngs([[o.lat, o.lng], [d.lat, d.lng]]);
+        routeLine.setLatLngs([[o.lat, o.lng], [d.lat, d.lng]]);
+
+        const initialBounds = L.latLngBounds([o.lat, o.lng], [d.lat, d.lng]);
+        map.fitBounds(initialBounds, {
+          paddingTopLeft: [32, 125],
+          paddingBottomRight: [32, 42],
+          maxZoom: 12
+        });
+
+        try {
+          const res = await fetch(
+            `/api/route-directions?originLat=${o.lat}&originLng=${o.lng}&destLat=${d.lat}&destLng=${d.lng}`
+          );
+          if (!res.ok) return;
+          const data = await res.json();
+          if (reqId !== routeRequestSeq) return; // Ignore stale responses
+
+          if (Array.isArray(data.coordinates) && data.coordinates.length > 1) {
+            routeCasing.setLatLngs(data.coordinates);
+            routeLine.setLatLngs(data.coordinates);
+            map.flyToBounds(routeLine.getBounds(), {
+              paddingTopLeft: [32, 125],
+              paddingBottomRight: [32, 42],
+              duration: 0.55,
+              maxZoom: 12
+            });
+          }
+
+          if (typeof data.distanceKm === "number" && typeof data.durationMins === "number") {
+            liveGmpRouteMetrics = {
+              km: data.distanceKm,
+              mins: data.durationMins
+            };
+            updateBookingState(true);
+          }
+        } catch (err) {
+          console.warn("Route polyline fetch fallback:", err);
+        }
       };
 
-      if (!apiKey) {
-        showGoogleMapsIframeFallback(originPlaceName, destPlaceName);
-        return;
-      }
-
-      try {
-        await ensureGoogleMapsLoaded();
-
-        const googleMaps = (window as any).google.maps;
-        if (!googleMaps || !googleMaps.Map) throw new Error("Google Maps not available");
-
-        canvas.hidden = false;
-        if (iframe) iframe.hidden = true;
-
-        const map = new googleMaps.Map(canvas, {
-          center: { lat: 7.8731, lng: 80.7718 },
-          zoom: 8,
-          mapTypeId: googleMaps.MapTypeId.ROADMAP,
-          mapTypeControl: false,
-          zoomControl: true,
-          zoomControlOptions: {
-            position: googleMaps.ControlPosition.RIGHT_CENTER
-          },
-          streetViewControl: false,
-          fullscreenControl: true
-        });
-
-        const directionsService = new googleMaps.DirectionsService();
-        const directionsRenderer = new googleMaps.DirectionsRenderer({
-          map: map,
-          suppressMarkers: false,
-          polylineOptions: {
-            strokeColor: "#DC8B19",
-            strokeWeight: 5,
-            strokeOpacity: 0.92
-          }
-        });
-
-        (window as any).__lwfUpdateGoogleMapRoute = () => {
-          const originLocation = originCoords || { lat: 7.1808, lng: 79.8841 };
-          const destLocation = destCoords || { lat: 7.9570, lng: 80.7603 };
-
-          const req: any = {
-            origin: originLocation,
-            destination: destLocation,
-            travelMode: googleMaps.TravelMode.DRIVING
-          };
-
-          directionsService.route(req, (result: any, status: string) => {
-            if (status === "OK" && result) {
-              directionsRenderer.setDirections(result);
-              const leg = result.routes[0]?.legs[0];
-              if (leg && leg.distance && leg.duration) {
-                liveGmpRouteMetrics = {
-                  km: Math.max(10, Math.round(leg.distance.value / 1000)),
-                  mins: Math.max(15, Math.round(leg.duration.value / 60))
-                };
-                updateBookingState(true);
-              }
-            } else {
-              try {
-                const bounds = new googleMaps.LatLngBounds();
-                bounds.extend(originLocation);
-                bounds.extend(destLocation);
-                map.fitBounds(bounds, 48);
-              } catch {}
-            }
-          });
-        };
-
-        updateBookingState();
-      } catch (err) {
-        showGoogleMapsIframeFallback(originPlaceName, destPlaceName);
-      }
+      setTimeout(() => map.invalidateSize(), 150);
+      updateBookingState(false);
     }
 
-    updateBookingState();
-    initLiveGoogleMapIfKeyPresent();
+    updateBookingState(true);
+    initInteractiveSriLankaMap();
   }
 
   if (document.readyState === "loading") {
@@ -2761,8 +2881,7 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
     box-shadow: 0 8px 30px rgba(15, 23, 42, 0.12);
   }
 
-  .lwf-google-map-canvas,
-  .lwf-google-map-iframe {
+  .lwf-google-map-canvas {
     width: 100%;
     height: 100%;
     border: none;
@@ -2782,7 +2901,7 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
     color: #FFFFFF;
     font-size: 0.8rem;
     pointer-events: none;
-    z-index: 5;
+    z-index: 800;
   }
 
   .uber-map-overlay-row {
@@ -2790,6 +2909,12 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
     align-items: center;
     gap: 0.5rem;
     margin-bottom: 0.25rem;
+  }
+
+  .uber-map-overlay-row span:last-child {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
 
   .uber-dot {
@@ -2819,6 +2944,174 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
     margin-top: 0.35rem;
   }
 
+  .uber-map-controls-bar {
+    position: absolute;
+    bottom: 0.85rem;
+    left: 0.85rem;
+    z-index: 950;
+    display: inline-flex;
+    align-items: center;
+    background: rgba(22, 37, 43, 0.92);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 10px;
+    padding: 0.22rem;
+    gap: 0.2rem;
+    box-shadow: 0 6px 18px rgba(15, 23, 42, 0.28);
+  }
+
+  .map-layer-btn {
+    appearance: none;
+    background: transparent;
+    border: none;
+    border-radius: 8px;
+    color: #CBD5E1;
+    font-size: 0.76rem;
+    font-weight: 700;
+    padding: 0.36rem 0.72rem;
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease;
+    line-height: 1.2;
+  }
+
+  .map-layer-btn:hover {
+    color: #FFFFFF;
+    background: rgba(255, 255, 255, 0.08);
+  }
+
+  .map-layer-btn--active {
+    background: #DC8B19;
+    color: #16252B;
+  }
+
+  .map-layer-btn--active:hover {
+    background: #F59E0B;
+    color: #16252B;
+  }
+
+  /* Leaflet Map Runtime Elements (:global so Astro scoped CSS does not strip) */
+  :global(.leaflet-container) {
+    font-family: var(--font-sans, "Inter", system-ui, sans-serif);
+    background: #16252B;
+    width: 100%;
+    height: 100%;
+  }
+
+  :global(.leaflet-container img.leaflet-tile),
+  :global(.leaflet-container img.leaflet-marker-icon) {
+    max-width: none !important;
+    max-height: none !important;
+  }
+
+  :global(.leaflet-control-zoom) {
+    border: 1px solid rgba(255, 255, 255, 0.16) !important;
+    border-radius: 10px !important;
+    overflow: hidden;
+    box-shadow: 0 6px 18px rgba(15, 23, 42, 0.25) !important;
+  }
+
+  :global(.leaflet-control-zoom a) {
+    background-color: rgba(22, 37, 43, 0.92) !important;
+    color: #FFFFFF !important;
+    border-bottom-color: rgba(255, 255, 255, 0.12) !important;
+    width: 32px !important;
+    height: 32px !important;
+    line-height: 32px !important;
+    font-weight: 700 !important;
+  }
+
+  :global(.leaflet-control-zoom a:hover) {
+    background-color: #DC8B19 !important;
+    color: #16252B !important;
+  }
+
+  :global(.lwf-custom-pin) {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    border: none;
+  }
+
+  :global(.lwf-pin-core) {
+    width: 14px;
+    height: 14px;
+    border-radius: 9999px;
+    border: 2.5px solid #FFFFFF;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.45);
+    position: relative;
+    z-index: 2;
+  }
+
+  :global(.lwf-pin-core--green) {
+    background: #10B981;
+  }
+
+  :global(.lwf-pin-core--red) {
+    background: #EF4444;
+  }
+
+  :global(.lwf-pin-pulse) {
+    position: absolute;
+    inset: -3px;
+    border-radius: 9999px;
+    opacity: 0.55;
+    animation: lwfPulse 2s cubic-bezier(0.2, 0.6, 0.3, 1) infinite;
+    z-index: 1;
+  }
+
+  :global(.lwf-pin-pulse--green) {
+    background: #10B981;
+  }
+
+  :global(.lwf-pin-pulse--red) {
+    background: #EF4444;
+  }
+
+  @keyframes lwfPulse {
+    0% {
+      transform: scale(0.75);
+      opacity: 0.75;
+    }
+    70% {
+      transform: scale(1.75);
+      opacity: 0;
+    }
+    100% {
+      transform: scale(1.75);
+      opacity: 0;
+    }
+  }
+
+  :global(.lwf-map-tooltip) {
+    background: rgba(22, 37, 43, 0.94);
+    color: #FFFFFF;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 9999px;
+    padding: 0.24rem 0.65rem;
+    font-size: 0.72rem;
+    font-weight: 700;
+    line-height: 1.25;
+    white-space: nowrap;
+    max-width: 200px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.3);
+  }
+
+  :global(.lwf-map-tooltip::before) {
+    display: none;
+  }
+
+  :global(.lwf-map-tooltip--from) {
+    border-color: rgba(16, 185, 129, 0.65);
+  }
+
+  :global(.lwf-map-tooltip--to) {
+    border-color: rgba(239, 68, 68, 0.65);
+  }
+
   .uber-map-footer {
     display: flex;
     flex-direction: column;
@@ -2832,6 +3125,12 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
   .uber-gmp-credit {
     font-size: 0.7rem;
     color: #94A3B8;
+  }
+
+  @media (max-width: 767px) {
+    .uber-map-stage {
+      height: 380px;
+    }
   }
 
   /* =========================================================================

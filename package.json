@@ -14,7 +14,9 @@
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.4",
-    "astro": "^5.18.2"
+    "@types/leaflet": "^1.9.22",
+    "astro": "^5.18.2",
+    "leaflet": "^1.9.4"
   },
   "devDependencies": {
     "@tailwindcss/vite": "^4.3.3",
