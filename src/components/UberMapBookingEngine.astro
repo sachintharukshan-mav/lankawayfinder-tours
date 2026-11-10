@@ -428,7 +428,7 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
                 <span id="map-badge-dest">Drop-off: Sigiriya</span>
               </div>
               <div class="uber-map-inclusions">
-                ✓ Live Sri Lanka Route Sync • ✓ 25 km CMB Dispatch Zone • ✓ Expressway Tolls Included
+                ✓ Live Google Routes • ✓ 25 km CMB Zone • ✓ Highway Tolls Included
               </div>
             </div>
 
@@ -1858,9 +1858,9 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
 
         const initialBounds = L.latLngBounds([o.lat, o.lng], [d.lat, d.lng]);
         map.fitBounds(initialBounds, {
-          paddingTopLeft: [32, 125],
-          paddingBottomRight: [32, 42],
-          maxZoom: 12
+          paddingTopLeft: [44, 130],
+          paddingBottomRight: [48, 56],
+          maxZoom: 11
         });
 
         try {
@@ -1875,10 +1875,10 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
             routeCasing.setLatLngs(data.coordinates);
             routeLine.setLatLngs(data.coordinates);
             map.flyToBounds(routeLine.getBounds(), {
-              paddingTopLeft: [32, 125],
-              paddingBottomRight: [32, 42],
+              paddingTopLeft: [44, 130],
+              paddingBottomRight: [48, 56],
               duration: 0.55,
-              maxZoom: 12
+              maxZoom: 11
             });
           }
 
@@ -2890,16 +2890,16 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
 
   .uber-map-overlay-card {
     position: absolute;
-    top: 0.85rem;
-    left: 0.85rem;
-    right: 0.85rem;
-    background: rgba(22, 37, 43, 0.94);
+    top: 0.75rem;
+    left: 0.75rem;
+    right: 0.75rem;
+    background: rgba(22, 37, 43, 0.92);
     backdrop-filter: blur(8px);
     border: 1px solid rgba(255, 255, 255, 0.15);
     border-radius: 10px;
-    padding: 0.65rem 0.95rem;
+    padding: 0.5rem 0.8rem;
     color: #FFFFFF;
-    font-size: 0.8rem;
+    font-size: 0.75rem;
     pointer-events: none;
     z-index: 800;
   }
@@ -2907,8 +2907,9 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
   .uber-map-overlay-row {
     display: flex;
     align-items: center;
-    gap: 0.5rem;
-    margin-bottom: 0.25rem;
+    gap: 0.45rem;
+    margin-bottom: 0.15rem;
+    line-height: 1.3;
   }
 
   .uber-map-overlay-row span:last-child {
@@ -2937,11 +2938,14 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
   }
 
   .uber-map-inclusions {
-    font-size: 0.7rem;
+    font-size: 0.67rem;
     color: #FDE68A;
     border-top: 1px solid rgba(255, 255, 255, 0.1);
-    padding-top: 0.35rem;
-    margin-top: 0.35rem;
+    padding-top: 0.25rem;
+    margin-top: 0.25rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 
   .uber-map-controls-bar {
