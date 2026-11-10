@@ -36,27 +36,43 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
       </p>
     </div>
 
-    <!-- Service Mode Toggle Pills -->
-    <div class="uber-mode-switch" role="tablist" aria-label="Trip Service Type">
-      <button type="button" class="uber-mode-btn uber-mode-btn--active" data-mode="transfer" role="tab" aria-selected="true">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
-          <path d="M5 18H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h3.19M15 6h2a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-3.19" />
-          <circle cx="7" cy="18" r="2" />
-          <circle cx="17" cy="18" r="2" />
-          <path d="M5 8h10l3 4v4H2v-4l3-4z" />
+    <!-- Service Mode Toggle Pills + Route Reset Action -->
+    <div class="uber-mode-toolbar">
+      <div class="uber-mode-switch" role="tablist" aria-label="Trip Service Type">
+        <button type="button" class="uber-mode-btn uber-mode-btn--active" data-mode="transfer" role="tab" aria-selected="true">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <path d="M5 18H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h3.19M15 6h2a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-3.19" />
+            <circle cx="7" cy="18" r="2" />
+            <circle cx="17" cy="18" r="2" />
+            <path d="M5 8h10l3 4v4H2v-4l3-4z" />
+          </svg>
+          <span>Point-to-Point Transfer</span>
+          <span class="uber-mode-tag">25 km CMB Zone</span>
+        </button>
+        <button type="button" class="uber-mode-btn" data-mode="multiday" role="tab" aria-selected="false">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+            <line x1="16" y1="2" x2="16" y2="6" />
+            <line x1="8" y1="2" x2="8" y2="6" />
+            <line x1="3" y1="10" x2="21" y2="10" />
+          </svg>
+          <span>Multi-Day Private Chauffeur</span>
+          <span class="uber-mode-tag uber-mode-tag--blue">Island-Wide (3–14 Days)</span>
+        </button>
+      </div>
+
+      <button
+        type="button"
+        id="bar-reset-route-btn"
+        class="bar-reset-route-btn"
+        title="Clear From & To selections"
+        aria-label="Reset From and To locations"
+      >
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true">
+          <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+          <path d="M3 3v5h5" />
         </svg>
-        <span>Point-to-Point Transfer</span>
-        <span class="uber-mode-tag">25 km CMB Zone</span>
-      </button>
-      <button type="button" class="uber-mode-btn" data-mode="multiday" role="tab" aria-selected="false">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
-          <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
-          <line x1="16" y1="2" x2="16" y2="6" />
-          <line x1="8" y1="2" x2="8" y2="6" />
-          <line x1="3" y1="10" x2="21" y2="10" />
-        </svg>
-        <span>Multi-Day Private Chauffeur</span>
-        <span class="uber-mode-tag uber-mode-tag--blue">Island-Wide (3–14 Days)</span>
+        <span>Reset From &amp; To</span>
       </button>
     </div>
 
@@ -76,16 +92,30 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
           </div>
           <div class="bar-content-wrap">
             <label for="bar-from-input" class="bar-label">From</label>
-            <input
-              type="text"
-              id="bar-from-input"
-              class="bar-input"
-              placeholder="Address, airport, hotel, ..."
-              value="Bandaranaike International Airport (CMB)"
-              autocomplete="off"
-              spellcheck="false"
-              required
-            />
+            <div class="bar-input-row">
+              <input
+                type="text"
+                id="bar-from-input"
+                class="bar-input"
+                placeholder="Address, airport, hotel, ..."
+                value="Bandaranaike International Airport (CMB)"
+                autocomplete="off"
+                spellcheck="false"
+                required
+              />
+              <button
+                type="button"
+                id="bar-from-clear"
+                class="bar-clear-btn"
+                aria-label="Clear pickup location"
+                title="Clear From location"
+              >
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true">
+                  <line x1="18" y1="6" x2="6" y2="18" />
+                  <line x1="6" y1="6" x2="18" y2="18" />
+                </svg>
+              </button>
+            </div>
           </div>
           <!-- Live Google Maps Places Dropdown for Pickup -->
           <div class="bar-dropdown" id="bar-from-dropdown" hidden role="listbox" aria-label="Google Maps Pickup Suggestions">
@@ -114,16 +144,30 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
           </div>
           <div class="bar-content-wrap">
             <label for="bar-to-input" class="bar-label" id="bar-to-label">To</label>
-            <input
-              type="text"
-              id="bar-to-input"
-              class="bar-input"
-              placeholder="Address, airport, hotel, ..."
-              value="Sigiriya, Sri Lanka"
-              autocomplete="off"
-              spellcheck="false"
-              required
-            />
+            <div class="bar-input-row">
+              <input
+                type="text"
+                id="bar-to-input"
+                class="bar-input"
+                placeholder="Address, airport, hotel, ..."
+                value="Sigiriya, Sri Lanka"
+                autocomplete="off"
+                spellcheck="false"
+                required
+              />
+              <button
+                type="button"
+                id="bar-to-clear"
+                class="bar-clear-btn"
+                aria-label="Clear drop-off destination"
+                title="Clear To location"
+              >
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true">
+                  <line x1="18" y1="6" x2="6" y2="18" />
+                  <line x1="6" y1="6" x2="18" y2="18" />
+                </svg>
+              </button>
+            </div>
           </div>
           <!-- Live Google Maps Places Dropdown for Destination -->
           <div class="bar-dropdown" id="bar-to-dropdown" hidden role="listbox" aria-label="Google Maps Drop-off Suggestions">
@@ -728,6 +772,9 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
     // Search Bar Elements
     const fromInput = document.getElementById("bar-from-input") as HTMLInputElement;
     const toInput = document.getElementById("bar-to-input") as HTMLInputElement;
+    const fromClearBtn = document.getElementById("bar-from-clear") as HTMLButtonElement | null;
+    const toClearBtn = document.getElementById("bar-to-clear") as HTMLButtonElement | null;
+    const resetRouteBtn = document.getElementById("bar-reset-route-btn") as HTMLButtonElement | null;
     const fromDropdown = document.getElementById("bar-from-dropdown")!;
     const toDropdown = document.getElementById("bar-to-dropdown")!;
     const fromList = document.getElementById("bar-from-list")!;
@@ -825,8 +872,21 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
     let destPlaceName = "Sigiriya, Sri Lanka";
     let originCoords: { lat: number; lng: number } = { lat: 7.1808, lng: 79.8841 };
     let destCoords: { lat: number; lng: number } = { lat: 7.9570, lng: 80.7603 };
+    let isOriginSelected = true;
+    let isDestSelected = true;
     let selectedVehicleTier = "sedan";
     let liveGmpRouteMetrics: { km: number; mins: number } | null = null;
+
+    function syncClearControlsVisibility() {
+      const hasFrom = fromInput.value.trim().length > 0;
+      const hasTo = toInput.value.trim().length > 0;
+      if (fromClearBtn) fromClearBtn.hidden = !hasFrom;
+      if (toClearBtn) toClearBtn.hidden = !hasTo;
+      if (resetRouteBtn) {
+        resetRouteBtn.hidden = currentTripMode !== "transfer";
+        resetRouteBtn.disabled = !hasFrom && !hasTo;
+      }
+    }
 
     let currentState = {
       tripMode: "transfer",
@@ -1121,6 +1181,7 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
       targetDropdown.hidden = false;
 
       if (q.length < 2) {
+        clearTimeout(isPickup ? fromDebounceTimeout : toDebounceTimeout);
         targetList.innerHTML = `
           <div class="bar-drop-prompt">
             <span class="bar-drop-prompt-icon">🔍</span>
@@ -1159,12 +1220,15 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
             if (isPickup) {
               fromInput.value = `${q}, Sri Lanka`;
               originPlaceName = `${q}, Sri Lanka`;
+              isOriginSelected = true;
               fromDropdown.hidden = true;
             } else {
               toInput.value = `${q}, Sri Lanka`;
               destPlaceName = `${q}, Sri Lanka`;
+              isDestSelected = true;
               toDropdown.hidden = true;
             }
+            syncClearControlsVisibility();
             updateBookingState(false);
           });
           return;
@@ -1192,6 +1256,8 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
             if (isPickup) {
               fromInput.value = pred.mainText;
               originPlaceName = pred.fullText || pred.mainText;
+              isOriginSelected = true;
+              flightHotelInput.value = pred.mainText;
               fromDropdown.hidden = true;
 
               if (resolved) {
@@ -1212,6 +1278,8 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
             } else {
               toInput.value = pred.mainText;
               destPlaceName = pred.fullText || pred.mainText;
+              isDestSelected = true;
+              dropoffHotelInput.value = pred.mainText;
               toDropdown.hidden = true;
 
               if (resolved) {
@@ -1220,6 +1288,7 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
             }
 
             liveGmpRouteMetrics = null;
+            syncClearControlsVisibility();
             updateBookingState(false);
           });
 
@@ -1236,6 +1305,82 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
       }
     }
 
+    // Clear & Reset Helpers for Point-to-Point Route Selections
+    function clearFromLocation(shouldFocus = true) {
+      clearTimeout(fromDebounceTimeout);
+      fromInput.value = "";
+      originPlaceName = "";
+      isOriginSelected = false;
+      liveGmpRouteMetrics = null;
+      geoblockAlert.hidden = true;
+      flightHotelInput.value = "";
+      syncClearControlsVisibility();
+      updateBookingState(false);
+      if (shouldFocus) {
+        toDropdown.hidden = true;
+        fromInput.focus();
+        renderGooglePlacesDropdown("from", "");
+      }
+    }
+
+    function clearToLocation(shouldFocus = true) {
+      clearTimeout(toDebounceTimeout);
+      toInput.value = "";
+      destPlaceName = "";
+      isDestSelected = false;
+      liveGmpRouteMetrics = null;
+      dropoffHotelInput.value = "";
+      syncClearControlsVisibility();
+      updateBookingState(false);
+      if (shouldFocus) {
+        fromDropdown.hidden = true;
+        toInput.focus();
+        renderGooglePlacesDropdown("to", "");
+      }
+    }
+
+    function resetRouteSelections(shouldFocus = true) {
+      clearTimeout(fromDebounceTimeout);
+      clearTimeout(toDebounceTimeout);
+      fromInput.value = "";
+      toInput.value = "";
+      originPlaceName = "";
+      destPlaceName = "";
+      isOriginSelected = false;
+      isDestSelected = false;
+      liveGmpRouteMetrics = null;
+      geoblockAlert.hidden = true;
+      fromDropdown.hidden = true;
+      toDropdown.hidden = true;
+      flightHotelInput.value = "";
+      dropoffHotelInput.value = "";
+      syncClearControlsVisibility();
+      updateBookingState(false);
+      if (shouldFocus) {
+        fromInput.focus();
+        renderGooglePlacesDropdown("from", "");
+      }
+    }
+
+    (window as any).__lwfResetRouteSelections = (opts?: { focusFrom?: boolean }) => {
+      resetRouteSelections(opts?.focusFrom ?? false);
+    };
+
+    fromClearBtn?.addEventListener("click", (e) => {
+      e.stopPropagation();
+      clearFromLocation(true);
+    });
+
+    toClearBtn?.addEventListener("click", (e) => {
+      e.stopPropagation();
+      clearToLocation(true);
+    });
+
+    resetRouteBtn?.addEventListener("click", (e) => {
+      e.stopPropagation();
+      resetRouteSelections(true);
+    });
+
     // Input Typing Listeners
     fromInput.addEventListener("focus", () => {
       toDropdown.hidden = true;
@@ -1243,6 +1388,15 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
     });
 
     fromInput.addEventListener("input", () => {
+      syncClearControlsVisibility();
+      if (!fromInput.value.trim()) {
+        originPlaceName = "";
+        isOriginSelected = false;
+        liveGmpRouteMetrics = null;
+        geoblockAlert.hidden = true;
+        flightHotelInput.value = "";
+        updateBookingState(false);
+      }
       renderGooglePlacesDropdown("from", fromInput.value);
     });
 
@@ -1260,6 +1414,14 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
     });
 
     toInput.addEventListener("input", () => {
+      syncClearControlsVisibility();
+      if (!toInput.value.trim()) {
+        destPlaceName = "";
+        isDestSelected = false;
+        liveGmpRouteMetrics = null;
+        dropoffHotelInput.value = "";
+        updateBookingState(false);
+      }
       renderGooglePlacesDropdown("to", toInput.value);
     });
 
@@ -1360,10 +1522,11 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
         } else {
           multidayBanner.hidden = true;
           barToLabel.textContent = "To";
-          toInput.value = destPlaceName || "Sigiriya, Sri Lanka";
+          toInput.value = isDestSelected ? destPlaceName : "";
           const distToCmb = straightLineKm(originCoords, CMB_AIRPORT_COORDS);
-          geoblockAlert.hidden = distToCmb <= 25.0;
+          geoblockAlert.hidden = !isOriginSelected || distToCmb <= 25.0;
         }
+        syncClearControlsVisibility();
         updateBookingState(false);
       });
     });
@@ -1411,6 +1574,9 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
       const vehicleKey = selectedVehicleTier;
       const waypointKey = waypointSelect.value;
       const tourDays = parseInt(tourDaysSelect.value || "7", 10);
+      const isRouteReady = tripMode === "multiday" || (isOriginSelected && isDestSelected);
+
+      syncClearControlsVisibility();
 
       // Route metrics calculated from Google Maps coordinates
       let distanceKm = 148;
@@ -1438,6 +1604,13 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
 
       // Vehicle Pricing Calculation
       Object.entries(VEHICLE_TIERS).forEach(([vKey, spec]) => {
+        const usdEl = document.querySelector<HTMLElement>(`[data-usd-for="${vKey}"]`);
+        const lkrEl = document.querySelector<HTMLElement>(`[data-lkr-for="${vKey}"]`);
+        if (!isRouteReady) {
+          if (usdEl) usdEl.textContent = "—";
+          if (lkrEl) lkrEl.textContent = "Select route";
+          return;
+        }
         let tierUsd = 0;
         if (tripMode === "multiday") {
           tierUsd = Math.round(spec.dailyMultiDayUsd * tourDays);
@@ -1448,8 +1621,6 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
           }
         }
         const tierLkr = Math.round(tierUsd * USD_TO_LKR);
-        const usdEl = document.querySelector<HTMLElement>(`[data-usd-for="${vKey}"]`);
-        const lkrEl = document.querySelector<HTMLElement>(`[data-lkr-for="${vKey}"]`);
         if (usdEl) usdEl.textContent = `$${tierUsd}`;
         if (lkrEl) lkrEl.textContent = `LKR ${tierLkr.toLocaleString()}`;
       });
@@ -1469,12 +1640,19 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
       const depositUsd = Math.max(15, Math.round(totalUsd * 0.25));
       const depositLkr = Math.round(depositUsd * USD_TO_LKR);
 
+      const safeOriginName = isOriginSelected ? (fromInput.value || originPlaceName) : "";
+      const safeDestName = tripMode === "multiday"
+        ? (toInput.value || "Kandy, Ella & South Coast Circuit")
+        : isDestSelected
+        ? (toInput.value || destPlaceName)
+        : "";
+
       currentState = {
         tripMode,
         originKey: "google-place",
-        originName: fromInput.value || originPlaceName,
+        originName: safeOriginName,
         destKey: "google-place",
-        destName: toInput.value || destPlaceName,
+        destName: safeDestName,
         pickupLat: originCoords.lat,
         pickupLng: originCoords.lng,
         waypointKey,
@@ -1491,20 +1669,38 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
         depositLkr
       };
 
-      // Update Telemetry Display
-      hudRouteTitle.textContent = `${currentState.originName.split(",")[0].trim()} → ${currentState.destName.split(",")[0].trim()}`;
-      outDistance.textContent = tripMode === "multiday" ? `${tourDays * 150} km (Included)` : `${distanceKm} km`;
-      outDuration.textContent = tripMode === "multiday" ? `${tourDays} Days / ${tourDays - 1} Nights` : durationText;
-      outCorridor.textContent = corridor;
+      const shortOrigLabel = safeOriginName ? safeOriginName.split(",")[0].trim() : "Select pickup";
+      const shortDestLabel = safeDestName ? safeDestName.split(",")[0].trim() : "Select drop-off";
 
-      summaryLabel.textContent = `Selected: ${selectedSpec.label} (${tripMode === "multiday" ? `${tourDays} Days Touring` : isRoundTripActive ? "Round-Trip 10% Off" : "One-Way Transfer"})`;
-      summaryUsd.textContent = `$${totalUsd} USD`;
-      summaryLkr.textContent = `(LKR ${totalLkr.toLocaleString()} All-Inclusive)`;
-      payBtnLabel.textContent = `Book & Reserve Online ($${totalUsd} / LKR ${totalLkr.toLocaleString()}) →`;
+      // Update Telemetry Display
+      hudRouteTitle.textContent = `${shortOrigLabel} → ${shortDestLabel}`;
+      if (!isRouteReady) {
+        outDistance.textContent = "—";
+        outDuration.textContent = "—";
+        outCorridor.textContent =
+          !isOriginSelected && !isDestSelected
+            ? "Select From & To via Google Maps"
+            : !isOriginSelected
+            ? "Select From location within 25 km of CMB"
+            : "Select To destination in Sri Lanka";
+        summaryLabel.textContent = `Selected: ${selectedSpec.label} (Awaiting From & To)`;
+        summaryUsd.textContent = "—";
+        summaryLkr.textContent = "Select pickup & drop-off above to calculate fare";
+        payBtnLabel.textContent = "Select From & To Locations Above ↑";
+      } else {
+        outDistance.textContent = tripMode === "multiday" ? `${tourDays * 150} km (Included)` : `${distanceKm} km`;
+        outDuration.textContent = tripMode === "multiday" ? `${tourDays} Days / ${tourDays - 1} Nights` : durationText;
+        outCorridor.textContent = corridor;
+
+        summaryLabel.textContent = `Selected: ${selectedSpec.label} (${tripMode === "multiday" ? `${tourDays} Days Touring` : isRoundTripActive ? "Round-Trip 10% Off" : "One-Way Transfer"})`;
+        summaryUsd.textContent = `$${totalUsd} USD`;
+        summaryLkr.textContent = `(LKR ${totalLkr.toLocaleString()} All-Inclusive)`;
+        payBtnLabel.textContent = `Book & Reserve Online ($${totalUsd} / LKR ${totalLkr.toLocaleString()}) →`;
+      }
 
       // Update Map Overlay
-      badgeOrigin.textContent = `Pickup: ${currentState.originName.split(",")[0].trim()}`;
-      badgeDest.textContent = `Drop-off: ${currentState.destName.split(",")[0].trim()}`;
+      badgeOrigin.textContent = isOriginSelected && safeOriginName ? `Pickup: ${shortOrigLabel}` : "Pickup: Not selected";
+      badgeDest.textContent = (tripMode === "multiday" || isDestSelected) && safeDestName ? `Drop-off: ${shortDestLabel}` : "Drop-off: Not selected";
       if (tripMode === "transfer" && waypointKey !== "none") {
         badgeWaypointRow.hidden = false;
         badgeWaypoint.textContent = `Stop: ${wpAddon.label.replace("+", "").trim()}`;
@@ -1513,7 +1709,7 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
       }
 
       // Update Modal Form Recap
-      modalRecapTitle.textContent = `${currentState.originName} → ${currentState.destName} (${selectedSpec.label})`;
+      modalRecapTitle.textContent = `${shortOrigLabel} → ${shortDestLabel} (${selectedSpec.label})`;
       modalRecapMeta.textContent = `${tripMode === "multiday" ? `${tourDays} Days Touring` : `${distanceKm} km • ~${durationText}`} • Strictly Vehicle + Chauffeur Only`;
       modalRecapUsd.textContent = `$${totalUsd} USD`;
       modalRecapLkr.textContent = `LKR ${totalLkr.toLocaleString()}`;
@@ -1522,10 +1718,10 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
       modalPaxInput.value = `${passengerCount} Passenger${passengerCount > 1 ? "s" : ""}`;
       modalPickupDate.value = nativeDateInput.value;
       modalPickupTime.value = nativeTimeInput.value;
-      if (!flightHotelInput.value) {
+      if (isOriginSelected && !flightHotelInput.value) {
         flightHotelInput.value = currentState.originName;
       }
-      if (!dropoffHotelInput.value) {
+      if ((isDestSelected || tripMode === "multiday") && !dropoffHotelInput.value) {
         dropoffHotelInput.value = currentState.destName;
       }
       updateModalPaymentButton();
@@ -1542,9 +1738,27 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
       resultsWrap.scrollIntoView({ behavior: "smooth", block: "start" });
     });
 
-    // Open Modal Checkout (enforces 25km CMB Geoblock for Point-to-Point mode)
+    // Open Modal Checkout (enforces non-empty selections + 25km CMB Geoblock for Point-to-Point mode)
     openCheckoutBtn.addEventListener("click", () => {
       updateBookingState(false);
+      if (currentTripMode === "transfer") {
+        if (!isOriginSelected || !fromInput.value.trim()) {
+          searchWrapper.scrollIntoView({ behavior: "smooth", block: "center" });
+          setTimeout(() => {
+            fromInput.focus();
+            renderGooglePlacesDropdown("from", fromInput.value);
+          }, 250);
+          return;
+        }
+        if (!isDestSelected || !toInput.value.trim()) {
+          searchWrapper.scrollIntoView({ behavior: "smooth", block: "center" });
+          setTimeout(() => {
+            toInput.focus();
+            renderGooglePlacesDropdown("to", toInput.value);
+          }, 250);
+          return;
+        }
+      }
       const distToCmb = straightLineKm(originCoords, CMB_AIRPORT_COORDS);
       if (currentTripMode === "transfer" && distToCmb > 25.0) {
         geoblockAlert.hidden = false;
@@ -1833,23 +2047,8 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
         const reqId = ++routeRequestSeq;
         const o = originCoords || CMB_AIRPORT_COORDS;
         const d = destCoords || { lat: 7.9570, lng: 80.7603 };
-        const shortFrom = formatPinLabel(fromInput.value || originPlaceName, "CMB Airport");
-        const shortTo = formatPinLabel(toInput.value || destPlaceName, "Sigiriya");
-
-        // Sync attributes for DOM observability
-        if (mapStage) {
-          mapStage.setAttribute("data-origin-lat", String(o.lat));
-          mapStage.setAttribute("data-origin-lng", String(o.lng));
-          mapStage.setAttribute("data-dest-lat", String(d.lat));
-          mapStage.setAttribute("data-dest-lng", String(d.lng));
-        }
-
-        // Realtime Marker & Tooltip Update
-        pickupMarker.setLatLng([o.lat, o.lng]);
-        pickupMarker.setTooltipContent(`From: ${shortFrom}`);
-
-        dropoffMarker.setLatLng([d.lat, d.lng]);
-        dropoffMarker.setTooltipContent(`To: ${shortTo}`);
+        const showPickup = isOriginSelected;
+        const showDropoff = currentTripMode === "multiday" || isDestSelected;
 
         // Toggle 25km airport zone circle based on service mode
         if (currentTripMode === "transfer") {
@@ -1858,7 +2057,65 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
           if (map.hasLayer(airportZoneCircle)) map.removeLayer(airportZoneCircle);
         }
 
-        // Instant dashed preview line while fetching exact road geometry
+        // Sync attributes for DOM observability
+        if (mapStage) {
+          mapStage.setAttribute("data-origin-lat", showPickup ? String(o.lat) : "");
+          mapStage.setAttribute("data-origin-lng", showPickup ? String(o.lng) : "");
+          mapStage.setAttribute("data-dest-lat", showDropoff ? String(d.lat) : "");
+          mapStage.setAttribute("data-dest-lng", showDropoff ? String(d.lng) : "");
+        }
+
+        // Update / Toggle Pickup Marker
+        if (showPickup) {
+          const shortFrom = formatPinLabel(fromInput.value || originPlaceName, "CMB Airport");
+          pickupMarker.setLatLng([o.lat, o.lng]);
+          if (!map.hasLayer(pickupMarker)) pickupMarker.addTo(map);
+          pickupMarker.setTooltipContent(`From: ${shortFrom}`);
+        } else if (map.hasLayer(pickupMarker)) {
+          map.removeLayer(pickupMarker);
+        }
+
+        // Update / Toggle Drop-off Marker
+        if (showDropoff) {
+          const fallbackTo = currentTripMode === "multiday" ? "Tour Circuit" : "Sigiriya";
+          const shortTo = formatPinLabel(toInput.value || destPlaceName, fallbackTo);
+          dropoffMarker.setLatLng([d.lat, d.lng]);
+          if (!map.hasLayer(dropoffMarker)) dropoffMarker.addTo(map);
+          dropoffMarker.setTooltipContent(`To: ${shortTo}`);
+        } else if (map.hasLayer(dropoffMarker)) {
+          map.removeLayer(dropoffMarker);
+        }
+
+        // Incomplete or Cleared State: remove polyline & center smoothly on Sri Lanka / remaining pin
+        if (!showPickup || !showDropoff) {
+          routeCasing.setLatLngs([]);
+          routeLine.setLatLngs([]);
+
+          if (showPickup) {
+            const singleBounds = L.latLngBounds([o.lat, o.lng], [CMB_AIRPORT_COORDS.lat, CMB_AIRPORT_COORDS.lng]).pad(0.35);
+            map.flyToBounds(singleBounds, {
+              paddingTopLeft: [76, 125],
+              paddingBottomRight: [76, 58],
+              duration: 0.45,
+              maxZoom: 11
+            });
+          } else if (showDropoff) {
+            const singleBounds = L.latLngBounds([d.lat, d.lng], [CMB_AIRPORT_COORDS.lat, CMB_AIRPORT_COORDS.lng]).pad(0.25);
+            map.flyToBounds(singleBounds, {
+              paddingTopLeft: [76, 125],
+              paddingBottomRight: [76, 58],
+              duration: 0.45,
+              maxZoom: 10
+            });
+          } else {
+            map.flyTo([7.8731, 80.7718], 8, { duration: 0.45 });
+          }
+          return;
+        }
+
+        // Complete Route: instant preview line while fetching exact Google Routes road geometry
+        if (!map.hasLayer(routeCasing)) routeCasing.addTo(map);
+        if (!map.hasLayer(routeLine)) routeLine.addTo(map);
         routeCasing.setLatLngs([[o.lat, o.lng], [d.lat, d.lng]]);
         routeLine.setLatLngs([[o.lat, o.lng], [d.lat, d.lng]]);
 
@@ -1875,7 +2132,7 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
           );
           if (!res.ok) return;
           const data = await res.json();
-          if (reqId !== routeRequestSeq) return; // Ignore stale responses
+          if (reqId !== routeRequestSeq || !isOriginSelected || (!isDestSelected && currentTripMode === "transfer")) return;
 
           if (Array.isArray(data.coordinates) && data.coordinates.length > 1) {
             routeCasing.setLatLngs(data.coordinates);
@@ -1986,15 +2243,57 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
     max-width: 58rem;
   }
 
-  /* Service Mode Switch Pills */
+  /* Service Mode Switch Pills + Reset Route Action */
+  .uber-mode-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 1.25rem;
+  }
+
   .uber-mode-switch {
     display: inline-flex;
+    flex-wrap: wrap;
     background: #F1F5F9;
     padding: 0.35rem;
     border-radius: 999px;
     gap: 0.35rem;
-    margin-bottom: 1.25rem;
+    margin-bottom: 0;
     border: 1px solid #E2E8F0;
+  }
+
+  .bar-reset-route-btn {
+    appearance: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.42rem;
+    padding: 0.48rem 0.9rem;
+    border-radius: 999px;
+    border: 1px solid #CBD5E1;
+    background: #FFFFFF;
+    color: #334155;
+    font-size: 0.8rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, opacity 0.15s ease;
+    line-height: 1.2;
+  }
+
+  .bar-reset-route-btn[hidden] {
+    display: none;
+  }
+
+  .bar-reset-route-btn:hover:not(:disabled) {
+    background: #FFF7ED;
+    border-color: #DC8B19;
+    color: #9A3412;
+  }
+
+  .bar-reset-route-btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
   }
 
   .uber-mode-btn {
@@ -2152,6 +2451,14 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
     text-transform: none;
   }
 
+  .bar-input-row {
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+    width: 100%;
+    min-width: 0;
+  }
+
   .bar-input {
     border: none;
     outline: none;
@@ -2161,9 +2468,42 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
     color: #0F172A;
     padding: 0;
     width: 100%;
+    flex: 1;
+    min-width: 0;
     text-overflow: ellipsis;
     white-space: nowrap;
     overflow: hidden;
+  }
+
+  .bar-clear-btn {
+    appearance: none;
+    background: #F1F5F9;
+    border: none;
+    border-radius: 9999px;
+    width: 24px;
+    height: 24px;
+    min-width: 24px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #64748B;
+    cursor: pointer;
+    padding: 0;
+    flex-shrink: 0;
+    transition: background-color 0.15s ease, color 0.15s ease, transform 0.12s ease;
+  }
+
+  .bar-clear-btn[hidden] {
+    display: none;
+  }
+
+  .bar-clear-btn:hover {
+    background: #E2E8F0;
+    color: #0F172A;
+  }
+
+  .bar-clear-btn:active {
+    transform: scale(0.92);
   }
 
   .bar-input::placeholder {
