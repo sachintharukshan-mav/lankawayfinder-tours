@@ -328,8 +328,20 @@ export async function onRequestPost(context) {
       const genieCurrency = env.GENIE_CURRENCY || "LKR";
       const genieAmountCents = genieCurrency === "USD" ? bookingRecord.chargeUsd * 100 : bookingRecord.chargeLkr * 100;
 
-      confirmParams.set("status", "PAID");
-      const redirectUrl = `${siteOrigin}/booking-confirmation/?${confirmParams.toString()}`;
+      // Keep redirectUrl compact (< 250 chars) when D1 stores full record so payment gateway URL limits never truncate params
+      const genieRedirectParams = env.DB
+        ? new URLSearchParams({
+            id: bookingRecord.bookingId,
+            inv: bookingRecord.invoiceId,
+            flightNo: bookingRecord.flightNumber,
+            status: "PAID"
+          })
+        : (() => {
+            confirmParams.set("status", "PAID");
+            return confirmParams;
+          })();
+
+      const redirectUrl = `${siteOrigin}/booking-confirmation/?${genieRedirectParams.toString()}`;
       const webhookUrl = `${siteOrigin}/api/genie-webhook`;
 
       const genieRes = await fetch(genieBaseUrl, {
@@ -337,7 +349,7 @@ export async function onRequestPost(context) {
         headers: {
           "Content-Type": "application/json",
           Accept: "application/json",
-          Authorization: env.GENIE_API_KEY
+          Authorization: env.GENIE_API_KEY.trim()
         },
         body: JSON.stringify({
           amount: genieAmountCents,
@@ -349,7 +361,7 @@ export async function onRequestPost(context) {
             name: bookingRecord.customerName,
             email: bookingRecord.customerEmail,
             billingAddress: {
-              address1: bookingRecord.originName,
+              address1: bookingRecord.originName.slice(0, 100),
               city: "Colombo",
               country: "LK"
             }
@@ -357,7 +369,7 @@ export async function onRequestPost(context) {
         })
       });
 
-      const genieData = await genieRes.json();
+      const genieData = await genieRes.json().catch(() => ({}));
       if (genieRes.ok && genieData && genieData.url) {
         if (env.DB && genieData.id) {
           try {
@@ -371,11 +383,20 @@ export async function onRequestPost(context) {
             ok: true,
             bookingId: bookingRecord.bookingId,
             invoiceId: bookingRecord.invoiceId,
+            transactionId: genieData.id || "",
             paymentUrl: genieData.url
           }),
           { status: 200, headers: { "Content-Type": "application/json" } }
         );
       }
+
+      return new Response(
+        JSON.stringify({
+          ok: false,
+          error: genieData?.message || genieData?.error || `Dialog Genie gateway returned HTTP ${genieRes.status}`
+        }),
+        { status: 502, headers: { "Content-Type": "application/json" } }
+      );
     }
 
     // 3. Sandbox / Instant Voucher Fallback (when GENIE_API_KEY is not yet added in Cloudflare settings)

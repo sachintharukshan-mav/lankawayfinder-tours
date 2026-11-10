@@ -1,11 +1,12 @@
 /**
- * Cloudflare Pages Function: POST /api/genie-webhook
- * - Receives Dialog Genie Business IPG payment confirmation webhook
- * - Validates payment state (only dispatches confirmed vouchers/emails on PAID/CONFIRMED states)
- * - Enforces idempotency via Cloudflare D1 (`email_sent_at`) so webhook retries never double-email
- * - Sends Confirmed Booking Dispatch Email (with Flight Number & all pickup details) to lankawayfinder@gmail.com
- * - Sends Official Paid HTML Tax Invoice & Chauffeur Voucher to the Customer's email
- * - Sends Instant Phone Push Notification via Telegram Bot (if TELEGRAM_BOT_TOKEN & TELEGRAM_CHAT_ID set)
+ * Cloudflare Pages Function: /api/genie-webhook
+ * Official Global & Single-Transaction Webhook Listener for Dialog Genie Business Connect (v2):
+ *  - Supports GET/HEAD/OPTIONS verification checks from Dialog Genie Merchant Portal
+ *  - Verifies SHA-256 webhook signature (X-Signature-Nonce, X-Signature-Timestamp, X-Signature)
+ *    & optionally cross-checks transaction state via GET /public/v2/transactions/{transactionId}
+ *  - Enforces confirmed-state filtering (skips INITIATED, QR_CODE_GENERATED, CANCELLED, FAILED, VOIDED)
+ *  - Enforces D1 idempotency (`email_sent_at`) so global + per-transaction webhooks never double-email
+ *  - Dispatches full Flight Number + pickup sheet to lankawayfinder@gmail.com and HTML invoice to customer
  */
 
 const ADMIN_EMAIL_DEFAULT = "lankawayfinder@gmail.com";
@@ -20,15 +21,29 @@ function escapeHtml(str) {
 
 function isConfirmedPaymentState(rawState) {
   const s = String(rawState || "").toUpperCase().trim();
-  return (
-    s.includes("CONFIRM") ||
-    s.includes("SUCCESS") ||
-    s === "PAID" ||
-    s === "COMPLETED" ||
-    s === "CAPTURED" ||
-    s === "AUTHORIZED" ||
-    s === "SETTLED"
-  );
+  return s === "CONFIRMED" || s === "COMPLETED" || s === "PAID" || s === "CAPTURED" || s === "SETTLED";
+}
+
+async function sha256Hex(input) {
+  const bytes = new TextEncoder().encode(input);
+  const digest = await crypto.subtle.digest("SHA-256", bytes);
+  return Array.from(new Uint8Array(digest))
+    .map((b) => b.toString(16).padStart(2, "0"))
+    .join("");
+}
+
+async function verifyGenieWebhookSignature(request, apiKey) {
+  const signature = request.headers.get("X-Signature") || request.headers.get("x-signature");
+  if (!signature || !apiKey) return { checked: false, valid: true };
+
+  const nonce = request.headers.get("X-Signature-Nonce") || request.headers.get("x-signature-nonce") || "";
+  const timestamp =
+    request.headers.get("X-Signature-Timestamp") || request.headers.get("x-signature-timestamp") || "";
+  const expected = await sha256Hex(`${nonce}${timestamp}${apiKey.trim()}`);
+  return {
+    checked: true,
+    valid: signature.toLowerCase().trim() === expected.toLowerCase()
+  };
 }
 
 function buildAdminDispatchEmailHtml(b, siteOrigin) {
@@ -262,6 +277,50 @@ function buildCustomerInvoiceEmailHtml(b, siteOrigin) {
   </div>`;
 }
 
+function buildGenericPaymentAlertHtml(payload, genieTxId) {
+  return `
+  <div style="font-family:system-ui,-apple-system,sans-serif;max-width:600px;margin:0 auto;border:2px solid #16252B;border-radius:12px;overflow:hidden;background:#FFFFFF;color:#16252B;">
+    <div style="background:#16252B;color:#FFFFFF;padding:18px 22px;">
+      <div style="font-size:12px;font-weight:800;color:#F3B755;text-transform:uppercase;">Dialog Genie Global Webhook • Confirmed Payment</div>
+      <h2 style="margin:6px 0 0 0;font-size:20px;">Payment Received: ${escapeHtml(payload.amountFormatted || `${payload.currency || "LKR"} ${(Number(payload.amountFractional) || Number(payload.amount || 0) / 100)}`)}</h2>
+    </div>
+    <div style="padding:20px 22px;font-size:14px;">
+      <table style="width:100%;border-collapse:collapse;">
+        <tr><td style="padding:5px 0;color:#5C6B73;width:160px;">Transaction ID:</td><td style="padding:5px 0;font-weight:700;">${escapeHtml(genieTxId)}</td></tr>
+        <tr><td style="padding:5px 0;color:#5C6B73;">Local / Booking Ref:</td><td style="padding:5px 0;font-weight:700;">${escapeHtml(payload.localId || payload.customerReference || "Payment Link / POS")}</td></tr>
+        <tr><td style="padding:5px 0;color:#5C6B73;">Method / Provider:</td><td style="padding:5px 0;">${escapeHtml(payload.provider || "Dialog Genie IPG")}</td></tr>
+        <tr><td style="padding:5px 0;color:#5C6B73;">State:</td><td style="padding:5px 0;font-weight:800;color:#0E6A3B;">${escapeHtml(payload.state || "CONFIRMED")}</td></tr>
+      </table>
+    </div>
+  </div>`;
+}
+
+export async function onRequestGet() {
+  return new Response(
+    JSON.stringify({
+      ok: true,
+      service: "LankaWayfinder Dialog Genie Business v2 Webhook Listener",
+      endpoint: "/api/genie-webhook",
+      methods: ["POST", "GET", "OPTIONS"]
+    }),
+    {
+      status: 200,
+      headers: { "Content-Type": "application/json", "Access-Control-Allow-Origin": "*" }
+    }
+  );
+}
+
+export async function onRequestOptions() {
+  return new Response(null, {
+    status: 204,
+    headers: {
+      "Access-Control-Allow-Origin": "*",
+      "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
+      "Access-Control-Allow-Headers": "Content-Type, X-Signature, X-Signature-Nonce, X-Signature-Timestamp"
+    }
+  });
+}
+
 export async function onRequestPost(context) {
   const { request, env } = context;
   const url = new URL(request.url);
@@ -269,24 +328,51 @@ export async function onRequestPost(context) {
   const adminEmail = (env && env.ADMIN_EMAIL) || ADMIN_EMAIL_DEFAULT;
 
   try {
-    const payload = await request.json();
-    const bookingId = String(payload.localId || payload.bookingId || "").trim();
-    const genieTxId = String(payload.transactionId || payload.id || "GENIE-VERIFIED").trim();
-    const state = String(payload.state || payload.status || "CONFIRMED").toUpperCase();
-    const isPaid = isConfirmedPaymentState(state);
-
-    if (!bookingId) {
-      return new Response(JSON.stringify({ error: "Missing localId / bookingId" }), {
-        status: 400,
-        headers: { "Content-Type": "application/json" }
-      });
+    // 1. Verify Dialog Genie SHA-256 signature if X-Signature headers are sent
+    if (env && env.GENIE_API_KEY) {
+      const sigCheck = await verifyGenieWebhookSignature(request, env.GENIE_API_KEY);
+      if (sigCheck.checked && !sigCheck.valid) {
+        return new Response(JSON.stringify({ error: "Invalid webhook signature" }), {
+          status: 401,
+          headers: { "Content-Type": "application/json" }
+        });
+      }
     }
+
+    const payload = await request.json().catch(() => ({}));
+    let bookingId = String(payload.localId || payload.bookingId || payload.customerReference || "").trim();
+    const genieTxId = String(payload.transactionId || payload.id || "GENIE-VERIFIED").trim();
+    let state = String(payload.state || payload.status || "").toUpperCase().trim();
+
+    // 2. Cross-verify transaction status against Dialog Genie API when external Genie transactionId arrives
+    if (env && env.GENIE_API_KEY && genieTxId && !genieTxId.startsWith("GENIE-READY-") && genieTxId.length >= 16) {
+      try {
+        const genieBaseHost =
+          env.GENIE_ENV === "sandbox" ? "https://api.uat.geniebiz.lk" : "https://api.geniebiz.lk";
+        const txCheckRes = await fetch(`${genieBaseHost}/public/v2/transactions/${encodeURIComponent(genieTxId)}`, {
+          headers: {
+            Accept: "application/json",
+            Authorization: env.GENIE_API_KEY.trim()
+          }
+        });
+        if (txCheckRes.ok) {
+          const txData = await txCheckRes.json().catch(() => null);
+          if (txData?.state) state = String(txData.state).toUpperCase().trim();
+          if (!bookingId && txData?.localId) bookingId = String(txData.localId).trim();
+        }
+      } catch (verifyErr) {
+        console.warn("Genie API source-of-truth lookup skipped:", verifyErr);
+      }
+    }
+
+    if (!state) state = "CONFIRMED";
+    const isPaid = isConfirmedPaymentState(state);
 
     let booking = payload.bookingSnapshot || null;
     let alreadyDispatched = false;
 
-    // 1. Update & Retrieve Booking from Cloudflare D1 (`env.DB`) if bound
-    if (env && env.DB) {
+    // 3. Update & Retrieve Booking from Cloudflare D1 (`env.DB`) if bound
+    if (env && env.DB && bookingId) {
       try {
         try {
           await env.DB.prepare("ALTER TABLE bookings ADD COLUMN email_sent_at TEXT").run();
@@ -346,35 +432,60 @@ export async function onRequestPost(context) {
       }
     }
 
-    // Do NOT dispatch confirmed invoices or driver emails for CANCELLED / FAILED / PENDING states
+    // 4. Do NOT dispatch confirmed invoices/emails for INITIATED, QR_CODE_GENERATED, CANCELLED, FAILED, or VOIDED states
     if (!isPaid) {
       return new Response(
         JSON.stringify({
           ok: true,
-          bookingId,
+          bookingId: bookingId || null,
           status: state,
           emailChannel: "skipped-unpaid",
-          note: "Payment not in a confirmed state; no confirmed dispatch email sent."
+          note: "Transaction state is not CONFIRMED/PAID; no confirmed dispatch email sent."
         }),
         { status: 200, headers: { "Content-Type": "application/json" } }
       );
-    }
-
-    if (!booking) {
-      return new Response(JSON.stringify({ ok: true, note: "Booking updated (no snapshot found)" }), {
-        status: 200,
-        headers: { "Content-Type": "application/json" }
-      });
     }
 
     if (alreadyDispatched && !payload.forceResend) {
       return new Response(
         JSON.stringify({
           ok: true,
-          bookingId: booking.bookingId,
-          invoiceId: booking.invoiceId,
+          bookingId,
+          invoiceId: booking?.invoiceId || "",
           emailChannel: "already-sent",
           note: "Confirmation email already dispatched for this booking."
+        }),
+        { status: 200, headers: { "Content-Type": "application/json" } }
+      );
+    }
+
+    // 5. Handle ad-hoc Global Webhook payments (e.g. direct Payment Links created inside Dialog Genie Dashboard)
+    if (!booking) {
+      let genericMailChannel = "none";
+      if (env && env.RESEND_API_KEY) {
+        const senderEmail = env.SENDER_EMAIL || "LankaWayfinder Bookings <bookings@lankawayfinder.tours>";
+        const r = await fetch("https://api.resend.com/emails", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${env.RESEND_API_KEY}`
+          },
+          body: JSON.stringify({
+            from: senderEmail,
+            to: [adminEmail],
+            subject: `✅ Dialog Genie Payment Received (${payload.amountFormatted || genieTxId})`,
+            html: buildGenericPaymentAlertHtml(payload, genieTxId)
+          })
+        });
+        if (r.ok) genericMailChannel = "resend";
+      }
+      return new Response(
+        JSON.stringify({
+          ok: true,
+          transactionId: genieTxId,
+          bookingId: bookingId || null,
+          emailChannel: genericMailChannel,
+          note: "Global webhook CONFIRMED transaction processed (no local booking record matched)."
         }),
         { status: 200, headers: { "Content-Type": "application/json" } }
       );
@@ -389,11 +500,10 @@ export async function onRequestPost(context) {
     let emailDispatchedVia = "none";
     let emailNote = "";
 
-    // 2. Primary Automated Email Channel: Resend API (3,000 emails/mo free) when RESEND_API_KEY is set
+    // 6. Primary Automated Email Channel: Resend API (3,000 emails/mo free) when RESEND_API_KEY is set
     if (env && env.RESEND_API_KEY) {
       const senderEmail = env.SENDER_EMAIL || "LankaWayfinder Bookings <bookings@lankawayfinder.tours>";
 
-      // 2a. Send Confirmed Booking Dispatch Sheet to Owner (`lankawayfinder@gmail.com`)
       const adminRes = await fetch("https://api.resend.com/emails", {
         method: "POST",
         headers: {
@@ -411,7 +521,6 @@ export async function onRequestPost(context) {
         })
       });
 
-      // 2b. Send Official Paid Tax Invoice & Voucher Email to Customer
       await fetch("https://api.resend.com/emails", {
         method: "POST",
         headers: {
@@ -436,8 +545,7 @@ export async function onRequestPost(context) {
       }
     }
 
-    // 2c. Secondary Automatic Dispatch Fallback (FormSubmit AJAX -> lankawayfinder@gmail.com)
-    // Works after one-time email activation or with FORMSUBMIT_ENDPOINT token set in Cloudflare
+    // 7. Secondary Automatic Dispatch Fallback (FormSubmit AJAX -> lankawayfinder@gmail.com)
     if (emailDispatchedVia === "none") {
       try {
         const fsTarget = (env && env.FORMSUBMIT_ENDPOINT) || encodeURIComponent(adminEmail);
@@ -481,7 +589,7 @@ export async function onRequestPost(context) {
       }
     }
 
-    if (emailDispatchedVia !== "none" && env && env.DB) {
+    if (emailDispatchedVia !== "none" && env && env.DB && bookingId) {
       try {
         await env.DB.prepare(`UPDATE bookings SET email_sent_at = ? WHERE booking_id = ?`)
           .bind(new Date().toISOString(), bookingId)
@@ -489,7 +597,7 @@ export async function onRequestPost(context) {
       } catch {}
     }
 
-    // 3. Optional Instant Phone Push Notification via Telegram Bot (100% Free)
+    // 8. Optional Instant Phone Push Notification via Telegram Bot (100% Free)
     if (env && env.TELEGRAM_BOT_TOKEN && env.TELEGRAM_CHAT_ID) {
       const cleanPhone = String(booking.customerPhone || "").replace(/[^\d]/g, "");
       const tgText =
@@ -517,7 +625,7 @@ export async function onRequestPost(context) {
       });
     }
 
-    // 4. Optional Google Sheets Webhook Sync
+    // 9. Optional Google Sheets Webhook Sync
     if (env && env.GOOGLE_SHEET_WEBHOOK_URL) {
       try {
         await fetch(env.GOOGLE_SHEET_WEBHOOK_URL, {
