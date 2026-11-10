@@ -21,6 +21,7 @@ pnpm-debug.log*
 .env
 .env.*
 !.env.example
+dialog pay api.txt
 
 # local scratch, skills & research scripts
 .agents/
