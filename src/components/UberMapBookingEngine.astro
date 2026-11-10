@@ -405,24 +405,24 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
               <!-- Active Origin, Waypoint & Destination Pins -->
               <g id="svg-active-pins"></g>
             </svg>
+          </div>
 
-            <!-- Map Floating Overlay Badge -->
-            <div class="uber-map-overlay-card">
-              <div class="uber-map-overlay-row">
-                <span class="uber-dot uber-dot--green"></span>
-                <span id="map-badge-origin">Pickup: CMB Airport</span>
-              </div>
-              <div class="uber-map-overlay-row" id="map-badge-waypoint-row" hidden>
-                <span class="uber-dot uber-dot--amber"></span>
-                <span id="map-badge-waypoint">Stop: None</span>
-              </div>
-              <div class="uber-map-overlay-row">
-                <span class="uber-dot uber-dot--red"></span>
-                <span id="map-badge-dest">Drop-off: Sigiriya</span>
-              </div>
-              <div class="uber-map-inclusions">
-                ✓ Fuel &amp; Expressway Tolls Included • ✓ Driver Meals &amp; Lodging Included • ✓ Zero Hotel Bundling
-              </div>
+          <!-- Map Floating Overlay Badge (Visible over both Vector Map & Live Google Map) -->
+          <div class="uber-map-overlay-card" style="pointer-events:none;z-index:5;">
+            <div class="uber-map-overlay-row">
+              <span class="uber-dot uber-dot--green"></span>
+              <span id="map-badge-origin">Pickup: CMB Airport</span>
+            </div>
+            <div class="uber-map-overlay-row" id="map-badge-waypoint-row" hidden>
+              <span class="uber-dot uber-dot--amber"></span>
+              <span id="map-badge-waypoint">Stop: None</span>
+            </div>
+            <div class="uber-map-overlay-row">
+              <span class="uber-dot uber-dot--red"></span>
+              <span id="map-badge-dest">Drop-off: Sigiriya</span>
+            </div>
+            <div class="uber-map-inclusions">
+              ✓ Fuel &amp; Expressway Tolls Included • ✓ Driver Meals &amp; Lodging Included • ✓ Zero Hotel Bundling
             </div>
           </div>
         </div>
@@ -1322,10 +1322,28 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
           d[l] ? console.warn(p + " only loads once.") : (d[l] = (f: string, ...n: any[]) => r.add(f) && u().then(() => d[l](f, ...n)));
         })({ key: apiKey, v: "weekly" });
 
-        const { Map } = await (window as any).google.maps.importLibrary("maps");
+        const gmapCanvas = document.getElementById("lwf-google-map-canvas")!;
+        const vectorWrap = document.getElementById("lwf-vector-map-wrap")!;
+
+        // Graceful fallback if key hits gm_authFailure (e.g. billing or API not enabled yet in Google Cloud)
+        (window as any).gm_authFailure = () => {
+          gmapCanvas.hidden = true;
+          vectorWrap.style.display = "flex";
+        };
+
+        const { Map, Polyline } = await (window as any).google.maps.importLibrary("maps");
+        const { LatLngBounds } = await (window as any).google.maps.importLibrary("core");
         const { AdvancedMarkerElement, PinElement } = await (window as any).google.maps.importLibrary("marker");
-        const { Route } = await (window as any).google.maps.importLibrary("routes");
-        const { PlaceAutocompleteElement } = await (window as any).google.maps.importLibrary("places");
+        let RouteClass: any = null;
+        let PlaceAutocompleteElement: any = null;
+        try {
+          const routesLib = await (window as any).google.maps.importLibrary("routes");
+          RouteClass = routesLib.Route;
+        } catch {}
+        try {
+          const placesLib = await (window as any).google.maps.importLibrary("places");
+          PlaceAutocompleteElement = placesLib.PlaceAutocompleteElement;
+        } catch {}
 
         // Initialize Geofenced PlaceAutocompleteElement restricted strictly to CMB Airport, Negombo & Colombo
         const pickupWrap = document.getElementById("gmp-pickup-autocomplete-wrap");
@@ -1415,8 +1433,6 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
           });
         }
 
-        const gmapCanvas = document.getElementById("lwf-google-map-canvas")!;
-        const vectorWrap = document.getElementById("lwf-vector-map-wrap")!;
         gmapCanvas.hidden = false;
         vectorWrap.style.display = "none";
 
@@ -1445,7 +1461,15 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
             new AdvancedMarkerElement({ map, position: { lat: dest.lat, lng: dest.lng }, title: dest.name, content: destPin.element })
           );
 
+          if (waypoint) {
+            const wpPin = new PinElement({ background: "#F59E0B", borderColor: "#FFFFFF", glyphColor: "#FFFFFF" });
+            activeMarkers.push(
+              new AdvancedMarkerElement({ map, position: { lat: waypoint.lat, lng: waypoint.lng }, title: waypoint.name, content: wpPin.element })
+            );
+          }
+
           try {
+            if (!RouteClass) throw new Error("Routes API fallback");
             const routeReq: any = {
               origin: { lat: origin.lat, lng: origin.lng },
               destination: { lat: dest.lat, lng: dest.lng },
@@ -1455,7 +1479,7 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
             if (waypoint) {
               routeReq.intermediates = [{ location: { lat: waypoint.lat, lng: waypoint.lng } }];
             }
-            const { routes } = await Route.computeRoutes(routeReq);
+            const { routes } = await RouteClass.computeRoutes(routeReq);
             if (routes && routes[0]) {
               const polylines = routes[0].createPolylines();
               polylines.forEach((p: any) => {
@@ -1472,7 +1496,31 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
               }
             }
           } catch {
-            // Fallback bounds if Routes API is not enabled on key yet
+            // Fallback polyline & bounds on Google Map if Routes API is not enabled yet in Google Cloud Console
+            try {
+              const pathCoords = waypoint
+                ? [
+                    { lat: origin.lat, lng: origin.lng },
+                    { lat: waypoint.lat, lng: waypoint.lng },
+                    { lat: dest.lat, lng: dest.lng }
+                  ]
+                : [
+                    { lat: origin.lat, lng: origin.lng },
+                    { lat: dest.lat, lng: dest.lng }
+                  ];
+              const fallbackPoly = new Polyline({
+                path: pathCoords,
+                geodesic: true,
+                strokeColor: "#DC8B19",
+                strokeOpacity: 0.92,
+                strokeWeight: 4,
+                map
+              });
+              activePolylines.push(fallbackPoly);
+              const bounds = new LatLngBounds();
+              pathCoords.forEach((pt) => bounds.extend(pt));
+              map.fitBounds(bounds, 56);
+            } catch {}
           }
         };
 
@@ -2245,5 +2293,35 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
     margin: 0.85rem 0 0 0;
     line-height: 1.45;
     text-align: center;
+  }
+
+  /* Google Maps PlaceAutocompleteElement & Geoblock Alert Styling */
+  .gmp-autocomplete-wrap {
+    margin-top: 0.55rem;
+    padding: 0.65rem 0.75rem;
+    background: #F8FAFC;
+    border: 1px dashed #CBD5E1;
+    border-radius: 8px;
+  }
+
+  .gmp-autocomplete-slot :global(gmp-place-autocomplete) {
+    width: 100%;
+    color-scheme: light;
+    border-radius: 8px;
+    border: 1.5px solid #B8B4AC;
+    background-color: #FFFFFF;
+  }
+
+  .gmp-geoblock-alert {
+    display: none;
+    margin-top: 0.45rem;
+    padding: 0.55rem 0.75rem;
+    border-radius: 6px;
+    background: #FEF2F2;
+    border: 1px solid #FCA5A5;
+    color: #B91C1C;
+    font-size: 0.78rem;
+    font-weight: 600;
+    line-height: 1.4;
   }
 </style>
