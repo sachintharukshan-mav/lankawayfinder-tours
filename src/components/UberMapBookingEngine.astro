@@ -19,7 +19,7 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
             <path d="M12 22s-8-4.5-8-11.8A8 8 0 0 1 12 2a8 8 0 0 1 8 8.2c0 7.3-8 11.8-8 11.8z" />
             <circle cx="12" cy="10" r="3" />
           </svg>
-          <span>Live Google Maps Route &amp; Chauffeur Booking</span>
+          <span>Live Google Maps Places &amp; Route Engine</span>
         </span>
         <span class="uber-badge uber-badge--green">
           <span>Dialog Genie IPG • Visa / Mastercard / Amex / LankaQR</span>
@@ -32,7 +32,7 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
         Private Airport Transfers &amp; Chauffeur Hire Across Sri Lanka
       </h2>
       <p class="uber-engine-subtitle">
-        Type your pickup and drop-off points to calculate live Google Maps driving distance, duration, and all-inclusive vehicle + driver fares in <strong>USD</strong> and <strong>LKR</strong>. Point-to-point transfers depart strictly within <strong>25 km</strong> of Bandaranaike International Airport (CMB / Katunayake / Negombo).
+        Type any hotel, airport terminal, villa, or city in Sri Lanka to fetch live places via Google Maps, calculate driving distance, duration, and fixed all-inclusive vehicle + driver fares in <strong>USD</strong> and <strong>LKR</strong>. Point-to-point transfers depart strictly within <strong>25 km</strong> of Bandaranaike International Airport (CMB / Katunayake / Negombo).
       </p>
     </div>
 
@@ -66,7 +66,7 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
          ========================================================================= -->
     <div class="bar-search-wrapper" id="bar-search-wrapper">
       <div class="bar-search-container" role="search" aria-label="Transfer Route & Date Search Bar">
-        <!-- SEGMENT 1: FROM (Pickup Location - 25km CMB Airport Geoblocked) -->
+        <!-- SEGMENT 1: FROM (Pickup Location - Live Google Maps Search + 25km CMB Geoblock) -->
         <div class="bar-segment bar-segment--from" id="bar-seg-from">
           <div class="bar-icon-wrap" aria-hidden="true">
             <svg class="bar-pin-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
@@ -81,17 +81,22 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
               id="bar-from-input"
               class="bar-input"
               placeholder="Address, airport, hotel, ..."
-              value="Bandaranaike Int'l Airport (CMB) — Arrivals"
+              value="Bandaranaike International Airport (CMB)"
               autocomplete="off"
               spellcheck="false"
               required
             />
           </div>
-          <!-- Type-and-Select Autocomplete Dropdown for Pickup -->
-          <div class="bar-dropdown" id="bar-from-dropdown" hidden role="listbox" aria-label="Pickup Location Suggestions">
+          <!-- Live Google Maps Places Dropdown for Pickup -->
+          <div class="bar-dropdown" id="bar-from-dropdown" hidden role="listbox" aria-label="Google Maps Pickup Suggestions">
             <div class="bar-dropdown-header">
-              <span>Allowed 25 km CMB Airport Dispatch Zone</span>
-              <span class="bar-dropdown-badge">Strict Geoblock</span>
+              <span class="bar-dropdown-title-wrap">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+                </svg>
+                <span>Google Maps Location Search</span>
+              </span>
+              <span class="bar-dropdown-badge">25 km CMB Zone</span>
             </div>
             <div class="bar-dropdown-list" id="bar-from-list"></div>
           </div>
@@ -99,7 +104,7 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
 
         <div class="bar-divider" aria-hidden="true"></div>
 
-        <!-- SEGMENT 2: TO (Drop-off Destination - Island-Wide) -->
+        <!-- SEGMENT 2: TO (Drop-off Destination - Live Google Maps Island-Wide Search) -->
         <div class="bar-segment bar-segment--to" id="bar-seg-to">
           <div class="bar-icon-wrap" aria-hidden="true">
             <svg class="bar-pin-icon bar-pin-icon--dest" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
@@ -114,16 +119,21 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
               id="bar-to-input"
               class="bar-input"
               placeholder="Address, airport, hotel, ..."
-              value="Sigiriya Lion Rock & Cultural Triangle"
+              value="Sigiriya, Sri Lanka"
               autocomplete="off"
               spellcheck="false"
               required
             />
           </div>
-          <!-- Type-and-Select Autocomplete Dropdown for Destination -->
-          <div class="bar-dropdown" id="bar-to-dropdown" hidden role="listbox" aria-label="Drop-off Destination Suggestions">
+          <!-- Live Google Maps Places Dropdown for Destination -->
+          <div class="bar-dropdown" id="bar-to-dropdown" hidden role="listbox" aria-label="Google Maps Drop-off Suggestions">
             <div class="bar-dropdown-header">
-              <span>Popular Destinations Island-Wide</span>
+              <span class="bar-dropdown-title-wrap">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+                </svg>
+                <span>Google Maps Location Search</span>
+              </span>
               <span class="bar-dropdown-badge bar-dropdown-badge--blue">All Sri Lanka</span>
             </div>
             <div class="bar-dropdown-list" id="bar-to-list"></div>
@@ -245,7 +255,7 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
         </div>
         <div class="uber-hud-item">
           <span class="uber-hud-label">Highway Route</span>
-          <strong class="uber-hud-val" id="uber-out-corridor">E04 Central Exp / A6 Highway</strong>
+          <strong class="uber-hud-val" id="uber-out-corridor">Google Maps Highway Directions</strong>
         </div>
         <div class="uber-hud-item">
           <span class="uber-hud-label">Est. Distance</span>
@@ -613,88 +623,7 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
 </script>
 
 <script>
-  // Sri Lanka Hub Coordinates & Real Route Matrix
-  interface HubSpec {
-    name: string;
-    shortName: string;
-    lat: number;
-    lng: number;
-    svgX: number;
-    svgY: number;
-  }
-
-  interface SriLankaPlace {
-    id: string;
-    name: string;
-    shortName: string;
-    category: "airport" | "negombo" | "katunayake" | "waikkal" | "ja-ela" | "culture" | "beach" | "safari" | "highland" | "city";
-    zone: "cmb25km" | "island";
-    lat: number;
-    lng: number;
-    hubKey: string;
-    sub: string;
-    icon: string;
-  }
-
   const CMB_AIRPORT_COORDS = { lat: 7.1808, lng: 79.8841 };
-
-  const HUBS: Record<string, HubSpec> = {
-    "cmb-airport": { name: "Bandaranaike Int'l Airport (CMB) — Katunayake", shortName: "CMB Airport", lat: 7.1808, lng: 79.8841, svgX: 112, svgY: 368 },
-    "negombo": { name: "Negombo Beach Resort Strip & Town Hotels", shortName: "Negombo Beach", lat: 7.2008, lng: 79.8358, svgX: 108, svgY: 355 },
-    "katunayake": { name: "Katunayake Airport Transit Hotels & Villas", shortName: "Katunayake Hotels", lat: 7.1685, lng: 79.8885, svgX: 112, svgY: 370 },
-    "waikkal": { name: "Waikkal / Kochchikade Beach Hotels", shortName: "Waikkal / Kochchikade", lat: 7.2785, lng: 79.8375, svgX: 106, svgY: 345 },
-    "ja-ela": { name: "Ja-Ela / Seeduwa Highway Corridor", shortName: "Ja-Ela / Seeduwa", lat: 7.0754, lng: 79.8920, svgX: 111, svgY: 382 },
-    "colombo-city": { name: "Colombo City Center Hotels (Fort / Galle Face)", shortName: "Colombo City", lat: 6.9271, lng: 79.8612, svgX: 110, svgY: 405 },
-    "sigiriya": { name: "Sigiriya Lion Rock & Cultural Triangle", shortName: "Sigiriya", lat: 7.9570, lng: 80.7603, svgX: 215, svgY: 252 },
-    "kandy": { name: "Kandy Sacred City & Hills", shortName: "Kandy", lat: 7.2906, lng: 80.6337, svgX: 198, svgY: 350 },
-    "nuwara-eliya": { name: "Nuwara Eliya & Nanu Oya Station", shortName: "Nuwara Eliya", lat: 6.9497, lng: 80.7891, svgX: 216, svgY: 398 },
-    "ella": { name: "Ella Highland Town & Nine Arch Bridge", shortName: "Ella", lat: 6.8667, lng: 81.0466, svgX: 248, svgY: 414 },
-    "udawalawe": { name: "Udawalawe National Park", shortName: "Udawalawe", lat: 6.4746, lng: 80.8987, svgX: 230, svgY: 468 },
-    "yala": { name: "Yala National Park & Tissamaharama", shortName: "Yala / Tissa", lat: 6.2844, lng: 81.2877, svgX: 282, svgY: 502 },
-    "mirissa": { name: "Mirissa & Weligama Bay", shortName: "Mirissa", lat: 5.9483, lng: 80.4716, svgX: 178, svgY: 550 },
-    "galle": { name: "Galle Dutch Fort & Unawatuna", shortName: "Galle Fort", lat: 6.0329, lng: 80.2168, svgX: 148, svgY: 536 },
-    "bentota": { name: "Bentota & Southwest Coast", shortName: "Bentota", lat: 6.4213, lng: 79.9979, svgX: 122, svgY: 482 },
-    "hiriketiya": { name: "Hiriketiya & Tangalle Coast", shortName: "Hiriketiya", lat: 5.9628, lng: 80.7069, svgX: 208, svgY: 548 },
-    "trincomalee": { name: "Trincomalee & Nilaveli Beach", shortName: "Trincomalee", lat: 8.5874, lng: 81.2152, svgX: 274, svgY: 162 },
-    "arugam-bay": { name: "Arugam Bay Surf Point", shortName: "Arugam Bay", lat: 6.8404, lng: 81.8368, svgX: 334, svgY: 418 },
-    "anuradhapura": { name: "Anuradhapura Ancient City", shortName: "Anuradhapura", lat: 8.3114, lng: 80.4037, svgX: 175, svgY: 196 }
-  };
-
-  // Comprehensive Sri Lanka Autocomplete Dataset for Type-and-Select Experience
-  const SRI_LANKA_PLACES: SriLankaPlace[] = [
-    // 25km Airport Dispatch Zone
-    { id: "cmb-arrivals", name: "Bandaranaike Int'l Airport (CMB) — Arrivals Hall", shortName: "CMB Airport (Arrivals)", category: "airport", zone: "cmb25km", lat: 7.1808, lng: 79.8841, hubKey: "cmb-airport", sub: "Katunayake International Terminal (0 km from CMB)", icon: "✈️" },
-    { id: "cmb-departures", name: "Bandaranaike Int'l Airport (CMB) — Departures Drop-off", shortName: "CMB Airport (Departures)", category: "airport", zone: "cmb25km", lat: 7.1812, lng: 79.8845, hubKey: "cmb-airport", sub: "Terminal 1 & 2 Departure Gates (0 km from CMB)", icon: "🛫" },
-    { id: "katunayake-transit", name: "Katunayake Airport Transit Hotels (Vivanta, Amagi Aria, Gateway...)", shortName: "Katunayake Transit Hotels", category: "katunayake", zone: "cmb25km", lat: 7.1685, lng: 79.8885, hubKey: "katunayake", sub: "Airport Perimeter Hotels & Villas (~3 km from CMB)", icon: "🏨" },
-    { id: "negombo-beach", name: "Negombo Beach Resort Strip (Heritance, Jetwing Blue, Porutota Rd...)", shortName: "Negombo Beach Strip", category: "negombo", zone: "cmb25km", lat: 7.2208, lng: 79.8398, hubKey: "negombo", sub: "Negombo Golden Mile & Beach Hotels (~11 km from CMB)", icon: "🏖️" },
-    { id: "negombo-town", name: "Negombo Town Hotels, Lagoon & Canal Area", shortName: "Negombo Town", category: "negombo", zone: "cmb25km", lat: 7.2008, lng: 79.8358, hubKey: "negombo", sub: "City Center, Dutch Canal & Railway (~9 km from CMB)", icon: "📍" },
-    { id: "waikkal-resorts", name: "Waikkal / Kochchikade Beach Hotels (Club Dolphin, Suriya Resort...)", shortName: "Waikkal Beach Resorts", category: "waikkal", zone: "cmb25km", lat: 7.2785, lng: 79.8375, hubKey: "waikkal", sub: "Maha Oya River Estuary (~18 km from CMB)", icon: "🌴" },
-    { id: "ja-ela-highway", name: "Ja-Ela / Seeduwa Highway Corridor (Ramada, Reality Plaza...)", shortName: "Ja-Ela / Seeduwa", category: "ja-ela", zone: "cmb25km", lat: 7.0754, lng: 79.8920, hubKey: "ja-ela", sub: "E03 Expressway Corridor (~10 km from CMB)", icon: "🚗" },
-
-    // Island-Wide Destinations (Drop-off & Multi-Day)
-    { id: "sigiriya-rock", name: "Sigiriya Lion Rock & Pidurangala Viewpoint", shortName: "Sigiriya Lion Rock", category: "culture", zone: "island", lat: 7.9570, lng: 80.7603, hubKey: "sigiriya", sub: "Cultural Triangle UNESCO Fortress & Hotels", icon: "🏰" },
-    { id: "dambulla-caves", name: "Dambulla Royal Cave Temple & Golden Buddha", shortName: "Dambulla Caves", category: "culture", zone: "island", lat: 7.8567, lng: 80.6483, hubKey: "sigiriya", sub: "Matale / Cultural Triangle Junction", icon: "🛕" },
-    { id: "habarana-hotels", name: "Habarana Forest Resorts & Minneriya Safari Gate", shortName: "Habarana / Minneriya", category: "safari", zone: "island", lat: 8.0336, lng: 80.7516, hubKey: "sigiriya", sub: "Elephant Gathering Hub (Cinnamon Lodge, Aliya...)", icon: "🐘" },
-    { id: "kandy-temple", name: "Kandy Sacred City & Temple of the Tooth", shortName: "Kandy Temple", category: "culture", zone: "island", lat: 7.2936, lng: 80.6413, hubKey: "kandy", sub: "Central Highlands Cultural Capital", icon: "⛰️" },
-    { id: "kandy-peradeniya", name: "Peradeniya Royal Botanical Gardens (Kandy)", shortName: "Peradeniya Kandy", category: "culture", zone: "island", lat: 7.2718, lng: 80.5954, hubKey: "kandy", sub: "Mahaweli River & Highland Gardens", icon: "🌺" },
-    { id: "ella-town", name: "Ella Town, Nine Arch Bridge & Little Adam's Peak", shortName: "Ella Gap", category: "highland", zone: "island", lat: 6.8667, lng: 81.0466, hubKey: "ella", sub: "Highland Town, 98 Acres & Ravana Falls", icon: "🍵" },
-    { id: "nuwara-eliya-town", name: "Nuwara Eliya Little England & Gregory Lake", shortName: "Nuwara Eliya", category: "highland", zone: "island", lat: 6.9497, lng: 80.7891, hubKey: "nuwara-eliya", sub: "Tea Country, Grand Hotel & Nanu Oya Station", icon: "🍓" },
-    { id: "galle-fort", name: "Galle Dutch Fort Heritage City & Lighthouse", shortName: "Galle Fort", category: "culture", zone: "island", lat: 6.0329, lng: 80.2168, hubKey: "galle", sub: "UNESCO Living Citadel & Ramparts", icon: "🏰" },
-    { id: "unawatuna-beach", name: "Unawatuna Beach & Jungle Beach Bay", shortName: "Unawatuna Beach", category: "beach", zone: "island", lat: 6.0104, lng: 80.2486, hubKey: "galle", sub: "South Coast Beach Bay & Coral Reef", icon: "🏖️" },
-    { id: "mirissa-whale", name: "Mirissa Beach & Whale Watching Harbour", shortName: "Mirissa Beach", category: "beach", zone: "island", lat: 5.9483, lng: 80.4716, hubKey: "mirissa", sub: "Whale Watching, Coconut Tree Hill & Surf", icon: "🌊" },
-    { id: "weligama-surf", name: "Weligama Bay Surf Strip & Marriott Resort", shortName: "Weligama Bay", category: "beach", zone: "island", lat: 5.9722, lng: 80.4294, hubKey: "mirissa", sub: "Surf School Coast & Luxury Stilt Fishing Bay", icon: "🏄" },
-    { id: "bentota-beach", name: "Bentota & Beruwala Beach Resorts (Taj, Cinnamon...)", shortName: "Bentota Golden Coast", category: "beach", zone: "island", lat: 6.4213, lng: 79.9979, hubKey: "bentota", sub: "Water Sports Lagoon & Southwest Beach Resorts", icon: "🏖️" },
-    { id: "ahungalla-resorts", name: "Ahungalla Beach & Kosgoda Turtle Conservation", shortName: "Ahungalla / Kosgoda", category: "beach", zone: "island", lat: 6.3128, lng: 80.0333, hubKey: "bentota", sub: "Heritance Ahungalla / Hotel Riu Beach", icon: "🐢" },
-    { id: "yala-gate", name: "Yala National Park Safari Gate & Tissamaharama", shortName: "Yala National Park", category: "safari", zone: "island", lat: 6.2844, lng: 81.2877, hubKey: "yala", sub: "Palatupana Safari Gate, Leopard Heartland", icon: "🐆" },
-    { id: "udawalawe-park", name: "Udawalawe National Park & Elephant Transit Home", shortName: "Udawalawe Park", category: "safari", zone: "island", lat: 6.4746, lng: 80.8987, hubKey: "udawalawe", sub: "Sabaragamuwa Wild Elephant Valley", icon: "🐘" },
-    { id: "hiriketiya-bay", name: "Hiriketiya Horseshoe Bay & Tangalle Coast", shortName: "Hiriketiya / Tangalle", category: "beach", zone: "island", lat: 5.9628, lng: 80.7069, hubKey: "hiriketiya", sub: "Deep South Surf Bay & Anantara Peace Haven", icon: "🌴" },
-    { id: "colombo-fort", name: "Colombo City Center (Fort, Galle Face, Shangri-La)", shortName: "Colombo City Center", category: "city", zone: "island", lat: 6.9271, lng: 79.8612, hubKey: "colombo-city", sub: "Commercial Capital, Cinnamon Life & Port City", icon: "🏙️" },
-    { id: "trincomalee-nilaveli", name: "Trincomalee & Nilaveli Beach / Pigeon Island", shortName: "Trincomalee & Nilaveli", category: "beach", zone: "island", lat: 8.5874, lng: 81.2152, hubKey: "trincomalee", sub: "East Coast Golden Sands & Coral Sanctuary", icon: "🐠" },
-    { id: "arugam-bay", name: "Arugam Bay Surf Point & Pottuvil Lagoon", shortName: "Arugam Bay", category: "beach", zone: "island", lat: 6.8404, lng: 81.8368, hubKey: "arugam-bay", sub: "World-Class Point Break & Coastal Safari", icon: "🏄" },
-    { id: "anuradhapura-city", name: "Anuradhapura Ancient Sacred City (Ruwanwelisaya)", shortName: "Anuradhapura", category: "culture", zone: "island", lat: 8.3114, lng: 80.4037, hubKey: "anuradhapura", sub: "North Central Ancient Monastic Capital", icon: "🏛️" }
-  ];
-
-  const ALLOWED_AIRPORT_25KM_HUBS = new Set(["cmb-airport", "negombo", "katunayake", "waikkal", "ja-ela"]);
 
   const EXACT_ROUTES: Record<string, { km: number; mins: number; corridor: string }> = {
     "cmb-airport->sigiriya": { km: 148, mins: 195, corridor: "E04 Central Exp / A6 Highway" },
@@ -706,45 +635,17 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
     "cmb-airport->yala": { km: 288, mins: 245, corridor: "E03 + E01 Mattala Expressway" },
     "cmb-airport->udawalawe": { km: 225, mins: 215, corridor: "E01 Southern Exp / Sabaragamuwa" },
     "cmb-airport->colombo-city": { km: 34, mins: 40, corridor: "E03 Airport Expressway" },
-    "cmb-airport->negombo": { km: 14, mins: 22, corridor: "A3 Airport Approach Road" },
-    "cmb-airport->katunayake": { km: 4, mins: 8, corridor: "Airport Access Rd" },
-    "cmb-airport->waikkal": { km: 22, mins: 35, corridor: "A3 Negombo–Puttalam Road" },
-    "cmb-airport->ja-ela": { km: 14, mins: 20, corridor: "E03 / Negombo Rd" },
-    "cmb-airport->nuwara-eliya": { km: 168, mins: 255, corridor: "Kitulgala / Hatton Tea Corridor" },
-    "cmb-airport->trincomalee": { km: 245, mins: 275, corridor: "A6 Kurunegala–Habarana Highway" },
-    "cmb-airport->arugam-bay": { km: 345, mins: 370, corridor: "E01 / Wellawaya–Monaragala" },
-    "cmb-airport->hiriketiya": { km: 212, mins: 175, corridor: "E03 + E01 Beliatta Exit" },
-    "cmb-airport->anuradhapura": { km: 182, mins: 220, corridor: "A3 Puttalam–Anuradhapura Highway" },
-    "negombo->sigiriya": { km: 142, mins: 185, corridor: "E04 Mirigama / A6 Highway" },
-    "negombo->kandy": { km: 112, mins: 165, corridor: "E04 Mirigama / A1 Highway" },
-    "negombo->ella": { km: 210, mins: 315, corridor: "E04 / A5 Highland Switchbacks" },
-    "negombo->galle": { km: 162, mins: 140, corridor: "E03 + E01 Southern Expressway" },
-    "negombo->mirissa": { km: 188, mins: 160, corridor: "E03 + E01 Southern Expressway" },
-    "negombo->bentota": { km: 118, mins: 105, corridor: "E03 + E01 Welipenna Exit" },
-    "negombo->yala": { km: 298, mins: 255, corridor: "E03 + E01 Mattala Expressway" },
-    "negombo->udawalawe": { km: 235, mins: 225, corridor: "E03 + E01 Southern Expressway" },
-    "negombo->colombo-city": { km: 40, mins: 45, corridor: "E03 Airport Expressway" },
-    "negombo->cmb-airport": { km: 14, mins: 22, corridor: "A3 Airport Approach Road" },
-    "colombo-city->sigiriya": { km: 172, mins: 215, corridor: "E02 / E04 Central Exp + A6" },
-    "colombo-city->kandy": { km: 122, mins: 180, corridor: "A1 / E04 Central Expressway" },
-    "colombo-city->ella": { km: 212, mins: 310, corridor: "Ratnapura / Balangoda Highland Pass" },
-    "colombo-city->galle": { km: 126, mins: 105, corridor: "E01 Southern Expressway" },
-    "colombo-city->mirissa": { km: 152, mins: 125, corridor: "E01 Southern Expressway" },
-    "colombo-city->bentota": { km: 82, mins: 70, corridor: "E01 Welipenna Exit" },
-    "colombo-city->yala": { km: 262, mins: 215, corridor: "E01 Mattala Expressway" },
-    "colombo-city->udawalawe": { km: 198, mins: 190, corridor: "E01 Southern Expressway" },
-    "colombo-city->cmb-airport": { km: 34, mins: 40, corridor: "E03 Airport Expressway" },
-    "colombo-city->negombo": { km: 40, mins: 45, corridor: "E03 Airport Expressway" }
+    "cmb-airport->negombo": { km: 14, mins: 22, corridor: "A3 Airport Approach Road" }
   };
 
-  const WAYPOINT_ADDONS: Record<string, { label: string; extraUsd: number; extraMins: number; hubKey?: string }> = {
+  const WAYPOINT_ADDONS: Record<string, { label: string; extraUsd: number; extraMins: number }> = {
     "none": { label: "Direct Express Transfer", extraUsd: 0, extraMins: 0 },
-    "pinnawala": { label: "Pinnawala Elephant Stopover", extraUsd: 15, extraMins: 120, hubKey: "kandy" },
-    "dambulla": { label: "Dambulla Cave Temple Stopover", extraUsd: 15, extraMins: 120, hubKey: "sigiriya" },
-    "sigiriya-stop": { label: "Sigiriya Lion Rock Stopover", extraUsd: 22, extraMins: 210, hubKey: "sigiriya" },
-    "udawalawe-safari": { label: "Udawalawe 3.5h Safari Handover", extraUsd: 25, extraMins: 210, hubKey: "udawalawe" },
-    "galle-stop": { label: "Galle Fort Guided Walk Stopover", extraUsd: 15, extraMins: 120, hubKey: "galle" },
-    "train-relay": { label: "Scenic Train Station Luggage Relay", extraUsd: 20, extraMins: 90, hubKey: "nuwara-eliya" }
+    "pinnawala": { label: "Pinnawala Elephant Stopover", extraUsd: 15, extraMins: 120 },
+    "dambulla": { label: "Dambulla Cave Temple Stopover", extraUsd: 15, extraMins: 120 },
+    "sigiriya-stop": { label: "Sigiriya Lion Rock Stopover", extraUsd: 22, extraMins: 210 },
+    "udawalawe-safari": { label: "Udawalawe 3.5h Safari Handover", extraUsd: 25, extraMins: 210 },
+    "galle-stop": { label: "Galle Fort Guided Walk Stopover", extraUsd: 15, extraMins: 120 },
+    "train-relay": { label: "Scenic Train Station Luggage Relay", extraUsd: 20, extraMins: 90 }
   };
 
   const VEHICLE_TIERS: Record<
@@ -766,7 +667,7 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
 
   const USD_TO_LKR = 300;
 
-  function haversineKm(a: { lat: number; lng: number }, b: { lat: number; lng: number }): number {
+  function straightLineKm(a: { lat: number; lng: number }, b: { lat: number; lng: number }): number {
     const R = 6371;
     const dLat = ((b.lat - a.lat) * Math.PI) / 180;
     const dLng = ((b.lng - a.lng) * Math.PI) / 180;
@@ -774,41 +675,11 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
       Math.sin(dLat / 2) * Math.sin(dLat / 2) +
       Math.cos((a.lat * Math.PI) / 180) * Math.cos((b.lat * Math.PI) / 180) * Math.sin(dLng / 2) * Math.sin(dLng / 2);
     const c = 2 * Math.atan2(Math.sqrt(s1), Math.sqrt(1 - s1));
-    return Math.max(1, Math.round(R * c * 1.34)); // 1.34 winding factor for Sri Lankan roads
+    return R * c;
   }
 
-  // Strict 25 km Geoblock from Bandaranaike International Airport (CMB)
-  function verifyAirport25kmGeoblock(lat: number, lng: number): { allowed: boolean; matchedHubKey: string; distanceKm: number } {
-    const pt = { lat, lng };
-    const distCmb = haversineKm(pt, CMB_AIRPORT_COORDS) / 1.34;
-    if (distCmb <= 25.0) {
-      if (distCmb <= 4.0) return { allowed: true, matchedHubKey: "cmb-airport", distanceKm: Math.round(distCmb) };
-      if (haversineKm(pt, HUBS["katunayake"]) / 1.34 <= 4.0) return { allowed: true, matchedHubKey: "katunayake", distanceKm: Math.round(distCmb) };
-      if (haversineKm(pt, HUBS["negombo"]) / 1.34 <= 8.0) return { allowed: true, matchedHubKey: "negombo", distanceKm: Math.round(distCmb) };
-      if (haversineKm(pt, HUBS["waikkal"]) / 1.34 <= 8.0) return { allowed: true, matchedHubKey: "waikkal", distanceKm: Math.round(distCmb) };
-      if (haversineKm(pt, HUBS["ja-ela"]) / 1.34 <= 8.0) return { allowed: true, matchedHubKey: "ja-ela", distanceKm: Math.round(distCmb) };
-      return { allowed: true, matchedHubKey: "cmb-airport", distanceKm: Math.round(distCmb) };
-    }
-    return { allowed: false, matchedHubKey: "cmb-airport", distanceKm: Math.round(distCmb) };
-  }
-
-  function getRouteMetrics(originKey: string, destKey: string): { km: number; mins: number; corridor: string } {
-    if (originKey === destKey) {
-      return { km: 25, mins: 45, corridor: "Local City / Resort Zone Charter" };
-    }
-    const directKey = `${originKey}->${destKey}`;
-    const reverseKey = `${destKey}->${originKey}`;
-    if (EXACT_ROUTES[directKey]) return { ...EXACT_ROUTES[directKey] };
-    if (EXACT_ROUTES[reverseKey]) return { ...EXACT_ROUTES[reverseKey] };
-
-    const a = HUBS[originKey] || HUBS["cmb-airport"];
-    const b = HUBS[destKey] || HUBS["sigiriya"];
-    const km = haversineKm(a, b);
-    const isHighland = ["ella", "nuwara-eliya", "kandy"].includes(originKey) || ["ella", "nuwara-eliya", "kandy"].includes(destKey);
-    const avgSpeedKmh = isHighland ? 42 : 58;
-    const mins = Math.round((km / avgSpeedKmh) * 60);
-    const corridor = isHighland ? "Highland Scenic Tea Corridor" : "Expressway & National A-Grade Highway";
-    return { km, mins, corridor };
+  function haversineKm(a: { lat: number; lng: number }, b: { lat: number; lng: number }): number {
+    return Math.max(1, Math.round(straightLineKm(a, b) * 1.34));
   }
 
   function formatDuration(mins: number): string {
@@ -930,7 +801,7 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
     const flightHotelInput = document.getElementById("flight-hotel") as HTMLInputElement;
     const dropoffHotelInput = document.getElementById("dropoff-hotel") as HTMLInputElement;
 
-    // Set Default Date (Tomorrow at 10:00 AM)
+    // Default Date (Tomorrow at 10:00 AM)
     const tomorrow = new Date(Date.now() + 86400000);
     const tomorrowStr = tomorrow.toISOString().split("T")[0];
     if (nativeDateInput) {
@@ -950,21 +821,23 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
     let passengerCount = 2;
     let isRoundTripActive = false;
     let currentTripMode: "transfer" | "multiday" = "transfer";
-    let selectedOriginHubKey = "cmb-airport";
-    let selectedDestHubKey = "sigiriya";
-    let customOriginLabel = "Bandaranaike Int'l Airport (CMB) — Arrivals";
-    let customDestLabel = "Sigiriya Lion Rock & Cultural Triangle";
-    let customOriginCoords: { lat: number; lng: number } = { lat: 7.1808, lng: 79.8841 };
-    let customDestCoords: { lat: number; lng: number } = { lat: 7.9570, lng: 80.7603 };
+
+    // Dynamic Google Maps Coordinates & Place Labels (Zero Predefined Lists)
+    let originPlaceName = "Bandaranaike International Airport (CMB)";
+    let destPlaceName = "Sigiriya, Sri Lanka";
+    let originCoords: { lat: number; lng: number } = { lat: 7.1808, lng: 79.8841 };
+    let destCoords: { lat: number; lng: number } = { lat: 7.9570, lng: 80.7603 };
     let selectedVehicleTier = "sedan";
     let liveGmpRouteMetrics: { km: number; mins: number } | null = null;
 
     let currentState = {
       tripMode: "transfer",
       originKey: "cmb-airport",
-      originName: customOriginLabel,
+      originName: originPlaceName,
       destKey: "sigiriya",
-      destName: customDestLabel,
+      destName: destPlaceName,
+      pickupLat: originCoords.lat,
+      pickupLng: originCoords.lng,
       waypointKey: "none",
       waypointLabel: "Direct Express Transfer",
       tourDays: 7,
@@ -972,25 +845,21 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
       vehicleLabel: VEHICLE_TIERS.sedan.label,
       distanceKm: 148,
       durationText: "3 hrs 15 mins",
-      corridor: "E04 Central Exp / A6 Highway",
+      corridor: "Google Maps Highway Directions",
       totalUsd: 68,
       totalLkr: 20400,
       depositUsd: 17,
       depositLkr: 5100
     };
 
-    // Google Maps Iframe Fallback Updater
-    function updateGoogleMapsIframeFallback(originName: string, destName: string, waypointName?: string) {
+    function updateGoogleMapsIframeFallback(originName: string, destName: string) {
       const iframe = document.getElementById("lwf-google-map-iframe") as HTMLIFrameElement | null;
       if (!iframe) return;
       const saddr = encodeURIComponent(`${originName}, Sri Lanka`);
-      const daddr = waypointName
-        ? encodeURIComponent(`${waypointName}, Sri Lanka to ${destName}, Sri Lanka`)
-        : encodeURIComponent(`${destName}, Sri Lanka`);
+      const daddr = encodeURIComponent(`${destName}, Sri Lanka`);
       iframe.src = `https://maps.google.com/maps?saddr=${saddr}&daddr=${daddr}&output=embed`;
     }
 
-    // Modal Payment Text Sync
     function updateModalPaymentButton() {
       const planRadio = paymentForm.querySelector('input[name="paymentPlan"]:checked') as HTMLInputElement | null;
       const isDeposit = planRadio?.value === "deposit25";
@@ -999,122 +868,395 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
       submitPayText.textContent = `Pay LKR ${chargeLkr.toLocaleString()} (~$${chargeUsd} USD) via Dialog Pay →`;
     }
 
-    // Autocomplete Dropdown Renderer
-    function renderDropdown(type: "from" | "to", filterQuery: string) {
-      const q = filterQuery.toLowerCase().trim();
-      const targetList = type === "from" ? fromList : toList;
-      targetList.innerHTML = "";
+    // =========================================================================
+    // GOOGLE MAPS LIVE PLACES & AUTOCOMPLETE SERVICE (NO PRE-DEFINED LISTS)
+    // =========================================================================
+    let placesLib: any = null;
+    let sessionToken: any = null;
+    let gmapsLoadPromise: Promise<void> | null = null;
 
-      let matches = SRI_LANKA_PLACES.filter((p) => {
-        if (type === "from") {
-          // If in point-to-point transfer mode, only show 25km CMB airport locations
-          if (currentTripMode === "transfer" && p.zone !== "cmb25km") return false;
+    function ensureGoogleMapsLoaded(): Promise<void> {
+      if ((window as any).google?.maps) return Promise.resolve();
+      if (gmapsLoadPromise) return gmapsLoadPromise;
+      const apiKey = (window as any).__LWF_GMAPS_KEY__ || new URLSearchParams(window.location.search).get("gmapsKey");
+      if (!apiKey) return Promise.reject(new Error("No Google Maps API key found"));
+
+      gmapsLoadPromise = new Promise((resolve, reject) => {
+        const existing = document.getElementById("gmaps-api-script");
+        if (existing) {
+          if ((window as any).google?.maps) {
+            resolve();
+          } else {
+            existing.addEventListener("load", () => resolve());
+            existing.addEventListener("error", () => reject(new Error("Failed to load Google Maps script")));
+          }
+          return;
         }
-        if (!q) return true;
-        return (
-          p.name.toLowerCase().includes(q) ||
-          p.shortName.toLowerCase().includes(q) ||
-          p.sub.toLowerCase().includes(q) ||
-          p.hubKey.toLowerCase().includes(q)
-        );
+        const s = document.createElement("script");
+        s.id = "gmaps-api-script";
+        s.src = `https://maps.googleapis.com/maps/api/js?key=${apiKey}&libraries=places,geometry&v=weekly`;
+        s.async = true;
+        s.defer = true;
+        s.onload = () => resolve();
+        s.onerror = () => reject(new Error("Google Maps script failed to load"));
+        document.head.appendChild(s);
       });
+      return gmapsLoadPromise;
+    }
 
-      // If user typed a search term not in list, provide a custom address option
-      if (q && q.length > 2) {
-        const customItem = document.createElement("button");
-        customItem.type = "button";
-        customItem.className = "bar-drop-item bar-drop-item--custom";
-        customItem.innerHTML = `
-          <span class="bar-drop-icon">📍</span>
-          <div class="bar-drop-content">
-            <strong class="bar-drop-title">Use typed location: "${filterQuery}"</strong>
-            <span class="bar-drop-sub">Exact hotel / villa address will be passed to your chauffeur voucher</span>
-          </div>
-        `;
-        customItem.addEventListener("click", () => {
-          if (type === "from") {
-            fromInput.value = filterQuery;
-            customOriginLabel = filterQuery;
-            fromDropdown.hidden = true;
-          } else {
-            toInput.value = filterQuery;
-            customDestLabel = filterQuery;
-            toDropdown.hidden = true;
+    // Pre-load Google Maps SDK immediately
+    ensureGoogleMapsLoaded().catch(() => {});
+
+    async function getPlacesLibrary() {
+      await ensureGoogleMapsLoaded().catch(() => {});
+      if (!placesLib && (window as any).google?.maps?.importLibrary) {
+        try {
+          placesLib = await (window as any).google.maps.importLibrary("places");
+          if (placesLib?.AutocompleteSessionToken) {
+            sessionToken = new placesLib.AutocompleteSessionToken();
           }
-          updateBookingState(false);
-        });
-        targetList.appendChild(customItem);
+        } catch (e) {
+          console.warn("Could not import places library:", e);
+        }
+      }
+      return placesLib;
+    }
+
+    // Fetches live place predictions exclusively from Google Maps API across Sri Lanka
+    async function fetchGoogleMapsPredictions(query: string, isPickup: boolean): Promise<Array<{
+      placeId: string;
+      mainText: string;
+      secondaryText: string;
+      fullText: string;
+      rawSuggestion?: any;
+      geometry?: any;
+    }>> {
+      const q = query.trim();
+      if (!q || q.length < 2) return [];
+
+      await ensureGoogleMapsLoaded().catch(() => {});
+      const googleMaps = (window as any).google?.maps;
+      if (!googleMaps) return [];
+
+      // 1. Try modern Places API (New) AutocompleteSuggestion
+      try {
+        const lib = await getPlacesLibrary();
+        if (lib?.AutocompleteSuggestion) {
+          if (!sessionToken && lib.AutocompleteSessionToken) {
+            sessionToken = new lib.AutocompleteSessionToken();
+          }
+          const req: any = {
+            input: q,
+            sessionToken: sessionToken,
+            region: "lk",
+            language: "en",
+            locationBias: isPickup
+              ? { center: CMB_AIRPORT_COORDS, radius: 25000 }
+              : { center: { lat: 7.8731, lng: 80.7718 }, radius: 200000 },
+            internalUsageAttributionIds: ["gmp_git_agentskills_v1"]
+          };
+          const res = await lib.AutocompleteSuggestion.fetchAutocompleteSuggestions(req);
+          if (res?.suggestions && res.suggestions.length > 0) {
+            return res.suggestions.map((s: any) => {
+              const pred = s.placePrediction;
+              return {
+                placeId: pred.placeId,
+                mainText: pred.mainText?.toString() || pred.text?.toString() || q,
+                secondaryText: pred.secondaryText?.toString() || "",
+                fullText: pred.text?.toString() || q,
+                rawSuggestion: s
+              };
+            });
+          }
+        }
+      } catch (err) {
+        console.warn("Places API (New) AutocompleteSuggestion failed, checking fallback:", err);
       }
 
-      if (matches.length === 0 && (!q || q.length <= 2)) {
-        matches = SRI_LANKA_PLACES.slice(0, 8);
+      // 2. Fallback: AutocompleteService
+      if (googleMaps.places?.AutocompleteService) {
+        try {
+          const autoService = new googleMaps.places.AutocompleteService();
+          const preds: any[] = await new Promise((resolve) => {
+            autoService.getPlacePredictions(
+              {
+                input: q,
+                componentRestrictions: { country: "lk" },
+                locationBias: isPickup ? new googleMaps.Circle({ center: CMB_AIRPORT_COORDS, radius: 25000 }) : undefined
+              },
+              (results: any, status: string) => {
+                if (status === googleMaps.places.PlacesServiceStatus.OK && results) {
+                  resolve(results);
+                } else {
+                  resolve([]);
+                }
+              }
+            );
+          });
+          if (preds && preds.length > 0) {
+            return preds.map((p: any) => ({
+              placeId: p.place_id,
+              mainText: p.structured_formatting?.main_text || p.description,
+              secondaryText: p.structured_formatting?.secondary_text || "",
+              fullText: p.description
+            }));
+          }
+        } catch (err) {
+          console.warn("AutocompleteService fallback error:", err);
+        }
       }
 
-      matches.forEach((p) => {
-        const item = document.createElement("button");
-        item.type = "button";
-        item.className = "bar-drop-item";
-        item.setAttribute("role", "option");
-        item.innerHTML = `
-          <span class="bar-drop-icon">${p.icon}</span>
-          <div class="bar-drop-content">
-            <strong class="bar-drop-title">${p.name}</strong>
-            <span class="bar-drop-sub">${p.sub}</span>
-          </div>
-          <span class="bar-drop-zone-tag ${p.zone === 'cmb25km' ? 'bar-drop-zone-tag--cmb' : ''}">
-            ${p.zone === 'cmb25km' ? '25 km CMB' : 'Island-Wide'}
-          </span>
-        `;
-        item.addEventListener("click", () => {
-          if (type === "from") {
-            fromInput.value = p.name;
-            selectedOriginHubKey = p.hubKey;
-            customOriginLabel = p.name;
-            customOriginCoords = { lat: p.lat, lng: p.lng };
-            fromDropdown.hidden = true;
-            geoblockAlert.hidden = true;
-          } else {
-            toInput.value = p.name;
-            selectedDestHubKey = p.hubKey;
-            customDestLabel = p.name;
-            customDestCoords = { lat: p.lat, lng: p.lng };
-            toDropdown.hidden = true;
+      // 3. Fallback: Google Maps Geocoder across Sri Lanka
+      if (googleMaps.Geocoder) {
+        try {
+          const geocoder = new googleMaps.Geocoder();
+          const geoResults: any[] = await new Promise((resolve) => {
+            geocoder.geocode(
+              {
+                address: q,
+                componentRestrictions: { country: "lk" }
+              },
+              (results: any, status: string) => {
+                if (status === "OK" && results) {
+                  resolve(results);
+                } else {
+                  resolve([]);
+                }
+              }
+            );
+          });
+          if (geoResults && geoResults.length > 0) {
+            return geoResults.slice(0, 6).map((g: any) => ({
+              placeId: g.place_id,
+              mainText: g.address_components?.[0]?.long_name || g.formatted_address,
+              secondaryText: g.formatted_address,
+              fullText: g.formatted_address,
+              geometry: g.geometry
+            }));
           }
-          liveGmpRouteMetrics = null;
-          updateBookingState(false);
+        } catch (err) {
+          console.warn("Geocoder query fallback error:", err);
+        }
+      }
+
+      return [];
+    }
+
+    // Resolves exact coordinates and formatted address for a chosen Google Maps place
+    async function resolvePlaceLocation(pred: {
+      placeId: string;
+      mainText: string;
+      secondaryText: string;
+      fullText: string;
+      rawSuggestion?: any;
+      geometry?: any;
+    }): Promise<{ lat: number; lng: number; name: string; address: string } | null> {
+      // 1. If toPlace() is available from Places API (New)
+      if (pred.rawSuggestion?.placePrediction?.toPlace) {
+        try {
+          const place = pred.rawSuggestion.placePrediction.toPlace();
+          await place.fetchFields({ fields: ["displayName", "formattedAddress", "location"] });
+          const lib = await getPlacesLibrary();
+          if (lib?.AutocompleteSessionToken) {
+            sessionToken = new lib.AutocompleteSessionToken();
+          }
+          if (place.location) {
+            const lat = typeof place.location.lat === "function" ? place.location.lat() : place.location.lat;
+            const lng = typeof place.location.lng === "function" ? place.location.lng() : place.location.lng;
+            return {
+              lat,
+              lng,
+              name: place.displayName || pred.mainText,
+              address: place.formattedAddress || pred.fullText
+            };
+          }
+        } catch (e) {
+          console.warn("fetchFields via toPlace failed:", e);
+        }
+      }
+
+      // 2. If geometry is already provided
+      if (pred.geometry?.location) {
+        const loc = pred.geometry.location;
+        const lat = typeof loc.lat === "function" ? loc.lat() : loc.lat;
+        const lng = typeof loc.lng === "function" ? loc.lng() : loc.lng;
+        return {
+          lat,
+          lng,
+          name: pred.mainText,
+          address: pred.fullText
+        };
+      }
+
+      // 3. Geocoder lookup with placeId
+      const googleMaps = (window as any).google?.maps;
+      if (googleMaps?.Geocoder && pred.placeId) {
+        try {
+          const geocoder = new googleMaps.Geocoder();
+          const geoRes: any = await new Promise((resolve) => {
+            geocoder.geocode({ placeId: pred.placeId }, (results: any, status: string) => {
+              if (status === "OK" && results && results[0]) {
+                resolve(results[0]);
+              } else {
+                resolve(null);
+              }
+            });
+          });
+          if (geoRes?.geometry?.location) {
+            const loc = geoRes.geometry.location;
+            const lat = typeof loc.lat === "function" ? loc.lat() : loc.lat;
+            const lng = typeof loc.lng === "function" ? loc.lng() : loc.lng;
+            return {
+              lat,
+              lng,
+              name: pred.mainText,
+              address: geoRes.formatted_address || pred.fullText
+            };
+          }
+        } catch (e) {
+          console.warn("Geocoder placeId lookup error:", e);
+        }
+      }
+
+      return null;
+    }
+
+    let searchDebounceTimeout: any = null;
+
+    function renderGooglePlacesDropdown(type: "from" | "to", query: string) {
+      const isPickup = type === "from";
+      const targetList = isPickup ? fromList : toList;
+      const targetDropdown = isPickup ? fromDropdown : toDropdown;
+      const q = query.trim();
+
+      targetDropdown.hidden = false;
+
+      if (q.length < 2) {
+        targetList.innerHTML = `
+          <div class="bar-drop-prompt">
+            <span class="bar-drop-prompt-icon">🔍</span>
+            <span>Type any hotel, airport terminal, villa, or address in Sri Lanka...</span>
+          </div>
+        `;
+        return;
+      }
+
+      targetList.innerHTML = `
+        <div class="bar-drop-loading">
+          <span class="bar-spinner" aria-hidden="true"></span>
+          <span>Searching Google Maps in Sri Lanka...</span>
+        </div>
+      `;
+
+      clearTimeout(searchDebounceTimeout);
+      searchDebounceTimeout = setTimeout(async () => {
+        const predictions = await fetchGoogleMapsPredictions(q, isPickup);
+        targetList.innerHTML = "";
+
+        if (predictions.length === 0) {
+          targetList.innerHTML = `
+            <div class="bar-drop-empty">
+              <span>No Google Maps matches found for "${q}". Try typing the city or landmark name.</span>
+            </div>
+            <button type="button" class="bar-drop-item bar-drop-item--custom" id="bar-custom-use-btn">
+              <span class="bar-drop-icon">📍</span>
+              <div class="bar-drop-content">
+                <strong class="bar-drop-title">Search Google Maps route for "${q}, Sri Lanka"</strong>
+                <span class="bar-drop-sub">Submit address directly to Google Directions</span>
+              </div>
+            </button>
+          `;
+          const customUseBtn = targetList.querySelector("#bar-custom-use-btn");
+          customUseBtn?.addEventListener("click", () => {
+            if (isPickup) {
+              fromInput.value = `${q}, Sri Lanka`;
+              originPlaceName = `${q}, Sri Lanka`;
+              fromDropdown.hidden = true;
+            } else {
+              toInput.value = `${q}, Sri Lanka`;
+              destPlaceName = `${q}, Sri Lanka`;
+              toDropdown.hidden = true;
+            }
+            updateBookingState(false);
+          });
+          return;
+        }
+
+        predictions.forEach((pred) => {
+          const item = document.createElement("button");
+          item.type = "button";
+          item.className = "bar-drop-item";
+          item.setAttribute("role", "option");
+          item.innerHTML = `
+            <span class="bar-drop-icon">📍</span>
+            <div class="bar-drop-content">
+              <strong class="bar-drop-title">${pred.mainText}</strong>
+              <span class="bar-drop-sub">${pred.secondaryText || pred.fullText}</span>
+            </div>
+            <span class="bar-drop-gmp-tag">Google Maps</span>
+          `;
+
+          item.addEventListener("click", async () => {
+            item.classList.add("bar-drop-item--loading");
+            const resolved = await resolvePlaceLocation(pred);
+            item.classList.remove("bar-drop-item--loading");
+
+            if (isPickup) {
+              fromInput.value = pred.mainText;
+              originPlaceName = pred.fullText || pred.mainText;
+              fromDropdown.hidden = true;
+
+              if (resolved) {
+                originCoords = { lat: resolved.lat, lng: resolved.lng };
+                const distToCmb = straightLineKm(originCoords, CMB_AIRPORT_COORDS);
+                if (currentTripMode === "transfer" && distToCmb > 25.0) {
+                  geoblockAlert.hidden = false;
+                  const alertText = geoblockAlert.querySelector(".bar-geoblock-text");
+                  if (alertText) {
+                    alertText.innerHTML = `
+                      <strong>25 km Airport Dispatch Rule:</strong> Point-to-Point transfers depart strictly within 25 km of Bandaranaike International Airport (CMB / Katunayake / Negombo). <strong>${pred.mainText}</strong> is <strong>${Math.round(distToCmb)} km</strong> away from CMB Airport. Please select an airport area pickup or switch to <strong>Multi-Day Private Chauffeur</strong>.
+                    `;
+                  }
+                } else {
+                  geoblockAlert.hidden = true;
+                }
+              }
+            } else {
+              toInput.value = pred.mainText;
+              destPlaceName = pred.fullText || pred.mainText;
+              toDropdown.hidden = true;
+
+              if (resolved) {
+                destCoords = { lat: resolved.lat, lng: resolved.lng };
+              }
+            }
+
+            liveGmpRouteMetrics = null;
+            updateBookingState(false);
+          });
+
+          targetList.appendChild(item);
         });
-        targetList.appendChild(item);
-      });
+      }, 250);
     }
 
     // Input Typing Listeners
     fromInput.addEventListener("focus", () => {
       toDropdown.hidden = true;
-      renderDropdown("from", fromInput.value === "Bandaranaike Int'l Airport (CMB) — Arrivals" ? "" : fromInput.value);
-      fromDropdown.hidden = false;
+      renderGooglePlacesDropdown("from", fromInput.value);
     });
 
     fromInput.addEventListener("input", () => {
-      renderDropdown("from", fromInput.value);
-      fromDropdown.hidden = false;
-      // Soft check if user typed outside 25km
-      const val = fromInput.value.toLowerCase();
-      if (currentTripMode === "transfer" && (val.includes("colombo") || val.includes("galle") || val.includes("kandy") || val.includes("ella"))) {
-        geoblockAlert.hidden = false;
-      } else {
-        geoblockAlert.hidden = true;
-      }
+      renderGooglePlacesDropdown("from", fromInput.value);
     });
 
     toInput.addEventListener("focus", () => {
       fromDropdown.hidden = true;
-      renderDropdown("to", toInput.value === "Sigiriya Lion Rock & Cultural Triangle" ? "" : toInput.value);
-      toDropdown.hidden = false;
+      renderGooglePlacesDropdown("to", toInput.value);
     });
 
     toInput.addEventListener("input", () => {
-      renderDropdown("to", toInput.value);
-      toDropdown.hidden = false;
+      renderGooglePlacesDropdown("to", toInput.value);
     });
 
     // Close dropdowns on outside click
@@ -1168,7 +1310,6 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
       if (passengerCount > 1) {
         passengerCount--;
         paxCountEl.textContent = String(passengerCount);
-        // Automatically suggest vehicle based on passenger count
         if (passengerCount <= 2 && selectedVehicleTier === "minivan") {
           selectedVehicleTier = "sedan";
         }
@@ -1180,7 +1321,6 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
       if (passengerCount < 15) {
         passengerCount++;
         paxCountEl.textContent = String(passengerCount);
-        // If passengers exceed sedan capacity, recommend van
         if (passengerCount >= 4 && selectedVehicleTier !== "hiace") {
           selectedVehicleTier = "minivan";
         } else if (passengerCount >= 7) {
@@ -1202,15 +1342,13 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
         });
         if (mode === "multiday") {
           multidayBanner.hidden = false;
-          barToLabel.textContent = "Island Route / Focus";
-          toInput.value = "Classic Island Circuit (Kandy, Ella, Yala & Coast)";
-          selectedDestHubKey = "ella";
+          barToLabel.textContent = "Tour Circuit / Base";
+          toInput.value = "Kandy, Ella & South Coast Circuit";
           geoblockAlert.hidden = true;
         } else {
           multidayBanner.hidden = true;
           barToLabel.textContent = "To";
-          toInput.value = customDestLabel || "Sigiriya Lion Rock & Cultural Triangle";
-          selectedDestHubKey = "sigiriya";
+          toInput.value = destPlaceName || "Sigiriya, Sri Lanka";
         }
         updateBookingState(false);
       });
@@ -1257,27 +1395,23 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
     function updateBookingState(skipGoogleMapRefresh = false) {
       const tripMode = currentTripMode;
       const vehicleKey = selectedVehicleTier;
-      const originKey = tripMode === "transfer" && !ALLOWED_AIRPORT_25KM_HUBS.has(selectedOriginHubKey)
-        ? "cmb-airport"
-        : selectedOriginHubKey;
-      const destKey = selectedDestHubKey;
       const waypointKey = waypointSelect.value;
       const tourDays = parseInt(tourDaysSelect.value || "7", 10);
 
-      // Route metrics
+      // Route metrics calculated from Google Maps coordinates
       let distanceKm = 148;
       let durationMins = 195;
-      let corridor = "E04 Central Exp / A6 Highway";
+      let corridor = "Google Maps Highway Route";
 
       if (liveGmpRouteMetrics) {
         distanceKm = liveGmpRouteMetrics.km;
         durationMins = liveGmpRouteMetrics.mins;
-        corridor = "Google Live Highway Directions";
+        corridor = "Google Maps Live Highway Directions";
       } else {
-        const metrics = getRouteMetrics(originKey, destKey);
-        distanceKm = metrics.km;
-        durationMins = metrics.mins;
-        corridor = metrics.corridor;
+        const straightKm = haversineKm(originCoords, destCoords);
+        distanceKm = Math.max(15, straightKm);
+        const avgSpeed = 52;
+        durationMins = Math.max(20, Math.round((distanceKm / avgSpeed) * 60));
       }
 
       // Waypoint Addons
@@ -1296,7 +1430,7 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
         } else {
           tierUsd = Math.round(spec.baseTransferUsd + distanceKm * spec.perKmUsd + wpAddon.extraUsd);
           if (isRoundTripActive) {
-            tierUsd = Math.round(tierUsd * 1.9); // 10% round-trip discount on 2x fare
+            tierUsd = Math.round(tierUsd * 1.9); // 10% round-trip discount
           }
         }
         const tierLkr = Math.round(tierUsd * USD_TO_LKR);
@@ -1321,16 +1455,14 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
       const depositUsd = Math.max(15, Math.round(totalUsd * 0.25));
       const depositLkr = Math.round(depositUsd * USD_TO_LKR);
 
-      const originHub = HUBS[originKey] || HUBS["cmb-airport"];
-      const destHub = HUBS[destKey] || HUBS["sigiriya"];
-      const wpHub = wpAddon.hubKey ? HUBS[wpAddon.hubKey] : undefined;
-
       currentState = {
         tripMode,
-        originKey,
-        originName: fromInput.value || originHub.name,
-        destKey,
-        destName: toInput.value || destHub.name,
+        originKey: "google-place",
+        originName: fromInput.value || originPlaceName,
+        destKey: "google-place",
+        destName: toInput.value || destPlaceName,
+        pickupLat: originCoords.lat,
+        pickupLng: originCoords.lng,
         waypointKey,
         waypointLabel: wpAddon.label,
         tourDays,
@@ -1346,7 +1478,7 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
       };
 
       // Update Telemetry Display
-      hudRouteTitle.textContent = `${currentState.originName.split("—")[0].trim()} → ${currentState.destName.split("&")[0].trim()}`;
+      hudRouteTitle.textContent = `${currentState.originName.split(",")[0].trim()} → ${currentState.destName.split(",")[0].trim()}`;
       outDistance.textContent = tripMode === "multiday" ? `${tourDays * 150} km (Included)` : `${distanceKm} km`;
       outDuration.textContent = tripMode === "multiday" ? `${tourDays} Days / ${tourDays - 1} Nights` : durationText;
       outCorridor.textContent = corridor;
@@ -1357,8 +1489,8 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
       payBtnLabel.textContent = `Book & Reserve Online ($${totalUsd} / LKR ${totalLkr.toLocaleString()}) →`;
 
       // Update Map Overlay
-      badgeOrigin.textContent = `Pickup: ${currentState.originName.split("—")[0].trim()}`;
-      badgeDest.textContent = `Drop-off: ${currentState.destName.split("&")[0].trim()}`;
+      badgeOrigin.textContent = `Pickup: ${currentState.originName.split(",")[0].trim()}`;
+      badgeDest.textContent = `Drop-off: ${currentState.destName.split(",")[0].trim()}`;
       if (tripMode === "transfer" && waypointKey !== "none") {
         badgeWaypointRow.hidden = false;
         badgeWaypoint.textContent = `Stop: ${wpAddon.label.replace("+", "").trim()}`;
@@ -1386,9 +1518,9 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
 
       // Trigger Real Google Map Driving Polyline Route
       if (!skipGoogleMapRefresh && typeof (window as any).__lwfUpdateGoogleMapRoute === "function") {
-        (window as any).__lwfUpdateGoogleMapRoute(originHub, destHub, tripMode === "transfer" ? wpHub : undefined);
+        (window as any).__lwfUpdateGoogleMapRoute();
       } else {
-        updateGoogleMapsIframeFallback(currentState.originName, currentState.destName, wpHub?.name);
+        updateGoogleMapsIframeFallback(currentState.originName, currentState.destName);
       }
     }
 
@@ -1472,6 +1604,8 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
         originName: currentState.originName,
         destKey: currentState.destKey,
         destName: currentState.destName,
+        pickupLat: originCoords.lat,
+        pickupLng: originCoords.lng,
         waypointKey: currentState.waypointKey,
         waypointLabel: currentState.waypointLabel,
         vehicleTier: currentState.vehicleTier,
@@ -1521,7 +1655,6 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
       } catch (err: any) {
         checkoutAlert.textContent = err.message || "An unexpected error occurred. Please try again or contact WhatsApp dispatch.";
         checkoutAlert.hidden = false;
-        // Fallback confirmation redirect
         const fallbackParams = new URLSearchParams({
           id: `LWF-${Date.now().toString().slice(-6)}`,
           name: payload.customerName,
@@ -1548,14 +1681,12 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
     });
 
     // Google Maps Platform Live Hydration
-    function showGoogleMapsIframeFallback(origin: HubSpec, dest: HubSpec, waypoint?: HubSpec) {
+    function showGoogleMapsIframeFallback(originName: string, destName: string) {
       const iframe = document.getElementById("lwf-google-map-iframe") as HTMLIFrameElement | null;
       const canvas = document.getElementById("lwf-google-map-canvas");
       if (!iframe) return;
-      const saddr = encodeURIComponent(`${origin.name}, Sri Lanka`);
-      const daddr = waypoint
-        ? encodeURIComponent(`${waypoint.name}, Sri Lanka to ${dest.name}, Sri Lanka`)
-        : encodeURIComponent(`${dest.name}, Sri Lanka`);
+      const saddr = encodeURIComponent(`${originName}, Sri Lanka`);
+      const daddr = encodeURIComponent(`${destName}, Sri Lanka`);
       iframe.src = `https://maps.google.com/maps?saddr=${saddr}&daddr=${daddr}&output=embed`;
       iframe.hidden = false;
       if (canvas) canvas.hidden = true;
@@ -1567,42 +1698,16 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
       const iframe = document.getElementById("lwf-google-map-iframe") as HTMLIFrameElement | null;
 
       (window as any).gm_authFailure = () => {
-        const originHub = HUBS[selectedOriginHubKey] || HUBS["cmb-airport"];
-        const destHub = HUBS[selectedDestHubKey] || HUBS["sigiriya"];
-        const wpAddon = WAYPOINT_ADDONS[waypointSelect.value] || WAYPOINT_ADDONS.none;
-        const wpHub = wpAddon.hubKey ? HUBS[wpAddon.hubKey] : undefined;
-        showGoogleMapsIframeFallback(originHub, destHub, wpHub);
+        showGoogleMapsIframeFallback(originPlaceName, destPlaceName);
       };
 
       if (!apiKey) {
-        const originHub = HUBS[selectedOriginHubKey] || HUBS["cmb-airport"];
-        const destHub = HUBS[selectedDestHubKey] || HUBS["sigiriya"];
-        showGoogleMapsIframeFallback(originHub, destHub);
+        showGoogleMapsIframeFallback(originPlaceName, destPlaceName);
         return;
       }
 
-      function loadScript(): Promise<void> {
-        if ((window as any).google && (window as any).google.maps) return Promise.resolve();
-        return new Promise((resolve, reject) => {
-          const existing = document.getElementById("gmaps-api-script");
-          if (existing) {
-            existing.addEventListener("load", () => resolve());
-            existing.addEventListener("error", () => reject());
-            return;
-          }
-          const s = document.createElement("script");
-          s.id = "gmaps-api-script";
-          s.src = `https://maps.googleapis.com/maps/api/js?key=${apiKey}&libraries=geometry`;
-          s.async = true;
-          s.defer = true;
-          s.onload = () => resolve();
-          s.onerror = () => reject();
-          document.head.appendChild(s);
-        });
-      }
-
       try {
-        await loadScript();
+        await ensureGoogleMapsLoaded();
 
         const googleMaps = (window as any).google.maps;
         if (!googleMaps || !googleMaps.Map) throw new Error("Google Maps not available");
@@ -1611,7 +1716,7 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
         if (iframe) iframe.hidden = true;
 
         const map = new googleMaps.Map(canvas, {
-          center: { lat: 7.8731, lng: 80.7718 }, // Sri Lanka center
+          center: { lat: 7.8731, lng: 80.7718 },
           zoom: 8,
           mapTypeId: googleMaps.MapTypeId.ROADMAP,
           mapTypeControl: false,
@@ -1634,18 +1739,15 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
           }
         });
 
-        (window as any).__lwfUpdateGoogleMapRoute = (origin: HubSpec, dest: HubSpec, waypoint?: HubSpec) => {
-          const originLocation = customOriginCoords || { lat: origin.lat, lng: origin.lng };
-          const destLocation = customDestCoords || { lat: dest.lat, lng: dest.lng };
+        (window as any).__lwfUpdateGoogleMapRoute = () => {
+          const originLocation = originCoords || { lat: 7.1808, lng: 79.8841 };
+          const destLocation = destCoords || { lat: 7.9570, lng: 80.7603 };
 
           const req: any = {
             origin: originLocation,
             destination: destLocation,
             travelMode: googleMaps.TravelMode.DRIVING
           };
-          if (waypoint) {
-            req.waypoints = [{ location: { lat: waypoint.lat, lng: waypoint.lng }, stopover: true }];
-          }
 
           directionsService.route(req, (result: any, status: string) => {
             if (status === "OK" && result) {
@@ -1662,7 +1764,6 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
               try {
                 const bounds = new googleMaps.LatLngBounds();
                 bounds.extend(originLocation);
-                if (waypoint) bounds.extend({ lat: waypoint.lat, lng: waypoint.lng });
                 bounds.extend(destLocation);
                 map.fitBounds(bounds, 48);
               } catch {}
@@ -1672,11 +1773,7 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
 
         updateBookingState();
       } catch (err) {
-        const originHub = HUBS[selectedOriginHubKey] || HUBS["cmb-airport"];
-        const destHub = HUBS[selectedDestHubKey] || HUBS["sigiriya"];
-        const wpAddon = WAYPOINT_ADDONS[waypointSelect.value] || WAYPOINT_ADDONS.none;
-        const wpHub = wpAddon.hubKey ? HUBS[wpAddon.hubKey] : undefined;
-        showGoogleMapsIframeFallback(originHub, destHub, wpHub);
+        showGoogleMapsIframeFallback(originPlaceName, destPlaceName);
       }
     }
 
@@ -1684,7 +1781,11 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
     initLiveGoogleMapIfKeyPresent();
   }
 
-  document.addEventListener("DOMContentLoaded", initUberMapBookingEngine);
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initUberMapBookingEngine);
+  } else {
+    initUberMapBookingEngine();
+  }
   document.addEventListener("astro:page-load", initUberMapBookingEngine);
 </script>
 
@@ -2118,7 +2219,7 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
     transform: translateX(3px);
   }
 
-  /* Type-and-Select Autocomplete Dropdown */
+  /* Live Google Maps Autocomplete Dropdown */
   .bar-dropdown {
     position: absolute;
     top: 100%;
@@ -2128,7 +2229,7 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
     background: #FFFFFF;
     border: 1px solid #CBD5E1;
     border-radius: 14px;
-    box-shadow: 0 16px 40px rgba(15, 23, 42, 0.15);
+    box-shadow: 0 16px 40px rgba(15, 23, 42, 0.18);
     z-index: 100;
     max-height: 380px;
     overflow-y: auto;
@@ -2150,6 +2251,13 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
     border-bottom: 1px solid #F1F5F9;
   }
 
+  .bar-dropdown-title-wrap {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    color: #0E6A3B;
+  }
+
   .bar-dropdown-badge {
     background: #EAF6EE;
     color: #0E6A3B;
@@ -2168,6 +2276,41 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
     flex-direction: column;
     gap: 0.2rem;
     padding-top: 0.35rem;
+  }
+
+  .bar-drop-prompt,
+  .bar-drop-empty {
+    padding: 0.85rem 1rem;
+    font-size: 0.82rem;
+    color: #64748B;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    line-height: 1.4;
+  }
+
+  .bar-drop-loading {
+    padding: 0.85rem 1rem;
+    font-size: 0.82rem;
+    color: #0E6A3B;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+  }
+
+  .bar-spinner {
+    width: 14px;
+    height: 14px;
+    border: 2px solid #CBD5E1;
+    border-top-color: #0E6A3B;
+    border-radius: 50%;
+    animation: spin 0.6s linear infinite;
+    display: inline-block;
+  }
+
+  @keyframes spin {
+    to { transform: rotate(360deg); }
   }
 
   .bar-drop-item {
@@ -2192,7 +2335,7 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
   .bar-drop-item--custom {
     background: #FFFDF9;
     border: 1px dashed #FDE68A;
-    margin-bottom: 0.35rem;
+    margin-top: 0.35rem;
   }
 
   .bar-drop-icon {
@@ -2223,20 +2366,15 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
     text-overflow: ellipsis;
   }
 
-  .bar-drop-zone-tag {
-    font-size: 0.68rem;
+  .bar-drop-gmp-tag {
+    font-size: 0.66rem;
     font-weight: 700;
-    color: #475569;
+    color: #64748B;
     background: #F1F5F9;
     padding: 0.15rem 0.45rem;
     border-radius: 4px;
     white-space: nowrap;
     flex-shrink: 0;
-  }
-
-  .bar-drop-zone-tag--cmb {
-    background: #EAF6EE;
-    color: #0E6A3B;
   }
 
   /* Geoblock Alert Banner */
@@ -2587,7 +2725,7 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
     padding: 0.9rem 1.5rem;
     width: 100%;
     cursor: pointer;
-    box-shadow: 0 4px 16px rgba(22, 37, 43, 0.2);
+    box-shadow: 0 4px 16px rgba(220, 139, 25, 0.2);
     transition: all 0.15s ease;
   }
 
