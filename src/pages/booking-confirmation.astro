@@ -330,7 +330,35 @@ import BaseLayout from "../layouts/BaseLayout.astro";
     setText("inv-booking-id", state.bookingId);
     setText("inv-issue-date", new Date().toISOString().split("T")[0]);
     setText("inv-gateway-ref", state.genieTransactionId);
-    setText("inv-stamp-badge", isDeposit ? "25% DEPOSIT CONFIRMED" : "PAID & CONFIRMED");
+
+    const upperStatus = String(state.status || "PAID").toUpperCase();
+    const stampEl = document.getElementById("inv-stamp-badge");
+    const bannerEl = document.getElementById("inv-top-banner");
+    const bannerTitleEl = document.getElementById("inv-banner-title");
+    const bannerSubEl = document.getElementById("inv-banner-sub");
+
+    if (upperStatus === "CANCELLED" || upperStatus === "FAILED" || upperStatus === "VOIDED") {
+      setText("inv-stamp-badge", `PAYMENT ${upperStatus}`);
+      if (stampEl) stampEl.style.background = "#991B1B";
+      if (bannerEl) {
+        bannerEl.style.background = "#FEF2F2";
+        bannerEl.style.borderColor = "#DC2626";
+      }
+      if (bannerTitleEl) bannerTitleEl.textContent = `Payment ${upperStatus} — Booking Not Paid Yet`;
+      if (bannerSubEl) {
+        bannerSubEl.innerHTML = `Your card/QR payment was marked <strong>${upperStatus}</strong> on Dialog Genie. No funds were captured. Please return to the booking engine to try again or message us on WhatsApp (+94 77 405 2202).`;
+      }
+    } else if (upperStatus === "PENDING_PAYMENT" || upperStatus === "VERIFYING") {
+      setText("inv-stamp-badge", "AWAITING PAYMENT CONFIRMATION");
+      if (stampEl) stampEl.style.background = "#B45309";
+      if (bannerEl) {
+        bannerEl.style.background = "#FFFBEB";
+        bannerEl.style.borderColor = "#F59E0B";
+      }
+      if (bannerTitleEl) bannerTitleEl.textContent = "Awaiting Final Payment Verification";
+    } else {
+      setText("inv-stamp-badge", isDeposit ? "25% DEPOSIT CONFIRMED" : "PAID & CONFIRMED");
+    }
 
     setText("inv-cust-name", state.customerName);
     setText("inv-cust-email", state.customerEmail);

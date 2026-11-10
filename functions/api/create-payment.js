@@ -334,10 +334,10 @@ export async function onRequestPost(context) {
             id: bookingRecord.bookingId,
             inv: bookingRecord.invoiceId,
             flightNo: bookingRecord.flightNumber,
-            status: "PAID"
+            status: "VERIFYING"
           })
         : (() => {
-            confirmParams.set("status", "PAID");
+            confirmParams.set("status", "VERIFYING");
             return confirmParams;
           })();
 
@@ -355,17 +355,9 @@ export async function onRequestPost(context) {
           amount: genieAmountCents,
           currency: genieCurrency,
           localId: bookingRecord.bookingId,
+          customerReference: `${bookingRecord.customerName} • ${bookingRecord.flightNumber} • ${bookingRecord.bookingId}`.slice(0, 120),
           redirectUrl,
-          webhook: webhookUrl,
-          customer: {
-            name: bookingRecord.customerName,
-            email: bookingRecord.customerEmail,
-            billingAddress: {
-              address1: bookingRecord.originName.slice(0, 100),
-              city: "Colombo",
-              country: "LK"
-            }
-          }
+          webhook: webhookUrl
         })
       });
 
@@ -395,7 +387,7 @@ export async function onRequestPost(context) {
           ok: false,
           error: genieData?.message || genieData?.error || `Dialog Genie gateway returned HTTP ${genieRes.status}`
         }),
-        { status: 502, headers: { "Content-Type": "application/json" } }
+        { status: 422, headers: { "Content-Type": "application/json" } }
       );
     }
 
