@@ -934,11 +934,25 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
       const q = query.trim();
       if (!q || q.length < 2) return [];
 
+      // 1. Primary: Serverless Cloudflare proxy (authorized Referer, zero CORS / Referer restrictions)
+      try {
+        const res = await fetch(`/api/places-autocomplete?q=${encodeURIComponent(q)}&isPickup=${isPickup}`);
+        if (res.ok) {
+          const data = await res.json();
+          if (data && Array.isArray(data.suggestions) && data.suggestions.length > 0) {
+            return data.suggestions;
+          }
+        }
+      } catch (proxyErr) {
+        console.warn("Places proxy call failed, falling back to direct browser SDK:", proxyErr);
+      }
+
+      // 2. Direct browser Google Maps SDK fallback
       await ensureGoogleMapsLoaded().catch(() => {});
       const googleMaps = (window as any).google?.maps;
       if (!googleMaps) return [];
 
-      // 1. Try modern Places API (New) AutocompleteSuggestion
+      // Try modern Places API (New) AutocompleteSuggestion
       try {
         const lib = await getPlacesLibrary();
         if (lib?.AutocompleteSuggestion) {
@@ -952,7 +966,7 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
             language: "en",
             locationBias: isPickup
               ? { center: CMB_AIRPORT_COORDS, radius: 25000 }
-              : { center: { lat: 7.8731, lng: 80.7718 }, radius: 200000 },
+              : undefined,
             internalUsageAttributionIds: ["gmp_git_agentskills_v1"]
           };
           const res = await lib.AutocompleteSuggestion.fetchAutocompleteSuggestions(req);
@@ -973,40 +987,7 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
         console.warn("Places API (New) AutocompleteSuggestion failed, checking fallback:", err);
       }
 
-      // 2. Fallback: AutocompleteService
-      if (googleMaps.places?.AutocompleteService) {
-        try {
-          const autoService = new googleMaps.places.AutocompleteService();
-          const preds: any[] = await new Promise((resolve) => {
-            autoService.getPlacePredictions(
-              {
-                input: q,
-                componentRestrictions: { country: "lk" },
-                locationBias: isPickup ? new googleMaps.Circle({ center: CMB_AIRPORT_COORDS, radius: 25000 }) : undefined
-              },
-              (results: any, status: string) => {
-                if (status === googleMaps.places.PlacesServiceStatus.OK && results) {
-                  resolve(results);
-                } else {
-                  resolve([]);
-                }
-              }
-            );
-          });
-          if (preds && preds.length > 0) {
-            return preds.map((p: any) => ({
-              placeId: p.place_id,
-              mainText: p.structured_formatting?.main_text || p.description,
-              secondaryText: p.structured_formatting?.secondary_text || "",
-              fullText: p.description
-            }));
-          }
-        } catch (err) {
-          console.warn("AutocompleteService fallback error:", err);
-        }
-      }
-
-      // 3. Fallback: Google Maps Geocoder across Sri Lanka
+      // Fallback: Google Maps Geocoder across Sri Lanka
       if (googleMaps.Geocoder) {
         try {
           const geocoder = new googleMaps.Geocoder();
@@ -1051,7 +1032,27 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
       rawSuggestion?: any;
       geometry?: any;
     }): Promise<{ lat: number; lng: number; name: string; address: string } | null> {
-      // 1. If toPlace() is available from Places API (New)
+      // 1. Primary: Serverless Cloudflare proxy
+      if (pred.placeId) {
+        try {
+          const res = await fetch(`/api/places-details?placeId=${encodeURIComponent(pred.placeId)}`);
+          if (res.ok) {
+            const data = await res.json();
+            if (data && typeof data.lat === "number" && typeof data.lng === "number") {
+              return {
+                lat: data.lat,
+                lng: data.lng,
+                name: data.name || pred.mainText,
+                address: data.address || pred.fullText
+              };
+            }
+          }
+        } catch (detailProxyErr) {
+          console.warn("Places details proxy error, trying client SDK:", detailProxyErr);
+        }
+      }
+
+      // 2. If toPlace() is available from Places API (New)
       if (pred.rawSuggestion?.placePrediction?.toPlace) {
         try {
           const place = pred.rawSuggestion.placePrediction.toPlace();
@@ -1075,7 +1076,7 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
         }
       }
 
-      // 2. If geometry is already provided
+      // 3. If geometry is already provided
       if (pred.geometry?.location) {
         const loc = pred.geometry.location;
         const lat = typeof loc.lat === "function" ? loc.lat() : loc.lat;
@@ -1088,7 +1089,7 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
         };
       }
 
-      // 3. Geocoder lookup with placeId
+      // 4. Geocoder lookup with placeId
       const googleMaps = (window as any).google?.maps;
       if (googleMaps?.Geocoder && pred.placeId) {
         try {
