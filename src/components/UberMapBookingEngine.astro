@@ -1169,6 +1169,131 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
       return null;
     }
 
+    // Upgrade 1: Resolve free-form pasted street addresses, Plus Codes, or GPS coordinates via Places API (New) Text Search
+    async function resolveCustomAddressText(
+      rawQuery: string,
+      isPickup: boolean
+    ): Promise<{ lat: number; lng: number; name: string; address: string } | null> {
+      const q = rawQuery.trim();
+      if (!q) return null;
+
+      // 1. Try server-side /api/places-text-search endpoint first (authorized Referer)
+      try {
+        const res = await fetch("/api/places-text-search", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ query: q, isPickup })
+        });
+        if (res.ok) {
+          const data = await res.json();
+          if (typeof data.lat === "number" && typeof data.lng === "number") {
+            return {
+              lat: data.lat,
+              lng: data.lng,
+              name: data.name || q,
+              address: data.address || `${q}, Sri Lanka`
+            };
+          }
+        }
+      } catch (e) {
+        console.warn("Places Text Search proxy lookup failed:", e);
+      }
+
+      // 2. Fallback: Direct Places API (New) Text Search REST call
+      try {
+        const searchText = /sri\s*lanka/i.test(q) ? q : `${q}, Sri Lanka`;
+        const reqBody: any = {
+          textQuery: searchText,
+          regionCode: "LK",
+          languageCode: "en"
+        };
+        if (isPickup) {
+          reqBody.locationBias = {
+            circle: {
+              center: { latitude: CMB_AIRPORT_COORDS.lat, longitude: CMB_AIRPORT_COORDS.lng },
+              radius: 25000.0
+            }
+          };
+        }
+        const gmpRes = await fetch("https://places.googleapis.com/v1/places:searchText", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "X-Goog-Api-Key": gmpApiKey,
+            "X-Goog-FieldMask": "places.id,places.displayName,places.formattedAddress,places.location"
+          },
+          body: JSON.stringify(reqBody)
+        });
+        if (gmpRes.ok) {
+          const gmpData = await gmpRes.json();
+          const top = gmpData.places?.[0];
+          if (top?.location) {
+            return {
+              lat: top.location.latitude,
+              lng: top.location.longitude,
+              name: top.displayName?.text || q,
+              address: top.formattedAddress || searchText
+            };
+          }
+        }
+      } catch (e) {
+        console.warn("Direct Places Text Search fallback failed:", e);
+      }
+
+      return null;
+    }
+
+    async function applyCustomAddressSelection(type: "from" | "to", rawQuery: string) {
+      const isPickup = type === "from";
+      const q = rawQuery.trim();
+      if (!q) return null;
+
+      const resolved = await resolveCustomAddressText(q, isPickup);
+      const displayLabel = resolved?.address || resolved?.name || (/sri\s*lanka/i.test(q) ? q : `${q}, Sri Lanka`);
+      const shortLabel = resolved?.name || q;
+
+      if (isPickup) {
+        fromInput.value = shortLabel;
+        originPlaceName = displayLabel;
+        isOriginSelected = true;
+        flightHotelInput.value = shortLabel;
+        fromDropdown.hidden = true;
+
+        if (resolved) {
+          originCoords = { lat: resolved.lat, lng: resolved.lng };
+          const distToCmb = straightLineKm(originCoords, CMB_AIRPORT_COORDS);
+          if (currentTripMode === "transfer" && distToCmb > 25.0) {
+            geoblockAlert.hidden = false;
+            const alertText = geoblockAlert.querySelector(".bar-geoblock-text");
+            if (alertText) {
+              alertText.innerHTML = `
+                <strong>25 km Airport Dispatch Rule:</strong> Point-to-Point transfers depart strictly within 25 km of Bandaranaike International Airport (CMB / Katunayake / Negombo). <strong>${shortLabel}</strong> (${displayLabel}) is <strong>${Math.round(distToCmb)} km</strong> away from CMB Airport. Please select an airport area pickup or switch to <strong>Multi-Day Private Chauffeur</strong>.
+              `;
+            }
+          } else {
+            geoblockAlert.hidden = true;
+          }
+        }
+      } else {
+        toInput.value = shortLabel;
+        destPlaceName = displayLabel;
+        isDestSelected = true;
+        dropoffHotelInput.value = shortLabel;
+        toDropdown.hidden = true;
+
+        if (resolved) {
+          destCoords = { lat: resolved.lat, lng: resolved.lng };
+        }
+      }
+
+      liveGmpRouteMetrics = null;
+      syncClearControlsVisibility();
+      updateBookingState(false);
+      return resolved;
+    }
+
+    (window as any).__lwfResolveCustomAddress = applyCustomAddressSelection;
+
     let fromDebounceTimeout: any = null;
     let toDebounceTimeout: any = null;
 
@@ -1185,7 +1310,7 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
         targetList.innerHTML = `
           <div class="bar-drop-prompt">
             <span class="bar-drop-prompt-icon">🔍</span>
-            <span>Type any hotel, airport terminal, villa, or address in Sri Lanka...</span>
+            <span>Type any hotel, airport terminal, villa, street address, or Plus Code in Sri Lanka...</span>
           </div>
         `;
         return;
@@ -1198,39 +1323,37 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
         </div>
       `;
 
+      const appendCustomTextSearchButton = () => {
+        const customBtn = document.createElement("button");
+        customBtn.type = "button";
+        customBtn.className = "bar-drop-item bar-drop-item--custom";
+        customBtn.id = "bar-custom-use-btn";
+        customBtn.innerHTML = `
+          <span class="bar-drop-icon">🎯</span>
+          <div class="bar-drop-content">
+            <strong class="bar-drop-title">Pin exact custom address: "${q}"</strong>
+            <span class="bar-drop-sub">Resolve coordinates via Google Places Text Search</span>
+          </div>
+          <span class="bar-drop-gmp-tag">Text Search</span>
+        `;
+        customBtn.addEventListener("click", async () => {
+          customBtn.classList.add("bar-drop-item--loading");
+          await applyCustomAddressSelection(type, q);
+          customBtn.classList.remove("bar-drop-item--loading");
+        });
+        targetList.appendChild(customBtn);
+      };
+
       const executeQuery = async () => {
         const predictions = await fetchGoogleMapsPredictions(q, isPickup);
         targetList.innerHTML = "";
 
         if (predictions.length === 0) {
-          targetList.innerHTML = `
-            <div class="bar-drop-empty">
-              <span>No Google Maps matches found for "${q}". Try typing the city or landmark name.</span>
-            </div>
-            <button type="button" class="bar-drop-item bar-drop-item--custom" id="bar-custom-use-btn">
-              <span class="bar-drop-icon">📍</span>
-              <div class="bar-drop-content">
-                <strong class="bar-drop-title">Search Google Maps route for "${q}, Sri Lanka"</strong>
-                <span class="bar-drop-sub">Submit address directly to Google Directions</span>
-              </div>
-            </button>
-          `;
-          const customUseBtn = targetList.querySelector("#bar-custom-use-btn");
-          customUseBtn?.addEventListener("click", () => {
-            if (isPickup) {
-              fromInput.value = `${q}, Sri Lanka`;
-              originPlaceName = `${q}, Sri Lanka`;
-              isOriginSelected = true;
-              fromDropdown.hidden = true;
-            } else {
-              toInput.value = `${q}, Sri Lanka`;
-              destPlaceName = `${q}, Sri Lanka`;
-              isDestSelected = true;
-              toDropdown.hidden = true;
-            }
-            syncClearControlsVisibility();
-            updateBookingState(false);
-          });
+          const emptyDiv = document.createElement("div");
+          emptyDiv.className = "bar-drop-empty";
+          emptyDiv.innerHTML = `<span>No dropdown suggestions for "${q}". Use direct Google Text Search below:</span>`;
+          targetList.appendChild(emptyDiv);
+          appendCustomTextSearchButton();
           return;
         }
 
@@ -1294,6 +1417,8 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
 
           targetList.appendChild(item);
         });
+
+        appendCustomTextSearchButton();
       };
 
       if (isPickup) {
@@ -1400,11 +1525,16 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
       renderGooglePlacesDropdown("from", fromInput.value);
     });
 
-    fromInput.addEventListener("keydown", (e) => {
+    fromInput.addEventListener("keydown", async (e) => {
       if (e.key === "Enter") {
         e.preventDefault();
         const firstBtn = fromList.querySelector<HTMLButtonElement>(".bar-drop-item");
-        if (firstBtn) firstBtn.click();
+        if (firstBtn) {
+          firstBtn.click();
+        } else if (fromInput.value.trim().length >= 2) {
+          clearTimeout(fromDebounceTimeout);
+          await applyCustomAddressSelection("from", fromInput.value);
+        }
       }
     });
 
@@ -1425,11 +1555,16 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
       renderGooglePlacesDropdown("to", toInput.value);
     });
 
-    toInput.addEventListener("keydown", (e) => {
+    toInput.addEventListener("keydown", async (e) => {
       if (e.key === "Enter") {
         e.preventDefault();
         const firstBtn = toList.querySelector<HTMLButtonElement>(".bar-drop-item");
-        if (firstBtn) firstBtn.click();
+        if (firstBtn) {
+          firstBtn.click();
+        } else if (toInput.value.trim().length >= 2) {
+          clearTimeout(toDebounceTimeout);
+          await applyCustomAddressSelection("to", toInput.value);
+        }
       }
     });
 
@@ -2745,8 +2880,8 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
     padding-top: 0.35rem;
   }
 
-  .bar-drop-prompt,
-  .bar-drop-empty {
+  .bar-dropdown-list :global(.bar-drop-prompt),
+  .bar-dropdown-list :global(.bar-drop-empty) {
     padding: 0.85rem 1rem;
     font-size: 0.82rem;
     color: #64748B;
@@ -2756,7 +2891,7 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
     line-height: 1.4;
   }
 
-  .bar-drop-loading {
+  .bar-dropdown-list :global(.bar-drop-loading) {
     padding: 0.85rem 1rem;
     font-size: 0.82rem;
     color: #0E6A3B;
@@ -2766,7 +2901,7 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
     gap: 0.65rem;
   }
 
-  .bar-spinner {
+  .bar-dropdown-list :global(.bar-spinner) {
     width: 14px;
     height: 14px;
     border: 2px solid #CBD5E1;
@@ -2780,7 +2915,7 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
     to { transform: rotate(360deg); }
   }
 
-  .bar-drop-item {
+  .bar-dropdown-list :global(.bar-drop-item) {
     appearance: none;
     background: transparent;
     border: none;
@@ -2795,35 +2930,39 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
     transition: background 0.15s ease;
   }
 
-  .bar-drop-item:hover {
+  .bar-dropdown-list :global(.bar-drop-item:hover) {
     background: #F8FAFC;
   }
 
-  .bar-drop-item--custom {
+  .bar-dropdown-list :global(.bar-drop-item--custom) {
     background: #FFFDF9;
-    border: 1px dashed #FDE68A;
+    border: 1px dashed #F59E0B;
     margin-top: 0.35rem;
   }
 
-  .bar-drop-icon {
-    font-size: 1.15rem;
+  .bar-dropdown-list :global(.bar-drop-item--custom:hover) {
+    background: #FEF3C7;
+  }
+
+  .bar-dropdown-list :global(.bar-drop-icon) {
+    font-size: 1.1rem;
     flex-shrink: 0;
   }
 
-  .bar-drop-content {
+  .bar-dropdown-list :global(.bar-drop-content) {
     flex: 1;
     min-width: 0;
   }
 
-  .bar-drop-title {
+  .bar-dropdown-list :global(.bar-drop-title) {
     display: block;
-    font-size: 0.88rem;
+    font-size: 0.86rem;
     font-weight: 700;
     color: #0F172A;
     line-height: 1.25;
   }
 
-  .bar-drop-sub {
+  .bar-dropdown-list :global(.bar-drop-sub) {
     display: block;
     font-size: 0.74rem;
     color: #64748B;
@@ -2833,11 +2972,11 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
     text-overflow: ellipsis;
   }
 
-  .bar-drop-gmp-tag {
+  .bar-dropdown-list :global(.bar-drop-gmp-tag) {
     font-size: 0.66rem;
     font-weight: 700;
-    color: #64748B;
-    background: #F1F5F9;
+    color: #0E6A3B;
+    background: #EAF6EE;
     padding: 0.15rem 0.45rem;
     border-radius: 4px;
     white-space: nowrap;
