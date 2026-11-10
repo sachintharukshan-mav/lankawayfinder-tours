@@ -1823,12 +1823,18 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
 
       let routeRequestSeq = 0;
 
+      function formatPinLabel(raw: string, fallback: string): string {
+        const clean = (raw || fallback).split(",")[0].trim();
+        if (/bandaranaike/i.test(clean)) return "CMB Airport";
+        return clean.length > 24 ? `${clean.slice(0, 22).trim()}…` : clean;
+      }
+
       (window as any).__lwfUpdateGoogleMapRoute = async () => {
         const reqId = ++routeRequestSeq;
         const o = originCoords || CMB_AIRPORT_COORDS;
         const d = destCoords || { lat: 7.9570, lng: 80.7603 };
-        const shortFrom = (fromInput.value || originPlaceName || "CMB Airport").split(",")[0].trim();
-        const shortTo = (toInput.value || destPlaceName || "Sigiriya").split(",")[0].trim();
+        const shortFrom = formatPinLabel(fromInput.value || originPlaceName, "CMB Airport");
+        const shortTo = formatPinLabel(toInput.value || destPlaceName, "Sigiriya");
 
         // Sync attributes for DOM observability
         if (mapStage) {
@@ -1858,8 +1864,8 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
 
         const initialBounds = L.latLngBounds([o.lat, o.lng], [d.lat, d.lng]);
         map.fitBounds(initialBounds, {
-          paddingTopLeft: [44, 130],
-          paddingBottomRight: [48, 56],
+          paddingTopLeft: [76, 125],
+          paddingBottomRight: [76, 58],
           maxZoom: 11
         });
 
@@ -1875,8 +1881,8 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
             routeCasing.setLatLngs(data.coordinates);
             routeLine.setLatLngs(data.coordinates);
             map.flyToBounds(routeLine.getBounds(), {
-              paddingTopLeft: [44, 130],
-              paddingBottomRight: [48, 56],
+              paddingTopLeft: [76, 125],
+              paddingBottomRight: [76, 58],
               duration: 0.55,
               maxZoom: 11
             });
