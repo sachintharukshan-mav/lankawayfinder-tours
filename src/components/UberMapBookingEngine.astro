@@ -314,100 +314,23 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
           </div>
         </div>
 
-        <!-- Map Stage: Supports Both Google Maps JS API Canvas + Instant Interactive Sri Lanka Vector Route Map -->
+        <!-- Map Stage: Real Google Map with Live Directions & Route Matrix -->
         <div class="uber-map-stage" id="uber-map-stage">
-          <!-- Google Maps Live Canvas (Shown when PUBLIC_GOOGLE_MAPS_API_KEY is configured) -->
-          <div id="lwf-google-map-canvas" class="lwf-google-map-canvas" hidden></div>
+          <!-- Real Google Maps Interactive Canvas (Primary via Maps JS API) -->
+          <div id="lwf-google-map-canvas" class="lwf-google-map-canvas"></div>
 
-          <!-- Instant Sri Lanka Interactive Route Visualizer (Zero-Latency Default & Fallback) -->
-          <div id="lwf-vector-map-wrap" class="lwf-vector-map-wrap">
-            <svg
-              id="lwf-sri-lanka-svg"
-              viewBox="0 0 420 620"
-              class="lwf-sri-lanka-svg"
-              role="img"
-              aria-label="Interactive Sri Lanka Chauffeur Route Map showing pickup, highway corridor, and destination"
-            >
-              <defs>
-                <linearGradient id="oceanGrad" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0%" stop-color="#0F1F26" />
-                  <stop offset="100%" stop-color="#18313B" />
-                </linearGradient>
-                <linearGradient id="islandGrad" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stop-color="#223D36" />
-                  <stop offset="55%" stop-color="#1E3630" />
-                  <stop offset="100%" stop-color="#192D28" />
-                </linearGradient>
-                <filter id="routeGlow" x="-20%" y="-20%" width="140%" height="140%">
-                  <feGaussianBlur stdDeviation="4" result="blur" />
-                  <feComposite in="SourceGraphic" in2="blur" operator="over" />
-                </filter>
-              </defs>
+          <!-- Real Google Maps Directions Iframe (Instant Fallback if script is blocked or loading) -->
+          <iframe
+            id="lwf-google-map-iframe"
+            class="lwf-google-map-iframe"
+            title="Google Maps Driving Route Sri Lanka"
+            src="https://maps.google.com/maps?saddr=Bandaranaike+International+Airport+Katunayake&daddr=Sigiriya+Sri+Lanka&output=embed"
+            loading="lazy"
+            allowfullscreen
+            hidden
+          ></iframe>
 
-              <!-- Ocean Backdrop -->
-              <rect width="420" height="620" fill="url(#oceanGrad)" />
-
-              <!-- Subtle Lat/Lng Grid Lines -->
-              <g stroke="rgba(255,255,255,0.05)" stroke-width="1">
-                <line x1="0" y1="120" x2="420" y2="120" />
-                <line x1="0" y1="240" x2="420" y2="240" />
-                <line x1="0" y1="360" x2="420" y2="360" />
-                <line x1="0" y1="480" x2="420" y2="480" />
-                <line x1="105" y1="0" x2="105" y2="620" />
-                <line x1="210" y1="0" x2="210" y2="620" />
-                <line x1="315" y1="0" x2="315" y2="620" />
-              </g>
-
-              <!-- Stylized Sri Lanka Island Coastline Contour -->
-              <path
-                d="M172,34 C194,40 212,68 228,96 C246,126 274,162 292,202 C310,242 332,292 340,342 C346,386 342,438 322,478 C302,516 266,554 220,568 C178,580 136,564 114,528 C94,494 92,442 94,392 C96,342 98,292 108,242 C118,194 128,142 142,96 C152,64 158,38 172,34 Z"
-                fill="url(#islandGrad)"
-                stroke="rgba(243, 183, 85, 0.32)"
-                stroke-width="2"
-              />
-
-              <!-- Central Highlands Topographic Ring -->
-              <ellipse
-                cx="214"
-                cy="395"
-                rx="56"
-                ry="68"
-                fill="rgba(243, 183, 85, 0.06)"
-                stroke="rgba(243, 183, 85, 0.16)"
-                stroke-dasharray="4 4"
-              />
-
-              <!-- Active Animated Route Polyline -->
-              <path
-                id="svg-route-glow"
-                d="M112,382 Q165,310 212,248"
-                fill="none"
-                stroke="rgba(243, 183, 85, 0.35)"
-                stroke-width="9"
-                stroke-linecap="round"
-                filter="url(#routeGlow)"
-              />
-              <path
-                id="svg-route-line"
-                d="M112,382 Q165,310 212,248"
-                fill="none"
-                stroke="#F3B755"
-                stroke-width="3.5"
-                stroke-linecap="round"
-                stroke-dasharray="8 6"
-              >
-                <animate attributeName="stroke-dashoffset" from="28" to="0" dur="1.2s" repeatCount="indefinite" />
-              </path>
-
-              <!-- Hub Nodes Layer (Populated/Updated dynamically by JS) -->
-              <g id="svg-hubs-layer"></g>
-
-              <!-- Active Origin, Waypoint & Destination Pins -->
-              <g id="svg-active-pins"></g>
-            </svg>
-          </div>
-
-          <!-- Map Floating Overlay Badge (Visible over both Vector Map & Live Google Map) -->
+          <!-- Map Floating Overlay Badge (Visible over the Live Google Map) -->
           <div class="uber-map-overlay-card" style="pointer-events:none;z-index:5;">
             <div class="uber-map-overlay-row">
               <span class="uber-dot uber-dot--green"></span>
@@ -859,10 +782,6 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
     const waFallbackBtn = document.getElementById("uber-whatsapp-fallback-btn") as HTMLAnchorElement;
     const openCheckoutBtn = document.getElementById("uber-open-checkout-btn") as HTMLButtonElement;
 
-    const svgHubsLayer = document.getElementById("svg-hubs-layer")!;
-    const svgActivePins = document.getElementById("svg-active-pins")!;
-    const svgRouteLine = document.getElementById("svg-route-line")!;
-    const svgRouteGlow = document.getElementById("svg-route-glow")!;
     const badgeOrigin = document.getElementById("map-badge-origin")!;
     const badgeWaypointRow = document.getElementById("map-badge-waypoint-row")!;
     const badgeWaypoint = document.getElementById("map-badge-waypoint")!;
@@ -891,29 +810,6 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
       pickupDateInput.min = new Date().toISOString().split("T")[0];
     }
 
-    // Render all static Sri Lanka hub dots on the SVG map
-    function renderStaticSvgHubs() {
-      let html = "";
-      for (const [key, hub] of Object.entries(HUBS)) {
-        html += `<g class="svg-hub-node" data-hub="${key}" style="cursor:pointer;">
-          <circle cx="${hub.svgX}" cy="${hub.svgY}" r="3.2" fill="rgba(255,255,255,0.45)" />
-          <text x="${hub.svgX + 6}" y="${hub.svgY + 3}" fill="rgba(255,255,255,0.58)" font-size="9.5" font-family="sans-serif">${hub.shortName}</text>
-        </g>`;
-      }
-      svgHubsLayer.innerHTML = html;
-
-      // Allow clicking a city on the map to set it as destination
-      svgHubsLayer.querySelectorAll(".svg-hub-node").forEach((node) => {
-        node.addEventListener("click", () => {
-          const hubKey = (node as HTMLElement).getAttribute("data-hub");
-          if (hubKey && destSelect.value !== hubKey) {
-            destSelect.value = hubKey;
-            updateBookingState();
-          }
-        });
-      });
-    }
-
     let currentState = {
       tripMode: "transfer",
       originKey: "cmb-airport",
@@ -934,39 +830,14 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
       depositLkr: 5100
     };
 
-    function updateSvgRoute(origin: HubSpec, dest: HubSpec, waypointHub?: HubSpec) {
-      let pathD = "";
-      if (waypointHub && waypointHub.shortName !== origin.shortName && waypointHub.shortName !== dest.shortName) {
-        pathD = `M${origin.svgX},${origin.svgY} Q${waypointHub.svgX},${waypointHub.svgY} ${dest.svgX},${dest.svgY}`;
-      } else {
-        const midX = (origin.svgX + dest.svgX) / 2 + (origin.svgY > dest.svgY ? -14 : 14);
-        const midY = (origin.svgY + dest.svgY) / 2;
-        pathD = `M${origin.svgX},${origin.svgY} Q${midX},${midY} ${dest.svgX},${dest.svgY}`;
-      }
-      svgRouteLine.setAttribute("d", pathD);
-      svgRouteGlow.setAttribute("d", pathD);
-
-      let pinsHtml = `
-        <g transform="translate(${origin.svgX}, ${origin.svgY})">
-          <circle r="8" fill="rgba(16, 185, 129, 0.25)" />
-          <circle r="5" fill="#10B981" stroke="#FFFFFF" stroke-width="1.8" />
-        </g>
-      `;
-      if (waypointHub) {
-        pinsHtml += `
-          <g transform="translate(${waypointHub.svgX}, ${waypointHub.svgY})">
-            <circle r="7" fill="rgba(243, 183, 85, 0.28)" />
-            <circle r="4.5" fill="#F3B755" stroke="#16252B" stroke-width="1.5" />
-          </g>
-        `;
-      }
-      pinsHtml += `
-        <g transform="translate(${dest.svgX}, ${dest.svgY})">
-          <circle r="9" fill="rgba(239, 68, 68, 0.28)" />
-          <circle r="5.5" fill="#EF4444" stroke="#FFFFFF" stroke-width="1.8" />
-        </g>
-      `;
-      svgActivePins.innerHTML = pinsHtml;
+    function updateGoogleMapsIframeFallback(origin: HubSpec, dest: HubSpec, waypointHub?: HubSpec) {
+      const iframe = document.getElementById("lwf-google-map-iframe") as HTMLIFrameElement | null;
+      if (!iframe) return;
+      const saddr = encodeURIComponent(`${origin.name}, Sri Lanka`);
+      const daddr = waypointHub
+        ? encodeURIComponent(`${waypointHub.name}, Sri Lanka to ${dest.name}, Sri Lanka`)
+        : encodeURIComponent(`${dest.name}, Sri Lanka`);
+      iframe.src = `https://maps.google.com/maps?saddr=${saddr}&daddr=${daddr}&output=embed`;
     }
 
     function updateModalPaymentButton() {
@@ -1084,7 +955,7 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
       }
 
       const wpHub = wpAddon.hubKey ? HUBS[wpAddon.hubKey] : undefined;
-      updateSvgRoute(originHub, destHub, tripMode === "transfer" ? wpHub : undefined);
+      updateGoogleMapsIframeFallback(originHub, destHub, tripMode === "transfer" ? wpHub : undefined);
 
       // Update WhatsApp fallback button link
       const waMsg = encodeURIComponent(
@@ -1281,256 +1152,240 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
       }
     });
 
-    // Optional Google Maps Platform Live Hydration (using modern importLibrary, PlaceAutocompleteElement, Route.computeRoutes & AdvancedMarkerElement)
+    // Google Maps Platform Live Hydration (Loads Real Google Maps JS API with Directions & Autocomplete)
+    function showGoogleMapsIframeFallback(origin: HubSpec, dest: HubSpec, waypoint?: HubSpec) {
+      const iframe = document.getElementById("lwf-google-map-iframe") as HTMLIFrameElement | null;
+      const canvas = document.getElementById("lwf-google-map-canvas");
+      if (!iframe) return;
+      const saddr = encodeURIComponent(`${origin.name}, Sri Lanka`);
+      const daddr = waypoint
+        ? encodeURIComponent(`${waypoint.name}, Sri Lanka to ${dest.name}, Sri Lanka`)
+        : encodeURIComponent(`${dest.name}, Sri Lanka`);
+      iframe.src = `https://maps.google.com/maps?saddr=${saddr}&daddr=${daddr}&output=embed`;
+      iframe.hidden = false;
+      if (canvas) canvas.hidden = true;
+    }
+
     async function initLiveGoogleMapIfKeyPresent() {
       const apiKey = (window as any).__LWF_GMAPS_KEY__ || new URLSearchParams(window.location.search).get("gmapsKey");
-      if (!apiKey) return;
+      const canvas = document.getElementById("lwf-google-map-canvas")!;
+      const iframe = document.getElementById("lwf-google-map-iframe") as HTMLIFrameElement | null;
+
+      // Graceful fallback: If Google Maps API key reports auth failure, show the official Google Maps directions iframe
+      (window as any).gm_authFailure = () => {
+        const originHub = customGmpOrigin || HUBS[originSelect.value] || HUBS["cmb-airport"];
+        const destHub = customGmpDest || HUBS[destSelect.value] || HUBS["sigiriya"];
+        const wpAddon = WAYPOINT_ADDONS[waypointSelect.value] || WAYPOINT_ADDONS.none;
+        const wpHub = wpAddon.hubKey ? HUBS[wpAddon.hubKey] : undefined;
+        showGoogleMapsIframeFallback(originHub, destHub, wpHub);
+      };
+
+      if (!apiKey) {
+        // No key provided -> use real Google Maps directions iframe directly
+        const originHub = HUBS[originSelect.value] || HUBS["cmb-airport"];
+        const destHub = HUBS[destSelect.value] || HUBS["sigiriya"];
+        showGoogleMapsIframeFallback(originHub, destHub);
+        return;
+      }
+
+      function loadScript(): Promise<void> {
+        if ((window as any).google && (window as any).google.maps) return Promise.resolve();
+        return new Promise((resolve, reject) => {
+          const existing = document.getElementById("gmaps-api-script");
+          if (existing) {
+            existing.addEventListener("load", () => resolve());
+            existing.addEventListener("error", () => reject());
+            return;
+          }
+          const s = document.createElement("script");
+          s.id = "gmaps-api-script";
+          s.src = `https://maps.googleapis.com/maps/api/js?key=${apiKey}&libraries=places,geometry`;
+          s.async = true;
+          s.defer = true;
+          s.onload = () => resolve();
+          s.onerror = () => reject();
+          document.head.appendChild(s);
+        });
+      }
 
       try {
-        // Dynamic Library Import Bootstrap Loader per google-maps-platform skill
-        ((g: any) => {
-          var h: any,
-            a: any,
-            k: any,
-            p = "The Google Maps JavaScript API",
-            c = "google",
-            l = "importLibrary",
-            q = "__ib__",
-            m = document,
-            b = window as any;
-          b = b[c] || (b[c] = {});
-          var d = b.maps || (b.maps = {}),
-            r = new Set(),
-            e = new URLSearchParams(),
-            u = () =>
-              h ||
-              (h = new Promise(async (f, n) => {
-                await (a = m.createElement("script"));
-                e.set("libraries", [...r] + "");
-                for (k in g)
-                  e.set(
-                    k.replace(/[A-Z]/g, (t: string) => "_" + t[0].toLowerCase()),
-                    g[k]
-                  );
-                e.set("callback", c + ".maps." + q);
-                a.src = `https://maps.${c}apis.com/maps/api/js?` + e;
-                d[q] = f;
-                a.onerror = () => (h = n(Error(p + " could not load.")));
-                a.nonce = (m.querySelector("script[nonce]") as any)?.nonce || "";
-                m.head.append(a);
-              }));
-          d[l] ? console.warn(p + " only loads once.") : (d[l] = (f: string, ...n: any[]) => r.add(f) && u().then(() => d[l](f, ...n)));
-        })({ key: apiKey, v: "weekly" });
+        await loadScript();
 
-        const gmapCanvas = document.getElementById("lwf-google-map-canvas")!;
-        const vectorWrap = document.getElementById("lwf-vector-map-wrap")!;
+        const googleMaps = (window as any).google.maps;
+        if (!googleMaps || !googleMaps.Map) throw new Error("Google Maps not available");
 
-        // Graceful fallback if key hits gm_authFailure (e.g. billing or API not enabled yet in Google Cloud)
-        (window as any).gm_authFailure = () => {
-          gmapCanvas.hidden = true;
-          vectorWrap.style.display = "flex";
-        };
+        canvas.hidden = false;
+        if (iframe) iframe.hidden = true;
 
-        const { Map, Polyline } = await (window as any).google.maps.importLibrary("maps");
-        const { LatLngBounds } = await (window as any).google.maps.importLibrary("core");
-        const { AdvancedMarkerElement, PinElement } = await (window as any).google.maps.importLibrary("marker");
-        let RouteClass: any = null;
-        let PlaceAutocompleteElement: any = null;
-        try {
-          const routesLib = await (window as any).google.maps.importLibrary("routes");
-          RouteClass = routesLib.Route;
-        } catch {}
-        try {
-          const placesLib = await (window as any).google.maps.importLibrary("places");
-          PlaceAutocompleteElement = placesLib.PlaceAutocompleteElement;
-        } catch {}
+        const map = new googleMaps.Map(canvas, {
+          center: { lat: 7.8731, lng: 80.7718 }, // Sri Lanka center
+          zoom: 8,
+          mapTypeId: googleMaps.MapTypeId.ROADMAP,
+          mapTypeControl: true,
+          mapTypeControlOptions: {
+            position: googleMaps.ControlPosition.TOP_LEFT
+          },
+          zoomControl: true,
+          zoomControlOptions: {
+            position: googleMaps.ControlPosition.RIGHT_CENTER
+          },
+          streetViewControl: false,
+          fullscreenControl: true
+        });
 
-        // Initialize Geofenced PlaceAutocompleteElement restricted strictly to CMB Airport, Negombo & Colombo
+        const directionsService = new googleMaps.DirectionsService();
+        const directionsRenderer = new googleMaps.DirectionsRenderer({
+          map: map,
+          suppressMarkers: false,
+          polylineOptions: {
+            strokeColor: "#DC8B19",
+            strokeWeight: 5,
+            strokeOpacity: 0.92
+          }
+        });
+
+        // Setup Place Autocomplete with strict Western Pickup Geoblock
         const pickupWrap = document.getElementById("gmp-pickup-autocomplete-wrap");
         const pickupSlot = document.getElementById("gmp-pickup-autocomplete-slot");
         const geoblockError = document.getElementById("gmp-pickup-geoblock-error");
-        if (pickupWrap && pickupSlot && PlaceAutocompleteElement) {
+
+        if (pickupWrap && pickupSlot && googleMaps.places) {
           pickupWrap.hidden = false;
-          const pickupAuto = new PlaceAutocompleteElement({
-            includedRegionCodes: ["lk"],
-            locationRestriction: WESTERN_PICKUP_GEOFENCE
-          });
           pickupSlot.innerHTML = "";
-          pickupSlot.appendChild(pickupAuto);
-          pickupAuto.addEventListener("gmp-select", async (ev: any) => {
-            try {
-              const place = ev.placePrediction.toPlace();
-              await place.fetchFields({ fields: ["displayName", "formattedAddress", "location"] });
-              const loc = place.location;
-              if (loc) {
-                const lat = typeof loc.lat === "function" ? loc.lat() : loc.lat;
-                const lng = typeof loc.lng === "function" ? loc.lng() : loc.lng;
-                const check = verifyWesternPickupGeoblock(lat, lng);
+          const pInput = document.createElement("input");
+          pInput.type = "text";
+          pInput.placeholder = "Search CMB Airport, Negombo or Colombo hotel...";
+          pInput.className = "lwf-input";
+          pickupSlot.appendChild(pInput);
 
-                if (!check.allowed) {
-                  if (geoblockError) {
-                    geoblockError.hidden = false;
-                    geoblockError.style.display = "block";
-                  }
-                  return;
-                }
+          const pickupAuto = new googleMaps.places.Autocomplete(pInput, {
+            componentRestrictions: { country: "lk" },
+            bounds: new googleMaps.LatLngBounds(
+              { lat: WESTERN_PICKUP_GEOFENCE.south, lng: WESTERN_PICKUP_GEOFENCE.west },
+              { lat: WESTERN_PICKUP_GEOFENCE.north, lng: WESTERN_PICKUP_GEOFENCE.east }
+            ),
+            strictBounds: true,
+            fields: ["name", "formatted_address", "geometry"]
+          });
 
-                if (geoblockError) {
-                  geoblockError.hidden = true;
-                  geoblockError.style.display = "none";
-                }
-                originSelect.value = check.matchedHubKey;
-                const baseHub = HUBS[check.matchedHubKey] || HUBS["cmb-airport"];
-                const placeLabel = place.displayName || baseHub.name;
-                customGmpOrigin = {
-                  name: `${placeLabel} (${baseHub.shortName})`,
-                  shortName: placeLabel,
-                  lat,
-                  lng,
-                  svgX: baseHub.svgX,
-                  svgY: baseHub.svgY
-                };
-                const flightHotelInput = document.getElementById("flight-hotel") as HTMLInputElement | null;
-                if (flightHotelInput && place.displayName) {
-                  flightHotelInput.value = place.displayName;
-                }
-                updateBookingState(false);
+          pickupAuto.addListener("place_changed", () => {
+            const place = pickupAuto.getPlace();
+            if (!place.geometry || !place.geometry.location) return;
+            const lat = place.geometry.location.lat();
+            const lng = place.geometry.location.lng();
+            const check = verifyWesternPickupGeoblock(lat, lng);
+
+            if (!check.allowed) {
+              if (geoblockError) {
+                geoblockError.hidden = false;
+                geoblockError.style.display = "block";
               }
-            } catch {}
+              return;
+            }
+
+            if (geoblockError) {
+              geoblockError.hidden = true;
+              geoblockError.style.display = "none";
+            }
+            originSelect.value = check.matchedHubKey;
+            const baseHub = HUBS[check.matchedHubKey] || HUBS["cmb-airport"];
+            const placeLabel = place.name || baseHub.name;
+            customGmpOrigin = {
+              name: `${placeLabel} (${baseHub.shortName})`,
+              shortName: placeLabel,
+              lat,
+              lng,
+              svgX: baseHub.svgX,
+              svgY: baseHub.svgY
+            };
+            const flightHotelInput = document.getElementById("flight-hotel") as HTMLInputElement | null;
+            if (flightHotelInput && place.name) {
+              flightHotelInput.value = place.name;
+            }
+            updateBookingState(false);
           });
         }
 
-        // Initialize Drop-off PlaceAutocompleteElement (Island-Wide across Sri Lanka)
+        // Setup Drop-off Place Autocomplete (Island-Wide)
         const destWrap = document.getElementById("gmp-dest-autocomplete-wrap");
         const destSlot = document.getElementById("gmp-dest-autocomplete-slot");
-        if (destWrap && destSlot && PlaceAutocompleteElement) {
+        if (destWrap && destSlot && googleMaps.places) {
           destWrap.hidden = false;
-          const destAuto = new PlaceAutocompleteElement({
-            includedRegionCodes: ["lk"]
-          });
           destSlot.innerHTML = "";
-          destSlot.appendChild(destAuto);
-          destAuto.addEventListener("gmp-select", async (ev: any) => {
-            try {
-              const place = ev.placePrediction.toPlace();
-              await place.fetchFields({ fields: ["displayName", "formattedAddress", "location"] });
-              const loc = place.location;
-              if (loc) {
-                const lat = typeof loc.lat === "function" ? loc.lat() : loc.lat;
-                const lng = typeof loc.lng === "function" ? loc.lng() : loc.lng;
-                const placeLabel = place.displayName || "Selected Destination";
-                customGmpDest = {
-                  name: placeLabel,
-                  shortName: placeLabel,
-                  lat,
-                  lng,
-                  svgX: 215,
-                  svgY: 252
-                };
-                updateBookingState(false);
-              }
-            } catch {}
+          const dInput = document.createElement("input");
+          dInput.type = "text";
+          dInput.placeholder = "Search island-wide destination hotel or city...";
+          dInput.className = "lwf-input";
+          destSlot.appendChild(dInput);
+
+          const destAuto = new googleMaps.places.Autocomplete(dInput, {
+            componentRestrictions: { country: "lk" },
+            fields: ["name", "formatted_address", "geometry"]
+          });
+
+          destAuto.addListener("place_changed", () => {
+            const place = destAuto.getPlace();
+            if (!place.geometry || !place.geometry.location) return;
+            const lat = place.geometry.location.lat();
+            const lng = place.geometry.location.lng();
+            const placeLabel = place.name || "Selected Destination";
+            customGmpDest = {
+              name: placeLabel,
+              shortName: placeLabel,
+              lat,
+              lng,
+              svgX: 215,
+              svgY: 252
+            };
+            updateBookingState(false);
           });
         }
 
-        gmapCanvas.hidden = false;
-        vectorWrap.style.display = "none";
-
-        const map = new Map(gmapCanvas, {
-          center: { lat: 7.45, lng: 80.55 },
-          zoom: 8,
-          mapId: "DEMO_MAP_ID",
-          mapTypeControl: false,
-          streetViewControl: false
-        });
-
-        let activePolylines: any[] = [];
-        let activeMarkers: any[] = [];
-
-        (window as any).__lwfUpdateGoogleMapRoute = async (origin: HubSpec, dest: HubSpec, waypoint?: HubSpec) => {
-          activePolylines.forEach((p) => p.setMap(null));
-          activeMarkers.forEach((m) => (m.map = null));
-          activePolylines = [];
-          activeMarkers = [];
-
-          const originPin = new PinElement({ background: "#10B981", borderColor: "#FFFFFF", glyphColor: "#FFFFFF" });
-          const destPin = new PinElement({ background: "#EF4444", borderColor: "#FFFFFF", glyphColor: "#FFFFFF" });
-
-          activeMarkers.push(
-            new AdvancedMarkerElement({ map, position: { lat: origin.lat, lng: origin.lng }, title: origin.name, content: originPin.element }),
-            new AdvancedMarkerElement({ map, position: { lat: dest.lat, lng: dest.lng }, title: dest.name, content: destPin.element })
-          );
-
+        (window as any).__lwfUpdateGoogleMapRoute = (origin: HubSpec, dest: HubSpec, waypoint?: HubSpec) => {
+          const req: any = {
+            origin: { lat: origin.lat, lng: origin.lng },
+            destination: { lat: dest.lat, lng: dest.lng },
+            travelMode: googleMaps.TravelMode.DRIVING
+          };
           if (waypoint) {
-            const wpPin = new PinElement({ background: "#F59E0B", borderColor: "#FFFFFF", glyphColor: "#FFFFFF" });
-            activeMarkers.push(
-              new AdvancedMarkerElement({ map, position: { lat: waypoint.lat, lng: waypoint.lng }, title: waypoint.name, content: wpPin.element })
-            );
+            req.waypoints = [{ location: { lat: waypoint.lat, lng: waypoint.lng }, stopover: true }];
           }
 
-          try {
-            if (!RouteClass) throw new Error("Routes API fallback");
-            const routeReq: any = {
-              origin: { lat: origin.lat, lng: origin.lng },
-              destination: { lat: dest.lat, lng: dest.lng },
-              travelMode: "DRIVING",
-              fields: ["path", "distanceMeters", "durationMillis", "viewport"]
-            };
-            if (waypoint) {
-              routeReq.intermediates = [{ location: { lat: waypoint.lat, lng: waypoint.lng } }];
-            }
-            const { routes } = await RouteClass.computeRoutes(routeReq);
-            if (routes && routes[0]) {
-              const polylines = routes[0].createPolylines();
-              polylines.forEach((p: any) => {
-                p.setMap(map);
-                activePolylines.push(p);
-              });
-              if (routes[0].viewport) map.fitBounds(routes[0].viewport);
-              if (routes[0].distanceMeters && routes[0].durationMillis) {
+          directionsService.route(req, (result: any, status: string) => {
+            if (status === "OK" && result) {
+              directionsRenderer.setDirections(result);
+              const leg = result.routes[0]?.legs[0];
+              if (leg && leg.distance && leg.duration) {
                 liveGmpRouteMetrics = {
-                  km: Math.max(10, Math.round(routes[0].distanceMeters / 1000)),
-                  mins: Math.max(15, Math.round(routes[0].durationMillis / 60000))
+                  km: Math.max(10, Math.round(leg.distance.value / 1000)),
+                  mins: Math.max(15, Math.round(leg.duration.value / 60))
                 };
                 updateBookingState(true);
               }
+            } else {
+              // Polyline + fitBounds fallback
+              try {
+                const bounds = new googleMaps.LatLngBounds();
+                bounds.extend({ lat: origin.lat, lng: origin.lng });
+                if (waypoint) bounds.extend({ lat: waypoint.lat, lng: waypoint.lng });
+                bounds.extend({ lat: dest.lat, lng: dest.lng });
+                map.fitBounds(bounds, 48);
+              } catch {}
             }
-          } catch {
-            // Fallback polyline & bounds on Google Map if Routes API is not enabled yet in Google Cloud Console
-            try {
-              const pathCoords = waypoint
-                ? [
-                    { lat: origin.lat, lng: origin.lng },
-                    { lat: waypoint.lat, lng: waypoint.lng },
-                    { lat: dest.lat, lng: dest.lng }
-                  ]
-                : [
-                    { lat: origin.lat, lng: origin.lng },
-                    { lat: dest.lat, lng: dest.lng }
-                  ];
-              const fallbackPoly = new Polyline({
-                path: pathCoords,
-                geodesic: true,
-                strokeColor: "#DC8B19",
-                strokeOpacity: 0.92,
-                strokeWeight: 4,
-                map
-              });
-              activePolylines.push(fallbackPoly);
-              const bounds = new LatLngBounds();
-              pathCoords.forEach((pt) => bounds.extend(pt));
-              map.fitBounds(bounds, 56);
-            } catch {}
-          }
+          });
         };
 
         updateBookingState();
-      } catch {
-        // Keep vector map visible if Google Maps key fails
+      } catch (err) {
+        // Fallback to real Google Maps directions iframe
+        const originHub = customGmpOrigin || HUBS[originSelect.value] || HUBS["cmb-airport"];
+        const destHub = customGmpDest || HUBS[destSelect.value] || HUBS["sigiriya"];
+        const wpAddon = WAYPOINT_ADDONS[waypointSelect.value] || WAYPOINT_ADDONS.none;
+        const wpHub = wpAddon.hubKey ? HUBS[wpAddon.hubKey] : undefined;
+        showGoogleMapsIframeFallback(originHub, destHub, wpHub);
       }
     }
 
-    renderStaticSvgHubs();
     updateBookingState();
     initLiveGoogleMapIfKeyPresent();
   }
@@ -2001,22 +1856,15 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
   .lwf-google-map-canvas {
     width: 100%;
     height: 520px;
+    background: #E2E8F0;
   }
 
-  .lwf-vector-map-wrap {
-    position: relative;
+  .lwf-google-map-iframe {
     width: 100%;
     height: 520px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-
-  .lwf-sri-lanka-svg {
-    width: 100%;
-    height: 100%;
-    max-height: 520px;
+    border: 0;
     display: block;
+    background: #E2E8F0;
   }
 
   .uber-map-overlay-card {
