@@ -19,425 +19,425 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
             <path d="M12 22s-8-4.5-8-11.8A8 8 0 0 1 12 2a8 8 0 0 1 8 8.2c0 7.3-8 11.8-8 11.8z" />
             <circle cx="12" cy="10" r="3" />
           </svg>
-          <span>Live Route &amp; Chauffeur Booking Engine</span>
+          <span>Live Google Maps Route &amp; Chauffeur Booking</span>
         </span>
         <span class="uber-badge uber-badge--green">
           <span>Dialog Genie IPG • Visa / Mastercard / Amex / LankaQR</span>
         </span>
         <span class="uber-badge uber-badge--dark">
-          <span>Strictly Vehicle &amp; Driver Only • Instant PDF Invoice</span>
+          <span>Strictly Vehicle &amp; Driver Only • Instant Tax Invoice &amp; Voucher</span>
         </span>
       </div>
       <h2 class="uber-engine-title">
-        Pin Your Sri Lanka Route, Compare Vehicle Fares &amp; Book Online
+        Private Airport Transfers &amp; Chauffeur Hire Across Sri Lanka
       </h2>
       <p class="uber-engine-subtitle">
-        Select your pickup and drop-off points to calculate real highway distance, driving duration, and all-inclusive vehicle + chauffeur fares in <strong>USD</strong> and <strong>LKR</strong>. Reserve instantly with a <strong>25% deposit</strong> or <strong>100% full payment</strong> via Dialog Genie IPG and receive an official tax invoice &amp; chauffeur voucher immediately.
+        Type your pickup and drop-off points to calculate live Google Maps driving distance, duration, and all-inclusive vehicle + driver fares in <strong>USD</strong> and <strong>LKR</strong>. Point-to-point transfers depart strictly within <strong>25 km</strong> of Bandaranaike International Airport (CMB / Katunayake / Negombo).
       </p>
     </div>
 
-    <!-- Main Split Grid: Left Controls + Vehicles | Right Interactive Map -->
-    <div class="uber-engine-grid">
-      <!-- LEFT COLUMN: Route Builder & Vehicle Selection -->
-      <div class="uber-controls-col">
-        <form id="uber-route-form" class="uber-route-form" action="/api/create-payment" method="POST" novalidate>
-          <!-- 1. Service Mode Radio (<= 5 options -> visible radio buttons per modern-web-guidance `forms`) -->
-          <fieldset class="uber-fieldset">
-            <legend class="uber-legend">1. Select Service Mode</legend>
-            <div class="uber-mode-radios">
-              <label class="uber-mode-label">
-                <input type="radio" name="tripMode" value="transfer" checked />
-                <span class="uber-mode-box">
-                  <strong>Point-to-Point Transfer</strong>
-                  <small>Airport pickup, hotel-to-hotel, or transit safari drop</small>
-                </span>
-              </label>
-              <label class="uber-mode-label">
-                <input type="radio" name="tripMode" value="multiday" />
-                <span class="uber-mode-box">
-                  <strong>Multi-Day Private Chauffeur</strong>
-                  <small>Dedicated car/van + driver (3–14 days, 150 km/day incl.)</small>
-                </span>
-              </label>
+    <!-- Service Mode Toggle Pills -->
+    <div class="uber-mode-switch" role="tablist" aria-label="Trip Service Type">
+      <button type="button" class="uber-mode-btn uber-mode-btn--active" data-mode="transfer" role="tab" aria-selected="true">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+          <path d="M5 18H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h3.19M15 6h2a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-3.19" />
+          <circle cx="7" cy="18" r="2" />
+          <circle cx="17" cy="18" r="2" />
+          <path d="M5 8h10l3 4v4H2v-4l3-4z" />
+        </svg>
+        <span>Point-to-Point Transfer</span>
+        <span class="uber-mode-tag">25 km CMB Zone</span>
+      </button>
+      <button type="button" class="uber-mode-btn" data-mode="multiday" role="tab" aria-selected="false">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+          <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+          <line x1="16" y1="2" x2="16" y2="6" />
+          <line x1="8" y1="2" x2="8" y2="6" />
+          <line x1="3" y1="10" x2="21" y2="10" />
+        </svg>
+        <span>Multi-Day Private Chauffeur</span>
+        <span class="uber-mode-tag uber-mode-tag--blue">Island-Wide (3–14 Days)</span>
+      </button>
+    </div>
+
+    <!-- =========================================================================
+         REFERENCE SEARCH BAR WIDGET (Faithfully matches attached executive mockup)
+         Horizontal Pill Bar: [From] | [To] | [Pickup date] | [+ Add return] | [Passengers] | [See prices ->]
+         ========================================================================= -->
+    <div class="bar-search-wrapper" id="bar-search-wrapper">
+      <div class="bar-search-container" role="search" aria-label="Transfer Route & Date Search Bar">
+        <!-- SEGMENT 1: FROM (Pickup Location - 25km CMB Airport Geoblocked) -->
+        <div class="bar-segment bar-segment--from" id="bar-seg-from">
+          <div class="bar-icon-wrap" aria-hidden="true">
+            <svg class="bar-pin-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M12 21s-7-4.35-7-10.5a7 7 0 1 1 14 0C19 16.65 12 21 12 21z" />
+              <circle cx="12" cy="10.5" r="2.8" />
+            </svg>
+          </div>
+          <div class="bar-content-wrap">
+            <label for="bar-from-input" class="bar-label">From</label>
+            <input
+              type="text"
+              id="bar-from-input"
+              class="bar-input"
+              placeholder="Address, airport, hotel, ..."
+              value="Bandaranaike Int'l Airport (CMB) — Arrivals"
+              autocomplete="off"
+              spellcheck="false"
+              required
+            />
+          </div>
+          <!-- Type-and-Select Autocomplete Dropdown for Pickup -->
+          <div class="bar-dropdown" id="bar-from-dropdown" hidden role="listbox" aria-label="Pickup Location Suggestions">
+            <div class="bar-dropdown-header">
+              <span>Allowed 25 km CMB Airport Dispatch Zone</span>
+              <span class="bar-dropdown-badge">Strict Geoblock</span>
             </div>
-          </fieldset>
+            <div class="bar-dropdown-list" id="bar-from-list"></div>
+          </div>
+        </div>
 
-          <!-- 2. Pickup, Stopover & Drop-off Locations -->
-          <fieldset class="uber-fieldset">
-            <legend class="uber-legend">
-              <span>2. Route: Pickup &amp; Destination</span>
-              <span class="uber-geoblock-pill">
-                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
-                  <path d="M12 22s-8-4.5-8-11.8A8 8 0 0 1 12 2a8 8 0 0 1 8 8.2c0 7.3-8 11.8-8 11.8z" />
-                  <circle cx="12" cy="10" r="3" />
-                </svg>
-                <span>25 km Airport Dispatch Zone</span>
-              </span>
-            </legend>
+        <div class="bar-divider" aria-hidden="true"></div>
 
-            <div class="uber-route-card">
-              <!-- Pickup Location Section (Green Pin) -->
-              <div class="uber-loc-block">
-                <div class="uber-loc-header">
-                  <div class="uber-loc-title">
-                    <span class="uber-route-pin uber-route-pin--green" aria-hidden="true"></span>
-                    <div>
-                      <strong class="uber-loc-name">Pickup Location</strong>
-                      <span class="uber-loc-sub">Strictly within 25 km of Bandaranaike Int'l Airport (CMB)</span>
-                    </div>
-                  </div>
-                  <span class="uber-zone-tag">25 km Geoblocked</span>
-                </div>
-
-                <!-- 1-Click Fast Pickup Chips -->
-                <div class="uber-chip-scroller" role="group" aria-label="Quick Pickup Locations">
-                  <button type="button" class="uber-chip uber-chip--active" data-origin="cmb-airport">
-                    ✈️ CMB Airport (Arrivals)
-                  </button>
-                  <button type="button" class="uber-chip" data-origin="negombo">
-                    🏖️ Negombo Beach Strip
-                  </button>
-                  <button type="button" class="uber-chip" data-origin="katunayake">
-                    🏨 Katunayake Transit Hotels
-                  </button>
-                  <button type="button" class="uber-chip" data-origin="waikkal">
-                    🌴 Waikkal / Kochchikade
-                  </button>
-                  <button type="button" class="uber-chip" data-origin="ja-ela">
-                    🚗 Ja-Ela / Seeduwa
-                  </button>
-                </div>
-
-                <!-- Searchable / Categorized Pickup Dropdown -->
-                <div class="uber-input-wrap">
-                  <select id="uber-origin-select" name="originHub" class="uber-select uber-select--pickup" required>
-                    <option value="cmb-airport" selected>1. Bandaranaike Int'l Airport (CMB) — Katunayake Arrivals (0 km)</option>
-                    <option value="negombo">2. Negombo Beach Resort Strip &amp; Town Hotels (~11 km from CMB)</option>
-                    <option value="katunayake">3. Katunayake Airport Transit Hotels &amp; Villas (~3 km from CMB)</option>
-                    <option value="waikkal">4. Waikkal / Kochchikade Beach Hotels (~18 km from CMB)</option>
-                    <option value="ja-ela">5. Ja-Ela / Seeduwa Highway Corridor (~10 km from CMB)</option>
-                  </select>
-                </div>
-                <div id="uber-origin-geoblock-warn" class="uber-geoblock-warning" hidden>
-                  ⚠️ <strong>25 km Dispatch Rule:</strong> Point-to-Point transfers depart strictly within 25 km of Bandaranaike International Airport (CMB / Katunayake / Negombo). For pickups outside this 25km zone (e.g. Colombo City / Down South), please select <strong>Multi-Day Private Chauffeur</strong>.
-                </div>
-              </div>
-
-              <!-- Route Divider Connector with Optional Stopover -->
-              <div class="uber-loc-divider">
-                <div class="uber-timeline-line" aria-hidden="true"></div>
-                <button type="button" id="uber-toggle-stopover-btn" class="uber-stopover-toggle" aria-expanded="false" aria-controls="uber-waypoint-group">
-                  <span class="uber-stopover-icon" aria-hidden="true">+</span>
-                  <span id="uber-stopover-btn-text">Add En-Route Stopover</span>
-                </button>
-              </div>
-
-              <!-- En-Route Stopover Selector (Collapsible) -->
-              <div class="uber-stopover-drawer" id="uber-waypoint-group" hidden>
-                <div class="uber-loc-block uber-loc-block--stopover">
-                  <div class="uber-loc-title">
-                    <span class="uber-route-pin uber-route-pin--amber" aria-hidden="true"></span>
-                    <div>
-                      <strong class="uber-loc-name">En-Route Sightseeing / Wildlife Stopover</strong>
-                      <span class="uber-loc-sub">Driver waits with your luggage locked inside vehicle</span>
-                    </div>
-                  </div>
-                  <select id="uber-waypoint-select" name="waypoint" class="uber-select">
-                    <option value="none" selected>Direct Express Transfer (No Extended Stopover)</option>
-                    <option value="pinnawala">+ Pinnawala Elephant Sanctuary Stopover (+2 hrs / +$15)</option>
-                    <option value="dambulla">+ Dambulla Golden Cave Temple Stopover (+2 hrs / +$15)</option>
-                    <option value="sigiriya-stop">+ Sigiriya Lion Rock Climb Stopover (+3.5 hrs / +$22)</option>
-                    <option value="udawalawe-safari">+ Udawalawe 3.5h Safari Handover Stop (+3.5 hrs / +$25)</option>
-                    <option value="galle-stop">+ Galle Dutch Fort Guided Walk Stopover (+2 hrs / +$15)</option>
-                    <option value="train-relay">+ Kandy/Nanu Oya → Ella Scenic Train Luggage Relay (+$20)</option>
-                  </select>
-                </div>
-              </div>
-
-              <!-- Multi-Day Tour Duration (Shown when tripMode === "multiday") -->
-              <div class="uber-field-group" id="uber-days-group" style="padding:0.75rem 1.15rem;margin:0;background:#F8FAFC;border-bottom:1px solid #E2E8F0;" hidden>
-                <label for="uber-tour-days" class="uber-label">
-                  <span class="uber-pin uber-pin--waypoint" aria-hidden="true">★</span>
-                  <span>Multi-Day Chauffeur Duration (Active Touring Days)</span>
-                </label>
-                <select id="uber-tour-days" name="tourDays" class="uber-select">
-                  <option value="3">3 Days / 2 Nights (450 km included)</option>
-                  <option value="4">4 Days / 3 Nights (600 km included)</option>
-                  <option value="5">5 Days / 4 Nights — Hills &amp; Coast Drop (750 km)</option>
-                  <option value="6">6 Days / 5 Nights (900 km included)</option>
-                  <option value="7" selected>7 Days / 6 Nights — Classic Island Circuit (1,050 km)</option>
-                  <option value="8">8 Days / 7 Nights (1,200 km included)</option>
-                  <option value="10">10 Days / 9 Nights — Grand Island Loop (1,500 km)</option>
-                  <option value="12">12 Days / 11 Nights (1,800 km included)</option>
-                  <option value="14">14 Days / 13 Nights — Complete Sri Lanka (2,100 km)</option>
-                </select>
-              </div>
-
-              <!-- Drop-off Destination Section (Red Pin) -->
-              <div class="uber-loc-block" style="border-bottom:none;">
-                <div class="uber-loc-header">
-                  <div class="uber-loc-title">
-                    <span class="uber-route-pin uber-route-pin--red" aria-hidden="true"></span>
-                    <div>
-                      <strong class="uber-loc-name">Drop-off Destination</strong>
-                      <span class="uber-loc-sub">Island-Wide Across Sri Lanka</span>
-                    </div>
-                  </div>
-                  <span class="uber-zone-tag uber-zone-tag--island">Island-Wide</span>
-                </div>
-
-                <!-- 1-Click Popular Destination Chips -->
-                <div class="uber-chip-scroller" role="group" aria-label="Popular Destinations">
-                  <button type="button" class="uber-chip uber-chip--dest uber-chip--active" data-dest="sigiriya">
-                    🏰 Sigiriya
-                  </button>
-                  <button type="button" class="uber-chip uber-chip--dest" data-dest="kandy">
-                    ⛰️ Kandy
-                  </button>
-                  <button type="button" class="uber-chip uber-chip--dest" data-dest="ella">
-                    🍵 Ella
-                  </button>
-                  <button type="button" class="uber-chip uber-chip--dest" data-dest="mirissa">
-                    🌊 Mirissa / Galle
-                  </button>
-                  <button type="button" class="uber-chip uber-chip--dest" data-dest="bentota">
-                    🏖️ Bentota
-                  </button>
-                  <button type="button" class="uber-chip uber-chip--dest" data-dest="yala">
-                    🐘 Yala
-                  </button>
-                  <button type="button" class="uber-chip uber-chip--dest" data-dest="nuwara-eliya">
-                    🍓 Nuwara Eliya
-                  </button>
-                  <button type="button" class="uber-chip uber-chip--dest" data-dest="colombo-city">
-                    🏙️ Colombo City
-                  </button>
-                </div>
-
-                <!-- Comprehensive Destination Selector with Clear Categories -->
-                <div class="uber-input-wrap">
-                  <select id="uber-dest-select" name="destHub" class="uber-select uber-select--dest" required>
-                    <optgroup label="Popular Cultural &amp; Nature Hubs">
-                      <option value="sigiriya" selected>Sigiriya / Dambulla / Habarana</option>
-                      <option value="kandy">Kandy Cultural Capital &amp; Peradeniya</option>
-                      <option value="anuradhapura">Anuradhapura Ancient City</option>
-                      <option value="nuwara-eliya">Nuwara Eliya Tea Country / Nanu Oya Station</option>
-                      <option value="ella">Ella Town / Nine Arch Bridge &amp; Ravana Falls</option>
-                    </optgroup>
-                    <optgroup label="South &amp; West Beach Resorts">
-                      <option value="bentota">Bentota / Ahungalla / Beruwala / Kalutara</option>
-                      <option value="galle">Galle Dutch Fort / Unawatuna Beach</option>
-                      <option value="mirissa">Mirissa / Weligama Surf &amp; Whale Bay</option>
-                      <option value="hiriketiya">Hiriketiya / Dickwella / Tangalle</option>
-                      <option value="negombo">Negombo Beach Hotels</option>
-                    </optgroup>
-                    <optgroup label="National Parks &amp; Wildlife Safaris">
-                      <option value="yala">Yala National Park / Tissamaharama / Kataragama</option>
-                      <option value="udawalawe">Udawalawe National Park Gate / Resorts</option>
-                    </optgroup>
-                    <optgroup label="East Coast &amp; Surfing">
-                      <option value="trincomalee">Trincomalee / Nilaveli &amp; Uppuveli</option>
-                      <option value="arugam-bay">Arugam Bay Surf Strip</option>
-                    </optgroup>
-                    <optgroup label="Commercial Capital &amp; Airport">
-                      <option value="colombo-city">Colombo City Hotels (Fort / Galle Face / Cinnamon)</option>
-                      <option value="cmb-airport">Bandaranaike Int'l Airport (CMB) — Katunayake</option>
-                    </optgroup>
-                  </select>
-                </div>
-              </div>
+        <!-- SEGMENT 2: TO (Drop-off Destination - Island-Wide) -->
+        <div class="bar-segment bar-segment--to" id="bar-seg-to">
+          <div class="bar-icon-wrap" aria-hidden="true">
+            <svg class="bar-pin-icon bar-pin-icon--dest" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M12 21s-7-4.35-7-10.5a7 7 0 1 1 14 0C19 16.65 12 21 12 21z" />
+              <circle cx="12" cy="10.5" r="2.8" />
+            </svg>
+          </div>
+          <div class="bar-content-wrap">
+            <label for="bar-to-input" class="bar-label" id="bar-to-label">To</label>
+            <input
+              type="text"
+              id="bar-to-input"
+              class="bar-input"
+              placeholder="Address, airport, hotel, ..."
+              value="Sigiriya Lion Rock & Cultural Triangle"
+              autocomplete="off"
+              spellcheck="false"
+              required
+            />
+          </div>
+          <!-- Type-and-Select Autocomplete Dropdown for Destination -->
+          <div class="bar-dropdown" id="bar-to-dropdown" hidden role="listbox" aria-label="Drop-off Destination Suggestions">
+            <div class="bar-dropdown-header">
+              <span>Popular Destinations Island-Wide</span>
+              <span class="bar-dropdown-badge bar-dropdown-badge--blue">All Sri Lanka</span>
             </div>
-          </fieldset>
+            <div class="bar-dropdown-list" id="bar-to-list"></div>
+          </div>
+        </div>
 
-          <!-- 3. Select Vehicle Tier (Uber-style interactive cards) -->
-          <fieldset class="uber-fieldset" style="margin-bottom:0;">
-            <legend class="uber-legend">
-              <span>3. Choose Your Private Vehicle &amp; Chauffeur</span>
-              <span class="uber-fx-pill">1 USD ≈ 300 LKR (All-In)</span>
-            </legend>
-            <div class="uber-vehicle-list" id="uber-vehicle-list" role="radiogroup" aria-label="Vehicle Categories">
-              <!-- Vehicle 1: Compact -->
-              <label class="uber-v-card" data-tier="compact">
-                <input type="radio" name="vehicleTier" value="compact" class="visually-hidden" />
-                <img src="/assets/vehicles/compact-hatchback.jpg" alt="Economy Compact Hatchback" class="uber-v-img" width="76" height="54" loading="lazy" />
-                <div class="uber-v-info">
-                  <div class="uber-v-top">
-                    <span class="uber-v-name">Economy Compact</span>
-                    <span class="uber-v-cap">👤 1–2 • 🧳 2</span>
-                  </div>
-                  <div class="uber-v-models">Suzuki WagonR / Axia • AC + Tolls Incl.</div>
-                </div>
-                <div class="uber-v-price">
-                  <strong class="uber-v-usd" data-usd-for="compact">$55</strong>
-                  <span class="uber-v-lkr" data-lkr-for="compact">LKR 16,500</span>
-                </div>
-              </label>
+        <div class="bar-divider" aria-hidden="true"></div>
 
-              <!-- Vehicle 2: Comfort Hybrid Sedan (Default Checked) -->
-              <label class="uber-v-card uber-v-card--selected" data-tier="sedan">
-                <input type="radio" name="vehicleTier" value="sedan" class="visually-hidden" checked />
-                <img src="/assets/vehicles/comfort-hybrid-sedan.jpg" alt="Comfort Hybrid Sedan" class="uber-v-img" width="76" height="54" loading="lazy" />
-                <div class="uber-v-info">
-                  <div class="uber-v-top">
-                    <span class="uber-v-name">Comfort Hybrid Sedan</span>
-                    <span class="uber-v-tag">Popular</span>
-                    <span class="uber-v-cap">👤 1–3 • 🧳 3</span>
-                  </div>
-                  <div class="uber-v-models">Toyota Prius / Axio • Smooth Highway Spec</div>
-                </div>
-                <div class="uber-v-price">
-                  <strong class="uber-v-usd" data-usd-for="sedan">$68</strong>
-                  <span class="uber-v-lkr" data-lkr-for="sedan">LKR 20,400</span>
-                </div>
-              </label>
-
-              <!-- Vehicle 3: Crossover SUV -->
-              <label class="uber-v-card" data-tier="suv">
-                <input type="radio" name="vehicleTier" value="suv" class="visually-hidden" />
-                <img src="/assets/vehicles/crossover-suv.jpg" alt="Crossover SUV" class="uber-v-img" width="76" height="54" loading="lazy" />
-                <div class="uber-v-info">
-                  <div class="uber-v-top">
-                    <span class="uber-v-name">Crossover SUV</span>
-                    <span class="uber-v-cap">👤 1–3 • 🧳 3</span>
-                  </div>
-                  <div class="uber-v-models">Honda Vezel / Raize • Hill Country Clearance</div>
-                </div>
-                <div class="uber-v-price">
-                  <strong class="uber-v-usd" data-usd-for="suv">$78</strong>
-                  <span class="uber-v-lkr" data-lkr-for="suv">LKR 23,400</span>
-                </div>
-              </label>
-
-              <!-- Vehicle 4: Executive Mini-Van -->
-              <label class="uber-v-card" data-tier="minivan">
-                <input type="radio" name="vehicleTier" value="minivan" class="visually-hidden" />
-                <img src="/assets/vehicles/executive-kdh-minivan.jpg" alt="Executive KDH Mini-Van" class="uber-v-img" width="76" height="54" loading="lazy" />
-                <div class="uber-v-info">
-                  <div class="uber-v-top">
-                    <span class="uber-v-name">Executive KDH Van</span>
-                    <span class="uber-v-tag uber-v-tag--green">Family</span>
-                    <span class="uber-v-cap">👤 4–6 • 🧳 6</span>
-                  </div>
-                  <div class="uber-v-models">Toyota KDH Flat-Roof • Dual AC + Child Seat</div>
-                </div>
-                <div class="uber-v-price">
-                  <strong class="uber-v-usd" data-usd-for="minivan">$88</strong>
-                  <span class="uber-v-lkr" data-lkr-for="minivan">LKR 26,400</span>
-                </div>
-              </label>
-
-              <!-- Vehicle 5: Grand High-Roof Van -->
-              <label class="uber-v-card" data-tier="hiace">
-                <input type="radio" name="vehicleTier" value="hiace" class="visually-hidden" />
-                <img src="/assets/vehicles/grand-highroof-van.jpg" alt="Grand High-Roof Commuter Van" class="uber-v-img" width="76" height="54" loading="lazy" />
-                <div class="uber-v-info">
-                  <div class="uber-v-top">
-                    <span class="uber-v-name">Grand High-Roof Van</span>
-                    <span class="uber-v-cap">👤 6–9 • 🧳 10</span>
-                  </div>
-                  <div class="uber-v-models">Toyota KDH High-Roof • Large Group Hold</div>
-                </div>
-                <div class="uber-v-price">
-                  <strong class="uber-v-usd" data-usd-for="hiace">$105</strong>
-                  <span class="uber-v-lkr" data-lkr-for="hiace">LKR 31,500</span>
-                </div>
-              </label>
-            </div>
-          </fieldset>
-
-          <!-- Primary CTA Bar -->
-          <div class="uber-cta-footer">
-            <div class="uber-cta-summary">
-              <span class="uber-cta-label" id="uber-summary-label">CMB Airport &rarr; Sigiriya • Comfort Hybrid Sedan</span>
-              <div class="uber-cta-price-row">
-                <strong class="uber-cta-usd" id="uber-summary-usd">$68 USD</strong>
-                <span class="uber-cta-lkr" id="uber-summary-lkr">(LKR 20,400 All-Inclusive)</span>
-              </div>
-            </div>
-            <div class="uber-cta-buttons">
-              <button
-                type="button"
-                id="uber-open-checkout-btn"
-                class="btn btn--amber uber-pay-btn"
-              >
-                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
-                  <rect x="2" y="5" width="20" height="14" rx="2" />
-                  <line x1="2" y1="10" x2="22" y2="10" />
-                </svg>
-                <span id="uber-pay-btn-label">Book &amp; Pay Online ($68 / LKR 20,400) &rarr;</span>
-              </button>
-              <a
-                id="uber-whatsapp-fallback-btn"
-                href="https://wa.me/94774052202"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="btn btn--secondary uber-wa-btn"
-              >
-                <span>Or Reserve via WhatsApp (+94 77 405 2202) ↗</span>
-              </a>
+        <!-- SEGMENT 3: PICKUP DATE & TIME -->
+        <div class="bar-segment bar-segment--date" id="bar-seg-date">
+          <div class="bar-icon-wrap" aria-hidden="true">
+            <svg class="bar-cal-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+              <line x1="16" y1="2" x2="16" y2="6" />
+              <line x1="8" y1="2" x2="8" y2="6" />
+              <line x1="3" y1="10" x2="21" y2="10" />
+            </svg>
+          </div>
+          <div class="bar-content-wrap">
+            <label for="bar-date-display" class="bar-label">Pickup date</label>
+            <div class="bar-date-display-wrap">
+              <span id="bar-date-display" class="bar-date-display">Thu, Nov 12 • 01:45 PM</span>
+              <input type="date" id="bar-native-date" class="bar-native-input" aria-label="Pickup Date" />
+              <input type="time" id="bar-native-time" class="bar-native-input" value="13:45" aria-label="Pickup Time" />
             </div>
           </div>
-        </form>
+        </div>
+
+        <div class="bar-divider" aria-hidden="true"></div>
+
+        <!-- SEGMENT 4: + ADD RETURN -->
+        <div class="bar-segment bar-segment--return" id="bar-seg-return">
+          <button type="button" id="bar-return-btn" class="bar-return-toggle-btn" aria-pressed="false">
+            <span class="bar-return-icon" aria-hidden="true">+</span>
+            <span id="bar-return-text">Add return</span>
+          </button>
+          <div id="bar-return-popover" class="bar-return-popover" hidden>
+            <label for="bar-return-date" class="bar-popover-label">Return Pickup Date &amp; Time</label>
+            <div class="bar-return-inputs">
+              <input type="date" id="bar-return-date" class="bar-sub-input" />
+              <input type="time" id="bar-return-time" class="bar-sub-input" value="12:00" />
+            </div>
+            <span class="bar-discount-chip">✓ 10% Round-Trip Discount Applied</span>
+          </div>
+        </div>
+
+        <div class="bar-divider" aria-hidden="true"></div>
+
+        <!-- SEGMENT 5: PASSENGERS STEPPER -->
+        <div class="bar-segment bar-segment--pax" id="bar-seg-pax">
+          <span class="bar-label">Passengers</span>
+          <div class="bar-stepper" role="group" aria-label="Passenger Count">
+            <button type="button" id="bar-pax-minus" class="bar-step-btn" aria-label="Decrease passenger count">
+              −
+            </button>
+            <strong id="bar-pax-count" class="bar-pax-val">2</strong>
+            <button type="button" id="bar-pax-plus" class="bar-step-btn" aria-label="Increase passenger count">
+              +
+            </button>
+          </div>
+        </div>
+
+        <!-- SEGMENT 6: CTA BUTTON -->
+        <div class="bar-segment bar-segment--cta">
+          <button type="button" id="bar-see-prices-btn" class="bar-cta-btn">
+            <span>See prices</span>
+            <span class="bar-cta-arrow" aria-hidden="true">&rarr;</span>
+          </button>
+        </div>
       </div>
 
-      <!-- RIGHT COLUMN: Live Route Map & Telemetry HUD -->
-      <div class="uber-map-col">
-        <!-- Route Metrics Telemetry Pill Bar -->
-        <div class="uber-telemetry-bar" aria-live="polite">
-          <div class="uber-stat">
-            <span class="uber-stat__label">Est. Distance</span>
-            <strong class="uber-stat__value" id="uber-out-distance">148 km</strong>
+      <!-- Geoblock Notice Message Banner (Triggered if outside 25km) -->
+      <div id="bar-geoblock-alert" class="bar-geoblock-alert" hidden role="alert">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="12" cy="12" r="10" />
+          <line x1="12" y1="8" x2="12" y2="12" />
+          <line x1="12" y1="16" x2="12.01" y2="16" />
+        </svg>
+        <div class="bar-geoblock-text">
+          <strong>25 km Airport Dispatch Rule:</strong> Point-to-Point transfers depart strictly within 25 km of Bandaranaike International Airport (CMB / Katunayake / Negombo). For pickups in Colombo City or elsewhere in Sri Lanka, please switch to <strong>Multi-Day Private Chauffeur</strong>.
+        </div>
+        <button type="button" id="bar-switch-multiday-btn" class="bar-switch-btn">Switch to Multi-Day &rarr;</button>
+      </div>
+    </div>
+
+    <!-- Multi-Day Tour Duration Bar (Visible when tripMode === "multiday") -->
+    <div id="uber-multiday-banner" class="uber-multiday-banner" hidden>
+      <div class="uber-multiday-inner">
+        <div class="uber-multiday-info">
+          <strong>Multi-Day Private Chauffeur Touring Hire</strong>
+          <span>Dedicated licensed tourist chauffeur with 150 km/day included, fuel, highway tolls, driver meals, and accommodation covered.</span>
+        </div>
+        <div class="uber-multiday-select-wrap">
+          <label for="uber-tour-days" class="bar-label" style="color:#FFFFFF;">Select Tour Days:</label>
+          <select id="uber-tour-days" name="tourDays" class="uber-days-select">
+            <option value="3">3 Days / 2 Nights (450 km included)</option>
+            <option value="4">4 Days / 3 Nights (600 km included)</option>
+            <option value="5">5 Days / 4 Nights — Express Hills &amp; Coast (750 km)</option>
+            <option value="6">6 Days / 5 Nights (900 km included)</option>
+            <option value="7" selected>7 Days / 6 Nights — Classic Island Circuit (1,050 km)</option>
+            <option value="8">8 Days / 7 Nights (1,200 km included)</option>
+            <option value="10">10 Days / 9 Nights — Grand Island Loop (1,500 km)</option>
+            <option value="12">12 Days / 11 Nights (1,800 km included)</option>
+            <option value="14">14 Days / 13 Nights — Complete Sri Lanka (2,100 km)</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <!-- =========================================================================
+         RESULTS & GOOGLE MAPS SECTION: DYNAMIC VEHICLE FLEET & LIVE ROUTE HUD
+         ========================================================================= -->
+    <div class="uber-results-wrap" id="uber-results-wrap">
+      <!-- Route Telemetry Bar -->
+      <div class="uber-telemetry-hud" aria-live="polite">
+        <div class="uber-hud-item">
+          <span class="uber-hud-label">Pickup &rarr; Drop-off</span>
+          <strong class="uber-hud-val" id="hud-route-title">CMB Airport &rarr; Sigiriya</strong>
+        </div>
+        <div class="uber-hud-item">
+          <span class="uber-hud-label">Highway Route</span>
+          <strong class="uber-hud-val" id="uber-out-corridor">E04 Central Exp / A6 Highway</strong>
+        </div>
+        <div class="uber-hud-item">
+          <span class="uber-hud-label">Est. Distance</span>
+          <strong class="uber-hud-val" id="uber-out-distance">148 km</strong>
+        </div>
+        <div class="uber-hud-item">
+          <span class="uber-hud-label">Typical Drive Time</span>
+          <strong class="uber-hud-val" id="uber-out-duration">3 hrs 15 mins</strong>
+        </div>
+      </div>
+
+      <!-- Main Results Split: Left Vehicles | Right Real Google Map -->
+      <div class="uber-engine-grid">
+        <!-- LEFT COLUMN: Vehicle Category Selection Cards -->
+        <div class="uber-vehicles-col">
+          <div class="uber-section-title-wrap">
+            <h3 class="uber-section-title">Select Your Private Vehicle</h3>
+            <span class="uber-section-sub">All-inclusive fixed fares: Fuel, tolls, driver allowances included</span>
           </div>
-          <div class="uber-stat">
-            <span class="uber-stat__label">Typical Drive Time</span>
-            <strong class="uber-stat__value" id="uber-out-duration">3 hrs 15 mins</strong>
+
+          <!-- Optional En-route Stopover Drawer Toggle -->
+          <div class="uber-stopover-bar">
+            <button type="button" id="uber-toggle-stopover-btn" class="uber-stopover-btn" aria-expanded="false">
+              <span>+ Add En-Route Sightseeing / Safari Stopover</span>
+              <span class="uber-stopover-badge">Luggage locked in vehicle</span>
+            </button>
+            <div id="uber-waypoint-container" class="uber-waypoint-drawer" hidden>
+              <select id="uber-waypoint-select" name="waypoint" class="uber-select">
+                <option value="none" selected>Direct Express Transfer (No Extended Stopover)</option>
+                <option value="pinnawala">+ Pinnawala Elephant Sanctuary Stopover (+2 hrs / +$15)</option>
+                <option value="dambulla">+ Dambulla Golden Cave Temple Stopover (+2 hrs / +$15)</option>
+                <option value="sigiriya-stop">+ Sigiriya Lion Rock Climb Stopover (+3.5 hrs / +$22)</option>
+                <option value="udawalawe-safari">+ Udawalawe 3.5h Safari Handover (+3.5 hrs / +$25)</option>
+                <option value="galle-stop">+ Galle Dutch Fort Guided Walk Stopover (+2 hrs / +$15)</option>
+                <option value="train-relay">+ Kandy/Nanu Oya → Ella Scenic Train Luggage Relay (+$20)</option>
+              </select>
+            </div>
           </div>
-          <div class="uber-stat">
-            <span class="uber-stat__label">Primary Corridor</span>
-            <strong class="uber-stat__value" id="uber-out-corridor">E03 / A6 Highway</strong>
+
+          <!-- Vehicle Radios Group -->
+          <div class="uber-vehicle-cards" id="uber-vehicle-cards" role="radiogroup" aria-label="Available Private Vehicles">
+            <!-- 1. Economy Compact -->
+            <label class="uber-v-card" data-tier="compact">
+              <input type="radio" name="vehicleTier" value="compact" class="visually-hidden" />
+              <img src="/assets/vehicles/compact-hatchback.jpg" alt="Economy Compact Car" class="uber-v-img" width="76" height="54" loading="lazy" />
+              <div class="uber-v-details">
+                <div class="uber-v-head">
+                  <strong class="uber-v-name">Economy Compact</strong>
+                  <span class="uber-v-capacity">👤 1–2 • 🧳 2</span>
+                </div>
+                <div class="uber-v-models">Suzuki WagonR / Axia • AC + Expressway Tolls</div>
+              </div>
+              <div class="uber-v-pricing">
+                <strong class="uber-v-usd" data-usd-for="compact">$55</strong>
+                <span class="uber-v-lkr" data-lkr-for="compact">LKR 16,500</span>
+              </div>
+            </label>
+
+            <!-- 2. Comfort Hybrid Sedan (Default Selected) -->
+            <label class="uber-v-card uber-v-card--selected" data-tier="sedan">
+              <input type="radio" name="vehicleTier" value="sedan" class="visually-hidden" checked />
+              <img src="/assets/vehicles/comfort-hybrid-sedan.jpg" alt="Comfort Hybrid Sedan" class="uber-v-img" width="76" height="54" loading="lazy" />
+              <div class="uber-v-details">
+                <div class="uber-v-head">
+                  <strong class="uber-v-name">Comfort Hybrid Sedan</strong>
+                  <span class="uber-v-tag">Most Popular</span>
+                  <span class="uber-v-capacity">👤 1–3 • 🧳 3</span>
+                </div>
+                <div class="uber-v-models">Toyota Prius / Axio • Smooth Highway Ride</div>
+              </div>
+              <div class="uber-v-pricing">
+                <strong class="uber-v-usd" data-usd-for="sedan">$68</strong>
+                <span class="uber-v-lkr" data-lkr-for="sedan">LKR 20,400</span>
+              </div>
+            </label>
+
+            <!-- 3. Crossover SUV -->
+            <label class="uber-v-card" data-tier="suv">
+              <input type="radio" name="vehicleTier" value="suv" class="visually-hidden" />
+              <img src="/assets/vehicles/crossover-suv.jpg" alt="Crossover SUV" class="uber-v-img" width="76" height="54" loading="lazy" />
+              <div class="uber-v-details">
+                <div class="uber-v-head">
+                  <strong class="uber-v-name">Crossover SUV</strong>
+                  <span class="uber-v-capacity">👤 1–3 • 🧳 3</span>
+                </div>
+                <div class="uber-v-models">Honda Vezel / Raize • High Clearance for Hills</div>
+              </div>
+              <div class="uber-v-pricing">
+                <strong class="uber-v-usd" data-usd-for="suv">$78</strong>
+                <span class="uber-v-lkr" data-lkr-for="suv">LKR 23,400</span>
+              </div>
+            </label>
+
+            <!-- 4. Executive Mini-Van -->
+            <label class="uber-v-card" data-tier="minivan">
+              <input type="radio" name="vehicleTier" value="minivan" class="visually-hidden" />
+              <img src="/assets/vehicles/executive-kdh-minivan.jpg" alt="Executive KDH Van" class="uber-v-img" width="76" height="54" loading="lazy" />
+              <div class="uber-v-details">
+                <div class="uber-v-head">
+                  <strong class="uber-v-name">Executive KDH Van</strong>
+                  <span class="uber-v-tag uber-v-tag--green">Family Pick</span>
+                  <span class="uber-v-capacity">👤 4–6 • 🧳 6</span>
+                </div>
+                <div class="uber-v-models">Toyota KDH Flat-Roof • Dual AC + Generous Boot</div>
+              </div>
+              <div class="uber-v-pricing">
+                <strong class="uber-v-usd" data-usd-for="minivan">$88</strong>
+                <span class="uber-v-lkr" data-lkr-for="minivan">LKR 26,400</span>
+              </div>
+            </label>
+
+            <!-- 5. Grand High-Roof Van -->
+            <label class="uber-v-card" data-tier="hiace">
+              <input type="radio" name="vehicleTier" value="hiace" class="visually-hidden" />
+              <img src="/assets/vehicles/grand-highroof-van.jpg" alt="Grand High-Roof Van" class="uber-v-img" width="76" height="54" loading="lazy" />
+              <div class="uber-v-details">
+                <div class="uber-v-head">
+                  <strong class="uber-v-name">Grand High-Roof Van</strong>
+                  <span class="uber-v-capacity">👤 6–9 • 🧳 10</span>
+                </div>
+                <div class="uber-v-models">Toyota High-Roof Commuter • Large Group Hold</div>
+              </div>
+              <div class="uber-v-pricing">
+                <strong class="uber-v-usd" data-usd-for="hiace">$105</strong>
+                <span class="uber-v-lkr" data-lkr-for="hiace">LKR 31,500</span>
+              </div>
+            </label>
+          </div>
+
+          <!-- Primary CTA Box -->
+          <div class="uber-primary-action">
+            <div class="uber-total-block">
+              <span class="uber-total-label" id="uber-summary-label">Selected: Comfort Hybrid Sedan</span>
+              <div class="uber-total-nums">
+                <strong class="uber-total-usd" id="uber-summary-usd">$68 USD</strong>
+                <span class="uber-total-lkr" id="uber-summary-lkr">(LKR 20,400 All-Inclusive)</span>
+              </div>
+            </div>
+            <button type="button" id="uber-open-checkout-btn" class="uber-reserve-btn">
+              <span id="uber-pay-btn-label">Book &amp; Reserve Online &rarr;</span>
+            </button>
+            <div class="uber-security-badges">
+              <span>🔒 256-Bit SSL Encrypted</span>
+              <span>•</span>
+              <span>💳 Dialog Genie IPG</span>
+              <span>•</span>
+              <span>⚡ 100% Refund Guarantee</span>
+            </div>
           </div>
         </div>
 
-        <!-- Map Stage: Real Google Map with Live Directions & Route Matrix -->
-        <div class="uber-map-stage" id="uber-map-stage">
-          <!-- Real Google Maps Interactive Canvas (Primary via Maps JS API) -->
-          <div id="lwf-google-map-canvas" class="lwf-google-map-canvas"></div>
+        <!-- RIGHT COLUMN: Real Google Map with Live Directions -->
+        <div class="uber-map-col">
+          <div class="uber-map-stage" id="uber-map-stage">
+            <!-- Google Maps Interactive Canvas -->
+            <div id="lwf-google-map-canvas" class="lwf-google-map-canvas"></div>
 
-          <!-- Real Google Maps Directions Iframe (Instant Fallback if script is blocked or loading) -->
-          <iframe
-            id="lwf-google-map-iframe"
-            class="lwf-google-map-iframe"
-            title="Google Maps Driving Route Sri Lanka"
-            src="https://maps.google.com/maps?saddr=Bandaranaike+International+Airport+Katunayake&daddr=Sigiriya+Sri+Lanka&output=embed"
-            loading="lazy"
-            allowfullscreen
-            hidden
-          ></iframe>
+            <!-- Google Maps Iframe Fallback -->
+            <iframe
+              id="lwf-google-map-iframe"
+              class="lwf-google-map-iframe"
+              title="Google Maps Driving Route Sri Lanka"
+              src="https://maps.google.com/maps?saddr=Bandaranaike+International+Airport+Katunayake&daddr=Sigiriya+Sri+Lanka&output=embed"
+              loading="lazy"
+              allowfullscreen
+              hidden
+            ></iframe>
 
-          <!-- Map Floating Overlay Badge (Visible over the Live Google Map) -->
-          <div class="uber-map-overlay-card" style="pointer-events:none;z-index:5;">
-            <div class="uber-map-overlay-row">
-              <span class="uber-dot uber-dot--green"></span>
-              <span id="map-badge-origin">Pickup: CMB Airport</span>
-            </div>
-            <div class="uber-map-overlay-row" id="map-badge-waypoint-row" hidden>
-              <span class="uber-dot uber-dot--amber"></span>
-              <span id="map-badge-waypoint">Stop: None</span>
-            </div>
-            <div class="uber-map-overlay-row">
-              <span class="uber-dot uber-dot--red"></span>
-              <span id="map-badge-dest">Drop-off: Sigiriya</span>
-            </div>
-            <div class="uber-map-inclusions">
-              ✓ Fuel &amp; Expressway Tolls Included • ✓ Driver Meals &amp; Lodging Included • ✓ Zero Hotel Bundling
+            <!-- Map Floating Overlay Badge -->
+            <div class="uber-map-overlay-card">
+              <div class="uber-map-overlay-row">
+                <span class="uber-dot uber-dot--green"></span>
+                <span id="map-badge-origin">Pickup: CMB Airport</span>
+              </div>
+              <div class="uber-map-overlay-row" id="map-badge-waypoint-row" hidden>
+                <span class="uber-dot uber-dot--amber"></span>
+                <span id="map-badge-waypoint">Stop: None</span>
+              </div>
+              <div class="uber-map-overlay-row">
+                <span class="uber-dot uber-dot--red"></span>
+                <span id="map-badge-dest">Drop-off: Sigiriya</span>
+              </div>
+              <div class="uber-map-inclusions">
+                ✓ Fuel &amp; Expressway Tolls Included • ✓ Driver Meals &amp; Lodging Included • ✓ Luggage Custody
+              </div>
             </div>
           </div>
-        </div>
 
-        <!-- Google Maps Attribution & Charter Guarantee -->
-        <div class="uber-map-footer">
-          <span><strong>All-Inclusive Fixed Fare:</strong> No surge pricing, no hidden airport parking fees, and 100% locked luggage custody during safaris/stops.</span>
-          <span class="uber-gmp-credit">Route data powered by Sri Lanka Expressway Ledger &amp; Google Maps Platform</span>
+          <div class="uber-map-footer">
+            <span><strong>All-Inclusive Fixed Fare:</strong> No hidden airport parking fees, zero surge pricing, and air-conditioned chauffeur.</span>
+            <span class="uber-gmp-credit">Route data powered by Sri Lanka Expressway Ledger &amp; Google Maps Platform</span>
+          </div>
         </div>
       </div>
     </div>
@@ -445,13 +445,12 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
 
   <!-- =========================================================================
        NATIVE ACCESSIBLE MODAL DIALOG: CUSTOMER DETAILS & DIALOG GENIE CHECKOUT
-       Follows modern-web-guidance: `dialog`, `light-dismiss-a-dialog`, `forms`, `validate-input-after-interaction`
        ========================================================================= -->
   <dialog id="lwf-checkout-dialog" closedby="any" aria-labelledby="lwf-checkout-title" class="lwf-checkout-dialog">
     <div class="lwf-dialog-inner">
       <div class="lwf-dialog-header">
         <div>
-          <span class="lwf-dialog-pill">Instant Online Chauffeur Reservation &amp; Invoice</span>
+          <span class="lwf-dialog-pill">Instant Chauffeur Reservation &amp; Invoice</span>
           <h3 id="lwf-checkout-title" class="lwf-dialog-title">Complete Your Booking &amp; Receive Official Invoice</h3>
         </div>
         <button type="button" id="lwf-dialog-close-btn" class="lwf-dialog-close" aria-label="Close checkout dialog">
@@ -473,7 +472,6 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
 
       <!-- Checkout Form -->
       <form id="lwf-payment-form" action="/api/create-payment" method="POST" class="lwf-payment-form">
-        <!-- Full Name (Single field per modern-web-guidance `forms` Section 9) -->
         <div class="lwf-field">
           <label for="cust-name" class="lwf-label">Full Name (For Official Invoice &amp; Airport Paging Sign) <span class="req-star">*</span></label>
           <span id="name-hint" class="lwf-hint">Enter your full name as you want it printed on your invoice and airport pickup board.</span>
@@ -481,203 +479,141 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
             type="text"
             id="cust-name"
             name="customerName"
-            required
-            minlength="2"
-            maxlength="100"
-            autocomplete="name"
-            enterkeyhint="next"
-            aria-describedby="name-hint"
-            aria-errormessage="name-error"
             class="lwf-input"
+            placeholder="e.g. David Miller"
+            required
+            autocomplete="name"
+            aria-describedby="name-hint"
           />
-          <div id="name-error" class="lwf-error-msg">
-            <span aria-hidden="true">❌</span> Please enter your full name (at least 2 characters).
-          </div>
+          <div class="lwf-error-msg" role="alert">Please enter your full name.</div>
         </div>
 
-        <!-- Email & WhatsApp Two-Column Row on Desktop -->
         <div class="lwf-field-row">
           <div class="lwf-field">
-            <label for="cust-email" class="lwf-label">Email Address (For Automatic Invoice) <span class="req-star">*</span></label>
-            <span id="email-hint" class="lwf-hint">Format: you@example.com — we send your paid PDF invoice here.</span>
+            <label for="cust-email" class="lwf-label">Email Address (For Tax Invoice &amp; Voucher) <span class="req-star">*</span></label>
             <input
               type="email"
               id="cust-email"
               name="customerEmail"
+              class="lwf-input"
+              placeholder="e.g. david@example.com"
               required
               autocomplete="email"
-              autocorrect="off"
-              autocapitalize="off"
-              spellcheck="false"
-              enterkeyhint="next"
-              aria-describedby="email-hint"
-              aria-errormessage="email-error"
-              class="lwf-input"
             />
-            <div id="email-error" class="lwf-error-msg">
-              <span aria-hidden="true">❌</span> Please enter a valid email address for your invoice.
-            </div>
+            <div class="lwf-error-msg" role="alert">Please enter a valid email address.</div>
           </div>
-
           <div class="lwf-field">
-            <label for="cust-phone" class="lwf-label">WhatsApp / Mobile Number (With Country Code) <span class="req-star">*</span></label>
-            <span id="phone-hint" class="lwf-hint">Example: +44 7700 900077 or +49 151 23456789 (for chauffeur contact).</span>
+            <label for="cust-phone" class="lwf-label">WhatsApp / Phone Number <span class="req-star">*</span></label>
             <input
               type="tel"
               id="cust-phone"
               name="customerPhone"
-              required
-              pattern="[\+\d][\d\s\-\(\)]{6,22}"
-              autocomplete="tel"
-              autocorrect="off"
-              spellcheck="false"
-              enterkeyhint="next"
-              aria-describedby="phone-hint"
-              aria-errormessage="phone-error"
               class="lwf-input"
+              placeholder="e.g. +44 7700 900077"
+              required
+              autocomplete="tel"
             />
-            <div id="phone-error" class="lwf-error-msg">
-              <span aria-hidden="true">❌</span> Please enter your mobile or WhatsApp number with country code.
-            </div>
+            <div class="lwf-error-msg" role="alert">Please enter your WhatsApp contact number.</div>
           </div>
         </div>
 
-        <!-- Pickup Date, Time & Flight/Hotel Row -->
         <div class="lwf-field-row lwf-field-row--3">
           <div class="lwf-field">
             <label for="pickup-date" class="lwf-label">Pickup Date <span class="req-star">*</span></label>
-            <span id="date-hint" class="lwf-hint">Date your driver meets you.</span>
-            <input
-              type="date"
-              id="pickup-date"
-              name="pickupDate"
-              required
-              aria-describedby="date-hint"
-              aria-errormessage="date-error"
-              class="lwf-input"
-            />
-            <div id="date-error" class="lwf-error-msg">
-              <span aria-hidden="true">❌</span> Please choose a pickup date.
-            </div>
+            <input type="date" id="pickup-date" name="pickupDate" class="lwf-input" required />
+            <div class="lwf-error-msg" role="alert">Please choose your pickup date.</div>
           </div>
-
           <div class="lwf-field">
             <label for="pickup-time" class="lwf-label">Pickup Time <span class="req-star">*</span></label>
-            <span id="time-hint" class="lwf-hint">Local Sri Lanka time.</span>
-            <input
-              type="time"
-              id="pickup-time"
-              name="pickupTime"
-              value="09:00"
-              required
-              aria-describedby="time-hint"
-              aria-errormessage="time-error"
-              class="lwf-input"
-            />
-            <div id="time-error" class="lwf-error-msg">
-              <span aria-hidden="true">❌</span> Please select a pickup time.
-            </div>
+            <input type="time" id="pickup-time" name="pickupTime" class="lwf-input" value="10:00" required />
           </div>
-
           <div class="lwf-field">
-            <label for="flight-hotel" class="lwf-label">Flight No. or Exact Pickup Hotel</label>
-            <span id="flight-hint" class="lwf-hint">e.g. UL 504 / Cinnamon Grand</span>
-            <input
-              type="text"
-              id="flight-hotel"
-              name="flightOrHotel"
-              maxlength="120"
-              autocorrect="off"
-              spellcheck="false"
-              enterkeyhint="next"
-              aria-describedby="flight-hint"
-              class="lwf-input"
-            />
+            <label for="pax-select" class="lwf-label">Passengers</label>
+            <input type="text" id="pax-select" name="passengers" class="lwf-input" value="2 Passengers" readonly />
           </div>
         </div>
 
-        <!-- Exact Drop-off Hotel / Special Notes -->
-        <div class="lwf-field-row">
-          <div class="lwf-field">
-            <label for="passengers-count" class="lwf-label">Number of Passengers &amp; Suitcases</label>
-            <span id="pax-hint" class="lwf-hint">e.g. 2 Adults, 2 Large Suitcases</span>
-            <input
-              type="text"
-              id="passengers-count"
-              name="passengersSummary"
-              value="2 Adults • 2 Large Suitcases"
-              maxlength="80"
-              aria-describedby="pax-hint"
-              class="lwf-input"
-            />
-          </div>
-
-          <div class="lwf-field">
-            <label for="special-notes" class="lwf-label">Drop-off Hotel Name / Special Requests</label>
-            <span id="notes-hint" class="lwf-hint">Optional: Child seat request, exact drop-off villa, etc.</span>
-            <textarea
-              id="special-notes"
-              name="specialNotes"
-              rows="2"
-              maxlength="400"
-              aria-describedby="notes-hint"
-              class="lwf-input lwf-textarea"
-            ></textarea>
-          </div>
+        <div class="lwf-field">
+          <label for="flight-hotel" class="lwf-label">Flight Number &amp; Pickup Hotel / Villa Name</label>
+          <input
+            type="text"
+            id="flight-hotel"
+            name="pickupDetail"
+            class="lwf-input"
+            placeholder="e.g. Flight UL 504 / Heritance Negombo / Jetwing Blue"
+          />
         </div>
 
-        <!-- Payment Plan Selection (2 choices -> Exposed Radio Buttons per `forms` guide) -->
-        <fieldset class="uber-fieldset" style="margin-bottom:1.15rem;">
-          <legend class="uber-legend">Select Online Payment Option (Dialog Genie IPG — Charged in LKR)</legend>
-          <div class="uber-mode-radios">
-            <label class="uber-mode-label">
+        <div class="lwf-field">
+          <label for="dropoff-hotel" class="lwf-label">Drop-off Hotel / Villa Address / Landmark</label>
+          <input
+            type="text"
+            id="dropoff-hotel"
+            name="dropoffDetail"
+            class="lwf-input"
+            placeholder="e.g. Amaya Lake Dambulla / Water Garden Sigiriya"
+          />
+        </div>
+
+        <div class="lwf-field">
+          <label for="special-requests" class="lwf-label">Special Requests (Optional)</label>
+          <textarea
+            id="special-requests"
+            name="specialRequests"
+            class="lwf-input lwf-textarea"
+            placeholder="Child safety seat requirement, surfboards, extra luggage, or itinerary notes..."
+          ></textarea>
+        </div>
+
+        <!-- Payment Plan Selection -->
+        <fieldset class="lwf-field" style="border:none;padding:0;margin:0 0 1.25rem 0;">
+          <legend class="lwf-label" style="margin-bottom:0.45rem;">Select Payment Option (Dialog Genie IPG)</legend>
+          <div class="lwf-pay-options">
+            <label class="lwf-pay-option lwf-pay-option--selected">
               <input type="radio" name="paymentPlan" value="full" checked />
-              <span class="uber-mode-box">
-                <strong>Pay 100% Full Fare Now (<span id="pay-full-badge">$68 / LKR 20,400</span>)</strong>
-                <small>Nothing left to pay on arrival • Instant PAID IN FULL Tax Invoice</small>
-              </span>
+              <div class="lwf-pay-option__body">
+                <strong>Pay 100% Full Fare Online</strong>
+                <span>Instant confirmed voucher &amp; zero payment needed upon arrival.</span>
+              </div>
+              <strong class="lwf-pay-badge" id="pay-full-badge">$68 / LKR 20,400</strong>
             </label>
-            <label class="uber-mode-label">
+            <label class="lwf-pay-option">
               <input type="radio" name="paymentPlan" value="deposit25" />
-              <span class="uber-mode-box">
-                <strong>Pay 25% Booking Deposit Now (<span id="pay-dep-badge">$17 / LKR 5,100</span>)</strong>
-                <small>Locks in vehicle &amp; driver + Invoice • Pay 75% balance on arrival</small>
-              </span>
+              <div class="lwf-pay-option__body">
+                <strong>Pay 25% Advance Deposit Now</strong>
+                <span>Lock your chauffeur with a 25% deposit. Pay the remaining 75% in cash directly to your driver.</span>
+              </div>
+              <strong class="lwf-pay-badge" id="pay-dep-badge">$17 / LKR 5,100</strong>
             </label>
           </div>
         </fieldset>
 
-        <!-- Error Alert Box -->
-        <div id="lwf-checkout-alert" class="lwf-checkout-alert" role="alert" aria-live="polite" hidden></div>
+        <div id="lwf-checkout-alert" class="lwf-checkout-alert" role="alert" hidden></div>
 
-        <!-- Modal Footer Actions -->
         <div class="lwf-dialog-actions">
-          <button type="button" id="lwf-cancel-btn" class="btn btn--secondary">
+          <button type="button" id="lwf-cancel-btn" class="btn btn--outline" style="min-height:48px;">
             Cancel
           </button>
-          <button type="submit" id="lwf-submit-pay-btn" class="btn btn--amber lwf-submit-pay-btn">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true">
-              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
-              <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
-            </svg>
-            <span id="lwf-submit-pay-text">Pay LKR 20,400 (~$68 USD) via Dialog Pay &rarr;</span>
+          <button type="submit" id="lwf-submit-pay-btn" class="btn btn--primary lwf-submit-pay-btn">
+            <span id="lwf-submit-pay-text">Proceed to Dialog Genie Payment &rarr;</span>
           </button>
         </div>
 
         <p class="lwf-security-note">
-          🔒 Secured by <strong>Dialog Genie Business IPG</strong> (Visa, Mastercard, Amex &amp; LankaQR). On Starter Plan, your card is charged in Sri Lankan Rupees (LKR) and you immediately receive a downloadable PDF Invoice + email confirmation.
+          🔒 Secure 256-bit SSL transaction processed by Dialog Genie IPG (Central Bank of Sri Lanka licensed). Supports Visa, Mastercard, American Express, and LankaQR.
         </p>
       </form>
     </div>
   </dialog>
 </section>
 
+<!-- Inject Google Maps API Key into window runtime -->
 <script is:inline define:vars={{ googleMapsApiKey }}>
   window.__LWF_GMAPS_KEY__ = googleMapsApiKey || "";
 </script>
 
 <script>
-  // Sri Lanka Hub Coordinates & Real Highway Route Matrix
+  // Sri Lanka Hub Coordinates & Real Route Matrix
   interface HubSpec {
     name: string;
     shortName: string;
@@ -685,6 +621,19 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
     lng: number;
     svgX: number;
     svgY: number;
+  }
+
+  interface SriLankaPlace {
+    id: string;
+    name: string;
+    shortName: string;
+    category: "airport" | "negombo" | "katunayake" | "waikkal" | "ja-ela" | "culture" | "beach" | "safari" | "highland" | "city";
+    zone: "cmb25km" | "island";
+    lat: number;
+    lng: number;
+    hubKey: string;
+    sub: string;
+    icon: string;
   }
 
   const CMB_AIRPORT_COORDS = { lat: 7.1808, lng: 79.8841 };
@@ -695,11 +644,11 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
     "katunayake": { name: "Katunayake Airport Transit Hotels & Villas", shortName: "Katunayake Hotels", lat: 7.1685, lng: 79.8885, svgX: 112, svgY: 370 },
     "waikkal": { name: "Waikkal / Kochchikade Beach Hotels", shortName: "Waikkal / Kochchikade", lat: 7.2785, lng: 79.8375, svgX: 106, svgY: 345 },
     "ja-ela": { name: "Ja-Ela / Seeduwa Highway Corridor", shortName: "Ja-Ela / Seeduwa", lat: 7.0754, lng: 79.8920, svgX: 111, svgY: 382 },
-    "colombo-city": { name: "Colombo City Center Hotels", shortName: "Colombo City", lat: 6.9271, lng: 79.8612, svgX: 110, svgY: 405 },
-    "sigiriya": { name: "Sigiriya & Habarana Cultural Triangle", shortName: "Sigiriya", lat: 7.9570, lng: 80.7603, svgX: 215, svgY: 252 },
+    "colombo-city": { name: "Colombo City Center Hotels (Fort / Galle Face)", shortName: "Colombo City", lat: 6.9271, lng: 79.8612, svgX: 110, svgY: 405 },
+    "sigiriya": { name: "Sigiriya Lion Rock & Cultural Triangle", shortName: "Sigiriya", lat: 7.9570, lng: 80.7603, svgX: 215, svgY: 252 },
     "kandy": { name: "Kandy Sacred City & Hills", shortName: "Kandy", lat: 7.2906, lng: 80.6337, svgX: 198, svgY: 350 },
     "nuwara-eliya": { name: "Nuwara Eliya & Nanu Oya Station", shortName: "Nuwara Eliya", lat: 6.9497, lng: 80.7891, svgX: 216, svgY: 398 },
-    "ella": { name: "Ella Highland Town", shortName: "Ella", lat: 6.8667, lng: 81.0466, svgX: 248, svgY: 414 },
+    "ella": { name: "Ella Highland Town & Nine Arch Bridge", shortName: "Ella", lat: 6.8667, lng: 81.0466, svgX: 248, svgY: 414 },
     "udawalawe": { name: "Udawalawe National Park", shortName: "Udawalawe", lat: 6.4746, lng: 80.8987, svgX: 230, svgY: 468 },
     "yala": { name: "Yala National Park & Tissamaharama", shortName: "Yala / Tissa", lat: 6.2844, lng: 81.2877, svgX: 282, svgY: 502 },
     "mirissa": { name: "Mirissa & Weligama Bay", shortName: "Mirissa", lat: 5.9483, lng: 80.4716, svgX: 178, svgY: 550 },
@@ -711,7 +660,40 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
     "anuradhapura": { name: "Anuradhapura Ancient City", shortName: "Anuradhapura", lat: 8.3114, lng: 80.4037, svgX: 175, svgY: 196 }
   };
 
-  // Strict 25 km Airport Zone for Point-to-Point Transfer pickups
+  // Comprehensive Sri Lanka Autocomplete Dataset for Type-and-Select Experience
+  const SRI_LANKA_PLACES: SriLankaPlace[] = [
+    // 25km Airport Dispatch Zone
+    { id: "cmb-arrivals", name: "Bandaranaike Int'l Airport (CMB) — Arrivals Hall", shortName: "CMB Airport (Arrivals)", category: "airport", zone: "cmb25km", lat: 7.1808, lng: 79.8841, hubKey: "cmb-airport", sub: "Katunayake International Terminal (0 km from CMB)", icon: "✈️" },
+    { id: "cmb-departures", name: "Bandaranaike Int'l Airport (CMB) — Departures Drop-off", shortName: "CMB Airport (Departures)", category: "airport", zone: "cmb25km", lat: 7.1812, lng: 79.8845, hubKey: "cmb-airport", sub: "Terminal 1 & 2 Departure Gates (0 km from CMB)", icon: "🛫" },
+    { id: "katunayake-transit", name: "Katunayake Airport Transit Hotels (Vivanta, Amagi Aria, Gateway...)", shortName: "Katunayake Transit Hotels", category: "katunayake", zone: "cmb25km", lat: 7.1685, lng: 79.8885, hubKey: "katunayake", sub: "Airport Perimeter Hotels & Villas (~3 km from CMB)", icon: "🏨" },
+    { id: "negombo-beach", name: "Negombo Beach Resort Strip (Heritance, Jetwing Blue, Porutota Rd...)", shortName: "Negombo Beach Strip", category: "negombo", zone: "cmb25km", lat: 7.2208, lng: 79.8398, hubKey: "negombo", sub: "Negombo Golden Mile & Beach Hotels (~11 km from CMB)", icon: "🏖️" },
+    { id: "negombo-town", name: "Negombo Town Hotels, Lagoon & Canal Area", shortName: "Negombo Town", category: "negombo", zone: "cmb25km", lat: 7.2008, lng: 79.8358, hubKey: "negombo", sub: "City Center, Dutch Canal & Railway (~9 km from CMB)", icon: "📍" },
+    { id: "waikkal-resorts", name: "Waikkal / Kochchikade Beach Hotels (Club Dolphin, Suriya Resort...)", shortName: "Waikkal Beach Resorts", category: "waikkal", zone: "cmb25km", lat: 7.2785, lng: 79.8375, hubKey: "waikkal", sub: "Maha Oya River Estuary (~18 km from CMB)", icon: "🌴" },
+    { id: "ja-ela-highway", name: "Ja-Ela / Seeduwa Highway Corridor (Ramada, Reality Plaza...)", shortName: "Ja-Ela / Seeduwa", category: "ja-ela", zone: "cmb25km", lat: 7.0754, lng: 79.8920, hubKey: "ja-ela", sub: "E03 Expressway Corridor (~10 km from CMB)", icon: "🚗" },
+
+    // Island-Wide Destinations (Drop-off & Multi-Day)
+    { id: "sigiriya-rock", name: "Sigiriya Lion Rock & Pidurangala Viewpoint", shortName: "Sigiriya Lion Rock", category: "culture", zone: "island", lat: 7.9570, lng: 80.7603, hubKey: "sigiriya", sub: "Cultural Triangle UNESCO Fortress & Hotels", icon: "🏰" },
+    { id: "dambulla-caves", name: "Dambulla Royal Cave Temple & Golden Buddha", shortName: "Dambulla Caves", category: "culture", zone: "island", lat: 7.8567, lng: 80.6483, hubKey: "sigiriya", sub: "Matale / Cultural Triangle Junction", icon: "🛕" },
+    { id: "habarana-hotels", name: "Habarana Forest Resorts & Minneriya Safari Gate", shortName: "Habarana / Minneriya", category: "safari", zone: "island", lat: 8.0336, lng: 80.7516, hubKey: "sigiriya", sub: "Elephant Gathering Hub (Cinnamon Lodge, Aliya...)", icon: "🐘" },
+    { id: "kandy-temple", name: "Kandy Sacred City & Temple of the Tooth", shortName: "Kandy Temple", category: "culture", zone: "island", lat: 7.2936, lng: 80.6413, hubKey: "kandy", sub: "Central Highlands Cultural Capital", icon: "⛰️" },
+    { id: "kandy-peradeniya", name: "Peradeniya Royal Botanical Gardens (Kandy)", shortName: "Peradeniya Kandy", category: "culture", zone: "island", lat: 7.2718, lng: 80.5954, hubKey: "kandy", sub: "Mahaweli River & Highland Gardens", icon: "🌺" },
+    { id: "ella-town", name: "Ella Town, Nine Arch Bridge & Little Adam's Peak", shortName: "Ella Gap", category: "highland", zone: "island", lat: 6.8667, lng: 81.0466, hubKey: "ella", sub: "Highland Town, 98 Acres & Ravana Falls", icon: "🍵" },
+    { id: "nuwara-eliya-town", name: "Nuwara Eliya Little England & Gregory Lake", shortName: "Nuwara Eliya", category: "highland", zone: "island", lat: 6.9497, lng: 80.7891, hubKey: "nuwara-eliya", sub: "Tea Country, Grand Hotel & Nanu Oya Station", icon: "🍓" },
+    { id: "galle-fort", name: "Galle Dutch Fort Heritage City & Lighthouse", shortName: "Galle Fort", category: "culture", zone: "island", lat: 6.0329, lng: 80.2168, hubKey: "galle", sub: "UNESCO Living Citadel & Ramparts", icon: "🏰" },
+    { id: "unawatuna-beach", name: "Unawatuna Beach & Jungle Beach Bay", shortName: "Unawatuna Beach", category: "beach", zone: "island", lat: 6.0104, lng: 80.2486, hubKey: "galle", sub: "South Coast Beach Bay & Coral Reef", icon: "🏖️" },
+    { id: "mirissa-whale", name: "Mirissa Beach & Whale Watching Harbour", shortName: "Mirissa Beach", category: "beach", zone: "island", lat: 5.9483, lng: 80.4716, hubKey: "mirissa", sub: "Whale Watching, Coconut Tree Hill & Surf", icon: "🌊" },
+    { id: "weligama-surf", name: "Weligama Bay Surf Strip & Marriott Resort", shortName: "Weligama Bay", category: "beach", zone: "island", lat: 5.9722, lng: 80.4294, hubKey: "mirissa", sub: "Surf School Coast & Luxury Stilt Fishing Bay", icon: "🏄" },
+    { id: "bentota-beach", name: "Bentota & Beruwala Beach Resorts (Taj, Cinnamon...)", shortName: "Bentota Golden Coast", category: "beach", zone: "island", lat: 6.4213, lng: 79.9979, hubKey: "bentota", sub: "Water Sports Lagoon & Southwest Beach Resorts", icon: "🏖️" },
+    { id: "ahungalla-resorts", name: "Ahungalla Beach & Kosgoda Turtle Conservation", shortName: "Ahungalla / Kosgoda", category: "beach", zone: "island", lat: 6.3128, lng: 80.0333, hubKey: "bentota", sub: "Heritance Ahungalla / Hotel Riu Beach", icon: "🐢" },
+    { id: "yala-gate", name: "Yala National Park Safari Gate & Tissamaharama", shortName: "Yala National Park", category: "safari", zone: "island", lat: 6.2844, lng: 81.2877, hubKey: "yala", sub: "Palatupana Safari Gate, Leopard Heartland", icon: "🐆" },
+    { id: "udawalawe-park", name: "Udawalawe National Park & Elephant Transit Home", shortName: "Udawalawe Park", category: "safari", zone: "island", lat: 6.4746, lng: 80.8987, hubKey: "udawalawe", sub: "Sabaragamuwa Wild Elephant Valley", icon: "🐘" },
+    { id: "hiriketiya-bay", name: "Hiriketiya Horseshoe Bay & Tangalle Coast", shortName: "Hiriketiya / Tangalle", category: "beach", zone: "island", lat: 5.9628, lng: 80.7069, hubKey: "hiriketiya", sub: "Deep South Surf Bay & Anantara Peace Haven", icon: "🌴" },
+    { id: "colombo-fort", name: "Colombo City Center (Fort, Galle Face, Shangri-La)", shortName: "Colombo City Center", category: "city", zone: "island", lat: 6.9271, lng: 79.8612, hubKey: "colombo-city", sub: "Commercial Capital, Cinnamon Life & Port City", icon: "🏙️" },
+    { id: "trincomalee-nilaveli", name: "Trincomalee & Nilaveli Beach / Pigeon Island", shortName: "Trincomalee & Nilaveli", category: "beach", zone: "island", lat: 8.5874, lng: 81.2152, hubKey: "trincomalee", sub: "East Coast Golden Sands & Coral Sanctuary", icon: "🐠" },
+    { id: "arugam-bay", name: "Arugam Bay Surf Point & Pottuvil Lagoon", shortName: "Arugam Bay", category: "beach", zone: "island", lat: 6.8404, lng: 81.8368, hubKey: "arugam-bay", sub: "World-Class Point Break & Coastal Safari", icon: "🏄" },
+    { id: "anuradhapura-city", name: "Anuradhapura Ancient Sacred City (Ruwanwelisaya)", shortName: "Anuradhapura", category: "culture", zone: "island", lat: 8.3114, lng: 80.4037, hubKey: "anuradhapura", sub: "North Central Ancient Monastic Capital", icon: "🏛️" }
+  ];
+
   const ALLOWED_AIRPORT_25KM_HUBS = new Set(["cmb-airport", "negombo", "katunayake", "waikkal", "ja-ela"]);
 
   const EXACT_ROUTES: Record<string, { km: number; mins: number; corridor: string }> = {
@@ -836,18 +818,78 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
     return m > 0 ? `${h} hrs ${m} mins` : `${h} hrs`;
   }
 
+  function formatDisplayDate(dateStr: string, timeStr: string): string {
+    if (!dateStr) return "Thu, Nov 12 • 01:45 PM";
+    try {
+      const parts = dateStr.split("-");
+      if (parts.length === 3) {
+        const d = new Date(parseInt(parts[0], 10), parseInt(parts[1], 10) - 1, parseInt(parts[2], 10));
+        const dayNames = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+        const monthNames = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+        const dayOfWeek = dayNames[d.getDay()] || "Thu";
+        const month = monthNames[d.getMonth()] || "Nov";
+        const dayNum = d.getDate();
+
+        let timeFormatted = timeStr || "10:00";
+        if (timeStr && timeStr.includes(":")) {
+          const [hStr, mStr] = timeStr.split(":");
+          let h = parseInt(hStr, 10);
+          const ampm = h >= 12 ? "PM" : "AM";
+          h = h % 12 || 12;
+          const hFormatted = h < 10 ? `0${h}` : `${h}`;
+          timeFormatted = `${hFormatted}:${mStr} ${ampm}`;
+        }
+        return `${dayOfWeek}, ${month} ${dayNum} • ${timeFormatted}`;
+      }
+    } catch {}
+    return "Thu, Nov 12 • 01:45 PM";
+  }
+
   function initUberMapBookingEngine() {
-    const routeForm = document.getElementById("uber-route-form") as HTMLFormElement | null;
-    if (!routeForm || routeForm.dataset.initialized === "true") return;
-    routeForm.dataset.initialized = "true";
+    const searchWrapper = document.getElementById("bar-search-wrapper");
+    if (!searchWrapper || searchWrapper.dataset.initialized === "true") return;
+    searchWrapper.dataset.initialized = "true";
 
-    const originSelect = document.getElementById("uber-origin-select") as HTMLSelectElement;
-    const destSelect = document.getElementById("uber-dest-select") as HTMLSelectElement;
-    const waypointSelect = document.getElementById("uber-waypoint-select") as HTMLSelectElement;
+    // Mode Switchers
+    const modeBtns = document.querySelectorAll<HTMLButtonElement>(".uber-mode-btn");
+    const multidayBanner = document.getElementById("uber-multiday-banner")!;
+    const barToLabel = document.getElementById("bar-to-label")!;
     const tourDaysSelect = document.getElementById("uber-tour-days") as HTMLSelectElement;
-    const waypointGroup = document.getElementById("uber-waypoint-group") as HTMLElement;
-    const daysGroup = document.getElementById("uber-days-group") as HTMLElement;
 
+    // Search Bar Elements
+    const fromInput = document.getElementById("bar-from-input") as HTMLInputElement;
+    const toInput = document.getElementById("bar-to-input") as HTMLInputElement;
+    const fromDropdown = document.getElementById("bar-from-dropdown")!;
+    const toDropdown = document.getElementById("bar-to-dropdown")!;
+    const fromList = document.getElementById("bar-from-list")!;
+    const toList = document.getElementById("bar-to-list")!;
+    const geoblockAlert = document.getElementById("bar-geoblock-alert")!;
+    const switchMultidayBtn = document.getElementById("bar-switch-multiday-btn")!;
+
+    // Date & Time
+    const dateDisplay = document.getElementById("bar-date-display")!;
+    const nativeDateInput = document.getElementById("bar-native-date") as HTMLInputElement;
+    const nativeTimeInput = document.getElementById("bar-native-time") as HTMLInputElement;
+    const dateSegment = document.getElementById("bar-seg-date")!;
+
+    // Return Toggle
+    const returnBtn = document.getElementById("bar-return-btn") as HTMLButtonElement;
+    const returnText = document.getElementById("bar-return-text")!;
+    const returnPopover = document.getElementById("bar-return-popover")!;
+    const returnDateInput = document.getElementById("bar-return-date") as HTMLInputElement;
+    const returnTimeInput = document.getElementById("bar-return-time") as HTMLInputElement;
+
+    // Passenger Stepper
+    const paxMinus = document.getElementById("bar-pax-minus") as HTMLButtonElement;
+    const paxPlus = document.getElementById("bar-pax-plus") as HTMLButtonElement;
+    const paxCountEl = document.getElementById("bar-pax-count")!;
+
+    // CTA
+    const seePricesBtn = document.getElementById("bar-see-prices-btn") as HTMLButtonElement;
+    const resultsWrap = document.getElementById("uber-results-wrap")!;
+
+    // Telemetry & Results
+    const hudRouteTitle = document.getElementById("hud-route-title")!;
     const outDistance = document.getElementById("uber-out-distance")!;
     const outDuration = document.getElementById("uber-out-duration")!;
     const outCorridor = document.getElementById("uber-out-corridor")!;
@@ -855,20 +897,24 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
     const summaryUsd = document.getElementById("uber-summary-usd")!;
     const summaryLkr = document.getElementById("uber-summary-lkr")!;
     const payBtnLabel = document.getElementById("uber-pay-btn-label")!;
-    const waFallbackBtn = document.getElementById("uber-whatsapp-fallback-btn") as HTMLAnchorElement;
     const openCheckoutBtn = document.getElementById("uber-open-checkout-btn") as HTMLButtonElement;
 
+    // Badges on Map
     const badgeOrigin = document.getElementById("map-badge-origin")!;
     const badgeWaypointRow = document.getElementById("map-badge-waypoint-row")!;
     const badgeWaypoint = document.getElementById("map-badge-waypoint")!;
     const badgeDest = document.getElementById("map-badge-dest")!;
+
+    // Stopovers
+    const stopoverToggleBtn = document.getElementById("uber-toggle-stopover-btn") as HTMLButtonElement;
+    const waypointContainer = document.getElementById("uber-waypoint-container")!;
+    const waypointSelect = document.getElementById("uber-waypoint-select") as HTMLSelectElement;
 
     // Modal Dialog Elements
     const checkoutDialog = document.getElementById("lwf-checkout-dialog") as HTMLDialogElement;
     const dialogCloseBtn = document.getElementById("lwf-dialog-close-btn") as HTMLButtonElement;
     const cancelBtn = document.getElementById("lwf-cancel-btn") as HTMLButtonElement;
     const paymentForm = document.getElementById("lwf-payment-form") as HTMLFormElement;
-    const pickupDateInput = document.getElementById("pickup-date") as HTMLInputElement;
     const modalRecapTitle = document.getElementById("modal-recap-title")!;
     const modalRecapMeta = document.getElementById("modal-recap-meta")!;
     const modalRecapUsd = document.getElementById("modal-recap-usd")!;
@@ -878,20 +924,47 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
     const submitPayBtn = document.getElementById("lwf-submit-pay-btn") as HTMLButtonElement;
     const submitPayText = document.getElementById("lwf-submit-pay-text")!;
     const checkoutAlert = document.getElementById("lwf-checkout-alert")!;
+    const modalPickupDate = document.getElementById("pickup-date") as HTMLInputElement;
+    const modalPickupTime = document.getElementById("pickup-time") as HTMLInputElement;
+    const modalPaxInput = document.getElementById("pax-select") as HTMLInputElement;
+    const flightHotelInput = document.getElementById("flight-hotel") as HTMLInputElement;
+    const dropoffHotelInput = document.getElementById("dropoff-hotel") as HTMLInputElement;
 
-    // Set default pickup date to tomorrow
-    if (pickupDateInput && !pickupDateInput.value) {
-      const tomorrow = new Date(Date.now() + 86400000);
-      pickupDateInput.value = tomorrow.toISOString().split("T")[0];
-      pickupDateInput.min = new Date().toISOString().split("T")[0];
+    // Set Default Date (Tomorrow at 10:00 AM)
+    const tomorrow = new Date(Date.now() + 86400000);
+    const tomorrowStr = tomorrow.toISOString().split("T")[0];
+    if (nativeDateInput) {
+      nativeDateInput.value = tomorrowStr;
+      nativeDateInput.min = new Date().toISOString().split("T")[0];
     }
+    if (nativeTimeInput && !nativeTimeInput.value) {
+      nativeTimeInput.value = "10:00";
+    }
+    if (returnDateInput) {
+      const returnDay = new Date(Date.now() + 86400000 * 4);
+      returnDateInput.value = returnDay.toISOString().split("T")[0];
+      returnDateInput.min = tomorrowStr;
+    }
+    dateDisplay.textContent = formatDisplayDate(nativeDateInput.value, nativeTimeInput.value);
+
+    let passengerCount = 2;
+    let isRoundTripActive = false;
+    let currentTripMode: "transfer" | "multiday" = "transfer";
+    let selectedOriginHubKey = "cmb-airport";
+    let selectedDestHubKey = "sigiriya";
+    let customOriginLabel = "Bandaranaike Int'l Airport (CMB) — Arrivals";
+    let customDestLabel = "Sigiriya Lion Rock & Cultural Triangle";
+    let customOriginCoords: { lat: number; lng: number } = { lat: 7.1808, lng: 79.8841 };
+    let customDestCoords: { lat: number; lng: number } = { lat: 7.9570, lng: 80.7603 };
+    let selectedVehicleTier = "sedan";
+    let liveGmpRouteMetrics: { km: number; mins: number } | null = null;
 
     let currentState = {
       tripMode: "transfer",
       originKey: "cmb-airport",
-      originName: HUBS["cmb-airport"].name,
+      originName: customOriginLabel,
       destKey: "sigiriya",
-      destName: HUBS["sigiriya"].name,
+      destName: customDestLabel,
       waypointKey: "none",
       waypointLabel: "Direct Express Transfer",
       tourDays: 7,
@@ -906,16 +979,18 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
       depositLkr: 5100
     };
 
-    function updateGoogleMapsIframeFallback(origin: HubSpec, dest: HubSpec, waypointHub?: HubSpec) {
+    // Google Maps Iframe Fallback Updater
+    function updateGoogleMapsIframeFallback(originName: string, destName: string, waypointName?: string) {
       const iframe = document.getElementById("lwf-google-map-iframe") as HTMLIFrameElement | null;
       if (!iframe) return;
-      const saddr = encodeURIComponent(`${origin.name}, Sri Lanka`);
-      const daddr = waypointHub
-        ? encodeURIComponent(`${waypointHub.name}, Sri Lanka to ${dest.name}, Sri Lanka`)
-        : encodeURIComponent(`${dest.name}, Sri Lanka`);
+      const saddr = encodeURIComponent(`${originName}, Sri Lanka`);
+      const daddr = waypointName
+        ? encodeURIComponent(`${waypointName}, Sri Lanka to ${destName}, Sri Lanka`)
+        : encodeURIComponent(`${destName}, Sri Lanka`);
       iframe.src = `https://maps.google.com/maps?saddr=${saddr}&daddr=${daddr}&output=embed`;
     }
 
+    // Modal Payment Text Sync
     function updateModalPaymentButton() {
       const planRadio = paymentForm.querySelector('input[name="paymentPlan"]:checked') as HTMLInputElement | null;
       const isDeposit = planRadio?.value === "deposit25";
@@ -924,302 +999,481 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
       submitPayText.textContent = `Pay LKR ${chargeLkr.toLocaleString()} (~$${chargeUsd} USD) via Dialog Pay →`;
     }
 
-    let customGmpOrigin: HubSpec | null = null;
-    let customGmpDest: HubSpec | null = null;
-    let liveGmpRouteMetrics: { km: number; mins: number } | null = null;
+    // Autocomplete Dropdown Renderer
+    function renderDropdown(type: "from" | "to", filterQuery: string) {
+      const q = filterQuery.toLowerCase().trim();
+      const targetList = type === "from" ? fromList : toList;
+      targetList.innerHTML = "";
 
+      let matches = SRI_LANKA_PLACES.filter((p) => {
+        if (type === "from") {
+          // If in point-to-point transfer mode, only show 25km CMB airport locations
+          if (currentTripMode === "transfer" && p.zone !== "cmb25km") return false;
+        }
+        if (!q) return true;
+        return (
+          p.name.toLowerCase().includes(q) ||
+          p.shortName.toLowerCase().includes(q) ||
+          p.sub.toLowerCase().includes(q) ||
+          p.hubKey.toLowerCase().includes(q)
+        );
+      });
+
+      // If user typed a search term not in list, provide a custom address option
+      if (q && q.length > 2) {
+        const customItem = document.createElement("button");
+        customItem.type = "button";
+        customItem.className = "bar-drop-item bar-drop-item--custom";
+        customItem.innerHTML = `
+          <span class="bar-drop-icon">📍</span>
+          <div class="bar-drop-content">
+            <strong class="bar-drop-title">Use typed location: "${filterQuery}"</strong>
+            <span class="bar-drop-sub">Exact hotel / villa address will be passed to your chauffeur voucher</span>
+          </div>
+        `;
+        customItem.addEventListener("click", () => {
+          if (type === "from") {
+            fromInput.value = filterQuery;
+            customOriginLabel = filterQuery;
+            fromDropdown.hidden = true;
+          } else {
+            toInput.value = filterQuery;
+            customDestLabel = filterQuery;
+            toDropdown.hidden = true;
+          }
+          updateBookingState(false);
+        });
+        targetList.appendChild(customItem);
+      }
+
+      if (matches.length === 0 && (!q || q.length <= 2)) {
+        matches = SRI_LANKA_PLACES.slice(0, 8);
+      }
+
+      matches.forEach((p) => {
+        const item = document.createElement("button");
+        item.type = "button";
+        item.className = "bar-drop-item";
+        item.setAttribute("role", "option");
+        item.innerHTML = `
+          <span class="bar-drop-icon">${p.icon}</span>
+          <div class="bar-drop-content">
+            <strong class="bar-drop-title">${p.name}</strong>
+            <span class="bar-drop-sub">${p.sub}</span>
+          </div>
+          <span class="bar-drop-zone-tag ${p.zone === 'cmb25km' ? 'bar-drop-zone-tag--cmb' : ''}">
+            ${p.zone === 'cmb25km' ? '25 km CMB' : 'Island-Wide'}
+          </span>
+        `;
+        item.addEventListener("click", () => {
+          if (type === "from") {
+            fromInput.value = p.name;
+            selectedOriginHubKey = p.hubKey;
+            customOriginLabel = p.name;
+            customOriginCoords = { lat: p.lat, lng: p.lng };
+            fromDropdown.hidden = true;
+            geoblockAlert.hidden = true;
+          } else {
+            toInput.value = p.name;
+            selectedDestHubKey = p.hubKey;
+            customDestLabel = p.name;
+            customDestCoords = { lat: p.lat, lng: p.lng };
+            toDropdown.hidden = true;
+          }
+          liveGmpRouteMetrics = null;
+          updateBookingState(false);
+        });
+        targetList.appendChild(item);
+      });
+    }
+
+    // Input Typing Listeners
+    fromInput.addEventListener("focus", () => {
+      toDropdown.hidden = true;
+      renderDropdown("from", fromInput.value === "Bandaranaike Int'l Airport (CMB) — Arrivals" ? "" : fromInput.value);
+      fromDropdown.hidden = false;
+    });
+
+    fromInput.addEventListener("input", () => {
+      renderDropdown("from", fromInput.value);
+      fromDropdown.hidden = false;
+      // Soft check if user typed outside 25km
+      const val = fromInput.value.toLowerCase();
+      if (currentTripMode === "transfer" && (val.includes("colombo") || val.includes("galle") || val.includes("kandy") || val.includes("ella"))) {
+        geoblockAlert.hidden = false;
+      } else {
+        geoblockAlert.hidden = true;
+      }
+    });
+
+    toInput.addEventListener("focus", () => {
+      fromDropdown.hidden = true;
+      renderDropdown("to", toInput.value === "Sigiriya Lion Rock & Cultural Triangle" ? "" : toInput.value);
+      toDropdown.hidden = false;
+    });
+
+    toInput.addEventListener("input", () => {
+      renderDropdown("to", toInput.value);
+      toDropdown.hidden = false;
+    });
+
+    // Close dropdowns on outside click
+    document.addEventListener("click", (e) => {
+      const target = e.target as HTMLElement;
+      if (!target.closest("#bar-seg-from")) fromDropdown.hidden = true;
+      if (!target.closest("#bar-seg-to")) toDropdown.hidden = true;
+      if (!target.closest("#bar-seg-return")) returnPopover.hidden = true;
+    });
+
+    // Date & Time Picker Interactions
+    dateSegment.addEventListener("click", (e) => {
+      const target = e.target as HTMLElement;
+      if (target !== nativeDateInput && target !== nativeTimeInput) {
+        try {
+          if (typeof nativeDateInput.showPicker === "function") {
+            nativeDateInput.showPicker();
+          } else {
+            nativeDateInput.focus();
+          }
+        } catch {
+          nativeDateInput.focus();
+        }
+      }
+    });
+
+    const syncDateDisplay = () => {
+      dateDisplay.textContent = formatDisplayDate(nativeDateInput.value, nativeTimeInput.value);
+    };
+    nativeDateInput.addEventListener("change", syncDateDisplay);
+    nativeTimeInput.addEventListener("change", syncDateDisplay);
+
+    // Return Toggle
+    returnBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      isRoundTripActive = !isRoundTripActive;
+      returnBtn.setAttribute("aria-pressed", String(isRoundTripActive));
+      returnPopover.hidden = !isRoundTripActive;
+      if (isRoundTripActive) {
+        returnBtn.classList.add("bar-return-toggle-btn--active");
+        returnText.textContent = "✓ Return added";
+      } else {
+        returnBtn.classList.remove("bar-return-toggle-btn--active");
+        returnText.textContent = "Add return";
+      }
+      updateBookingState(false);
+    });
+
+    // Passenger Stepper
+    paxMinus.addEventListener("click", () => {
+      if (passengerCount > 1) {
+        passengerCount--;
+        paxCountEl.textContent = String(passengerCount);
+        // Automatically suggest vehicle based on passenger count
+        if (passengerCount <= 2 && selectedVehicleTier === "minivan") {
+          selectedVehicleTier = "sedan";
+        }
+        updateBookingState(false);
+      }
+    });
+
+    paxPlus.addEventListener("click", () => {
+      if (passengerCount < 15) {
+        passengerCount++;
+        paxCountEl.textContent = String(passengerCount);
+        // If passengers exceed sedan capacity, recommend van
+        if (passengerCount >= 4 && selectedVehicleTier !== "hiace") {
+          selectedVehicleTier = "minivan";
+        } else if (passengerCount >= 7) {
+          selectedVehicleTier = "hiace";
+        }
+        updateBookingState(false);
+      }
+    });
+
+    // Mode Switcher (Transfer vs Multi-day)
+    modeBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const mode = btn.dataset.mode as "transfer" | "multiday";
+        currentTripMode = mode;
+        modeBtns.forEach((b) => {
+          const isActive = b.dataset.mode === mode;
+          b.classList.toggle("uber-mode-btn--active", isActive);
+          b.setAttribute("aria-selected", String(isActive));
+        });
+        if (mode === "multiday") {
+          multidayBanner.hidden = false;
+          barToLabel.textContent = "Island Route / Focus";
+          toInput.value = "Classic Island Circuit (Kandy, Ella, Yala & Coast)";
+          selectedDestHubKey = "ella";
+          geoblockAlert.hidden = true;
+        } else {
+          multidayBanner.hidden = true;
+          barToLabel.textContent = "To";
+          toInput.value = customDestLabel || "Sigiriya Lion Rock & Cultural Triangle";
+          selectedDestHubKey = "sigiriya";
+        }
+        updateBookingState(false);
+      });
+    });
+
+    switchMultidayBtn.addEventListener("click", () => {
+      const multiBtn = document.querySelector<HTMLButtonElement>('.uber-mode-btn[data-mode="multiday"]');
+      multiBtn?.click();
+    });
+
+    // Stopover Drawer
+    stopoverToggleBtn.addEventListener("click", () => {
+      const isHidden = waypointContainer.hidden;
+      waypointContainer.hidden = !isHidden;
+      stopoverToggleBtn.setAttribute("aria-expanded", String(isHidden));
+      if (!isHidden) {
+        waypointSelect.value = "none";
+        updateBookingState(false);
+      }
+    });
+    waypointSelect.addEventListener("change", () => updateBookingState(false));
+
+    // Vehicle Cards Listener
+    const vehicleCards = document.querySelectorAll<HTMLElement>(".uber-v-card");
+    vehicleCards.forEach((card) => {
+      card.addEventListener("click", () => {
+        const tier = card.dataset.tier;
+        if (tier && VEHICLE_TIERS[tier]) {
+          selectedVehicleTier = tier;
+          vehicleCards.forEach((c) => {
+            const isMatch = c.dataset.tier === tier;
+            c.classList.toggle("uber-v-card--selected", isMatch);
+            const radio = c.querySelector('input[type="radio"]') as HTMLInputElement;
+            if (radio) radio.checked = isMatch;
+          });
+          updateBookingState(false);
+        }
+      });
+    });
+
+    tourDaysSelect.addEventListener("change", () => updateBookingState(false));
+
+    // Core Booking State Calculation & Refresh
     function updateBookingState(skipGoogleMapRefresh = false) {
-      const modeRadio = routeForm?.querySelector('input[name="tripMode"]:checked') as HTMLInputElement | null;
-      const vehRadio = routeForm?.querySelector('input[name="vehicleTier"]:checked') as HTMLInputElement | null;
-
-      const tripMode = modeRadio ? modeRadio.value : "transfer";
-      const vehicleKey = vehRadio ? vehRadio.value : "sedan";
-      const originKey = tripMode === "transfer" && !ALLOWED_AIRPORT_25KM_HUBS.has(originSelect.value)
+      const tripMode = currentTripMode;
+      const vehicleKey = selectedVehicleTier;
+      const originKey = tripMode === "transfer" && !ALLOWED_AIRPORT_25KM_HUBS.has(selectedOriginHubKey)
         ? "cmb-airport"
-        : originSelect.value;
-      if (originSelect.value !== originKey) originSelect.value = originKey;
-      const destKey = destSelect.value;
+        : selectedOriginHubKey;
+      const destKey = selectedDestHubKey;
       const waypointKey = waypointSelect.value;
       const tourDays = parseInt(tourDaysSelect.value || "7", 10);
 
-      // Toggle transfer vs multiday fields
-      if (tripMode === "multiday") {
-        daysGroup.hidden = false;
+      // Route metrics
+      let distanceKm = 148;
+      let durationMins = 195;
+      let corridor = "E04 Central Exp / A6 Highway";
+
+      if (liveGmpRouteMetrics) {
+        distanceKm = liveGmpRouteMetrics.km;
+        durationMins = liveGmpRouteMetrics.mins;
+        corridor = "Google Live Highway Directions";
       } else {
-        daysGroup.hidden = true;
+        const metrics = getRouteMetrics(originKey, destKey);
+        distanceKm = metrics.km;
+        durationMins = metrics.mins;
+        corridor = metrics.corridor;
       }
 
-      const originHub = customGmpOrigin || HUBS[originKey] || HUBS["cmb-airport"];
-      const destHub = customGmpDest || HUBS[destKey] || HUBS["sigiriya"];
+      // Waypoint Addons
       const wpAddon = WAYPOINT_ADDONS[waypointKey] || WAYPOINT_ADDONS.none;
-      const fallbackMetrics = getRouteMetrics(originKey, destKey);
-      const baseMetrics = liveGmpRouteMetrics
-        ? { km: liveGmpRouteMetrics.km, mins: liveGmpRouteMetrics.mins, corridor: "Google Maps Live Highway Route" }
-        : fallbackMetrics;
+      if (tripMode === "transfer") {
+        durationMins += wpAddon.extraMins;
+      }
 
-      const totalKm = tripMode === "multiday" ? tourDays * 150 : baseMetrics.km + (wpAddon.extraUsd > 0 ? 18 : 0);
-      const totalMins = baseMetrics.mins + (tripMode === "multiday" ? 0 : wpAddon.extraMins);
-      const durationStr = tripMode === "multiday" ? `${tourDays} Active Touring Days` : formatDuration(totalMins);
-      const corridorStr = tripMode === "multiday" ? `Island-Wide (${totalKm.toLocaleString()} km Incl.)` : baseMetrics.corridor;
+      const durationText = formatDuration(durationMins);
 
-      // Update each vehicle card's price for current route
-      for (const [tKey, tSpec] of Object.entries(VEHICLE_TIERS)) {
+      // Vehicle Pricing Calculation
+      Object.entries(VEHICLE_TIERS).forEach(([vKey, spec]) => {
         let tierUsd = 0;
         if (tripMode === "multiday") {
-          tierUsd = tourDays * tSpec.dailyMultiDayUsd;
+          tierUsd = Math.round(spec.dailyMultiDayUsd * tourDays);
         } else {
-          tierUsd = Math.round(tSpec.baseTransferUsd + baseMetrics.km * tSpec.perKmUsd + wpAddon.extraUsd);
+          tierUsd = Math.round(spec.baseTransferUsd + distanceKm * spec.perKmUsd + wpAddon.extraUsd);
+          if (isRoundTripActive) {
+            tierUsd = Math.round(tierUsd * 1.9); // 10% round-trip discount on 2x fare
+          }
         }
-        const tierLkr = tierUsd * USD_TO_LKR;
-
-        const usdEl = routeForm?.querySelector(`[data-usd-for="${tKey}"]`);
-        const lkrEl = routeForm?.querySelector(`[data-lkr-for="${tKey}"]`);
+        const tierLkr = Math.round(tierUsd * USD_TO_LKR);
+        const usdEl = document.querySelector<HTMLElement>(`[data-usd-for="${vKey}"]`);
+        const lkrEl = document.querySelector<HTMLElement>(`[data-lkr-for="${vKey}"]`);
         if (usdEl) usdEl.textContent = `$${tierUsd}`;
         if (lkrEl) lkrEl.textContent = `LKR ${tierLkr.toLocaleString()}`;
+      });
 
-        if (tKey === vehicleKey) {
-          currentState.totalUsd = tierUsd;
-          currentState.totalLkr = tierLkr;
-          currentState.depositUsd = Math.max(10, Math.round(tierUsd * 0.25));
-          currentState.depositLkr = currentState.depositUsd * USD_TO_LKR;
-          currentState.vehicleTier = tKey;
-          currentState.vehicleLabel = tSpec.label;
+      const selectedSpec = VEHICLE_TIERS[vehicleKey] || VEHICLE_TIERS.sedan;
+      let totalUsd = 0;
+      if (tripMode === "multiday") {
+        totalUsd = Math.round(selectedSpec.dailyMultiDayUsd * tourDays);
+      } else {
+        totalUsd = Math.round(selectedSpec.baseTransferUsd + distanceKm * selectedSpec.perKmUsd + wpAddon.extraUsd);
+        if (isRoundTripActive) {
+          totalUsd = Math.round(totalUsd * 1.9);
         }
       }
 
-      // Highlight selected vehicle card
-      routeForm?.querySelectorAll(".uber-v-card").forEach((card) => {
-        const cardTier = card.getAttribute("data-tier");
-        card.classList.toggle("uber-v-card--selected", cardTier === vehicleKey);
-      });
+      const totalLkr = Math.round(totalUsd * USD_TO_LKR);
+      const depositUsd = Math.max(15, Math.round(totalUsd * 0.25));
+      const depositLkr = Math.round(depositUsd * USD_TO_LKR);
 
-      currentState.tripMode = tripMode;
-      currentState.originKey = originKey;
-      currentState.originName = originHub.name;
-      currentState.destKey = destKey;
-      currentState.destName = destHub.name;
-      currentState.waypointKey = waypointKey;
-      currentState.waypointLabel = wpAddon.label;
-      currentState.tourDays = tourDays;
-      currentState.distanceKm = totalKm;
-      currentState.durationText = durationStr;
-      currentState.corridor = corridorStr;
+      const originHub = HUBS[originKey] || HUBS["cmb-airport"];
+      const destHub = HUBS[destKey] || HUBS["sigiriya"];
+      const wpHub = wpAddon.hubKey ? HUBS[wpAddon.hubKey] : undefined;
 
-      // Update UI Telemetry & Summary
-      outDistance.textContent = `${totalKm.toLocaleString()} km`;
-      outDuration.textContent = durationStr;
-      outCorridor.textContent = corridorStr;
+      currentState = {
+        tripMode,
+        originKey,
+        originName: fromInput.value || originHub.name,
+        destKey,
+        destName: toInput.value || destHub.name,
+        waypointKey,
+        waypointLabel: wpAddon.label,
+        tourDays,
+        vehicleTier: vehicleKey,
+        vehicleLabel: selectedSpec.label,
+        distanceKm,
+        durationText,
+        corridor,
+        totalUsd,
+        totalLkr,
+        depositUsd,
+        depositLkr
+      };
 
-      const routeSummaryTitle =
-        tripMode === "multiday"
-          ? `${tourDays}-Day Chauffeur (${originHub.shortName} → ${destHub.shortName}) • ${currentState.vehicleLabel}`
-          : `${originHub.shortName} → ${destHub.shortName} • ${currentState.vehicleLabel}`;
+      // Update Telemetry Display
+      hudRouteTitle.textContent = `${currentState.originName.split("—")[0].trim()} → ${currentState.destName.split("&")[0].trim()}`;
+      outDistance.textContent = tripMode === "multiday" ? `${tourDays * 150} km (Included)` : `${distanceKm} km`;
+      outDuration.textContent = tripMode === "multiday" ? `${tourDays} Days / ${tourDays - 1} Nights` : durationText;
+      outCorridor.textContent = corridor;
 
-      summaryLabel.textContent = routeSummaryTitle;
-      summaryUsd.textContent = `$${currentState.totalUsd} USD`;
-      summaryLkr.textContent = `(LKR ${currentState.totalLkr.toLocaleString()} All-Inclusive)`;
-      payBtnLabel.textContent = `Book & Pay Online ($${currentState.totalUsd} / LKR ${currentState.totalLkr.toLocaleString()}) →`;
+      summaryLabel.textContent = `Selected: ${selectedSpec.label} (${tripMode === "multiday" ? `${tourDays} Days Touring` : isRoundTripActive ? "Round-Trip 10% Off" : "One-Way Transfer"})`;
+      summaryUsd.textContent = `$${totalUsd} USD`;
+      summaryLkr.textContent = `(LKR ${totalLkr.toLocaleString()} All-Inclusive)`;
+      payBtnLabel.textContent = `Book & Reserve Online ($${totalUsd} / LKR ${totalLkr.toLocaleString()}) →`;
 
-      // Update Map Overlay Badges & Route
-      badgeOrigin.textContent = `Pickup: ${originHub.shortName}`;
-      badgeDest.textContent = `Drop-off: ${destHub.shortName}`;
+      // Update Map Overlay
+      badgeOrigin.textContent = `Pickup: ${currentState.originName.split("—")[0].trim()}`;
+      badgeDest.textContent = `Drop-off: ${currentState.destName.split("&")[0].trim()}`;
       if (tripMode === "transfer" && waypointKey !== "none") {
         badgeWaypointRow.hidden = false;
-        badgeWaypoint.textContent = `Stopover: ${wpAddon.label}`;
+        badgeWaypoint.textContent = `Stop: ${wpAddon.label.replace("+", "").trim()}`;
       } else {
         badgeWaypointRow.hidden = true;
       }
 
-      const wpHub = wpAddon.hubKey ? HUBS[wpAddon.hubKey] : undefined;
-      updateGoogleMapsIframeFallback(originHub, destHub, tripMode === "transfer" ? wpHub : undefined);
-
-      // Update WhatsApp fallback button link
-      const waMsg = encodeURIComponent(
-        `Hi LankaWayfinder, I would like to book: ${routeSummaryTitle} (${totalKm} km, Est. $${currentState.totalUsd} USD / LKR ${currentState.totalLkr.toLocaleString()}, Strictly Vehicle + Driver).`
-      );
-      waFallbackBtn.href = `https://wa.me/94774052202?text=${waMsg}`;
-
-      // Update Modal Recap
-      modalRecapTitle.textContent = routeSummaryTitle;
-      modalRecapMeta.textContent = `${totalKm.toLocaleString()} km • ${durationStr} • Strictly Vehicle + Licensed Chauffeur Only`;
-      modalRecapUsd.textContent = `$${currentState.totalUsd} USD`;
-      modalRecapLkr.textContent = `LKR ${currentState.totalLkr.toLocaleString()}`;
-      payFullBadge.textContent = `$${currentState.totalUsd} / LKR ${currentState.totalLkr.toLocaleString()}`;
-      payDepBadge.textContent = `$${currentState.depositUsd} / LKR ${currentState.depositLkr.toLocaleString()}`;
+      // Update Modal Form Recap
+      modalRecapTitle.textContent = `${currentState.originName} → ${currentState.destName} (${selectedSpec.label})`;
+      modalRecapMeta.textContent = `${tripMode === "multiday" ? `${tourDays} Days Touring` : `${distanceKm} km • ~${durationText}`} • Strictly Vehicle + Chauffeur Only`;
+      modalRecapUsd.textContent = `$${totalUsd} USD`;
+      modalRecapLkr.textContent = `LKR ${totalLkr.toLocaleString()}`;
+      payFullBadge.textContent = `$${totalUsd} / LKR ${totalLkr.toLocaleString()}`;
+      payDepBadge.textContent = `$${depositUsd} / LKR ${depositLkr.toLocaleString()}`;
+      modalPaxInput.value = `${passengerCount} Passenger${passengerCount > 1 ? "s" : ""}`;
+      modalPickupDate.value = nativeDateInput.value;
+      modalPickupTime.value = nativeTimeInput.value;
+      if (!flightHotelInput.value) {
+        flightHotelInput.value = currentState.originName;
+      }
+      if (!dropoffHotelInput.value) {
+        dropoffHotelInput.value = currentState.destName;
+      }
       updateModalPaymentButton();
 
-      // If Google Maps Platform live canvas is active, compute real route via Directions API
+      // Trigger Real Google Map Driving Polyline Route
       if (!skipGoogleMapRefresh && typeof (window as any).__lwfUpdateGoogleMapRoute === "function") {
         (window as any).__lwfUpdateGoogleMapRoute(originHub, destHub, tripMode === "transfer" ? wpHub : undefined);
+      } else {
+        updateGoogleMapsIframeFallback(currentState.originName, currentState.destName, wpHub?.name);
       }
     }
 
-    // Wire 1-Click Fast Pickup Chips for 25km Airport Zone
-    const pickupChips = routeForm?.querySelectorAll<HTMLButtonElement>(".uber-chip[data-origin]");
-    pickupChips?.forEach((chip) => {
-      chip.addEventListener("click", () => {
-        const originVal = chip.dataset.origin;
-        if (originVal && HUBS[originVal]) {
-          originSelect.value = originVal;
-          pickupChips.forEach((c) => c.classList.remove("uber-chip--active"));
-          chip.classList.add("uber-chip--active");
-          customGmpOrigin = null;
-          liveGmpRouteMetrics = null;
-          updateBookingState(false);
-        }
-      });
+    // "See prices" Smooth Scroll Button
+    seePricesBtn.addEventListener("click", () => {
+      updateBookingState(false);
+      resultsWrap.scrollIntoView({ behavior: "smooth", block: "start" });
     });
 
-    // Wire 1-Click Fast Destination Chips
-    const destChips = routeForm?.querySelectorAll<HTMLButtonElement>(".uber-chip[data-dest]");
-    destChips?.forEach((chip) => {
-      chip.addEventListener("click", () => {
-        const destVal = chip.dataset.dest;
-        if (destVal && HUBS[destVal]) {
-          destSelect.value = destVal;
-          destChips.forEach((c) => c.classList.remove("uber-chip--active"));
-          chip.classList.add("uber-chip--active");
-          customGmpDest = null;
-          liveGmpRouteMetrics = null;
-          updateBookingState(false);
-        }
-      });
-    });
-
-    // Toggle En-Route Stopover Drawer
-    const stopoverToggleBtn = document.getElementById("uber-toggle-stopover-btn");
-    const stopoverBtnText = document.getElementById("uber-stopover-btn-text");
-    if (stopoverToggleBtn && waypointGroup) {
-      stopoverToggleBtn.addEventListener("click", () => {
-        const isHidden = waypointGroup.hidden;
-        waypointGroup.hidden = !isHidden;
-        stopoverToggleBtn.setAttribute("aria-expanded", String(isHidden));
-        if (stopoverBtnText) {
-          stopoverBtnText.textContent = isHidden ? "− Remove En-Route Stopover" : "+ Add En-Route Stopover";
-        }
-        if (!isHidden) {
-          waypointSelect.value = "none";
-          updateBookingState(false);
-        }
-      });
-    }
-
-    originSelect.addEventListener("change", () => {
-      customGmpOrigin = null;
-      liveGmpRouteMetrics = null;
-      pickupChips?.forEach((c) => {
-        c.classList.toggle("uber-chip--active", c.dataset.origin === originSelect.value);
-      });
-      const warnEl = document.getElementById("uber-origin-geoblock-warn");
-      if (warnEl) warnEl.hidden = true;
-    });
-
-    destSelect.addEventListener("change", () => {
-      customGmpDest = null;
-      liveGmpRouteMetrics = null;
-      destChips?.forEach((c) => {
-        c.classList.toggle("uber-chip--active", c.dataset.dest === destSelect.value);
-      });
-    });
-
-    routeForm.addEventListener("change", () => updateBookingState(false));
-
-    // Open Modal Dialog using showModal() per modern-web-guidance `dialog`
+    // Open Modal Checkout
     openCheckoutBtn.addEventListener("click", () => {
-      updateBookingState();
-      checkoutAlert.hidden = true;
-      checkoutDialog.showModal();
+      updateBookingState(false);
+      if (typeof checkoutDialog.showModal === "function") {
+        checkoutDialog.showModal();
+      } else {
+        checkoutDialog.setAttribute("open", "");
+      }
     });
 
     dialogCloseBtn.addEventListener("click", () => checkoutDialog.close());
     cancelBtn.addEventListener("click", () => checkoutDialog.close());
-
-    // Reset dialog.returnValue on close per modern-web-guidance `dialog`
-    checkoutDialog.addEventListener("close", () => {
-      checkoutDialog.returnValue = "";
+    checkoutDialog.addEventListener("click", (e) => {
+      if (e.target === checkoutDialog) checkoutDialog.close();
     });
 
-    // Fallback for browsers without native `<dialog closedby="any">` support (e.g. Safari) per `light-dismiss-a-dialog`
-    if (!("closedBy" in HTMLDialogElement.prototype)) {
-      checkoutDialog.addEventListener("click", (event) => {
-        if (event.target !== checkoutDialog) return;
-        const rect = checkoutDialog.getBoundingClientRect();
-        const isDialogContent =
-          rect.top <= event.clientY &&
-          event.clientY <= rect.top + rect.height &&
-          rect.left <= event.clientX &&
-          event.clientX <= rect.left + rect.width;
-        if (isDialogContent) return;
-        checkoutDialog.close();
+    paymentForm.querySelectorAll('input[name="paymentPlan"]').forEach((r) => {
+      r.addEventListener("change", (e) => {
+        paymentForm.querySelectorAll(".lwf-pay-option").forEach((opt) => {
+          opt.classList.remove("lwf-pay-option--selected");
+        });
+        (e.target as HTMLElement).closest(".lwf-pay-option")?.classList.add("lwf-pay-option--selected");
+        updateModalPaymentButton();
       });
-    }
-
-    // Sync aria-invalid and fallback for :user-invalid per modern-web-guidance `validate-input-after-interaction`
-    const syncAria = (el: EventTarget | null) => {
-      if (!(el instanceof HTMLInputElement || el instanceof HTMLTextAreaElement || el instanceof HTMLSelectElement)) return;
-      try {
-        const isUserInvalid = el.matches(":user-invalid") || el.classList.contains("user-invalid-fallback");
-        el.setAttribute("aria-invalid", isUserInvalid ? "true" : "false");
-      } catch {
-        el.setAttribute("aria-invalid", !el.checkValidity() ? "true" : "false");
-      }
-    };
-
-    paymentForm.addEventListener(
-      "blur",
-      (e) => {
-        const target = e.target as HTMLInputElement;
-        if (target && typeof target.checkValidity === "function" && target.value.length > 0) {
-          target.classList.toggle("user-invalid-fallback", !target.checkValidity());
-        }
-        syncAria(e.target);
-      },
-      true
-    );
-
-    paymentForm.addEventListener("input", (e) => {
-      const target = e.target as HTMLInputElement;
-      if (target && typeof target.checkValidity === "function") {
-        target.classList.toggle("user-invalid-fallback", !target.checkValidity());
-      }
-      if (target?.hasAttribute("aria-invalid")) syncAria(target);
     });
 
-    paymentForm.addEventListener("change", updateModalPaymentButton);
-
-    // Handle Checkout Form Submission -> Cloudflare Pages Function `/api/create-payment`
+    // Form Submission & Payment Processing via /api/create-payment
     paymentForm.addEventListener("submit", async (e) => {
       e.preventDefault();
       checkoutAlert.hidden = true;
+      checkoutAlert.textContent = "";
 
-      if (!paymentForm.checkValidity()) {
-        const firstInvalid = paymentForm.querySelector(":invalid") as HTMLElement | null;
-        if (firstInvalid) {
-          firstInvalid.classList.add("user-invalid-fallback");
-          syncAria(firstInvalid);
-          firstInvalid.focus();
-        }
+      const nameEl = document.getElementById("cust-name") as HTMLInputElement;
+      const emailEl = document.getElementById("cust-email") as HTMLInputElement;
+      const phoneEl = document.getElementById("cust-phone") as HTMLInputElement;
+
+      let hasError = false;
+      if (!nameEl.value.trim()) {
+        nameEl.classList.add("user-invalid-fallback");
+        hasError = true;
+      } else {
+        nameEl.classList.remove("user-invalid-fallback");
+      }
+      if (!emailEl.value.trim() || !emailEl.checkValidity()) {
+        emailEl.classList.add("user-invalid-fallback");
+        hasError = true;
+      } else {
+        emailEl.classList.remove("user-invalid-fallback");
+      }
+      if (!phoneEl.value.trim()) {
+        phoneEl.classList.add("user-invalid-fallback");
+        hasError = true;
+      } else {
+        phoneEl.classList.remove("user-invalid-fallback");
+      }
+
+      if (hasError) {
+        checkoutAlert.textContent = "Please fill in all required fields highlighted in red.";
+        checkoutAlert.hidden = false;
         return;
       }
 
-      // Disable submit button AFTER valid submission to prevent double-posts per `forms` Section 4
-      submitPayBtn.disabled = true;
-      const originalBtnLabel = submitPayText.textContent;
-      submitPayText.textContent = "Connecting to Dialog Genie IPG...";
-
-      const formData = new FormData(paymentForm);
-      const paymentPlan = String(formData.get("paymentPlan") || "full");
-      const isDeposit = paymentPlan === "deposit25";
+      const planRadio = paymentForm.querySelector('input[name="paymentPlan"]:checked') as HTMLInputElement | null;
+      const isDeposit = planRadio?.value === "deposit25";
+      const chargeUsd = isDeposit ? currentState.depositUsd : currentState.totalUsd;
+      const chargeLkr = isDeposit ? currentState.depositLkr : currentState.totalLkr;
 
       const payload = {
         tripMode: currentState.tripMode,
+        tourDays: currentState.tourDays,
         originKey: currentState.originKey,
         originName: currentState.originName,
         destKey: currentState.destKey,
         destName: currentState.destName,
         waypointKey: currentState.waypointKey,
         waypointLabel: currentState.waypointLabel,
-        tourDays: currentState.tourDays,
         vehicleTier: currentState.vehicleTier,
         vehicleLabel: currentState.vehicleLabel,
         distanceKm: currentState.distanceKm,
@@ -1227,53 +1481,60 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
         corridor: currentState.corridor,
         totalUsd: currentState.totalUsd,
         totalLkr: currentState.totalLkr,
-        paymentPlan,
-        chargeUsd: isDeposit ? currentState.depositUsd : currentState.totalUsd,
-        chargeLkr: isDeposit ? currentState.depositLkr : currentState.totalLkr,
-        customerName: String(formData.get("customerName") || "").trim(),
-        customerEmail: String(formData.get("customerEmail") || "").trim(),
-        customerPhone: String(formData.get("customerPhone") || "").trim(),
-        pickupDate: String(formData.get("pickupDate") || "").trim(),
-        pickupTime: String(formData.get("pickupTime") || "09:00").trim(),
-        flightOrHotel: String(formData.get("flightOrHotel") || "").trim(),
-        passengersSummary: String(formData.get("passengersSummary") || "2 Adults").trim(),
-        specialNotes: String(formData.get("specialNotes") || "").trim()
+        chargeUsd,
+        chargeLkr,
+        paymentPlan: isDeposit ? "deposit25" : "full",
+        payDepositOnly: isDeposit,
+        customerName: nameEl.value.trim(),
+        customerEmail: emailEl.value.trim(),
+        customerPhone: phoneEl.value.trim(),
+        pickupDate: modalPickupDate.value || nativeDateInput.value,
+        pickupTime: modalPickupTime.value || nativeTimeInput.value,
+        pickupDetail: flightHotelInput.value.trim(),
+        dropoffDetail: dropoffHotelInput.value.trim(),
+        specialRequests: (document.getElementById("special-requests") as HTMLTextAreaElement)?.value.trim() || "",
+        passengers: passengerCount,
+        isRoundTrip: isRoundTripActive
       };
 
+      submitPayBtn.disabled = true;
+      const originalBtnLabel = submitPayText.textContent || "";
+      submitPayText.textContent = "Connecting to Dialog Genie IPG...";
+
       try {
-        const res = await fetch("/api/create-payment", {
+        const response = await fetch("/api/create-payment", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify(payload)
         });
 
-        const data = await res.json();
-        if (res.ok && data.paymentUrl) {
-          window.location.href = data.paymentUrl;
-          return;
+        const data = await response.json();
+        if (!response.ok || !data.ok) {
+          throw new Error(data.error || "Payment gateway connection failed. Please try again.");
         }
-        throw new Error(data.error || "Unable to initialize payment gateway.");
+
+        if (data.paymentUrl) {
+          window.location.href = data.paymentUrl;
+        } else {
+          throw new Error("Invalid payment gateway response. Please contact support.");
+        }
       } catch (err: any) {
-        // Fallback for local static preview (`astro dev` without wrangler functions) -> Redirect directly to `/booking-confirmation/` with encoded invoice data
-        const fallbackId = `LWF-${new Date().getFullYear()}-${Math.floor(100000 + Math.random() * 900000)}`;
+        checkoutAlert.textContent = err.message || "An unexpected error occurred. Please try again or contact WhatsApp dispatch.";
+        checkoutAlert.hidden = false;
+        // Fallback confirmation redirect
         const fallbackParams = new URLSearchParams({
-          id: fallbackId,
-          status: "SANDBOX_CONFIRMED",
+          id: `LWF-${Date.now().toString().slice(-6)}`,
           name: payload.customerName,
           email: payload.customerEmail,
           phone: payload.customerPhone,
+          mode: payload.tripMode,
           origin: payload.originName,
           dest: payload.destName,
-          waypoint: payload.waypointLabel,
           vehicle: payload.vehicleLabel,
           date: payload.pickupDate,
           time: payload.pickupTime,
-          flight: payload.flightOrHotel,
-          pax: payload.passengersSummary,
-          notes: payload.specialNotes,
-          km: String(payload.distanceKm),
-          duration: payload.durationText,
-          plan: payload.paymentPlan,
+          flight: payload.pickupDetail,
+          pax: `${payload.passengers} Passengers`,
           totalUsd: String(payload.totalUsd),
           totalLkr: String(payload.totalLkr),
           paidUsd: String(payload.chargeUsd),
@@ -1286,7 +1547,7 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
       }
     });
 
-    // Google Maps Platform Live Hydration (Loads Real Google Maps JS API with Directions & Autocomplete)
+    // Google Maps Platform Live Hydration
     function showGoogleMapsIframeFallback(origin: HubSpec, dest: HubSpec, waypoint?: HubSpec) {
       const iframe = document.getElementById("lwf-google-map-iframe") as HTMLIFrameElement | null;
       const canvas = document.getElementById("lwf-google-map-canvas");
@@ -1305,19 +1566,17 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
       const canvas = document.getElementById("lwf-google-map-canvas")!;
       const iframe = document.getElementById("lwf-google-map-iframe") as HTMLIFrameElement | null;
 
-      // Graceful fallback: If Google Maps API key reports auth failure, show the official Google Maps directions iframe
       (window as any).gm_authFailure = () => {
-        const originHub = customGmpOrigin || HUBS[originSelect.value] || HUBS["cmb-airport"];
-        const destHub = customGmpDest || HUBS[destSelect.value] || HUBS["sigiriya"];
+        const originHub = HUBS[selectedOriginHubKey] || HUBS["cmb-airport"];
+        const destHub = HUBS[selectedDestHubKey] || HUBS["sigiriya"];
         const wpAddon = WAYPOINT_ADDONS[waypointSelect.value] || WAYPOINT_ADDONS.none;
         const wpHub = wpAddon.hubKey ? HUBS[wpAddon.hubKey] : undefined;
         showGoogleMapsIframeFallback(originHub, destHub, wpHub);
       };
 
       if (!apiKey) {
-        // No key provided -> use real Google Maps directions iframe directly
-        const originHub = HUBS[originSelect.value] || HUBS["cmb-airport"];
-        const destHub = HUBS[destSelect.value] || HUBS["sigiriya"];
+        const originHub = HUBS[selectedOriginHubKey] || HUBS["cmb-airport"];
+        const destHub = HUBS[selectedDestHubKey] || HUBS["sigiriya"];
         showGoogleMapsIframeFallback(originHub, destHub);
         return;
       }
@@ -1376,9 +1635,12 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
         });
 
         (window as any).__lwfUpdateGoogleMapRoute = (origin: HubSpec, dest: HubSpec, waypoint?: HubSpec) => {
+          const originLocation = customOriginCoords || { lat: origin.lat, lng: origin.lng };
+          const destLocation = customDestCoords || { lat: dest.lat, lng: dest.lng };
+
           const req: any = {
-            origin: { lat: origin.lat, lng: origin.lng },
-            destination: { lat: dest.lat, lng: dest.lng },
+            origin: originLocation,
+            destination: destLocation,
             travelMode: googleMaps.TravelMode.DRIVING
           };
           if (waypoint) {
@@ -1397,12 +1659,11 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
                 updateBookingState(true);
               }
             } else {
-              // Polyline + fitBounds fallback
               try {
                 const bounds = new googleMaps.LatLngBounds();
-                bounds.extend({ lat: origin.lat, lng: origin.lng });
+                bounds.extend(originLocation);
                 if (waypoint) bounds.extend({ lat: waypoint.lat, lng: waypoint.lng });
-                bounds.extend({ lat: dest.lat, lng: dest.lng });
+                bounds.extend(destLocation);
                 map.fitBounds(bounds, 48);
               } catch {}
             }
@@ -1411,9 +1672,8 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
 
         updateBookingState();
       } catch (err) {
-        // Fallback to real Google Maps directions iframe
-        const originHub = customGmpOrigin || HUBS[originSelect.value] || HUBS["cmb-airport"];
-        const destHub = customGmpDest || HUBS[destSelect.value] || HUBS["sigiriya"];
+        const originHub = HUBS[selectedOriginHubKey] || HUBS["cmb-airport"];
+        const destHub = HUBS[selectedDestHubKey] || HUBS["sigiriya"];
         const wpAddon = WAYPOINT_ADDONS[waypointSelect.value] || WAYPOINT_ADDONS.none;
         const wpHub = wpAddon.hubKey ? HUBS[wpAddon.hubKey] : undefined;
         showGoogleMapsIframeFallback(originHub, destHub, wpHub);
@@ -1430,19 +1690,19 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
 
 <style>
   .uber-engine-section {
-    margin: 2rem 0 2.75rem 0;
+    margin: 2rem 0 3rem 0;
   }
 
   .uber-engine-card {
     background: #FFFFFF;
-    border-radius: var(--radius-lg, 16px);
-    border: 1.5px solid rgba(22, 37, 43, 0.12);
-    box-shadow: 0 14px 40px rgba(22, 37, 43, 0.08);
-    padding: clamp(1.5rem, 3.2vw, 2.5rem);
+    border-radius: 20px;
+    border: 1.5px solid rgba(22, 37, 43, 0.1);
+    box-shadow: 0 16px 48px rgba(22, 37, 43, 0.08);
+    padding: clamp(1.25rem, 3vw, 2.25rem);
   }
 
   .uber-engine-header {
-    margin-bottom: 1.75rem;
+    margin-bottom: 1.5rem;
   }
 
   .uber-engine-badges {
@@ -1456,43 +1716,642 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
     display: inline-flex;
     align-items: center;
     gap: 0.4rem;
+    padding: 0.28rem 0.75rem;
+    border-radius: 9999px;
     font-size: 0.75rem;
     font-weight: 700;
-    padding: 0.3rem 0.75rem;
-    border-radius: 9999px;
-    letter-spacing: 0.03em;
+    line-height: 1.2;
+    letter-spacing: 0.02em;
   }
 
   .uber-badge--amber {
     background: #FEF3C7;
     color: #92400E;
-    border: 1px solid rgba(217, 119, 6, 0.3);
+    border: 1px solid #FDE68A;
   }
 
   .uber-badge--green {
     background: #EAF6EE;
     color: #0E6A3B;
-    border: 1px solid rgba(14, 106, 59, 0.25);
+    border: 1px solid #BBF7D0;
   }
 
   .uber-badge--dark {
     background: #16252B;
-    color: #F3B755;
+    color: #F8FAFC;
   }
 
   .uber-engine-title {
-    font-size: clamp(1.45rem, 2.5vw, 2.1rem);
-    line-height: 1.2;
-    color: var(--ink-primary, #16252B);
-    margin: 0 0 0.6rem 0;
+    font-size: clamp(1.45rem, 2.8vw, 2rem);
+    font-weight: 900;
+    color: #16252B;
+    line-height: 1.25;
+    margin: 0 0 0.5rem 0;
+    letter-spacing: -0.02em;
   }
 
   .uber-engine-subtitle {
-    font-size: 0.96875rem;
-    color: var(--ink-body, #364952);
+    font-size: 0.95rem;
+    color: #475569;
     line-height: 1.6;
-    max-width: 880px;
     margin: 0;
+    max-width: 58rem;
+  }
+
+  /* Service Mode Switch Pills */
+  .uber-mode-switch {
+    display: inline-flex;
+    background: #F1F5F9;
+    padding: 0.35rem;
+    border-radius: 999px;
+    gap: 0.35rem;
+    margin-bottom: 1.25rem;
+    border: 1px solid #E2E8F0;
+  }
+
+  .uber-mode-btn {
+    appearance: none;
+    background: transparent;
+    border: none;
+    border-radius: 999px;
+    padding: 0.5rem 1rem;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #64748B;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: all 0.15s ease;
+  }
+
+  .uber-mode-btn:hover {
+    color: #0F172A;
+  }
+
+  .uber-mode-btn--active {
+    background: #FFFFFF;
+    color: #0F172A;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.1);
+  }
+
+  .uber-mode-tag {
+    font-size: 0.68rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    background: #EAF6EE;
+    color: #0E6A3B;
+    padding: 0.15rem 0.45rem;
+    border-radius: 999px;
+  }
+
+  .uber-mode-tag--blue {
+    background: #EFF6FF;
+    color: #1E40AF;
+  }
+
+  /* =========================================================================
+     HORIZONTAL SEARCH BAR WIDGET (Executive Reference Mockup Design)
+     ========================================================================= */
+  .bar-search-wrapper {
+    margin-bottom: 1.5rem;
+    position: relative;
+    z-index: 20;
+  }
+
+  .bar-search-container {
+    background: #FFFFFF;
+    border: 1.5px solid #CBD5E1;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+    display: flex;
+    align-items: center;
+    padding: 0.45rem 0.5rem;
+    position: relative;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .bar-search-container:focus-within {
+    border-color: #DC8B19;
+    box-shadow: 0 12px 36px rgba(220, 139, 25, 0.15);
+  }
+
+  .bar-segment {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    padding: 0.45rem 0.85rem;
+    position: relative;
+  }
+
+  .bar-segment--from {
+    flex: 1.35;
+    min-width: 210px;
+  }
+
+  .bar-segment--to {
+    flex: 1.35;
+    min-width: 210px;
+  }
+
+  .bar-segment--date {
+    flex: 1.15;
+    min-width: 175px;
+    cursor: pointer;
+  }
+
+  .bar-segment--return {
+    flex: 0.85;
+    min-width: 115px;
+    justify-content: center;
+  }
+
+  .bar-segment--pax {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.2rem;
+    padding: 0.25rem 0.85rem;
+  }
+
+  .bar-segment--cta {
+    padding-left: 0.5rem;
+    padding-right: 0.25rem;
+  }
+
+  .bar-divider {
+    width: 1px;
+    height: 38px;
+    background: #E2E8F0;
+    flex-shrink: 0;
+  }
+
+  .bar-icon-wrap {
+    color: #64748B;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .bar-pin-icon {
+    color: #10B981;
+  }
+
+  .bar-pin-icon--dest {
+    color: #EF4444;
+  }
+
+  .bar-cal-icon {
+    color: #64748B;
+  }
+
+  .bar-content-wrap {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .bar-label {
+    display: block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: #64748B;
+    letter-spacing: 0.02em;
+    margin-bottom: 1px;
+    text-transform: none;
+  }
+
+  .bar-input {
+    border: none;
+    outline: none;
+    background: transparent;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: #0F172A;
+    padding: 0;
+    width: 100%;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    overflow: hidden;
+  }
+
+  .bar-input::placeholder {
+    color: #94A3B8;
+    font-weight: 500;
+  }
+
+  /* Date & Time Display */
+  .bar-date-display-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+
+  .bar-date-display {
+    font-size: 0.925rem;
+    font-weight: 700;
+    color: #0F172A;
+    white-space: nowrap;
+  }
+
+  .bar-native-input {
+    position: absolute;
+    opacity: 0;
+    width: 100%;
+    height: 100%;
+    left: 0;
+    top: 0;
+    cursor: pointer;
+  }
+
+  /* Return Button & Popover */
+  .bar-return-toggle-btn {
+    appearance: none;
+    background: transparent;
+    border: none;
+    color: #475569;
+    font-size: 0.85rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.45rem 0.65rem;
+    border-radius: 8px;
+    transition: all 0.15s ease;
+    white-space: nowrap;
+  }
+
+  .bar-return-toggle-btn:hover {
+    background: #F1F5F9;
+    color: #0F172A;
+  }
+
+  .bar-return-toggle-btn--active {
+    background: #FEF3C7;
+    color: #B45309;
+    font-weight: 800;
+  }
+
+  .bar-return-popover {
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    margin-top: 0.5rem;
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 12px;
+    padding: 0.85rem;
+    box-shadow: 0 10px 25px rgba(15, 23, 42, 0.15);
+    z-index: 50;
+    min-width: 240px;
+    animation: fadeIn 0.15s ease;
+  }
+
+  .bar-popover-label {
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #475569;
+    margin-bottom: 0.45rem;
+  }
+
+  .bar-return-inputs {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .bar-sub-input {
+    flex: 1;
+    font-size: 0.8rem;
+    padding: 0.4rem;
+    border: 1px solid #CBD5E1;
+    border-radius: 6px;
+  }
+
+  .bar-discount-chip {
+    display: block;
+    font-size: 0.72rem;
+    font-weight: 800;
+    color: #0E6A3B;
+    background: #EAF6EE;
+    padding: 0.25rem 0.5rem;
+    border-radius: 6px;
+    text-align: center;
+  }
+
+  /* Passenger Stepper */
+  .bar-stepper {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .bar-step-btn {
+    appearance: none;
+    background: #FFFFFF;
+    border: 1px solid #CBD5E1;
+    border-radius: 50%;
+    width: 26px;
+    height: 26px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    font-weight: 700;
+    color: #334155;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    line-height: 1;
+    padding: 0;
+  }
+
+  .bar-step-btn:hover {
+    background: #F1F5F9;
+    border-color: #94A3B8;
+    color: #0F172A;
+  }
+
+  .bar-pax-val {
+    font-size: 0.95rem;
+    font-weight: 800;
+    color: #0F172A;
+    min-width: 14px;
+    text-align: center;
+  }
+
+  /* CTA Button (Vibrant Golden Amber) */
+  .bar-cta-btn {
+    appearance: none;
+    background: linear-gradient(135deg, #F59E0B 0%, #D97706 100%);
+    border: none;
+    border-radius: 12px;
+    padding: 0.8rem 1.45rem;
+    font-size: 0.95rem;
+    font-weight: 800;
+    color: #16252B;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    white-space: nowrap;
+    box-shadow: 0 4px 14px rgba(245, 158, 11, 0.35);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  .bar-cta-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 20px rgba(245, 158, 11, 0.45);
+  }
+
+  .bar-cta-arrow {
+    font-size: 1.15rem;
+    transition: transform 0.15s ease;
+  }
+
+  .bar-cta-btn:hover .bar-cta-arrow {
+    transform: translateX(3px);
+  }
+
+  /* Type-and-Select Autocomplete Dropdown */
+  .bar-dropdown {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    margin-top: 0.5rem;
+    background: #FFFFFF;
+    border: 1px solid #CBD5E1;
+    border-radius: 14px;
+    box-shadow: 0 16px 40px rgba(15, 23, 42, 0.15);
+    z-index: 100;
+    max-height: 380px;
+    overflow-y: auto;
+    padding: 0.4rem;
+    animation: fadeIn 0.15s ease;
+    min-width: 320px;
+  }
+
+  .bar-dropdown-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.45rem 0.75rem;
+    font-size: 0.72rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: #64748B;
+    border-bottom: 1px solid #F1F5F9;
+  }
+
+  .bar-dropdown-badge {
+    background: #EAF6EE;
+    color: #0E6A3B;
+    padding: 0.15rem 0.5rem;
+    border-radius: 999px;
+    font-size: 0.68rem;
+  }
+
+  .bar-dropdown-badge--blue {
+    background: #EFF6FF;
+    color: #1E40AF;
+  }
+
+  .bar-dropdown-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    padding-top: 0.35rem;
+  }
+
+  .bar-drop-item {
+    appearance: none;
+    background: transparent;
+    border: none;
+    border-radius: 8px;
+    padding: 0.65rem 0.85rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    width: 100%;
+    text-align: left;
+    cursor: pointer;
+    transition: background 0.15s ease;
+  }
+
+  .bar-drop-item:hover {
+    background: #F8FAFC;
+  }
+
+  .bar-drop-item--custom {
+    background: #FFFDF9;
+    border: 1px dashed #FDE68A;
+    margin-bottom: 0.35rem;
+  }
+
+  .bar-drop-icon {
+    font-size: 1.15rem;
+    flex-shrink: 0;
+  }
+
+  .bar-drop-content {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .bar-drop-title {
+    display: block;
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: #0F172A;
+    line-height: 1.25;
+  }
+
+  .bar-drop-sub {
+    display: block;
+    font-size: 0.74rem;
+    color: #64748B;
+    margin-top: 0.1rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .bar-drop-zone-tag {
+    font-size: 0.68rem;
+    font-weight: 700;
+    color: #475569;
+    background: #F1F5F9;
+    padding: 0.15rem 0.45rem;
+    border-radius: 4px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .bar-drop-zone-tag--cmb {
+    background: #EAF6EE;
+    color: #0E6A3B;
+  }
+
+  /* Geoblock Alert Banner */
+  .bar-geoblock-alert {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    background: #FEF2F2;
+    border: 1px solid #FECACA;
+    color: #991B1B;
+    padding: 0.75rem 1.1rem;
+    border-radius: 12px;
+    margin-top: 0.75rem;
+    font-size: 0.84rem;
+    line-height: 1.45;
+  }
+
+  .bar-geoblock-text {
+    flex: 1;
+  }
+
+  .bar-switch-btn {
+    appearance: none;
+    background: #DC2626;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 8px;
+    padding: 0.4rem 0.85rem;
+    font-size: 0.78rem;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  /* Multi-Day Banner */
+  .uber-multiday-banner {
+    background: #16252B;
+    color: #FFFFFF;
+    border-radius: 14px;
+    padding: 0.85rem 1.25rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .uber-multiday-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .uber-multiday-info strong {
+    display: block;
+    font-size: 0.95rem;
+    color: #F3B755;
+    margin-bottom: 0.2rem;
+  }
+
+  .uber-multiday-info span {
+    font-size: 0.8rem;
+    color: #CBD5E1;
+  }
+
+  .uber-multiday-select-wrap {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+  }
+
+  .uber-days-select {
+    background: #FFFFFF;
+    color: #0F172A;
+    border: 1px solid #CBD5E1;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    padding: 0.45rem 0.75rem;
+  }
+
+  /* =========================================================================
+     RESULTS SECTION: TELEMETRY HUD, FLEET CARDS & REAL GOOGLE MAP
+     ========================================================================= */
+  .uber-results-wrap {
+    margin-top: 1rem;
+  }
+
+  .uber-telemetry-hud {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 0.75rem;
+    background: #F8FAFC;
+    border: 1px solid #E2E8F0;
+    border-radius: 14px;
+    padding: 0.85rem 1.25rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .uber-hud-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+  }
+
+  .uber-hud-label {
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: #64748B;
+  }
+
+  .uber-hud-val {
+    font-size: 0.95rem;
+    font-weight: 800;
+    color: #0F172A;
   }
 
   .uber-engine-grid {
@@ -1502,223 +2361,137 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
     align-items: start;
   }
 
-  @media (min-width: 980px) {
+  @media (min-width: 1024px) {
     .uber-engine-grid {
-      grid-template-columns: 1.12fr 0.88fr;
+      grid-template-columns: 1.15fr 0.85fr;
     }
   }
 
-  .uber-fieldset {
-    border: 1px solid var(--border-subtle, #E2DFD9);
-    border-radius: 12px;
-    padding: 1rem 1.15rem;
-    margin: 0 0 1.15rem 0;
-    background: #FAF8F5;
+  .uber-section-title-wrap {
+    margin-bottom: 1rem;
   }
 
-  .uber-legend {
-    font-size: 0.8125rem;
+  .uber-section-title {
+    font-size: 1.2rem;
     font-weight: 800;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    color: #16252B;
-    padding: 0 0.4rem;
+    color: #0F172A;
+    margin: 0 0 0.2rem 0;
+  }
+
+  .uber-section-sub {
+    font-size: 0.8rem;
+    color: #64748B;
+  }
+
+  /* Stopover Bar */
+  .uber-stopover-bar {
+    margin-bottom: 1rem;
+  }
+
+  .uber-stopover-btn {
+    appearance: none;
+    background: #FFFDF9;
+    border: 1px dashed #F59E0B;
+    border-radius: 10px;
+    padding: 0.65rem 0.95rem;
+    width: 100%;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 0.75rem;
-    width: 100%;
+    font-size: 0.825rem;
+    font-weight: 700;
+    color: #B45309;
+    cursor: pointer;
+    transition: all 0.15s ease;
   }
 
-  .uber-fx-pill {
+  .uber-stopover-btn:hover {
+    background: #FEF3C7;
+  }
+
+  .uber-stopover-badge {
     font-size: 0.72rem;
-    font-weight: 700;
-    background: #16252B;
-    color: #F3B755;
-    padding: 0.18rem 0.55rem;
+    font-weight: 600;
+    background: #FDE68A;
+    color: #78350F;
+    padding: 0.15rem 0.5rem;
     border-radius: 999px;
   }
 
-  .uber-mode-radios {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 0.65rem;
-    margin-top: 0.45rem;
-  }
-
-  @media (min-width: 600px) {
-    .uber-mode-radios {
-      grid-template-columns: 1fr 1fr;
-    }
-  }
-
-  .uber-mode-label {
-    cursor: pointer;
-    display: block;
-  }
-
-  .uber-mode-label input {
-    accent-color: #DC8B19;
-  }
-
-  .uber-mode-box {
-    display: flex;
-    flex-direction: column;
-    gap: 0.18rem;
-    background: #FFFFFF;
-    border: 1.5px solid #D5D1C8;
-    border-radius: 10px;
-    padding: 0.75rem 0.9rem;
-    transition: border-color 0.15s ease, background-color 0.15s ease;
-  }
-
-  .uber-mode-label input:checked + .uber-mode-box {
-    border-color: #DC8B19;
-    background: #FFFBEB;
-    box-shadow: 0 0 0 1px #DC8B19;
-  }
-
-  .uber-mode-box strong {
-    font-size: 0.9rem;
-    color: #16252B;
-  }
-
-  .uber-mode-box small {
-    font-size: 0.775rem;
-    color: #5C6B73;
-    line-height: 1.35;
-  }
-
-  /* Gestalt Proximity Rule per modern-web-guidance `forms`: label-to-input margin smaller than group margin */
-  .uber-field-group {
-    margin-block-end: 1rem;
-  }
-
-  .uber-label {
-    display: flex;
-    align-items: center;
-    gap: 0.45rem;
-    font-size: 0.875rem;
-    font-weight: 700;
-    color: #16252B;
-    margin-block-end: 0.2rem;
-  }
-
-  .uber-hint {
-    display: block;
-    font-size: 0.775rem;
-    color: #5C6B73;
-    margin-block-end: 0.35rem;
-  }
-
-  .uber-pin--origin {
-    color: #10B981;
-  }
-  .uber-pin--waypoint {
-    color: #DC8B19;
-  }
-  .uber-pin--dest {
-    color: #EF4444;
-  }
-
-  .req-star {
-    color: #B91C1C;
-  }
-
-  /* Minimum 1rem (16px) font-size & 48px min-height per modern-web-guidance `forms` Section 5 */
-  .uber-select,
-  .lwf-input {
-    width: 100%;
-    font-size: 1rem;
-    min-height: 48px;
-    padding: 0.65rem 0.85rem;
-    border-radius: 8px;
-    border: 1.5px solid #B8B4AC;
-    background-color: #FFFFFF;
-    color: #16252B;
-    box-sizing: border-box;
-  }
-
-  .uber-select:focus-visible,
-  .lwf-input:focus-visible {
-    outline: 3px solid #0B57D0;
-    outline-offset: 2px;
-  }
-
-  .uber-swap-row {
-    display: flex;
-    justify-content: flex-end;
-    margin: -0.35rem 0 0.45rem 0;
-  }
-
-  .uber-swap-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.35rem;
-    background: #FFFFFF;
-    border: 1px solid #C8C4BC;
-    border-radius: 999px;
-    padding: 0.25rem 0.7rem;
-    font-size: 0.75rem;
-    font-weight: 700;
-    color: #16252B;
-    cursor: pointer;
-  }
-
-  .uber-swap-btn:hover {
-    background: #F3EFEA;
-  }
-
-  /* Vehicle List Cards */
-  .uber-vehicle-list {
-    display: flex;
-    flex-direction: column;
-    gap: 0.55rem;
+  .uber-waypoint-drawer {
     margin-top: 0.5rem;
+    animation: fadeIn 0.15s ease;
+  }
+
+  .uber-select {
+    width: 100%;
+    min-height: 44px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    border-radius: 10px;
+    border: 1.5px solid #CBD5E1;
+    background-color: #FFFFFF;
+    color: #0F172A;
+    padding: 0.55rem 0.85rem;
+  }
+
+  /* Vehicle Fleet Cards */
+  .uber-vehicle-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    margin-bottom: 1.25rem;
   }
 
   .uber-v-card {
-    display: grid;
-    grid-template-columns: 72px 1fr auto;
+    display: flex;
     align-items: center;
-    gap: 0.85rem;
+    gap: 0.95rem;
+    padding: 0.85rem 1rem;
     background: #FFFFFF;
-    border: 1.5px solid #DCD8D0;
-    border-radius: 10px;
-    padding: 0.6rem 0.85rem;
+    border: 1.5px solid #E2E8F0;
+    border-radius: 14px;
     cursor: pointer;
-    transition: border-color 0.15s ease, background-color 0.15s ease;
+    transition: all 0.15s ease;
   }
 
   .uber-v-card:hover {
-    border-color: #DC8B19;
+    border-color: #CBD5E1;
+    background: #F8FAFC;
+    transform: translateY(-1px);
   }
 
   .uber-v-card--selected {
     border-color: #DC8B19;
-    background: #FFFDF7;
-    box-shadow: 0 0 0 1.5px #DC8B19;
+    background: #FFFDF9;
+    box-shadow: 0 4px 16px rgba(220, 139, 25, 0.15);
   }
 
   .uber-v-img {
-    width: 72px;
-    height: 50px;
+    width: 76px;
+    height: 54px;
     object-fit: cover;
-    border-radius: 6px;
-    background: #F1EFEA;
+    border-radius: 8px;
+    flex-shrink: 0;
   }
 
-  .uber-v-top {
+  .uber-v-details {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .uber-v-head {
     display: flex;
-    flex-wrap: wrap;
     align-items: center;
-    gap: 0.4rem;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    margin-bottom: 0.2rem;
   }
 
   .uber-v-name {
-    font-size: 0.925rem;
-    font-weight: 700;
-    color: #16252B;
+    font-size: 0.95rem;
+    font-weight: 800;
+    color: #0F172A;
   }
 
   .uber-v-tag {
@@ -1727,28 +2500,26 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
     text-transform: uppercase;
     background: #FEF3C7;
     color: #92400E;
-    padding: 0.1rem 0.45rem;
-    border-radius: 999px;
+    padding: 0.15rem 0.45rem;
+    border-radius: 4px;
   }
 
   .uber-v-tag--green {
-    background: #DCFCE7;
-    color: #166534;
+    background: #EAF6EE;
+    color: #0E6A3B;
   }
 
-  .uber-v-cap {
-    font-size: 0.75rem;
-    color: #5C6B73;
-    font-weight: 600;
+  .uber-v-capacity {
+    font-size: 0.74rem;
+    color: #64748B;
   }
 
   .uber-v-models {
-    font-size: 0.775rem;
-    color: #5C6B73;
-    margin-top: 0.15rem;
+    font-size: 0.76rem;
+    color: #64748B;
   }
 
-  .uber-v-price {
+  .uber-v-pricing {
     text-align: right;
     display: flex;
     flex-direction: column;
@@ -1757,196 +2528,156 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
 
   .uber-v-usd {
     font-size: 1.15rem;
-    font-weight: 800;
-    color: #16252B;
-    line-height: 1.1;
+    font-weight: 900;
+    color: #0F172A;
   }
 
   .uber-v-lkr {
-    font-size: 0.73rem;
-    font-weight: 700;
-    color: #92400E;
-    margin-top: 0.15rem;
-  }
-
-  /* Canonical visually-hidden class per modern-web-guidance `forms` Section 6 */
-  .visually-hidden {
-    position: absolute;
-    clip-path: inset(50%);
-    overflow: hidden;
-    width: 1px;
-    height: 1px;
-    margin: -1px;
-    padding: 0;
-    border: 0;
-    white-space: nowrap;
-  }
-
-  .uber-cta-footer {
-    margin-top: 1.1rem;
-    background: #16252B;
-    color: #FFFFFF;
-    border-radius: 12px;
-    padding: 1.1rem 1.25rem;
-    display: flex;
-    flex-direction: column;
-    gap: 0.9rem;
-  }
-
-  .uber-cta-label {
-    font-size: 0.8125rem;
-    color: #CBD5E1;
-    display: block;
-  }
-
-  .uber-cta-price-row {
-    display: flex;
-    align-items: baseline;
-    gap: 0.55rem;
-    margin-top: 0.2rem;
-  }
-
-  .uber-cta-usd {
-    font-size: 1.5rem;
-    font-weight: 800;
-    color: #F3B755;
-  }
-
-  .uber-cta-lkr {
-    font-size: 0.875rem;
-    color: #E2E8F0;
+    font-size: 0.74rem;
+    color: #64748B;
     font-weight: 600;
   }
 
-  .uber-cta-buttons {
+  /* Primary Action Footer */
+  .uber-primary-action {
+    background: #F8FAFC;
+    border: 1px solid #E2E8F0;
+    border-radius: 14px;
+    padding: 1rem 1.25rem;
+  }
+
+  .uber-total-block {
     display: flex;
-    flex-direction: column;
-    gap: 0.55rem;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 0.85rem;
   }
 
-  .uber-pay-btn {
-    width: 100%;
-    justify-content: center;
-    font-size: 0.95rem;
-    min-height: 48px;
+  .uber-total-label {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #475569;
   }
 
-  .uber-wa-btn {
-    width: 100%;
-    justify-content: center;
-    font-size: 0.825rem;
-    background: rgba(255, 255, 255, 0.1);
-    color: #FFFFFF;
-    border-color: rgba(255, 255, 255, 0.22);
+  .uber-total-nums {
+    text-align: right;
   }
 
-  /* RIGHT COLUMN: MAP & TELEMETRY */
-  .uber-map-col {
-    display: flex;
-    flex-direction: column;
-    gap: 0.85rem;
-    position: sticky;
-    top: 5.5rem;
+  .uber-total-usd {
+    font-size: 1.35rem;
+    font-weight: 900;
+    color: #0F172A;
+    display: block;
   }
 
-  .uber-telemetry-bar {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 0.6rem;
+  .uber-total-lkr {
+    font-size: 0.78rem;
+    color: #64748B;
+  }
+
+  .uber-reserve-btn {
+    appearance: none;
     background: #16252B;
-    color: #FFFFFF;
-    padding: 0.85rem 1rem;
+    border: none;
     border-radius: 12px;
-  }
-
-  .uber-stat {
-    display: flex;
-    flex-direction: column;
-    gap: 0.15rem;
-  }
-
-  .uber-stat__label {
-    font-size: 0.7rem;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    color: #94A3B8;
-  }
-
-  .uber-stat__value {
-    font-size: 0.925rem;
+    color: #FFFFFF;
+    font-size: 1rem;
     font-weight: 800;
-    color: #F3B755;
+    padding: 0.9rem 1.5rem;
+    width: 100%;
+    cursor: pointer;
+    box-shadow: 0 4px 16px rgba(22, 37, 43, 0.2);
+    transition: all 0.15s ease;
+  }
+
+  .uber-reserve-btn:hover {
+    background: #0F172A;
+    transform: translateY(-1px);
+    box-shadow: 0 6px 20px rgba(22, 37, 43, 0.3);
+  }
+
+  .uber-security-badges {
+    display: flex;
+    justify-content: center;
+    gap: 0.65rem;
+    font-size: 0.72rem;
+    color: #64748B;
+    margin-top: 0.75rem;
+  }
+
+  /* Google Map Column */
+  .uber-map-col {
+    position: sticky;
+    top: 1.5rem;
   }
 
   .uber-map-stage {
     position: relative;
-    border-radius: 14px;
+    border-radius: 16px;
     overflow: hidden;
-    border: 1.5px solid #16252B;
-    background: #0F1F26;
-    min-height: 510px;
+    height: 480px;
+    background: #16252B;
+    border: 1.5px solid rgba(22, 37, 43, 0.15);
+    box-shadow: 0 8px 30px rgba(15, 23, 42, 0.12);
   }
 
-  .lwf-google-map-canvas {
-    width: 100%;
-    height: 520px;
-    background: #E2E8F0;
-  }
-
+  .lwf-google-map-canvas,
   .lwf-google-map-iframe {
     width: 100%;
-    height: 520px;
-    border: 0;
+    height: 100%;
+    border: none;
     display: block;
-    background: #E2E8F0;
   }
 
   .uber-map-overlay-card {
     position: absolute;
-    bottom: 0.85rem;
+    top: 0.85rem;
     left: 0.85rem;
     right: 0.85rem;
-    background: rgba(22, 37, 43, 0.92);
-    backdrop-filter: blur(6px);
-    border: 1px solid rgba(243, 183, 85, 0.35);
+    background: rgba(22, 37, 43, 0.94);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.15);
     border-radius: 10px;
-    padding: 0.75rem 0.95rem;
+    padding: 0.65rem 0.95rem;
     color: #FFFFFF;
-    font-size: 0.8125rem;
-    display: flex;
-    flex-direction: column;
-    gap: 0.3rem;
+    font-size: 0.8rem;
+    pointer-events: none;
+    z-index: 5;
   }
 
   .uber-map-overlay-row {
     display: flex;
     align-items: center;
     gap: 0.5rem;
-    font-weight: 700;
+    margin-bottom: 0.25rem;
   }
 
   .uber-dot {
     width: 8px;
     height: 8px;
     border-radius: 50%;
-    display: inline-block;
+    flex-shrink: 0;
   }
+
   .uber-dot--green {
     background: #10B981;
   }
+
   .uber-dot--amber {
-    background: #F3B755;
+    background: #F59E0B;
   }
+
   .uber-dot--red {
     background: #EF4444;
   }
 
   .uber-map-inclusions {
-    margin-top: 0.25rem;
+    font-size: 0.7rem;
+    color: #FDE68A;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
     padding-top: 0.35rem;
-    border-top: 1px solid rgba(255, 255, 255, 0.14);
-    font-size: 0.72rem;
-    color: #CBD5E1;
+    margin-top: 0.35rem;
   }
 
   .uber-map-footer {
@@ -1954,18 +2685,19 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
     flex-direction: column;
     gap: 0.25rem;
     font-size: 0.75rem;
-    color: #5C6B73;
+    color: #64748B;
+    margin-top: 0.65rem;
     line-height: 1.45;
   }
 
   .uber-gmp-credit {
     font-size: 0.7rem;
-    color: #78868E;
+    color: #94A3B8;
   }
 
-  /* ============================================================================
-     MODAL DIALOG STYLES (Follows modern-web-guidance `dialog` & `validate-input-after-interaction`)
-     ============================================================================ */
+  /* =========================================================================
+     MODAL DIALOG STYLES
+     ========================================================================= */
   dialog:modal {
     overscroll-behavior: contain;
   }
@@ -2047,15 +2779,10 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
     margin-bottom: 1.25rem;
   }
 
-  .lwf-dialog-recap__route {
-    display: flex;
-    flex-direction: column;
-    gap: 0.15rem;
-  }
-
   .lwf-dialog-recap__route strong {
     font-size: 0.95rem;
     color: #F3B755;
+    display: block;
   }
 
   .lwf-dialog-recap__route span {
@@ -2065,13 +2792,12 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
 
   .lwf-dialog-recap__price {
     text-align: right;
-    display: flex;
-    flex-direction: column;
   }
 
   .lwf-dialog-recap__price strong {
     font-size: 1.2rem;
     color: #FFFFFF;
+    display: block;
   }
 
   .lwf-dialog-recap__price span {
@@ -2114,6 +2840,17 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
     margin-block-end: 0.3rem;
   }
 
+  .lwf-input {
+    width: 100%;
+    min-height: 44px;
+    font-size: 0.88rem;
+    border-radius: 8px;
+    border: 1.5px solid #CBD5E1;
+    background: #FFFFFF;
+    color: #0F172A;
+    padding: 0.55rem 0.85rem;
+  }
+
   .lwf-textarea {
     min-height: 64px;
     resize: vertical;
@@ -2127,20 +2864,55 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
     margin-top: 0.25rem;
   }
 
-  /* Deferred validation styling per modern-web-guidance `validate-input-after-interaction` */
-  .lwf-input:user-invalid,
   .lwf-input.user-invalid-fallback {
     border-color: #D93025;
     background-color: #FCE8E6;
   }
 
-  .lwf-input:user-invalid + .lwf-error-msg,
   .lwf-input.user-invalid-fallback + .lwf-error-msg {
     display: block;
   }
 
-  .lwf-input:user-valid {
-    border-color: #188038;
+  .lwf-pay-options {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+  }
+
+  .lwf-pay-option {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    padding: 0.75rem 1rem;
+    border: 1.5px solid #CBD5E1;
+    border-radius: 10px;
+    cursor: pointer;
+  }
+
+  .lwf-pay-option--selected {
+    border-color: #DC8B19;
+    background: #FFFDF9;
+  }
+
+  .lwf-pay-option__body {
+    flex: 1;
+  }
+
+  .lwf-pay-option__body strong {
+    display: block;
+    font-size: 0.9rem;
+    color: #0F172A;
+  }
+
+  .lwf-pay-option__body span {
+    font-size: 0.75rem;
+    color: #64748B;
+  }
+
+  .lwf-pay-badge {
+    font-size: 0.9rem;
+    font-weight: 800;
+    color: #0E6A3B;
   }
 
   .lwf-checkout-alert {
@@ -2177,268 +2949,40 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
     text-align: center;
   }
 
-  /* ============================================================================
-     MODERN ROUTE CARD, TACTILE CHIPS & 25KM GEOBLOCK STYLING
-     ============================================================================ */
-  .uber-geoblock-pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.35rem;
-    background: #EAF6EE;
-    color: #0E6A3B;
-    border: 1px solid rgba(14, 106, 59, 0.25);
-    font-size: 0.72rem;
-    font-weight: 700;
-    padding: 0.2rem 0.6rem;
-    border-radius: 999px;
-  }
-
-  .uber-route-card {
-    background: #FFFFFF;
-    border: 1.5px solid #E2E8F0;
-    border-radius: 14px;
-    overflow: hidden;
-    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
-    margin-bottom: 1.25rem;
-    transition: border-color 0.2s ease, box-shadow 0.2s ease;
-  }
-
-  .uber-route-card:focus-within {
-    border-color: #DC8B19;
-    box-shadow: 0 6px 20px rgba(220, 139, 25, 0.12);
-  }
-
-  .uber-loc-block {
-    padding: 1rem 1.15rem;
-    border-bottom: 1px solid #F1F5F9;
-    background: #FFFFFF;
-  }
-
-  .uber-loc-block--stopover {
-    background: #FFFDF9;
-    border-bottom: 1px solid #FDE68A;
-  }
-
-  .uber-loc-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.75rem;
-    margin-bottom: 0.65rem;
-  }
-
-  .uber-loc-title {
-    display: flex;
-    align-items: flex-start;
-    gap: 0.65rem;
-  }
-
-  .uber-loc-name {
-    display: block;
-    font-size: 0.925rem;
-    font-weight: 800;
-    color: #0F172A;
-    line-height: 1.25;
-  }
-
-  .uber-loc-sub {
-    display: block;
-    font-size: 0.75rem;
-    color: #64748B;
-    margin-top: 0.1rem;
-  }
-
-  .uber-zone-tag {
-    display: inline-block;
-    font-size: 0.68rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-    background: #EAF6EE;
-    color: #0E6A3B;
-    padding: 0.2rem 0.5rem;
-    border-radius: 6px;
-    flex-shrink: 0;
-  }
-
-  .uber-zone-tag--island {
-    background: #EFF6FF;
-    color: #1E40AF;
-  }
-
-  .uber-route-pin {
-    display: inline-block;
-    width: 12px;
-    height: 12px;
-    border-radius: 50%;
-    margin-top: 0.25rem;
-    flex-shrink: 0;
-  }
-
-  .uber-route-pin--green {
-    background: #10B981;
-    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.25);
-  }
-
-  .uber-route-pin--red {
-    background: #EF4444;
-    border-radius: 2px;
-    box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.25);
-  }
-
-  .uber-route-pin--amber {
-    background: #F59E0B;
-    box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.25);
-  }
-
-  .uber-chip-scroller {
-    display: flex;
-    gap: 0.45rem;
-    overflow-x: auto;
-    padding: 0.25rem 0 0.65rem 0;
-    scrollbar-width: thin;
-    scrollbar-color: #CBD5E1 transparent;
-    -webkit-overflow-scrolling: touch;
-  }
-
-  .uber-chip-scroller::-webkit-scrollbar {
-    height: 4px;
-  }
-
-  .uber-chip-scroller::-webkit-scrollbar-thumb {
-    background: #CBD5E1;
-    border-radius: 4px;
-  }
-
-  .uber-chip {
-    appearance: none;
-    background: #F8FAFC;
-    border: 1px solid #E2E8F0;
-    border-radius: 999px;
-    padding: 0.35rem 0.75rem;
-    font-size: 0.78rem;
-    font-weight: 600;
-    color: #334155;
-    cursor: pointer;
-    white-space: nowrap;
-    transition: all 0.15s ease;
-    display: inline-flex;
-    align-items: center;
-    gap: 0.3rem;
-    flex-shrink: 0;
-  }
-
-  .uber-chip:hover {
-    background: #F1F5F9;
-    border-color: #CBD5E1;
-    color: #0F172A;
-    transform: translateY(-1px);
-  }
-
-  .uber-chip--active {
-    background: #16252B;
-    border-color: #16252B;
-    color: #FFFFFF;
-    font-weight: 700;
-    box-shadow: 0 2px 8px rgba(22, 37, 43, 0.18);
-  }
-
-  .uber-chip--active:hover {
-    background: #0F172A;
-    border-color: #0F172A;
-    color: #FFFFFF;
-  }
-
-  .uber-loc-divider {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 0.4rem 1.15rem;
-    background: #F8FAFC;
-    border-bottom: 1px solid #F1F5F9;
-    position: relative;
-  }
-
-  .uber-timeline-line {
-    position: absolute;
-    left: 1.55rem;
-    top: -12px;
-    bottom: -12px;
-    width: 2px;
-    background: #CBD5E1;
-    pointer-events: none;
-  }
-
-  .uber-stopover-toggle {
-    appearance: none;
-    background: #FFFFFF;
-    border: 1px dashed #CBD5E1;
-    border-radius: 999px;
-    padding: 0.25rem 0.75rem;
-    font-size: 0.75rem;
-    font-weight: 700;
-    color: #B45309;
-    cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    gap: 0.35rem;
-    margin-left: auto;
-    transition: all 0.15s ease;
-  }
-
-  .uber-stopover-toggle:hover {
-    background: #FEF3C7;
-    border-color: #F59E0B;
-  }
-
-  .uber-stopover-icon {
-    font-size: 0.9rem;
-    line-height: 1;
-  }
-
-  .uber-stopover-drawer {
-    animation: fadeIn 0.2s ease-in-out;
-  }
-
   @keyframes fadeIn {
     from { opacity: 0; transform: translateY(-4px); }
     to { opacity: 1; transform: translateY(0); }
   }
 
-  .uber-input-wrap {
-    margin-top: 0.35rem;
-  }
-
-  .uber-select--pickup,
-  .uber-select--dest {
-    width: 100%;
-    min-height: 44px;
-    font-size: 0.88rem;
-    font-weight: 600;
-    border-radius: 10px;
-    border: 1.5px solid #CBD5E1;
-    background-color: #F8FAFC;
-    color: #0F172A;
-    padding: 0.55rem 0.85rem;
-    transition: border-color 0.15s ease, box-shadow 0.15s ease;
-  }
-
-  .uber-select--pickup:focus,
-  .uber-select--dest:focus {
-    outline: none;
-    border-color: #DC8B19;
-    background-color: #FFFFFF;
-    box-shadow: 0 0 0 3px rgba(220, 139, 25, 0.15);
-  }
-
-  .uber-geoblock-warning {
-    margin-top: 0.65rem;
-    padding: 0.65rem 0.85rem;
-    background: #FFFBEB;
-    border: 1px solid #FDE68A;
-    border-radius: 8px;
-    font-size: 0.78rem;
-    line-height: 1.45;
-    color: #92400E;
+  /* Responsive Collapsing for Search Bar Mockup */
+  @media (max-width: 1023px) {
+    .bar-search-container {
+      flex-direction: column;
+      align-items: stretch;
+      padding: 0.75rem;
+      border-radius: 16px;
+    }
+    .bar-segment {
+      padding: 0.65rem 0.5rem;
+    }
+    .bar-divider {
+      width: 100%;
+      height: 1px;
+      margin: 0.25rem 0;
+    }
+    .bar-segment--cta {
+      padding: 0.5rem 0 0 0;
+    }
+    .bar-cta-btn {
+      width: 100%;
+      justify-content: center;
+      min-height: 48px;
+    }
+    .bar-dropdown {
+      left: 0;
+      right: 0;
+      min-width: unset;
+      width: 100%;
+    }
   }
 </style>
