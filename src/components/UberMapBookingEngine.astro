@@ -476,10 +476,25 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
               </div>
             </div>
 
-            <!-- Bottom-Left Map View Controls -->
-            <div class="uber-map-controls-bar" role="group" aria-label="Map View Toggle">
-              <button type="button" id="map-layer-road-btn" class="map-layer-btn map-layer-btn--active">Road Map</button>
-              <button type="button" id="map-layer-sat-btn" class="map-layer-btn">Satellite</button>
+            <!-- Interactive Map Click Instruction Pill (Shown only when picking a pin) -->
+            <div id="map-pick-hint" class="uber-map-pick-hint" hidden role="status">
+              Click anywhere on Sri Lanka to drop your pin (Esc to cancel)
+            </div>
+
+            <!-- Bottom-Left Map Pinning & Layer Controls -->
+            <div class="uber-map-bottom-left">
+              <div class="uber-map-controls-bar uber-map-pick-bar" role="group" aria-label="Pin From or To on Map">
+                <button type="button" id="map-pick-from-btn" class="map-layer-btn" title="Click on map to set pickup location">
+                  📍 Pick From
+                </button>
+                <button type="button" id="map-pick-to-btn" class="map-layer-btn" title="Click on map to set drop-off location">
+                  🏁 Pick To
+                </button>
+              </div>
+              <div class="uber-map-controls-bar" role="group" aria-label="Map View Toggle">
+                <button type="button" id="map-layer-road-btn" class="map-layer-btn map-layer-btn--active">Road Map</button>
+                <button type="button" id="map-layer-sat-btn" class="map-layer-btn">Satellite</button>
+              </div>
             </div>
           </div>
 
@@ -1286,24 +1301,21 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
       return null;
     }
 
-    async function applyCustomAddressSelection(type: "from" | "to", rawQuery: string) {
-      const isPickup = type === "from";
-      const q = rawQuery.trim();
-      if (!q) return null;
-
-      const resolved = await resolveCustomAddressText(q, isPickup);
-      const displayLabel = resolved?.address || resolved?.name || (/sri\s*lanka/i.test(q) ? q : `${q}, Sri Lanka`);
-      const shortLabel = resolved?.name || q;
-
-      if (isPickup) {
+    function commitResolvedLocation(
+      type: "from" | "to",
+      shortLabel: string,
+      displayLabel: string,
+      coords: { lat: number; lng: number } | null
+    ) {
+      if (type === "from") {
         fromInput.value = shortLabel;
-        originPlaceName = displayLabel;
+        originPlaceName = displayLabel || shortLabel;
         isOriginSelected = true;
         flightHotelInput.value = shortLabel;
         fromDropdown.hidden = true;
 
-        if (resolved) {
-          originCoords = { lat: resolved.lat, lng: resolved.lng };
+        if (coords) {
+          originCoords = { lat: coords.lat, lng: coords.lng };
           const distToCmb = straightLineKm(originCoords, CMB_AIRPORT_COORDS);
           if (currentTripMode === "transfer" && distToCmb > 25.0) {
             geoblockAlert.hidden = false;
@@ -1319,19 +1331,87 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
         }
       } else {
         toInput.value = shortLabel;
-        destPlaceName = displayLabel;
+        destPlaceName = displayLabel || shortLabel;
         isDestSelected = true;
         dropoffHotelInput.value = shortLabel;
         toDropdown.hidden = true;
 
-        if (resolved) {
-          destCoords = { lat: resolved.lat, lng: resolved.lng };
+        if (coords) {
+          destCoords = { lat: coords.lat, lng: coords.lng };
         }
       }
 
       liveGmpRouteMetrics = null;
       syncClearControlsVisibility();
       updateBookingState(false);
+    }
+
+    async function resolveNearbyMapPin(
+      lat: number,
+      lng: number
+    ): Promise<{ lat: number; lng: number; name: string; address: string }> {
+      try {
+        const res = await fetch("/api/places-nearby", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ lat, lng })
+        });
+        if (res.ok) {
+          const data = await res.json();
+          if (typeof data.lat === "number" && typeof data.lng === "number") {
+            return {
+              lat: data.lat,
+              lng: data.lng,
+              name: data.name || `Map Pin (${lat.toFixed(4)}, ${lng.toFixed(4)})`,
+              address: data.address || `${lat.toFixed(5)}, ${lng.toFixed(5)}, Sri Lanka`
+            };
+          }
+        }
+      } catch (err) {
+        console.warn("Places Nearby lookup fallback:", err);
+      }
+      return {
+        lat,
+        lng,
+        name: `Map Pin (${lat.toFixed(4)}, ${lng.toFixed(4)})`,
+        address: `${lat.toFixed(5)}, ${lng.toFixed(5)}, Sri Lanka`
+      };
+    }
+
+    async function applyMapPinSelection(type: "from" | "to", lat: number, lng: number) {
+      const tempLabel = `Pinning (${lat.toFixed(3)}, ${lng.toFixed(3)})...`;
+      if (type === "from") {
+        fromInput.value = tempLabel;
+        originCoords = { lat, lng };
+        isOriginSelected = true;
+      } else {
+        toInput.value = tempLabel;
+        destCoords = { lat, lng };
+        isDestSelected = true;
+      }
+
+      const resolved = await resolveNearbyMapPin(lat, lng);
+      commitResolvedLocation(type, resolved.name, resolved.address, { lat: resolved.lat, lng: resolved.lng });
+      return resolved;
+    }
+
+    (window as any).__lwfApplyMapPin = applyMapPinSelection;
+
+    async function applyCustomAddressSelection(type: "from" | "to", rawQuery: string) {
+      const isPickup = type === "from";
+      const q = rawQuery.trim();
+      if (!q) return null;
+
+      const resolved = await resolveCustomAddressText(q, isPickup);
+      const displayLabel = resolved?.address || resolved?.name || (/sri\s*lanka/i.test(q) ? q : `${q}, Sri Lanka`);
+      const shortLabel = resolved?.name || q;
+
+      commitResolvedLocation(
+        type,
+        shortLabel,
+        displayLabel,
+        resolved ? { lat: resolved.lat, lng: resolved.lng } : null
+      );
       return resolved;
     }
 
@@ -1419,43 +1499,12 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
             const resolved = await resolvePlaceLocation(pred);
             item.classList.remove("bar-drop-item--loading");
 
-            if (isPickup) {
-              fromInput.value = pred.mainText;
-              originPlaceName = pred.fullText || pred.mainText;
-              isOriginSelected = true;
-              flightHotelInput.value = pred.mainText;
-              fromDropdown.hidden = true;
-
-              if (resolved) {
-                originCoords = { lat: resolved.lat, lng: resolved.lng };
-                const distToCmb = straightLineKm(originCoords, CMB_AIRPORT_COORDS);
-                if (currentTripMode === "transfer" && distToCmb > 25.0) {
-                  geoblockAlert.hidden = false;
-                  const alertText = geoblockAlert.querySelector(".bar-geoblock-text");
-                  if (alertText) {
-                    alertText.innerHTML = `
-                      <strong>25 km Airport Dispatch Rule:</strong> Point-to-Point transfers depart strictly within 25 km of Bandaranaike International Airport (CMB / Katunayake / Negombo). <strong>${pred.mainText}</strong> is <strong>${Math.round(distToCmb)} km</strong> away from CMB Airport. Please select an airport area pickup or switch to <strong>Multi-Day Private Chauffeur</strong>.
-                    `;
-                  }
-                } else {
-                  geoblockAlert.hidden = true;
-                }
-              }
-            } else {
-              toInput.value = pred.mainText;
-              destPlaceName = pred.fullText || pred.mainText;
-              isDestSelected = true;
-              dropoffHotelInput.value = pred.mainText;
-              toDropdown.hidden = true;
-
-              if (resolved) {
-                destCoords = { lat: resolved.lat, lng: resolved.lng };
-              }
-            }
-
-            liveGmpRouteMetrics = null;
-            syncClearControlsVisibility();
-            updateBookingState(false);
+            commitResolvedLocation(
+              type,
+              pred.mainText,
+              pred.fullText || pred.mainText,
+              resolved ? { lat: resolved.lat, lng: resolved.lng } : null
+            );
           });
 
           targetList.appendChild(item);
@@ -2230,7 +2279,11 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
         iconAnchor: [11, 11]
       });
 
-      const pickupMarker = L.marker([originCoords.lat, originCoords.lng], { icon: greenPinIcon, zIndexOffset: 200 })
+      const pickupMarker = L.marker([originCoords.lat, originCoords.lng], {
+        icon: greenPinIcon,
+        draggable: true,
+        zIndexOffset: 200
+      })
         .addTo(map)
         .bindTooltip("From: CMB Airport", {
           permanent: true,
@@ -2239,7 +2292,11 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
           className: "lwf-map-tooltip lwf-map-tooltip--from"
         });
 
-      const dropoffMarker = L.marker([destCoords.lat, destCoords.lng], { icon: redPinIcon, zIndexOffset: 200 })
+      const dropoffMarker = L.marker([destCoords.lat, destCoords.lng], {
+        icon: redPinIcon,
+        draggable: true,
+        zIndexOffset: 200
+      })
         .addTo(map)
         .bindTooltip("To: Sigiriya", {
           permanent: true,
@@ -2247,6 +2304,63 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
           offset: [0, -14],
           className: "lwf-map-tooltip lwf-map-tooltip--to"
         });
+
+      pickupMarker.on("dragend", async () => {
+        const pos = pickupMarker.getLatLng();
+        await applyMapPinSelection("from", pos.lat, pos.lng);
+      });
+
+      dropoffMarker.on("dragend", async () => {
+        const pos = dropoffMarker.getLatLng();
+        await applyMapPinSelection("to", pos.lat, pos.lng);
+      });
+
+      // Upgrade 2: Click-on-Map "Pick From" / "Pick To" Mode
+      const pickFromBtn = document.getElementById("map-pick-from-btn");
+      const pickToBtn = document.getElementById("map-pick-to-btn");
+      const pickHint = document.getElementById("map-pick-hint");
+      let activeMapPickMode: "from" | "to" | null = null;
+
+      function setMapPickMode(mode: "from" | "to" | null) {
+        activeMapPickMode = mode;
+        pickFromBtn?.classList.toggle("map-layer-btn--active", mode === "from");
+        pickToBtn?.classList.toggle("map-layer-btn--active", mode === "to");
+        canvas.classList.toggle("lwf-map--picking", mode !== null);
+        if (pickHint) {
+          if (mode === "from") {
+            pickHint.hidden = false;
+            pickHint.textContent = "Click map to drop green Pickup pin (Esc cancels)";
+          } else if (mode === "to") {
+            pickHint.hidden = false;
+            pickHint.textContent = "Click map to drop red Drop-off pin (Esc cancels)";
+          } else {
+            pickHint.hidden = true;
+          }
+        }
+      }
+
+      pickFromBtn?.addEventListener("click", (e) => {
+        e.stopPropagation();
+        setMapPickMode(activeMapPickMode === "from" ? null : "from");
+      });
+
+      pickToBtn?.addEventListener("click", (e) => {
+        e.stopPropagation();
+        setMapPickMode(activeMapPickMode === "to" ? null : "to");
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && activeMapPickMode !== null) {
+          setMapPickMode(null);
+        }
+      });
+
+      map.on("click", async (ev: L.LeafletMouseEvent) => {
+        if (!activeMapPickMode) return;
+        const targetMode = activeMapPickMode;
+        setMapPickMode(null);
+        await applyMapPinSelection(targetMode, ev.latlng.lat, ev.latlng.lng);
+      });
 
       // Route Polyline (Casing + Gold Core)
       const routeCasing = L.polyline([], {
@@ -3528,11 +3642,39 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
     text-overflow: ellipsis;
   }
 
-  .uber-map-controls-bar {
+  .uber-map-pick-hint {
+    position: absolute;
+    top: 6.2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 960;
+    background: #DC8B19;
+    color: #16252B;
+    font-size: 0.76rem;
+    font-weight: 800;
+    padding: 0.4rem 0.85rem;
+    border-radius: 999px;
+    box-shadow: 0 6px 20px rgba(15, 23, 42, 0.35);
+    white-space: nowrap;
+    max-width: calc(100% - 1.5rem);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    pointer-events: none;
+  }
+
+  .uber-map-bottom-left {
     position: absolute;
     bottom: 0.85rem;
     left: 0.85rem;
     z-index: 950;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.4rem;
+  }
+
+  .uber-map-controls-bar {
+    position: static;
     display: inline-flex;
     align-items: center;
     background: rgba(22, 37, 43, 0.92);
@@ -3542,6 +3684,11 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
     padding: 0.22rem;
     gap: 0.2rem;
     box-shadow: 0 6px 18px rgba(15, 23, 42, 0.28);
+  }
+
+  :global(.lwf-google-map-canvas.lwf-map--picking),
+  :global(.lwf-map--picking .leaflet-grab) {
+    cursor: crosshair !important;
   }
 
   .map-layer-btn {
@@ -3556,6 +3703,7 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
     cursor: pointer;
     transition: background-color 0.15s ease, color 0.15s ease;
     line-height: 1.2;
+    white-space: nowrap;
   }
 
   .map-layer-btn:hover {
