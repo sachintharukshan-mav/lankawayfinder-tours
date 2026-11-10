@@ -114,22 +114,34 @@ import BaseLayout from "../layouts/BaseLayout.astro";
           </div>
 
           <div class="invoice-box">
-            <h2 class="invoice-box__title">2. Pickup &amp; Chauffeur Handover Details</h2>
+            <h2 class="invoice-box__title">2. Pickup, Flight &amp; Chauffeur Handover Details</h2>
+            <div class="invoice-kv" style="background:#FEF3C7;padding:0.35rem 0.55rem;border-radius:6px;margin-bottom:0.35rem;border:1px solid #F59E0B;">
+              <span style="color:#92400E;font-weight:800;">✈️ Flight Number:</span>
+              <strong id="inv-flight-no" style="color:#92400E;font-size:0.95rem;">UL 504 (Tracked by Dispatch)</strong>
+            </div>
             <div class="invoice-kv">
               <span>Pickup Location:</span>
               <strong id="inv-origin">Bandaranaike Int'l Airport (CMB)</strong>
+            </div>
+            <div class="invoice-kv">
+              <span>Terminal / Pickup Hotel:</span>
+              <strong id="inv-flight">CMB Arrivals Meet &amp; Greet Paging Board</strong>
             </div>
             <div class="invoice-kv">
               <span>Drop-off Destination:</span>
               <strong id="inv-dest">Sigiriya Cultural Triangle</strong>
             </div>
             <div class="invoice-kv">
+              <span>Drop-off Hotel / Villa:</span>
+              <strong id="inv-dropoff-detail">Sigiriya Hotel / Resort</strong>
+            </div>
+            <div class="invoice-kv">
               <span>Pickup Date &amp; Time:</span>
               <strong id="inv-datetime" style="color:#B26A06;">Tomorrow at 09:00</strong>
             </div>
-            <div class="invoice-kv">
-              <span>Flight No. / Hotel:</span>
-              <strong id="inv-flight">Standard Lobby / Arrivals Meet &amp; Greet</strong>
+            <div class="invoice-kv" id="inv-return-row" hidden>
+              <span>Return Pickup:</span>
+              <strong id="inv-return-datetime" style="color:#0E6A3B;">—</strong>
             </div>
           </div>
         </div>
@@ -238,7 +250,12 @@ import BaseLayout from "../layouts/BaseLayout.astro";
       vehicleLabel: params.get("vehicle") || "Comfort Hybrid Sedan",
       pickupDate: params.get("date") || new Date(Date.now() + 86400000).toISOString().split("T")[0],
       pickupTime: params.get("time") || "09:00",
+      isRoundTrip: params.get("roundTrip") === "1" || params.get("roundTrip") === "true",
+      returnDate: params.get("returnDate") || "",
+      returnTime: params.get("returnTime") || "12:00",
+      flightNumber: params.get("flightNo") || params.get("flight") || "Tracked on Arrival",
       flightOrHotel: params.get("flight") || "Arrivals Lobby Paging Board",
+      dropoffDetail: params.get("dropoff") || params.get("dest") || "Sigiriya Cultural Triangle",
       passengersSummary: params.get("pax") || "2 Adults • 2 Suitcases",
       specialNotes: params.get("notes") || "Driver will meet you with a LankaWayfinder paging sign.",
       distanceKm: params.get("km") || "148",
@@ -274,7 +291,12 @@ import BaseLayout from "../layouts/BaseLayout.astro";
               vehicleLabel: b.vehicleLabel,
               pickupDate: b.pickupDate,
               pickupTime: b.pickupTime,
-              flightOrHotel: b.flightOrHotel || "Standard Pickup",
+              isRoundTrip: Boolean(b.isRoundTrip) || params.get("roundTrip") === "1",
+              returnDate: b.returnDate || params.get("returnDate") || "",
+              returnTime: b.returnTime || params.get("returnTime") || "12:00",
+              flightNumber: b.flightNumber || params.get("flightNo") || b.flightOrHotel || "Standard Pickup",
+              flightOrHotel: b.flightOrHotel || params.get("flight") || "Standard Pickup",
+              dropoffDetail: b.dropoffDetail || params.get("dropoff") || b.destName || "Standard Drop-off",
               passengersSummary: b.passengersSummary || "2 Adults",
               specialNotes: b.specialNotes || "Standard Chauffeur Charter",
               distanceKm: String(b.distanceKm || 148),
@@ -299,6 +321,10 @@ import BaseLayout from "../layouts/BaseLayout.astro";
     const isDeposit = state.paymentPlan === "deposit25" || state.paidUsd < state.totalUsd;
     const balanceUsd = Math.max(0, state.totalUsd - state.paidUsd);
     const balanceLkr = Math.max(0, state.totalLkr - state.paidLkr);
+    const returnInfo =
+      state.isRoundTrip && state.returnDate
+        ? `${state.returnDate} at ${state.returnTime || "12:00"} (10% Round-Trip Applied)`
+        : "";
 
     setText("inv-number", state.invoiceId);
     setText("inv-booking-id", state.bookingId);
@@ -311,16 +337,25 @@ import BaseLayout from "../layouts/BaseLayout.astro";
     setText("inv-cust-phone", state.customerPhone);
     setText("inv-cust-pax", state.passengersSummary);
 
+    setText("inv-flight-no", state.flightNumber || "Standard Pickup");
     setText("inv-origin", state.originName);
+    setText("inv-flight", state.flightOrHotel || state.originName);
     setText("inv-dest", state.destName);
+    setText("inv-dropoff-detail", state.dropoffDetail || state.destName);
     setText("inv-datetime", `${state.pickupDate} at ${state.pickupTime}`);
-    setText("inv-flight", state.flightOrHotel || "Standard Pickup");
+    const returnRow = document.getElementById("inv-return-row");
+    if (returnRow) {
+      returnRow.hidden = !returnInfo;
+      if (returnInfo) setText("inv-return-datetime", returnInfo);
+    }
 
     setText("inv-vehicle-title", `${state.vehicleLabel} + Licensed English-Speaking Chauffeur`);
     setText(
       "inv-service-mode",
       state.tripMode === "multiday"
         ? `${state.tourDays}-Day Private Chauffeur Circuit (Strictly Vehicle & Driver Only)`
+        : returnInfo
+        ? "Round-Trip Point-to-Point Highway Transfer (Strictly Vehicle & Driver Only)"
         : "Point-to-Point Private Highway Transfer (Strictly Vehicle & Driver Only)"
     );
     setText("inv-route-desc", `${state.originName} → ${state.destName} (${state.distanceKm} km • ${state.durationText})`);
@@ -336,20 +371,22 @@ import BaseLayout from "../layouts/BaseLayout.astro";
       balanceUsd > 0 ? `$${balanceUsd}.00 USD (LKR ${balanceLkr.toLocaleString()})` : "$0.00 (PAID IN FULL)"
     );
 
-    // Wire 1-Click WhatsApp Voucher Button to +94 77 405 2202
+    // Wire 1-Click WhatsApp Voucher Button to +94 77 405 2202 (with explicit Flight Number)
     const waBtn = document.getElementById("btn-whatsapp-voucher") as HTMLAnchorElement | null;
     if (waBtn) {
       const waMessage =
         `✅ *CONFIRMED LANKAWAYFINDER VOUCHER*\n` +
         `• Booking ID: ${state.bookingId}\n` +
         `• Invoice No: ${state.invoiceId}\n` +
-        `• Name: ${state.customerName}\n` +
+        `• ✈️ Flight Number: *${state.flightNumber || "N/A"}*\n` +
+        `• Passenger Name: ${state.customerName}\n` +
         `• Email: ${state.customerEmail}\n` +
-        `• Phone: ${state.customerPhone}\n` +
-        `• Route: ${state.originName} → ${state.destName}\n` +
+        `• WhatsApp/Phone: ${state.customerPhone}\n` +
+        `• Pickup: ${state.originName} (${state.flightOrHotel || "Terminal"})\n` +
+        `• Drop-off: ${state.destName} (${state.dropoffDetail || state.destName})\n` +
         `• Stopover: ${state.waypointLabel}\n` +
-        `• Pickup: ${state.pickupDate} at ${state.pickupTime}\n` +
-        `• Flight/Hotel: ${state.flightOrHotel || "N/A"}\n` +
+        `• Pickup Date & Time: ${state.pickupDate} at ${state.pickupTime}\n` +
+        (returnInfo ? `• Return Pickup: ${returnInfo}\n` : "") +
         `• Vehicle: ${state.vehicleLabel} (${state.passengersSummary})\n` +
         `• Total Fare: $${state.totalUsd} USD (LKR ${state.totalLkr.toLocaleString()})\n` +
         `• Online Payment: LKR ${state.paidLkr.toLocaleString()} (~$${state.paidUsd} USD)\n` +
@@ -357,18 +394,21 @@ import BaseLayout from "../layouts/BaseLayout.astro";
       waBtn.href = `https://wa.me/94774052202?text=${encodeURIComponent(waMessage)}`;
     }
 
-    // Wire Email Dispatch Link to lankawayfinder@gmail.com
+    // Wire Email Dispatch Link to lankawayfinder@gmail.com (with explicit Flight Number)
     const emailBtn = document.getElementById("btn-email-copy") as HTMLAnchorElement | null;
     if (emailBtn) {
-      const subj = `Confirmed Booking ${state.bookingId} (${state.invoiceId}) — ${state.customerName}`;
+      const subj = `Confirmed Booking ${state.bookingId} [Flight: ${state.flightNumber}] (${state.invoiceId}) — ${state.customerName}`;
       const body =
         `Booking Reference: ${state.bookingId}\n` +
         `Invoice Number: ${state.invoiceId}\n` +
-        `Customer: ${state.customerName} (${state.customerPhone})\n` +
-        `Route: ${state.originName} -> ${state.destName}\n` +
+        `Arrival / Departure Flight Number: ${state.flightNumber}\n` +
+        `Customer Paging Name: ${state.customerName} (${state.customerPhone})\n` +
+        `Pickup Location: ${state.originName} (${state.flightOrHotel})\n` +
+        `Drop-off Destination: ${state.destName} (${state.dropoffDetail})\n` +
         `Pickup Date & Time: ${state.pickupDate} at ${state.pickupTime}\n` +
-        `Flight/Hotel: ${state.flightOrHotel}\n` +
-        `Vehicle: ${state.vehicleLabel}\n` +
+        (returnInfo ? `Return Pickup: ${returnInfo}\n` : "") +
+        `Vehicle: ${state.vehicleLabel} (${state.passengersSummary})\n` +
+        `Special Notes: ${state.specialNotes}\n` +
         `Paid Online: LKR ${state.paidLkr.toLocaleString()} (~$${state.paidUsd} USD)\n`;
       emailBtn.href = `mailto:lankawayfinder@gmail.com?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(body)}`;
     }

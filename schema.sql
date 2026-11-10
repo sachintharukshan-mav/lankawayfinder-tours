@@ -24,10 +24,16 @@ CREATE TABLE IF NOT EXISTS bookings (
   customer_phone TEXT NOT NULL,
   pickup_date TEXT NOT NULL,
   pickup_time TEXT NOT NULL,
+  is_round_trip INTEGER DEFAULT 0,
+  return_date TEXT,
+  return_time TEXT,
+  flight_number TEXT,
   flight_or_hotel TEXT,
+  dropoff_detail TEXT,
   passengers_summary TEXT,
   special_notes TEXT,
   genie_transaction_id TEXT,
+  email_sent_at TEXT,
   created_at TEXT NOT NULL,
   updated_at TEXT NOT NULL
 );

@@ -45,10 +45,16 @@ export async function onRequestGet(context) {
               customerPhone: row.customer_phone,
               pickupDate: row.pickup_date,
               pickupTime: row.pickup_time,
-              flightOrHotel: row.flight_or_hotel,
+              isRoundTrip: Boolean(row.is_round_trip),
+              returnDate: row.return_date || "",
+              returnTime: row.return_time || "",
+              flightNumber: row.flight_number || "",
+              flightOrHotel: row.flight_or_hotel || "",
+              dropoffDetail: row.dropoff_detail || row.dest_name || "",
               passengersSummary: row.passengers_summary,
               specialNotes: row.special_notes,
               genieTransactionId: row.genie_transaction_id,
+              emailSentAt: row.email_sent_at || "",
               createdAt: row.created_at
             }
           }),

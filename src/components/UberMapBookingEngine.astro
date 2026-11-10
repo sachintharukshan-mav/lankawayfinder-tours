@@ -520,7 +520,7 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
       </div>
 
       <!-- Checkout Form -->
-      <form id="lwf-payment-form" action="/api/create-payment" method="POST" class="lwf-payment-form">
+      <form id="lwf-payment-form" action="/api/create-payment" method="POST" class="lwf-payment-form" novalidate>
         <div class="lwf-field">
           <label for="cust-name" class="lwf-label">Full Name (For Official Invoice &amp; Airport Paging Sign) <span class="req-star">*</span></label>
           <span id="name-hint" class="lwf-hint">Enter your full name as you want it printed on your invoice and airport pickup board.</span>
@@ -582,26 +582,53 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
           </div>
         </div>
 
-        <div class="lwf-field">
-          <label for="flight-hotel" class="lwf-label">Flight Number &amp; Pickup Hotel / Villa Name</label>
+        <div class="lwf-field" id="lwf-flight-number-field">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:0.5rem;flex-wrap:wrap;">
+            <label for="flight-number" id="lwf-flight-number-label" class="lwf-label" style="margin-bottom:0;">
+              ✈️ Arrival / Departure Flight Number (For Airport Transfers) <span class="req-star" id="flight-req-star">*</span>
+            </label>
+            <button
+              type="button"
+              id="btn-no-flight-hotel"
+              style="appearance:none;background:#FEF3C7;border:1px solid #F59E0B;color:#92400E;font-size:0.72rem;font-weight:700;padding:0.18rem 0.55rem;border-radius:999px;cursor:pointer;"
+            >
+              Hotel Pickup (No Flight)
+            </button>
+          </div>
+          <span class="lwf-hint">Crucial for real-time flight tracking &amp; CMB Airport Arrivals paging board meet-and-greet.</span>
           <input
             type="text"
-            id="flight-hotel"
-            name="pickupDetail"
+            id="flight-number"
+            name="flightNumber"
             class="lwf-input"
-            placeholder="e.g. Flight UL 504 / Heritance Negombo / Jetwing Blue"
+            placeholder="e.g. UL 504 / EK 650 / QR 668 / FZ 547"
+            required
           />
+          <div class="lwf-error-msg" role="alert">Please enter your Flight Number (or click "Hotel Pickup" above).</div>
         </div>
 
-        <div class="lwf-field">
-          <label for="dropoff-hotel" class="lwf-label">Drop-off Hotel / Villa Address / Landmark</label>
-          <input
-            type="text"
-            id="dropoff-hotel"
-            name="dropoffDetail"
-            class="lwf-input"
-            placeholder="e.g. Amaya Lake Dambulla / Water Garden Sigiriya"
-          />
+        <div class="lwf-field-row">
+          <div class="lwf-field">
+            <label for="flight-hotel" class="lwf-label">Pickup Terminal / Hotel / Villa Name</label>
+            <input
+              type="text"
+              id="flight-hotel"
+              name="pickupDetail"
+              class="lwf-input"
+              placeholder="e.g. CMB Arrivals Terminal / Heritance Negombo"
+            />
+          </div>
+
+          <div class="lwf-field">
+            <label for="dropoff-hotel" class="lwf-label">Drop-off Hotel / Villa Address / Landmark</label>
+            <input
+              type="text"
+              id="dropoff-hotel"
+              name="dropoffDetail"
+              class="lwf-input"
+              placeholder="e.g. Amaya Lake Dambulla / Water Garden Sigiriya"
+            />
+          </div>
         </div>
 
         <div class="lwf-field">
@@ -843,8 +870,24 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
     const modalPickupDate = document.getElementById("pickup-date") as HTMLInputElement;
     const modalPickupTime = document.getElementById("pickup-time") as HTMLInputElement;
     const modalPaxInput = document.getElementById("pax-select") as HTMLInputElement;
+    const flightNumberInput = document.getElementById("flight-number") as HTMLInputElement;
+    const flightReqStar = document.getElementById("flight-req-star") as HTMLElement | null;
+    const noFlightHotelBtn = document.getElementById("btn-no-flight-hotel") as HTMLButtonElement | null;
     const flightHotelInput = document.getElementById("flight-hotel") as HTMLInputElement;
     const dropoffHotelInput = document.getElementById("dropoff-hotel") as HTMLInputElement;
+
+    noFlightHotelBtn?.addEventListener("click", () => {
+      if (flightNumberInput) {
+        flightNumberInput.value = "Hotel Pickup (No Flight)";
+        flightNumberInput.classList.remove("user-invalid-fallback");
+      }
+    });
+
+    flightNumberInput?.addEventListener("input", () => {
+      if (flightNumberInput.value.trim()) {
+        flightNumberInput.classList.remove("user-invalid-fallback");
+      }
+    });
 
     // Default Date (Tomorrow at 10:00 AM)
     const tomorrow = new Date(Date.now() + 86400000);
@@ -1654,10 +1697,15 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
           barToLabel.textContent = "Tour Circuit / Base";
           toInput.value = "Kandy, Ella & South Coast Circuit";
           geoblockAlert.hidden = true;
+          if (flightNumberInput) flightNumberInput.required = false;
+          if (flightReqStar) flightReqStar.hidden = true;
+          flightNumberInput?.classList.remove("user-invalid-fallback");
         } else {
           multidayBanner.hidden = true;
           barToLabel.textContent = "To";
           toInput.value = isDestSelected ? destPlaceName : "";
+          if (flightNumberInput) flightNumberInput.required = true;
+          if (flightReqStar) flightReqStar.hidden = false;
           const distToCmb = straightLineKm(originCoords, CMB_AIRPORT_COORDS);
           geoblockAlert.hidden = !isOriginSelected || distToCmb <= 25.0;
         }
@@ -1933,29 +1981,45 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
       const emailEl = document.getElementById("cust-email") as HTMLInputElement;
       const phoneEl = document.getElementById("cust-phone") as HTMLInputElement;
 
-      let hasError = false;
+      let firstInvalidEl: HTMLElement | null = null;
       if (!nameEl.value.trim()) {
         nameEl.classList.add("user-invalid-fallback");
-        hasError = true;
+        if (!firstInvalidEl) firstInvalidEl = nameEl;
       } else {
         nameEl.classList.remove("user-invalid-fallback");
       }
       if (!emailEl.value.trim() || !emailEl.checkValidity()) {
         emailEl.classList.add("user-invalid-fallback");
-        hasError = true;
+        if (!firstInvalidEl) firstInvalidEl = emailEl;
       } else {
         emailEl.classList.remove("user-invalid-fallback");
       }
       if (!phoneEl.value.trim()) {
         phoneEl.classList.add("user-invalid-fallback");
-        hasError = true;
+        if (!firstInvalidEl) firstInvalidEl = phoneEl;
       } else {
         phoneEl.classList.remove("user-invalid-fallback");
       }
+      if (!modalPickupDate.value.trim()) {
+        modalPickupDate.classList.add("user-invalid-fallback");
+        if (!firstInvalidEl) firstInvalidEl = modalPickupDate;
+      } else {
+        modalPickupDate.classList.remove("user-invalid-fallback");
+      }
+      if (currentState.tripMode === "transfer" && !flightNumberInput.value.trim()) {
+        flightNumberInput.classList.add("user-invalid-fallback");
+        if (!firstInvalidEl) firstInvalidEl = flightNumberInput;
+      } else {
+        flightNumberInput?.classList.remove("user-invalid-fallback");
+      }
 
-      if (hasError) {
-        checkoutAlert.textContent = "Please fill in all required fields highlighted in red.";
+      if (firstInvalidEl) {
+        checkoutAlert.textContent =
+          currentState.tripMode === "transfer"
+            ? "Please fill in all required fields (including your Flight Number for airport transfers)."
+            : "Please fill in all required fields highlighted in red.";
         checkoutAlert.hidden = false;
+        firstInvalidEl.focus();
         return;
       }
 
@@ -1963,6 +2027,17 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
       const isDeposit = planRadio?.value === "deposit25";
       const chargeUsd = isDeposit ? currentState.depositUsd : currentState.totalUsd;
       const chargeLkr = isDeposit ? currentState.depositLkr : currentState.totalLkr;
+
+      const rawFlightVal = flightNumberInput?.value.trim() || "";
+      const cleanFlightNumber = rawFlightVal
+        ? rawFlightVal
+        : currentState.tripMode === "multiday"
+        ? "Multi-Day Tour"
+        : "Hotel Pickup (No Flight)";
+      const cleanPickupDetail = flightHotelInput.value.trim() || currentState.originName;
+      const cleanDropoffDetail = dropoffHotelInput.value.trim() || currentState.destName;
+      const cleanSpecialNotes = (document.getElementById("special-requests") as HTMLTextAreaElement)?.value.trim() || "";
+      const paxSummary = `${passengerCount} Passenger${passengerCount > 1 ? "s" : ""}`;
 
       const payload = {
         tripMode: currentState.tripMode,
@@ -1991,10 +2066,16 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
         customerPhone: phoneEl.value.trim(),
         pickupDate: modalPickupDate.value || nativeDateInput.value,
         pickupTime: modalPickupTime.value || nativeTimeInput.value,
-        pickupDetail: flightHotelInput.value.trim(),
-        dropoffDetail: dropoffHotelInput.value.trim(),
-        specialRequests: (document.getElementById("special-requests") as HTMLTextAreaElement)?.value.trim() || "",
+        returnDate: isRoundTripActive ? (returnDateInput?.value || "") : "",
+        returnTime: isRoundTripActive ? (returnTimeInput?.value || "12:00") : "",
+        flightNumber: cleanFlightNumber,
+        flightOrHotel: `${cleanFlightNumber} • ${cleanPickupDetail}`,
+        pickupDetail: cleanPickupDetail,
+        dropoffDetail: cleanDropoffDetail,
+        specialRequests: cleanSpecialNotes,
+        specialNotes: cleanSpecialNotes,
         passengers: passengerCount,
+        passengersSummary: paxSummary,
         isRoundTrip: isRoundTripActive
       };
 
@@ -2002,6 +2083,7 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
       const originalBtnLabel = submitPayText.textContent || "";
       submitPayText.textContent = "Connecting to Dialog Genie IPG...";
 
+      let isValidationError = false;
       try {
         const response = await fetch("/api/create-payment", {
           method: "POST",
@@ -2009,8 +2091,9 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
           body: JSON.stringify(payload)
         });
 
-        const data = await response.json();
+        const data = await response.json().catch(() => ({}));
         if (!response.ok || !data.ok) {
+          isValidationError = response.status >= 400 && response.status < 500;
           throw new Error(data.error || "Payment gateway connection failed. Please try again.");
         }
 
@@ -2022,25 +2105,37 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
       } catch (err: any) {
         checkoutAlert.textContent = err.message || "An unexpected error occurred. Please try again or contact WhatsApp dispatch.";
         checkoutAlert.hidden = false;
-        const fallbackParams = new URLSearchParams({
-          id: `LWF-${Date.now().toString().slice(-6)}`,
-          name: payload.customerName,
-          email: payload.customerEmail,
-          phone: payload.customerPhone,
-          mode: payload.tripMode,
-          origin: payload.originName,
-          dest: payload.destName,
-          vehicle: payload.vehicleLabel,
-          date: payload.pickupDate,
-          time: payload.pickupTime,
-          flight: payload.pickupDetail,
-          pax: `${payload.passengers} Passengers`,
-          totalUsd: String(payload.totalUsd),
-          totalLkr: String(payload.totalLkr),
-          paidUsd: String(payload.chargeUsd),
-          paidLkr: String(payload.chargeLkr)
-        });
-        window.location.href = `/booking-confirmation/?${fallbackParams.toString()}`;
+        if (!isValidationError) {
+          const fallbackParams = new URLSearchParams({
+            id: `LWF-${Date.now().toString().slice(-6)}`,
+            name: payload.customerName,
+            email: payload.customerEmail,
+            phone: payload.customerPhone,
+            mode: payload.tripMode,
+            origin: payload.originName,
+            dest: payload.destName,
+            waypoint: payload.waypointLabel,
+            vehicle: payload.vehicleLabel,
+            date: payload.pickupDate,
+            time: payload.pickupTime,
+            roundTrip: payload.isRoundTrip ? "1" : "0",
+            returnDate: payload.returnDate,
+            returnTime: payload.returnTime,
+            flightNo: payload.flightNumber,
+            flight: payload.pickupDetail,
+            dropoff: payload.dropoffDetail,
+            pax: payload.passengersSummary,
+            notes: payload.specialNotes,
+            km: String(payload.distanceKm),
+            duration: payload.durationText,
+            plan: payload.paymentPlan,
+            totalUsd: String(payload.totalUsd),
+            totalLkr: String(payload.totalLkr),
+            paidUsd: String(payload.chargeUsd),
+            paidLkr: String(payload.chargeLkr)
+          });
+          window.location.href = `/booking-confirmation/?${fallbackParams.toString()}`;
+        }
       } finally {
         submitPayBtn.disabled = false;
         submitPayText.textContent = originalBtnLabel;

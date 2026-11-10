@@ -54,15 +54,35 @@ async function ensureD1Table(db) {
         customer_phone TEXT NOT NULL,
         pickup_date TEXT NOT NULL,
         pickup_time TEXT NOT NULL,
+        is_round_trip INTEGER DEFAULT 0,
+        return_date TEXT,
+        return_time TEXT,
+        flight_number TEXT,
         flight_or_hotel TEXT,
+        dropoff_detail TEXT,
         passengers_summary TEXT,
         special_notes TEXT,
         genie_transaction_id TEXT,
+        email_sent_at TEXT,
         created_at TEXT NOT NULL,
         updated_at TEXT NOT NULL
       )`
     )
     .run();
+
+  const migrations = [
+    "ALTER TABLE bookings ADD COLUMN is_round_trip INTEGER DEFAULT 0",
+    "ALTER TABLE bookings ADD COLUMN return_date TEXT",
+    "ALTER TABLE bookings ADD COLUMN return_time TEXT",
+    "ALTER TABLE bookings ADD COLUMN flight_number TEXT",
+    "ALTER TABLE bookings ADD COLUMN dropoff_detail TEXT",
+    "ALTER TABLE bookings ADD COLUMN email_sent_at TEXT"
+  ];
+  for (const sql of migrations) {
+    try {
+      await db.prepare(sql).run();
+    } catch {}
+  }
 }
 
 export async function onRequestPost(context) {
@@ -138,22 +158,27 @@ export async function onRequestPost(context) {
     const vehicleTier = VEHICLE_RATES[body.vehicleTier] ? body.vehicleTier : "sedan";
     const vSpec = VEHICLE_RATES[vehicleTier];
     const tourDays = Math.min(21, Math.max(1, parseInt(body.tourDays || "7", 10)));
-    const distanceKm = Math.min(3500, Math.max(10, parseInt(body.distanceKm || "148", 10)));
+    const distanceKm = Math.min(3500, Math.max(1, parseInt(body.distanceKm || "148", 10)));
     const waypointKey = WAYPOINT_EXTRAS[body.waypointKey] !== undefined ? body.waypointKey : "none";
     const waypointExtraUsd = WAYPOINT_EXTRAS[waypointKey] || 0;
+    const isRoundTrip = Boolean(body.isRoundTrip);
+    const returnDate = isRoundTrip ? String(body.returnDate || "").trim() : "";
+    const returnTime = isRoundTrip ? String(body.returnTime || "12:00").trim() : "";
 
-    // Server-side fare calculation (prevents client-side price tampering)
+    // Server-side fare calculation (synced 1:1 with frontend UI to prevent tampering)
     let totalUsd = 0;
     if (tripMode === "multiday") {
-      totalUsd = tourDays * vSpec.dailyMultiDayUsd;
+      totalUsd = Math.round(tourDays * vSpec.dailyMultiDayUsd);
     } else {
-      const rawKm = Math.max(12, distanceKm - (waypointExtraUsd > 0 ? 18 : 0));
-      totalUsd = Math.round(vSpec.baseTransferUsd + rawKm * vSpec.perKmUsd + waypointExtraUsd);
+      totalUsd = Math.round(vSpec.baseTransferUsd + distanceKm * vSpec.perKmUsd + waypointExtraUsd);
+      if (isRoundTrip) {
+        totalUsd = Math.round(totalUsd * 1.9);
+      }
     }
 
     const totalLkr = totalUsd * USD_TO_LKR;
     const paymentPlan = body.paymentPlan === "deposit25" ? "deposit25" : "full";
-    const chargeUsd = paymentPlan === "deposit25" ? Math.max(10, Math.round(totalUsd * 0.25)) : totalUsd;
+    const chargeUsd = paymentPlan === "deposit25" ? Math.max(15, Math.round(totalUsd * 0.25)) : totalUsd;
     const chargeLkr = chargeUsd * USD_TO_LKR;
 
     const year = new Date().getUTCFullYear();
@@ -161,6 +186,14 @@ export async function onRequestPost(context) {
     const bookingId = `LWF-${year}-${randCode}`;
     const invoiceId = `INV-${bookingId}`;
     const nowIso = new Date().toISOString();
+
+    const flightNumber = String(body.flightNumber || body.flightNo || "").trim() || (tripMode === "transfer" ? "Hotel Pickup (No Flight)" : "Multi-Day Tour");
+    const pickupDetail = String(body.pickupDetail || body.flightOrHotel || verifiedOriginName).trim();
+    const dropoffDetail = String(body.dropoffDetail || body.destName || "Sigiriya").trim();
+    const passengersSummary = String(
+      body.passengersSummary || (body.passengers ? `${body.passengers} Passengers` : "2 Passengers")
+    ).trim();
+    const specialNotes = String(body.specialNotes || body.specialRequests || "").trim();
 
     const bookingRecord = {
       bookingId,
@@ -185,9 +218,14 @@ export async function onRequestPost(context) {
       customerPhone,
       pickupDate,
       pickupTime,
-      flightOrHotel: String(body.flightOrHotel || "").trim(),
-      passengersSummary: String(body.passengersSummary || "2 Adults").trim(),
-      specialNotes: String(body.specialNotes || "").trim(),
+      isRoundTrip,
+      returnDate,
+      returnTime,
+      flightNumber,
+      flightOrHotel: pickupDetail,
+      dropoffDetail,
+      passengersSummary,
+      specialNotes,
       createdAt: nowIso
     };
 
@@ -202,9 +240,10 @@ export async function onRequestPost(context) {
             vehicle_tier, vehicle_label, distance_km, duration_text,
             total_usd, total_lkr, charge_usd, charge_lkr,
             customer_name, customer_email, customer_phone,
-            pickup_date, pickup_time, flight_or_hotel, passengers_summary, special_notes,
+            pickup_date, pickup_time, is_round_trip, return_date, return_time,
+            flight_number, flight_or_hotel, dropoff_detail, passengers_summary, special_notes,
             created_at, updated_at
-          ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
+          ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
         )
           .bind(
             bookingRecord.bookingId,
@@ -229,7 +268,12 @@ export async function onRequestPost(context) {
             bookingRecord.customerPhone,
             bookingRecord.pickupDate,
             bookingRecord.pickupTime,
+            bookingRecord.isRoundTrip ? 1 : 0,
+            bookingRecord.returnDate,
+            bookingRecord.returnTime,
+            bookingRecord.flightNumber,
             bookingRecord.flightOrHotel,
+            bookingRecord.dropoffDetail,
             bookingRecord.passengersSummary,
             bookingRecord.specialNotes,
             nowIso,
@@ -256,7 +300,12 @@ export async function onRequestPost(context) {
       vehicle: bookingRecord.vehicleLabel,
       date: bookingRecord.pickupDate,
       time: bookingRecord.pickupTime,
+      roundTrip: bookingRecord.isRoundTrip ? "1" : "0",
+      returnDate: bookingRecord.returnDate,
+      returnTime: bookingRecord.returnTime,
+      flightNo: bookingRecord.flightNumber,
       flight: bookingRecord.flightOrHotel,
+      dropoff: bookingRecord.dropoffDetail,
       pax: bookingRecord.passengersSummary,
       notes: bookingRecord.specialNotes,
       km: String(bookingRecord.distanceKm),
@@ -330,12 +379,10 @@ export async function onRequestPost(context) {
     }
 
     // 3. Sandbox / Instant Voucher Fallback (when GENIE_API_KEY is not yet added in Cloudflare settings)
-    confirmParams.set("status", "CONFIRMED_VOUCHER");
-    const fallbackUrl = `${siteOrigin}/booking-confirmation/?${confirmParams.toString()}`;
-
-    // Trigger notification webhook internally so lankawayfinder@gmail.com and customer still receive their emails!
+    // Trigger notification webhook internally so lankawayfinder@gmail.com and customer receive pickup + flight emails
+    let webhookOutcome = { emailChannel: "none", dispatchedTo: (env && env.ADMIN_EMAIL) || ADMIN_EMAIL_DEFAULT };
     try {
-      await fetch(`${siteOrigin}/api/genie-webhook`, {
+      const whRes = await fetch(`${siteOrigin}/api/genie-webhook`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -345,7 +392,16 @@ export async function onRequestPost(context) {
           bookingSnapshot: bookingRecord
         })
       });
+      if (whRes.ok) {
+        webhookOutcome = await whRes.json().catch(() => webhookOutcome);
+      }
     } catch {}
+
+    confirmParams.set("status", "CONFIRMED_VOUCHER");
+    if (webhookOutcome.emailChannel) {
+      confirmParams.set("mail", webhookOutcome.emailChannel);
+    }
+    const fallbackUrl = `${siteOrigin}/booking-confirmation/?${confirmParams.toString()}`;
 
     return new Response(
       JSON.stringify({
@@ -353,7 +409,8 @@ export async function onRequestPost(context) {
         bookingId: bookingRecord.bookingId,
         invoiceId: bookingRecord.invoiceId,
         paymentUrl: fallbackUrl,
-        adminEmail: (env && env.ADMIN_EMAIL) || ADMIN_EMAIL_DEFAULT
+        adminEmail: webhookOutcome.dispatchedTo || (env && env.ADMIN_EMAIL) || ADMIN_EMAIL_DEFAULT,
+        emailChannel: webhookOutcome.emailChannel || "none"
       }),
       { status: 200, headers: { "Content-Type": "application/json" } }
     );

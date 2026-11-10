@@ -2569,8 +2569,8 @@ Web: **https://lankawayfinder.tours**
 CONFIRMED VOUCHER Invoice No: **INV-LWF-2026-849201** Booking Ref: **LWF-2026-849201** Date Issued: **2026-11-09** Gateway Ref: **Dialog Genie IPG**
 ## 1. Billed To (Passenger & Paging Name)
 Full Name: **Valued Guest** Email Address: **guest@example.com** WhatsApp / Phone: **+94 77 405 2202** Passengers & Bags: **2 Adults • 2 Large Suitcases**
-## 2. Pickup & Chauffeur Handover Details
-Pickup Location: **Bandaranaike Int'l Airport (CMB)** Drop-off Destination: **Sigiriya Cultural Triangle** Pickup Date & Time: **Tomorrow at 09:00** Flight No. / Hotel: **Standard Lobby / Arrivals Meet & Greet**
+## 2. Pickup, Flight & Chauffeur Handover Details
+✈️ Flight Number: **UL 504 (Tracked by Dispatch)** Pickup Location: **Bandaranaike Int'l Airport (CMB)** Terminal / Pickup Hotel: **CMB Arrivals Meet & Greet Paging Board** Drop-off Destination: **Sigiriya Cultural Triangle** Drop-off Hotel / Villa: **Sigiriya Hotel / Resort** Pickup Date & Time: **Tomorrow at 09:00** Return Pickup: **—**
 
 | Service & Vehicle Specification | Route & Charter Terms | Total Fare |
 | --- | --- | --- |
