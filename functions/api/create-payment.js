@@ -94,21 +94,46 @@ export async function onRequestPost(context) {
     }
 
     const tripMode = body.tripMode === "multiday" ? "multiday" : "transfer";
-    const allowedOrigins = {
-      "cmb-airport": "Bandaranaike Int'l Airport (CMB)",
-      "negombo": "Negombo Beach Resort Zone",
-      "colombo-city": "Colombo City Center"
+    const CMB_LAT = 7.1808;
+    const CMB_LNG = 79.8841;
+
+    // Strict 25 km Geoblock from Bandaranaike International Airport (CMB) for Point-to-Point Transfers
+    const allowedAirportHubs = {
+      "cmb-airport": "Bandaranaike Int'l Airport (CMB) — Katunayake",
+      "negombo": "Negombo Beach Resort Zone (~11 km from CMB)",
+      "katunayake": "Katunayake Airport Transit Hotels (~3 km from CMB)",
+      "waikkal": "Waikkal / Kochchikade Hotels (~18 km from CMB)",
+      "ja-ela": "Ja-Ela / Seeduwa Highway Corridor (~10 km from CMB)"
     };
+
     const originKey = String(body.originKey || "cmb-airport").trim();
-    if (!allowedOrigins[originKey]) {
+    let isWithin25kmAirportZone = Boolean(allowedAirportHubs[originKey]);
+
+    if (body.pickupLat && body.pickupLng) {
+      const pLat = parseFloat(body.pickupLat);
+      const pLng = parseFloat(body.pickupLng);
+      if (!isNaN(pLat) && !isNaN(pLng)) {
+        const dLat = ((pLat - CMB_LAT) * Math.PI) / 180;
+        const dLng = ((pLng - CMB_LNG) * Math.PI) / 180;
+        const a =
+          Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+          Math.cos((CMB_LAT * Math.PI) / 180) * Math.cos((pLat * Math.PI) / 180) *
+          Math.sin(dLng / 2) * Math.sin(dLng / 2);
+        const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+        const distKm = 6371 * c;
+        isWithin25kmAirportZone = distKm <= 25.0;
+      }
+    }
+
+    if (tripMode === "transfer" && !isWithin25kmAirportZone) {
       return new Response(
         JSON.stringify({
-          error: "Starting pickup location must be Bandaranaike International Airport (CMB), Negombo, or Colombo."
+          error: "Starting pickup for Point-to-Point transfers must be within 25 km of Bandaranaike International Airport (CMB / Katunayake / Negombo). For pickups outside this 25km zone, please choose Multi-Day Chauffeur Hire or contact dispatch on WhatsApp."
         }),
         { status: 400, headers: { "Content-Type": "application/json" } }
       );
     }
-    const verifiedOriginName = allowedOrigins[originKey];
+    const verifiedOriginName = allowedAirportHubs[originKey] || String(body.originName || "Bandaranaike Int'l Airport (CMB)");
 
     const vehicleTier = VEHICLE_RATES[body.vehicleTier] ? body.vehicleTier : "sedan";
     const vSpec = VEHICLE_RATES[vehicleTier];

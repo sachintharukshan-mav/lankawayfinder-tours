@@ -64,65 +64,106 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
 
           <!-- 2. Pickup, Stopover & Drop-off Locations -->
           <fieldset class="uber-fieldset">
-            <legend class="uber-legend">2. Enter Pickup &amp; Destination</legend>
+            <legend class="uber-legend">
+              <span>2. Route: Pickup &amp; Destination</span>
+              <span class="uber-geoblock-pill">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+                  <path d="M12 22s-8-4.5-8-11.8A8 8 0 0 1 12 2a8 8 0 0 1 8 8.2c0 7.3-8 11.8-8 11.8z" />
+                  <circle cx="12" cy="10" r="3" />
+                </svg>
+                <span>25 km Airport Dispatch Zone</span>
+              </span>
+            </legend>
 
-            <!-- Google Maps Places Autocomplete Container (hydrated when PUBLIC_GOOGLE_MAPS_API_KEY is active) -->
-            <div id="gmp-autocomplete-slot" class="gmp-autocomplete-slot" hidden></div>
-
-            <div class="uber-route-timeline">
-              <!-- Pickup Field (Strictly locked to CMB Airport, Negombo, or Colombo) -->
-              <div class="uber-field-group">
-                <label for="uber-origin-select" class="uber-label">
-                  <span class="uber-pin uber-pin--origin" aria-hidden="true">●</span>
-                  <span>Starting Pickup Zone (CMB Airport, Negombo or Colombo Only) <span class="req-star" aria-hidden="true">*</span></span>
-                </label>
-                <span id="origin-hint" class="uber-hint">Dispatch Zone Rule: All transfers &amp; tours depart strictly from Bandaranaike Int'l Airport (CMB), Negombo, or Colombo.</span>
-                <select id="uber-origin-select" name="originHub" class="uber-select" aria-describedby="origin-hint" required>
-                  <option value="cmb-airport" selected>1. Bandaranaike Int'l Airport (CMB) — Katunayake Arrivals</option>
-                  <option value="negombo">2. Negombo (Beach Resort Strip &amp; Negombo Town Hotels)</option>
-                  <option value="colombo-city">3. Colombo City Hotels (Fort, Galle Face, Kollupitiya, Mount Lavinia)</option>
-                </select>
-                <!-- Live Google Maps Geofenced Pickup Hotel Search (Restricted to Colombo/Negombo/CMB Bounds) -->
-                <div id="gmp-pickup-autocomplete-wrap" class="gmp-autocomplete-slot" hidden>
-                  <span class="uber-hint" style="margin-top:0.45rem;color:#0E6A3B;font-weight:600;">
-                    🔒 Google Maps Geoblock Active (Point-to-Point): Search any hotel or terminal strictly inside CMB Airport, Negombo, or Colombo:
-                  </span>
-                  <div id="gmp-pickup-autocomplete-slot"></div>
-                  <div id="gmp-pickup-geoblock-error" class="lwf-error-msg" role="alert" style="margin-top:0.35rem;" hidden>
-                    🚫 Point-to-Point transfers can only start from Bandaranaike Int'l Airport (CMB), Negombo, or Colombo. Please select a pickup within these 3 zones.
+            <div class="uber-route-card">
+              <!-- Pickup Location Section (Green Pin) -->
+              <div class="uber-loc-block">
+                <div class="uber-loc-header">
+                  <div class="uber-loc-title">
+                    <span class="uber-route-pin uber-route-pin--green" aria-hidden="true"></span>
+                    <div>
+                      <strong class="uber-loc-name">Pickup Location</strong>
+                      <span class="uber-loc-sub">Strictly within 25 km of Bandaranaike Int'l Airport (CMB)</span>
+                    </div>
                   </div>
+                  <span class="uber-zone-tag">25 km Geoblocked</span>
+                </div>
+
+                <!-- 1-Click Fast Pickup Chips -->
+                <div class="uber-chip-scroller" role="group" aria-label="Quick Pickup Locations">
+                  <button type="button" class="uber-chip uber-chip--active" data-origin="cmb-airport">
+                    ✈️ CMB Airport (Arrivals)
+                  </button>
+                  <button type="button" class="uber-chip" data-origin="negombo">
+                    🏖️ Negombo Beach Strip
+                  </button>
+                  <button type="button" class="uber-chip" data-origin="katunayake">
+                    🏨 Katunayake Transit Hotels
+                  </button>
+                  <button type="button" class="uber-chip" data-origin="waikkal">
+                    🌴 Waikkal / Kochchikade
+                  </button>
+                  <button type="button" class="uber-chip" data-origin="ja-ela">
+                    🚗 Ja-Ela / Seeduwa
+                  </button>
+                </div>
+
+                <!-- Searchable / Categorized Pickup Dropdown -->
+                <div class="uber-input-wrap">
+                  <select id="uber-origin-select" name="originHub" class="uber-select uber-select--pickup" required>
+                    <option value="cmb-airport" selected>1. Bandaranaike Int'l Airport (CMB) — Katunayake Arrivals (0 km)</option>
+                    <option value="negombo">2. Negombo Beach Resort Strip &amp; Town Hotels (~11 km from CMB)</option>
+                    <option value="katunayake">3. Katunayake Airport Transit Hotels &amp; Villas (~3 km from CMB)</option>
+                    <option value="waikkal">4. Waikkal / Kochchikade Beach Hotels (~18 km from CMB)</option>
+                    <option value="ja-ela">5. Ja-Ela / Seeduwa Highway Corridor (~10 km from CMB)</option>
+                  </select>
+                </div>
+                <div id="uber-origin-geoblock-warn" class="uber-geoblock-warning" hidden>
+                  ⚠️ <strong>25 km Dispatch Rule:</strong> Point-to-Point transfers depart strictly within 25 km of Bandaranaike International Airport (CMB / Katunayake / Negombo). For pickups outside this 25km zone (e.g. Colombo City / Down South), please select <strong>Multi-Day Private Chauffeur</strong>.
                 </div>
               </div>
 
-              <!-- Optional En-Route Stopover / Sightseeing Waypoint -->
-              <div class="uber-field-group" id="uber-waypoint-group">
-                <label for="uber-waypoint-select" class="uber-label">
-                  <span class="uber-pin uber-pin--waypoint" aria-hidden="true">◆</span>
-                  <span>Optional En-Route Stopover (Locked Luggage Custody)</span>
-                </label>
-                <span id="waypoint-hint" class="uber-hint">Driver waits with your suitcases locked inside the vehicle.</span>
-                <select id="uber-waypoint-select" name="waypoint" class="uber-select" aria-describedby="waypoint-hint">
-                  <option value="none" selected>Direct Express Transfer (No Extended Stopover)</option>
-                  <option value="pinnawala">+ Pinnawala Elephant Sanctuary Stopover (+2 hrs / +$15)</option>
-                  <option value="dambulla">+ Dambulla Golden Cave Temple Stopover (+2 hrs / +$15)</option>
-                  <option value="sigiriya-stop">+ Sigiriya Lion Rock Climb Stopover (+3.5 hrs / +$22)</option>
-                  <option value="udawalawe-safari">+ Udawalawe 3.5h Safari Handover Stop (+3.5 hrs / +$25)</option>
-                  <option value="galle-stop">+ Galle Dutch Fort Guided Walk Stopover (+2 hrs / +$15)</option>
-                  <option value="train-relay">+ Kandy/Nanu Oya → Ella Scenic Train Luggage Relay (+$20)</option>
-                </select>
+              <!-- Route Divider Connector with Optional Stopover -->
+              <div class="uber-loc-divider">
+                <div class="uber-timeline-line" aria-hidden="true"></div>
+                <button type="button" id="uber-toggle-stopover-btn" class="uber-stopover-toggle" aria-expanded="false" aria-controls="uber-waypoint-group">
+                  <span class="uber-stopover-icon" aria-hidden="true">+</span>
+                  <span id="uber-stopover-btn-text">Add En-Route Stopover</span>
+                </button>
               </div>
 
-              <!-- Multi-Day Duration Selector (Visible when Multi-Day mode is active) -->
-              <div class="uber-field-group" id="uber-days-group" hidden>
+              <!-- En-Route Stopover Selector (Collapsible) -->
+              <div class="uber-stopover-drawer" id="uber-waypoint-group" hidden>
+                <div class="uber-loc-block uber-loc-block--stopover">
+                  <div class="uber-loc-title">
+                    <span class="uber-route-pin uber-route-pin--amber" aria-hidden="true"></span>
+                    <div>
+                      <strong class="uber-loc-name">En-Route Sightseeing / Wildlife Stopover</strong>
+                      <span class="uber-loc-sub">Driver waits with your luggage locked inside vehicle</span>
+                    </div>
+                  </div>
+                  <select id="uber-waypoint-select" name="waypoint" class="uber-select">
+                    <option value="none" selected>Direct Express Transfer (No Extended Stopover)</option>
+                    <option value="pinnawala">+ Pinnawala Elephant Sanctuary Stopover (+2 hrs / +$15)</option>
+                    <option value="dambulla">+ Dambulla Golden Cave Temple Stopover (+2 hrs / +$15)</option>
+                    <option value="sigiriya-stop">+ Sigiriya Lion Rock Climb Stopover (+3.5 hrs / +$22)</option>
+                    <option value="udawalawe-safari">+ Udawalawe 3.5h Safari Handover Stop (+3.5 hrs / +$25)</option>
+                    <option value="galle-stop">+ Galle Dutch Fort Guided Walk Stopover (+2 hrs / +$15)</option>
+                    <option value="train-relay">+ Kandy/Nanu Oya → Ella Scenic Train Luggage Relay (+$20)</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- Multi-Day Tour Duration (Shown when tripMode === "multiday") -->
+              <div class="uber-field-group" id="uber-days-group" style="padding:0.75rem 1.15rem;margin:0;background:#F8FAFC;border-bottom:1px solid #E2E8F0;" hidden>
                 <label for="uber-tour-days" class="uber-label">
                   <span class="uber-pin uber-pin--waypoint" aria-hidden="true">★</span>
-                  <span>Multi-Day Chauffeur Hire Duration (Active Touring Days)</span>
+                  <span>Multi-Day Chauffeur Duration (Active Touring Days)</span>
                 </label>
-                <span id="days-hint" class="uber-hint">Includes 150 km/day averaged across trip, fuel, tolls &amp; driver's own lodging.</span>
-                <select id="uber-tour-days" name="tourDays" class="uber-select" aria-describedby="days-hint">
+                <select id="uber-tour-days" name="tourDays" class="uber-select">
                   <option value="3">3 Days / 2 Nights (450 km included)</option>
                   <option value="4">4 Days / 3 Nights (600 km included)</option>
-                  <option value="5">5 Days / 4 Nights — Hills &amp; South Coast Drop (750 km)</option>
+                  <option value="5">5 Days / 4 Nights — Hills &amp; Coast Drop (750 km)</option>
                   <option value="6">6 Days / 5 Nights (900 km included)</option>
                   <option value="7" selected>7 Days / 6 Nights — Classic Island Circuit (1,050 km)</option>
                   <option value="8">8 Days / 7 Nights (1,200 km included)</option>
@@ -132,34 +173,77 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
                 </select>
               </div>
 
-              <!-- Drop-off Field -->
-              <div class="uber-field-group" style="margin-bottom:0;">
-                <label for="uber-dest-select" class="uber-label">
-                  <span class="uber-pin uber-pin--dest" aria-hidden="true">■</span>
-                  <span>Drop-off Destination <span class="req-star" aria-hidden="true">*</span></span>
-                </label>
-                <select id="uber-dest-select" name="destHub" class="uber-select" required>
-                  <option value="cmb-airport">Bandaranaike Int'l Airport (CMB) — Katunayake</option>
-                  <option value="colombo-city">Colombo City Hotels (Fort / Galle Face / Cinnamon Gardens)</option>
-                  <option value="negombo">Negombo Beach Hotels</option>
-                  <option value="sigiriya" selected>Sigiriya / Habarana / Dambulla</option>
-                  <option value="kandy">Kandy City &amp; Hill Resorts</option>
-                  <option value="nuwara-eliya">Nuwara Eliya / Nanu Oya Railway Station</option>
-                  <option value="ella">Ella Town / Nine Arch Bridge Area</option>
-                  <option value="udawalawe">Udawalawe National Park Gate / Hotels</option>
-                  <option value="yala">Yala / Tissamaharama / Kataragama</option>
-                  <option value="mirissa">Mirissa / Weligama Beach</option>
-                  <option value="galle">Galle Fort / Unawatuna</option>
-                  <option value="bentota">Bentota / Ahungalla / Kalutara</option>
-                  <option value="hiriketiya">Hiriketiya / Tangalle</option>
-                  <option value="trincomalee">Trincomalee / Nilaveli (East Coast)</option>
-                  <option value="arugam-bay">Arugam Bay (East Coast)</option>
-                  <option value="anuradhapura">Anuradhapura Ancient City</option>
-                </select>
-                <!-- Live Google Maps Island-Wide Drop-off Hotel Search -->
-                <div id="gmp-dest-autocomplete-wrap" class="gmp-autocomplete-slot" hidden>
-                  <span class="uber-hint" style="margin-top:0.45rem;">Or search exact drop-off hotel/villa anywhere in Sri Lanka on Google Maps:</span>
-                  <div id="gmp-dest-autocomplete-slot"></div>
+              <!-- Drop-off Destination Section (Red Pin) -->
+              <div class="uber-loc-block" style="border-bottom:none;">
+                <div class="uber-loc-header">
+                  <div class="uber-loc-title">
+                    <span class="uber-route-pin uber-route-pin--red" aria-hidden="true"></span>
+                    <div>
+                      <strong class="uber-loc-name">Drop-off Destination</strong>
+                      <span class="uber-loc-sub">Island-Wide Across Sri Lanka</span>
+                    </div>
+                  </div>
+                  <span class="uber-zone-tag uber-zone-tag--island">Island-Wide</span>
+                </div>
+
+                <!-- 1-Click Popular Destination Chips -->
+                <div class="uber-chip-scroller" role="group" aria-label="Popular Destinations">
+                  <button type="button" class="uber-chip uber-chip--dest uber-chip--active" data-dest="sigiriya">
+                    🏰 Sigiriya
+                  </button>
+                  <button type="button" class="uber-chip uber-chip--dest" data-dest="kandy">
+                    ⛰️ Kandy
+                  </button>
+                  <button type="button" class="uber-chip uber-chip--dest" data-dest="ella">
+                    🍵 Ella
+                  </button>
+                  <button type="button" class="uber-chip uber-chip--dest" data-dest="mirissa">
+                    🌊 Mirissa / Galle
+                  </button>
+                  <button type="button" class="uber-chip uber-chip--dest" data-dest="bentota">
+                    🏖️ Bentota
+                  </button>
+                  <button type="button" class="uber-chip uber-chip--dest" data-dest="yala">
+                    🐘 Yala
+                  </button>
+                  <button type="button" class="uber-chip uber-chip--dest" data-dest="nuwara-eliya">
+                    🍓 Nuwara Eliya
+                  </button>
+                  <button type="button" class="uber-chip uber-chip--dest" data-dest="colombo-city">
+                    🏙️ Colombo City
+                  </button>
+                </div>
+
+                <!-- Comprehensive Destination Selector with Clear Categories -->
+                <div class="uber-input-wrap">
+                  <select id="uber-dest-select" name="destHub" class="uber-select uber-select--dest" required>
+                    <optgroup label="Popular Cultural &amp; Nature Hubs">
+                      <option value="sigiriya" selected>Sigiriya / Dambulla / Habarana</option>
+                      <option value="kandy">Kandy Cultural Capital &amp; Peradeniya</option>
+                      <option value="anuradhapura">Anuradhapura Ancient City</option>
+                      <option value="nuwara-eliya">Nuwara Eliya Tea Country / Nanu Oya Station</option>
+                      <option value="ella">Ella Town / Nine Arch Bridge &amp; Ravana Falls</option>
+                    </optgroup>
+                    <optgroup label="South &amp; West Beach Resorts">
+                      <option value="bentota">Bentota / Ahungalla / Beruwala / Kalutara</option>
+                      <option value="galle">Galle Dutch Fort / Unawatuna Beach</option>
+                      <option value="mirissa">Mirissa / Weligama Surf &amp; Whale Bay</option>
+                      <option value="hiriketiya">Hiriketiya / Dickwella / Tangalle</option>
+                      <option value="negombo">Negombo Beach Hotels</option>
+                    </optgroup>
+                    <optgroup label="National Parks &amp; Wildlife Safaris">
+                      <option value="yala">Yala National Park / Tissamaharama / Kataragama</option>
+                      <option value="udawalawe">Udawalawe National Park Gate / Resorts</option>
+                    </optgroup>
+                    <optgroup label="East Coast &amp; Surfing">
+                      <option value="trincomalee">Trincomalee / Nilaveli &amp; Uppuveli</option>
+                      <option value="arugam-bay">Arugam Bay Surf Strip</option>
+                    </optgroup>
+                    <optgroup label="Commercial Capital &amp; Airport">
+                      <option value="colombo-city">Colombo City Hotels (Fort / Galle Face / Cinnamon)</option>
+                      <option value="cmb-airport">Bandaranaike Int'l Airport (CMB) — Katunayake</option>
+                    </optgroup>
+                  </select>
                 </div>
               </div>
             </div>
@@ -603,10 +687,15 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
     svgY: number;
   }
 
+  const CMB_AIRPORT_COORDS = { lat: 7.1808, lng: 79.8841 };
+
   const HUBS: Record<string, HubSpec> = {
-    "cmb-airport": { name: "Bandaranaike Int'l Airport (CMB)", shortName: "CMB Airport", lat: 7.1808, lng: 79.8841, svgX: 112, svgY: 368 },
-    "colombo-city": { name: "Colombo City Center", shortName: "Colombo", lat: 6.9271, lng: 79.8612, svgX: 110, svgY: 405 },
-    "negombo": { name: "Negombo Beach Resort Zone", shortName: "Negombo", lat: 7.2008, lng: 79.8358, svgX: 108, svgY: 355 },
+    "cmb-airport": { name: "Bandaranaike Int'l Airport (CMB) — Katunayake", shortName: "CMB Airport", lat: 7.1808, lng: 79.8841, svgX: 112, svgY: 368 },
+    "negombo": { name: "Negombo Beach Resort Strip & Town Hotels", shortName: "Negombo Beach", lat: 7.2008, lng: 79.8358, svgX: 108, svgY: 355 },
+    "katunayake": { name: "Katunayake Airport Transit Hotels & Villas", shortName: "Katunayake Hotels", lat: 7.1685, lng: 79.8885, svgX: 112, svgY: 370 },
+    "waikkal": { name: "Waikkal / Kochchikade Beach Hotels", shortName: "Waikkal / Kochchikade", lat: 7.2785, lng: 79.8375, svgX: 106, svgY: 345 },
+    "ja-ela": { name: "Ja-Ela / Seeduwa Highway Corridor", shortName: "Ja-Ela / Seeduwa", lat: 7.0754, lng: 79.8920, svgX: 111, svgY: 382 },
+    "colombo-city": { name: "Colombo City Center Hotels", shortName: "Colombo City", lat: 6.9271, lng: 79.8612, svgX: 110, svgY: 405 },
     "sigiriya": { name: "Sigiriya & Habarana Cultural Triangle", shortName: "Sigiriya", lat: 7.9570, lng: 80.7603, svgX: 215, svgY: 252 },
     "kandy": { name: "Kandy Sacred City & Hills", shortName: "Kandy", lat: 7.2906, lng: 80.6337, svgX: 198, svgY: 350 },
     "nuwara-eliya": { name: "Nuwara Eliya & Nanu Oya Station", shortName: "Nuwara Eliya", lat: 6.9497, lng: 80.7891, svgX: 216, svgY: 398 },
@@ -619,19 +708,11 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
     "hiriketiya": { name: "Hiriketiya & Tangalle Coast", shortName: "Hiriketiya", lat: 5.9628, lng: 80.7069, svgX: 208, svgY: 548 },
     "trincomalee": { name: "Trincomalee & Nilaveli Beach", shortName: "Trincomalee", lat: 8.5874, lng: 81.2152, svgX: 274, svgY: 162 },
     "arugam-bay": { name: "Arugam Bay Surf Point", shortName: "Arugam Bay", lat: 6.8404, lng: 81.8368, svgX: 334, svgY: 418 },
-    "anuradhapura": { name: "Anuradhapura Sacred City", shortName: "Anuradhapura", lat: 8.3114, lng: 80.4037, svgX: 175, svgY: 196 }
+    "anuradhapura": { name: "Anuradhapura Ancient City", shortName: "Anuradhapura", lat: 8.3114, lng: 80.4037, svgX: 175, svgY: 196 }
   };
 
-  // Curated exact road distances (km), drive durations (mins), and highway corridors from CMB Airport, Negombo & Colombo
-  const ALLOWED_PICKUP_HUBS = new Set(["cmb-airport", "negombo", "colombo-city"]);
-
-  // Strict Google Maps Bounding Box covering ONLY Colombo, CMB International Airport & Negombo
-  const WESTERN_PICKUP_GEOFENCE = {
-    south: 6.78, // Mount Lavinia / South Colombo limit
-    north: 7.30, // North Negombo limit
-    west: 79.80, // Western Coastline
-    east: 80.02  // Katunayake / Kelaniya East limit
-  };
+  // Strict 25 km Airport Zone for Point-to-Point Transfer pickups
+  const ALLOWED_AIRPORT_25KM_HUBS = new Set(["cmb-airport", "negombo", "katunayake", "waikkal", "ja-ela"]);
 
   const EXACT_ROUTES: Record<string, { km: number; mins: number; corridor: string }> = {
     "cmb-airport->sigiriya": { km: 148, mins: 195, corridor: "E04 Central Exp / A6 Highway" },
@@ -644,6 +725,9 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
     "cmb-airport->udawalawe": { km: 225, mins: 215, corridor: "E01 Southern Exp / Sabaragamuwa" },
     "cmb-airport->colombo-city": { km: 34, mins: 40, corridor: "E03 Airport Expressway" },
     "cmb-airport->negombo": { km: 14, mins: 22, corridor: "A3 Airport Approach Road" },
+    "cmb-airport->katunayake": { km: 4, mins: 8, corridor: "Airport Access Rd" },
+    "cmb-airport->waikkal": { km: 22, mins: 35, corridor: "A3 Negombo–Puttalam Road" },
+    "cmb-airport->ja-ela": { km: 14, mins: 20, corridor: "E03 / Negombo Rd" },
     "cmb-airport->nuwara-eliya": { km: 168, mins: 255, corridor: "Kitulgala / Hatton Tea Corridor" },
     "cmb-airport->trincomalee": { km: 245, mins: 275, corridor: "A6 Kurunegala–Habarana Highway" },
     "cmb-airport->arugam-bay": { km: 345, mins: 370, corridor: "E01 / Wellawaya–Monaragala" },
@@ -711,27 +795,19 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
     return Math.max(1, Math.round(R * c * 1.34)); // 1.34 winding factor for Sri Lankan roads
   }
 
-  // Strict Coordinate Geoblock Checker for Point-to-Point Transfer Starting Points:
-  // Only allows Bandaranaike Int'l Airport (CMB), Negombo, or Colombo
-  function verifyWesternPickupGeoblock(lat: number, lng: number): { allowed: boolean; matchedHubKey: string } {
-    if (
-      lat < WESTERN_PICKUP_GEOFENCE.south ||
-      lat > WESTERN_PICKUP_GEOFENCE.north ||
-      lng < WESTERN_PICKUP_GEOFENCE.west ||
-      lng > WESTERN_PICKUP_GEOFENCE.east
-    ) {
-      return { allowed: false, matchedHubKey: "cmb-airport" };
-    }
+  // Strict 25 km Geoblock from Bandaranaike International Airport (CMB)
+  function verifyAirport25kmGeoblock(lat: number, lng: number): { allowed: boolean; matchedHubKey: string; distanceKm: number } {
     const pt = { lat, lng };
-    const distCmb = haversineKm(pt, HUBS["cmb-airport"]) / 1.34;
-    const distNegombo = haversineKm(pt, HUBS["negombo"]) / 1.34;
-    const distColombo = haversineKm(pt, HUBS["colombo-city"]) / 1.34;
-
-    if (distCmb <= 10) return { allowed: true, matchedHubKey: "cmb-airport" };
-    if (distNegombo <= 14) return { allowed: true, matchedHubKey: "negombo" };
-    if (distColombo <= 20) return { allowed: true, matchedHubKey: "colombo-city" };
-
-    return { allowed: false, matchedHubKey: "cmb-airport" };
+    const distCmb = haversineKm(pt, CMB_AIRPORT_COORDS) / 1.34;
+    if (distCmb <= 25.0) {
+      if (distCmb <= 4.0) return { allowed: true, matchedHubKey: "cmb-airport", distanceKm: Math.round(distCmb) };
+      if (haversineKm(pt, HUBS["katunayake"]) / 1.34 <= 4.0) return { allowed: true, matchedHubKey: "katunayake", distanceKm: Math.round(distCmb) };
+      if (haversineKm(pt, HUBS["negombo"]) / 1.34 <= 8.0) return { allowed: true, matchedHubKey: "negombo", distanceKm: Math.round(distCmb) };
+      if (haversineKm(pt, HUBS["waikkal"]) / 1.34 <= 8.0) return { allowed: true, matchedHubKey: "waikkal", distanceKm: Math.round(distCmb) };
+      if (haversineKm(pt, HUBS["ja-ela"]) / 1.34 <= 8.0) return { allowed: true, matchedHubKey: "ja-ela", distanceKm: Math.round(distCmb) };
+      return { allowed: true, matchedHubKey: "cmb-airport", distanceKm: Math.round(distCmb) };
+    }
+    return { allowed: false, matchedHubKey: "cmb-airport", distanceKm: Math.round(distCmb) };
   }
 
   function getRouteMetrics(originKey: string, destKey: string): { km: number; mins: number; corridor: string } {
@@ -858,7 +934,9 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
 
       const tripMode = modeRadio ? modeRadio.value : "transfer";
       const vehicleKey = vehRadio ? vehRadio.value : "sedan";
-      const originKey = ALLOWED_PICKUP_HUBS.has(originSelect.value) ? originSelect.value : "cmb-airport";
+      const originKey = tripMode === "transfer" && !ALLOWED_AIRPORT_25KM_HUBS.has(originSelect.value)
+        ? "cmb-airport"
+        : originSelect.value;
       if (originSelect.value !== originKey) originSelect.value = originKey;
       const destKey = destSelect.value;
       const waypointKey = waypointSelect.value;
@@ -866,10 +944,8 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
 
       // Toggle transfer vs multiday fields
       if (tripMode === "multiday") {
-        waypointGroup.hidden = true;
         daysGroup.hidden = false;
       } else {
-        waypointGroup.hidden = false;
         daysGroup.hidden = true;
       }
 
@@ -944,7 +1020,7 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
       summaryLkr.textContent = `(LKR ${currentState.totalLkr.toLocaleString()} All-Inclusive)`;
       payBtnLabel.textContent = `Book & Pay Online ($${currentState.totalUsd} / LKR ${currentState.totalLkr.toLocaleString()}) →`;
 
-      // Update Map Overlay Badges & Vector Polyline
+      // Update Map Overlay Badges & Route
       badgeOrigin.textContent = `Pickup: ${originHub.shortName}`;
       badgeDest.textContent = `Drop-off: ${destHub.shortName}`;
       if (tripMode === "transfer" && waypointKey !== "none") {
@@ -972,22 +1048,80 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
       payDepBadge.textContent = `$${currentState.depositUsd} / LKR ${currentState.depositLkr.toLocaleString()}`;
       updateModalPaymentButton();
 
-      // If Google Maps Platform live canvas is active, compute real route via Routes API
+      // If Google Maps Platform live canvas is active, compute real route via Directions API
       if (!skipGoogleMapRefresh && typeof (window as any).__lwfUpdateGoogleMapRoute === "function") {
         (window as any).__lwfUpdateGoogleMapRoute(originHub, destHub, tripMode === "transfer" ? wpHub : undefined);
       }
     }
 
+    // Wire 1-Click Fast Pickup Chips for 25km Airport Zone
+    const pickupChips = routeForm?.querySelectorAll<HTMLButtonElement>(".uber-chip[data-origin]");
+    pickupChips?.forEach((chip) => {
+      chip.addEventListener("click", () => {
+        const originVal = chip.dataset.origin;
+        if (originVal && HUBS[originVal]) {
+          originSelect.value = originVal;
+          pickupChips.forEach((c) => c.classList.remove("uber-chip--active"));
+          chip.classList.add("uber-chip--active");
+          customGmpOrigin = null;
+          liveGmpRouteMetrics = null;
+          updateBookingState(false);
+        }
+      });
+    });
+
+    // Wire 1-Click Fast Destination Chips
+    const destChips = routeForm?.querySelectorAll<HTMLButtonElement>(".uber-chip[data-dest]");
+    destChips?.forEach((chip) => {
+      chip.addEventListener("click", () => {
+        const destVal = chip.dataset.dest;
+        if (destVal && HUBS[destVal]) {
+          destSelect.value = destVal;
+          destChips.forEach((c) => c.classList.remove("uber-chip--active"));
+          chip.classList.add("uber-chip--active");
+          customGmpDest = null;
+          liveGmpRouteMetrics = null;
+          updateBookingState(false);
+        }
+      });
+    });
+
+    // Toggle En-Route Stopover Drawer
+    const stopoverToggleBtn = document.getElementById("uber-toggle-stopover-btn");
+    const stopoverBtnText = document.getElementById("uber-stopover-btn-text");
+    if (stopoverToggleBtn && waypointGroup) {
+      stopoverToggleBtn.addEventListener("click", () => {
+        const isHidden = waypointGroup.hidden;
+        waypointGroup.hidden = !isHidden;
+        stopoverToggleBtn.setAttribute("aria-expanded", String(isHidden));
+        if (stopoverBtnText) {
+          stopoverBtnText.textContent = isHidden ? "− Remove En-Route Stopover" : "+ Add En-Route Stopover";
+        }
+        if (!isHidden) {
+          waypointSelect.value = "none";
+          updateBookingState(false);
+        }
+      });
+    }
+
     originSelect.addEventListener("change", () => {
       customGmpOrigin = null;
       liveGmpRouteMetrics = null;
-      const geoErr = document.getElementById("gmp-pickup-geoblock-error");
-      if (geoErr) geoErr.hidden = true;
+      pickupChips?.forEach((c) => {
+        c.classList.toggle("uber-chip--active", c.dataset.origin === originSelect.value);
+      });
+      const warnEl = document.getElementById("uber-origin-geoblock-warn");
+      if (warnEl) warnEl.hidden = true;
     });
+
     destSelect.addEventListener("change", () => {
       customGmpDest = null;
       liveGmpRouteMetrics = null;
+      destChips?.forEach((c) => {
+        c.classList.toggle("uber-chip--active", c.dataset.dest === destSelect.value);
+      });
     });
+
     routeForm.addEventListener("change", () => updateBookingState(false));
 
     // Open Modal Dialog using showModal() per modern-web-guidance `dialog`
@@ -1199,7 +1333,7 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
           }
           const s = document.createElement("script");
           s.id = "gmaps-api-script";
-          s.src = `https://maps.googleapis.com/maps/api/js?key=${apiKey}&libraries=places,geometry`;
+          s.src = `https://maps.googleapis.com/maps/api/js?key=${apiKey}&libraries=geometry`;
           s.async = true;
           s.defer = true;
           s.onload = () => resolve();
@@ -1221,10 +1355,7 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
           center: { lat: 7.8731, lng: 80.7718 }, // Sri Lanka center
           zoom: 8,
           mapTypeId: googleMaps.MapTypeId.ROADMAP,
-          mapTypeControl: true,
-          mapTypeControlOptions: {
-            position: googleMaps.ControlPosition.TOP_LEFT
-          },
+          mapTypeControl: false,
           zoomControl: true,
           zoomControlOptions: {
             position: googleMaps.ControlPosition.RIGHT_CENTER
@@ -1243,103 +1374,6 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
             strokeOpacity: 0.92
           }
         });
-
-        // Setup Place Autocomplete with strict Western Pickup Geoblock
-        const pickupWrap = document.getElementById("gmp-pickup-autocomplete-wrap");
-        const pickupSlot = document.getElementById("gmp-pickup-autocomplete-slot");
-        const geoblockError = document.getElementById("gmp-pickup-geoblock-error");
-
-        if (pickupWrap && pickupSlot && googleMaps.places) {
-          pickupWrap.hidden = false;
-          pickupSlot.innerHTML = "";
-          const pInput = document.createElement("input");
-          pInput.type = "text";
-          pInput.placeholder = "Search CMB Airport, Negombo or Colombo hotel...";
-          pInput.className = "lwf-input";
-          pickupSlot.appendChild(pInput);
-
-          const pickupAuto = new googleMaps.places.Autocomplete(pInput, {
-            componentRestrictions: { country: "lk" },
-            bounds: new googleMaps.LatLngBounds(
-              { lat: WESTERN_PICKUP_GEOFENCE.south, lng: WESTERN_PICKUP_GEOFENCE.west },
-              { lat: WESTERN_PICKUP_GEOFENCE.north, lng: WESTERN_PICKUP_GEOFENCE.east }
-            ),
-            strictBounds: true,
-            fields: ["name", "formatted_address", "geometry"]
-          });
-
-          pickupAuto.addListener("place_changed", () => {
-            const place = pickupAuto.getPlace();
-            if (!place.geometry || !place.geometry.location) return;
-            const lat = place.geometry.location.lat();
-            const lng = place.geometry.location.lng();
-            const check = verifyWesternPickupGeoblock(lat, lng);
-
-            if (!check.allowed) {
-              if (geoblockError) {
-                geoblockError.hidden = false;
-                geoblockError.style.display = "block";
-              }
-              return;
-            }
-
-            if (geoblockError) {
-              geoblockError.hidden = true;
-              geoblockError.style.display = "none";
-            }
-            originSelect.value = check.matchedHubKey;
-            const baseHub = HUBS[check.matchedHubKey] || HUBS["cmb-airport"];
-            const placeLabel = place.name || baseHub.name;
-            customGmpOrigin = {
-              name: `${placeLabel} (${baseHub.shortName})`,
-              shortName: placeLabel,
-              lat,
-              lng,
-              svgX: baseHub.svgX,
-              svgY: baseHub.svgY
-            };
-            const flightHotelInput = document.getElementById("flight-hotel") as HTMLInputElement | null;
-            if (flightHotelInput && place.name) {
-              flightHotelInput.value = place.name;
-            }
-            updateBookingState(false);
-          });
-        }
-
-        // Setup Drop-off Place Autocomplete (Island-Wide)
-        const destWrap = document.getElementById("gmp-dest-autocomplete-wrap");
-        const destSlot = document.getElementById("gmp-dest-autocomplete-slot");
-        if (destWrap && destSlot && googleMaps.places) {
-          destWrap.hidden = false;
-          destSlot.innerHTML = "";
-          const dInput = document.createElement("input");
-          dInput.type = "text";
-          dInput.placeholder = "Search island-wide destination hotel or city...";
-          dInput.className = "lwf-input";
-          destSlot.appendChild(dInput);
-
-          const destAuto = new googleMaps.places.Autocomplete(dInput, {
-            componentRestrictions: { country: "lk" },
-            fields: ["name", "formatted_address", "geometry"]
-          });
-
-          destAuto.addListener("place_changed", () => {
-            const place = destAuto.getPlace();
-            if (!place.geometry || !place.geometry.location) return;
-            const lat = place.geometry.location.lat();
-            const lng = place.geometry.location.lng();
-            const placeLabel = place.name || "Selected Destination";
-            customGmpDest = {
-              name: placeLabel,
-              shortName: placeLabel,
-              lat,
-              lng,
-              svgX: 215,
-              svgY: 252
-            };
-            updateBookingState(false);
-          });
-        }
 
         (window as any).__lwfUpdateGoogleMapRoute = (origin: HubSpec, dest: HubSpec, waypoint?: HubSpec) => {
           const req: any = {
@@ -2143,33 +2177,268 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
     text-align: center;
   }
 
-  /* Google Maps PlaceAutocompleteElement & Geoblock Alert Styling */
-  .gmp-autocomplete-wrap {
-    margin-top: 0.55rem;
-    padding: 0.65rem 0.75rem;
-    background: #F8FAFC;
-    border: 1px dashed #CBD5E1;
-    border-radius: 8px;
+  /* ============================================================================
+     MODERN ROUTE CARD, TACTILE CHIPS & 25KM GEOBLOCK STYLING
+     ============================================================================ */
+  .uber-geoblock-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    background: #EAF6EE;
+    color: #0E6A3B;
+    border: 1px solid rgba(14, 106, 59, 0.25);
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 0.2rem 0.6rem;
+    border-radius: 999px;
   }
 
-  .gmp-autocomplete-slot :global(gmp-place-autocomplete) {
-    width: 100%;
-    color-scheme: light;
-    border-radius: 8px;
-    border: 1.5px solid #B8B4AC;
-    background-color: #FFFFFF;
+  .uber-route-card {
+    background: #FFFFFF;
+    border: 1.5px solid #E2E8F0;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+    margin-bottom: 1.25rem;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
   }
 
-  .gmp-geoblock-alert {
-    display: none;
-    margin-top: 0.45rem;
-    padding: 0.55rem 0.75rem;
+  .uber-route-card:focus-within {
+    border-color: #DC8B19;
+    box-shadow: 0 6px 20px rgba(220, 139, 25, 0.12);
+  }
+
+  .uber-loc-block {
+    padding: 1rem 1.15rem;
+    border-bottom: 1px solid #F1F5F9;
+    background: #FFFFFF;
+  }
+
+  .uber-loc-block--stopover {
+    background: #FFFDF9;
+    border-bottom: 1px solid #FDE68A;
+  }
+
+  .uber-loc-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 0.65rem;
+  }
+
+  .uber-loc-title {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.65rem;
+  }
+
+  .uber-loc-name {
+    display: block;
+    font-size: 0.925rem;
+    font-weight: 800;
+    color: #0F172A;
+    line-height: 1.25;
+  }
+
+  .uber-loc-sub {
+    display: block;
+    font-size: 0.75rem;
+    color: #64748B;
+    margin-top: 0.1rem;
+  }
+
+  .uber-zone-tag {
+    display: inline-block;
+    font-size: 0.68rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    background: #EAF6EE;
+    color: #0E6A3B;
+    padding: 0.2rem 0.5rem;
     border-radius: 6px;
-    background: #FEF2F2;
-    border: 1px solid #FCA5A5;
-    color: #B91C1C;
+    flex-shrink: 0;
+  }
+
+  .uber-zone-tag--island {
+    background: #EFF6FF;
+    color: #1E40AF;
+  }
+
+  .uber-route-pin {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    margin-top: 0.25rem;
+    flex-shrink: 0;
+  }
+
+  .uber-route-pin--green {
+    background: #10B981;
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.25);
+  }
+
+  .uber-route-pin--red {
+    background: #EF4444;
+    border-radius: 2px;
+    box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.25);
+  }
+
+  .uber-route-pin--amber {
+    background: #F59E0B;
+    box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.25);
+  }
+
+  .uber-chip-scroller {
+    display: flex;
+    gap: 0.45rem;
+    overflow-x: auto;
+    padding: 0.25rem 0 0.65rem 0;
+    scrollbar-width: thin;
+    scrollbar-color: #CBD5E1 transparent;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .uber-chip-scroller::-webkit-scrollbar {
+    height: 4px;
+  }
+
+  .uber-chip-scroller::-webkit-scrollbar-thumb {
+    background: #CBD5E1;
+    border-radius: 4px;
+  }
+
+  .uber-chip {
+    appearance: none;
+    background: #F8FAFC;
+    border: 1px solid #E2E8F0;
+    border-radius: 999px;
+    padding: 0.35rem 0.75rem;
     font-size: 0.78rem;
     font-weight: 600;
-    line-height: 1.4;
+    color: #334155;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.15s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    flex-shrink: 0;
+  }
+
+  .uber-chip:hover {
+    background: #F1F5F9;
+    border-color: #CBD5E1;
+    color: #0F172A;
+    transform: translateY(-1px);
+  }
+
+  .uber-chip--active {
+    background: #16252B;
+    border-color: #16252B;
+    color: #FFFFFF;
+    font-weight: 700;
+    box-shadow: 0 2px 8px rgba(22, 37, 43, 0.18);
+  }
+
+  .uber-chip--active:hover {
+    background: #0F172A;
+    border-color: #0F172A;
+    color: #FFFFFF;
+  }
+
+  .uber-loc-divider {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.4rem 1.15rem;
+    background: #F8FAFC;
+    border-bottom: 1px solid #F1F5F9;
+    position: relative;
+  }
+
+  .uber-timeline-line {
+    position: absolute;
+    left: 1.55rem;
+    top: -12px;
+    bottom: -12px;
+    width: 2px;
+    background: #CBD5E1;
+    pointer-events: none;
+  }
+
+  .uber-stopover-toggle {
+    appearance: none;
+    background: #FFFFFF;
+    border: 1px dashed #CBD5E1;
+    border-radius: 999px;
+    padding: 0.25rem 0.75rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #B45309;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    margin-left: auto;
+    transition: all 0.15s ease;
+  }
+
+  .uber-stopover-toggle:hover {
+    background: #FEF3C7;
+    border-color: #F59E0B;
+  }
+
+  .uber-stopover-icon {
+    font-size: 0.9rem;
+    line-height: 1;
+  }
+
+  .uber-stopover-drawer {
+    animation: fadeIn 0.2s ease-in-out;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .uber-input-wrap {
+    margin-top: 0.35rem;
+  }
+
+  .uber-select--pickup,
+  .uber-select--dest {
+    width: 100%;
+    min-height: 44px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    border-radius: 10px;
+    border: 1.5px solid #CBD5E1;
+    background-color: #F8FAFC;
+    color: #0F172A;
+    padding: 0.55rem 0.85rem;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  .uber-select--pickup:focus,
+  .uber-select--dest:focus {
+    outline: none;
+    border-color: #DC8B19;
+    background-color: #FFFFFF;
+    box-shadow: 0 0 0 3px rgba(220, 139, 25, 0.15);
+  }
+
+  .uber-geoblock-warning {
+    margin-top: 0.65rem;
+    padding: 0.65rem 0.85rem;
+    background: #FFFBEB;
+    border: 1px solid #FDE68A;
+    border-radius: 8px;
+    font-size: 0.78rem;
+    line-height: 1.45;
+    color: #92400E;
   }
 </style>
