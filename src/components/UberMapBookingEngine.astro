@@ -376,24 +376,7 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
               </div>
             </label>
 
-            <!-- 3. Crossover SUV -->
-            <label class="uber-v-card" data-tier="suv">
-              <input type="radio" name="vehicleTier" value="suv" class="visually-hidden" />
-              <img src="/assets/vehicles/crossover-suv.jpg" alt="Crossover SUV" class="uber-v-img" width="76" height="54" loading="lazy" />
-              <div class="uber-v-details">
-                <div class="uber-v-head">
-                  <strong class="uber-v-name">Crossover SUV</strong>
-                  <span class="uber-v-capacity">👤 1–3 • 🧳 3</span>
-                </div>
-                <div class="uber-v-models">Honda Vezel / Raize • High Clearance for Hills</div>
-              </div>
-              <div class="uber-v-pricing">
-                <strong class="uber-v-usd" data-usd-for="suv">$78</strong>
-                <span class="uber-v-lkr" data-lkr-for="suv">LKR 23,400</span>
-              </div>
-            </label>
-
-            <!-- 4. Executive Mini-Van -->
+            <!-- 3. Executive Mini-Van -->
             <label class="uber-v-card" data-tier="minivan">
               <input type="radio" name="vehicleTier" value="minivan" class="visually-hidden" />
               <img src="/assets/vehicles/executive-kdh-minivan.jpg" alt="Executive KDH Van" class="uber-v-img" width="76" height="54" loading="lazy" />
@@ -411,7 +394,7 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
               </div>
             </label>
 
-            <!-- 5. Grand High-Roof Van -->
+            <!-- 4. Grand High-Roof Van -->
             <label class="uber-v-card" data-tier="hiace">
               <input type="radio" name="vehicleTier" value="hiace" class="visually-hidden" />
               <img src="/assets/vehicles/grand-highroof-van.jpg" alt="Grand High-Roof Van" class="uber-v-img" width="76" height="54" loading="lazy" />
@@ -744,7 +727,6 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
   > = {
     compact: { label: "Economy Compact Car", models: "Suzuki WagonR / Axia", baseTransferUsd: 18, perKmUsd: 0.25, dailyMultiDayUsd: 52 },
     sedan: { label: "Comfort Hybrid Sedan", models: "Toyota Prius / Axio", baseTransferUsd: 22, perKmUsd: 0.31, dailyMultiDayUsd: 68 },
-    suv: { label: "Compact Crossover SUV", models: "Honda Vezel / Raize", baseTransferUsd: 26, perKmUsd: 0.35, dailyMultiDayUsd: 78 },
     minivan: { label: "Executive KDH Mini-Van", models: "Toyota KDH Flat-Roof", baseTransferUsd: 32, perKmUsd: 0.39, dailyMultiDayUsd: 85 },
     hiace: { label: "Grand High-Roof KDH Van", models: "Toyota KDH High-Roof", baseTransferUsd: 38, perKmUsd: 0.45, dailyMultiDayUsd: 102 }
   };

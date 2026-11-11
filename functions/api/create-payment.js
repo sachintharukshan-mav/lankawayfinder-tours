@@ -12,7 +12,6 @@ const USD_TO_LKR = 300;
 const VEHICLE_RATES = {
   compact: { label: "Economy Compact Car", baseTransferUsd: 18, perKmUsd: 0.25, dailyMultiDayUsd: 52 },
   sedan: { label: "Comfort Hybrid Sedan", baseTransferUsd: 22, perKmUsd: 0.31, dailyMultiDayUsd: 68 },
-  suv: { label: "Compact Crossover SUV", baseTransferUsd: 26, perKmUsd: 0.35, dailyMultiDayUsd: 78 },
   minivan: { label: "Executive KDH Mini-Van", baseTransferUsd: 32, perKmUsd: 0.39, dailyMultiDayUsd: 85 },
   hiace: { label: "Grand High-Roof KDH Van", baseTransferUsd: 38, perKmUsd: 0.45, dailyMultiDayUsd: 102 }
 };
@@ -155,7 +154,16 @@ export async function onRequestPost(context) {
     }
     const verifiedOriginName = allowedAirportHubs[originKey] || String(body.originName || "Bandaranaike Int'l Airport (CMB)");
 
-    const vehicleTier = VEHICLE_RATES[body.vehicleTier] ? body.vehicleTier : "sedan";
+    const requestedTier = String(body.vehicleTier || "sedan").toLowerCase().trim();
+    if (requestedTier === "suv") {
+      return new Response(
+        JSON.stringify({
+          error: "The Crossover SUV category is currently disabled in the booking engine. Please select Economy Compact, Comfort Hybrid Sedan, Executive KDH Mini-Van, or Grand High-Roof KDH Van."
+        }),
+        { status: 400, headers: { "Content-Type": "application/json" } }
+      );
+    }
+    const vehicleTier = VEHICLE_RATES[requestedTier] ? requestedTier : "sedan";
     const vSpec = VEHICLE_RATES[vehicleTier];
     const tourDays = Math.min(21, Math.max(1, parseInt(body.tourDays || "7", 10)));
     const distanceKm = Math.min(3500, Math.max(1, parseInt(body.distanceKm || "148", 10)));
