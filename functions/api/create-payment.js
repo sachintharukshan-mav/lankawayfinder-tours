@@ -10,10 +10,10 @@ const ADMIN_EMAIL_DEFAULT = "lankawayfinder@gmail.com";
 const USD_TO_LKR = 300;
 
 const VEHICLE_RATES = {
-  compact: { label: "Economy Compact Car", baseTransferUsd: 21, perKmUsd: 0.25, dailyMultiDayUsd: 52 },
-  sedan: { label: "Comfort Hybrid Sedan", baseTransferUsd: 25, perKmUsd: 0.31, dailyMultiDayUsd: 68 },
-  minivan: { label: "Executive KDH Mini-Van", baseTransferUsd: 35, perKmUsd: 0.39, dailyMultiDayUsd: 85 },
-  hiace: { label: "Grand High-Roof KDH Van", baseTransferUsd: 41, perKmUsd: 0.45, dailyMultiDayUsd: 102 }
+  compact: { label: "Economy Compact Car", baseTransferUsd: 20, perKmUsd: 0.25, dailyMultiDayUsd: 52 },
+  sedan: { label: "Comfort Hybrid Sedan", baseTransferUsd: 24, perKmUsd: 0.31, dailyMultiDayUsd: 68 },
+  minivan: { label: "Executive KDH Mini-Van", baseTransferUsd: 34, perKmUsd: 0.39, dailyMultiDayUsd: 85 },
+  hiace: { label: "Grand High-Roof KDH Van", baseTransferUsd: 40, perKmUsd: 0.45, dailyMultiDayUsd: 102 }
 };
 
 const WAYPOINT_EXTRAS = {
