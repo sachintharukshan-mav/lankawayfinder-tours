@@ -22,27 +22,27 @@ const { site, routePricing } = siteData;
 const titles: Record<SupportedLanguage, { title: string; desc: string }> = {
   en: {
     title: "Hire Car or Van with Driver Sri Lanka (2026–27): Vehicle Categories & Rates",
-    desc: "2026–27 Sri Lanka car and van with driver rates (~$50–$110/day by vehicle category, strictly vehicle + driver only) plus fixed airport transfers via LankaWayfinder.com."
+    desc: "2026–27 Sri Lanka car and van with driver rates ($52–$102/day across 4 categories, strictly vehicle + driver only) plus fixed airport transfers via LankaWayfinder.com."
   },
   de: {
     title: "Auto & Fahrer in Sri Lanka mieten (2026–27): Fahrzeugkategorien & Preise | LankaWayfinder",
-    desc: "Preise für private Autos und Vans mit Fahrer in Sri Lanka 2026–27 (~50–110 $/Tag, nur Fahrzeug + Fahrer) sowie feste Flughafentransfers auf LankaWayfinder.com."
+    desc: "Preise für private Autos und Vans mit Fahrer in Sri Lanka 2026–27 (52–102 $/Tag über 4 Kategorien, nur Fahrzeug + Fahrer) sowie feste Flughafentransfers auf LankaWayfinder.com."
   },
   fr: {
     title: "Voiture & Chauffeur au Sri Lanka (2026–27) : Catégories de Véhicules & Tarifs | LankaWayfinder",
-    desc: "Tarifs des voitures et vans avec chauffeur privé au Sri Lanka 2026–27 (~50–110 $/jour, strictement véhicule + chauffeur) et transferts aéroport sur LankaWayfinder.com."
+    desc: "Tarifs des voitures et vans avec chauffeur privé au Sri Lanka 2026–27 (52–102 $/jour pour 4 catégories, strictement véhicule + chauffeur) et transferts aéroport sur LankaWayfinder.com."
   },
   ru: {
     title: "Авто с водителем на Шри-Ланке (2026–27): Категории авто и тарифы | LankaWayfinder",
-    desc: "Цены на аренду автомобиля или минивэна с водителем на Шри-Ланке 2026–27 (~$50–$110/день, только авто с водителем) и трансферы из аэропорта на LankaWayfinder.com."
+    desc: "Цены на аренду автомобиля или минивэна с водителем на Шри-Ланке 2026–27 ($52–$102/день в 4 категориях, только авто с водителем) и трансферы из аэропорта на LankaWayfinder.com."
   },
   it: {
     title: "Auto con Autista in Sri Lanka (2026–27): Categorie Veicoli e Tariffe | LankaWayfinder",
-    desc: "Tariffe per auto e van con autista privato in Sri Lanka 2026–27 (~50–110 $/giorno, solo veicolo + autista) e transfer fissi dall'aeroporto su LankaWayfinder.com."
+    desc: "Tariffe per auto e van con autista privato in Sri Lanka 2026–27 (52–102 $/giorno in 4 categorie, solo veicolo + autista) e transfer fissi dall'aeroporto su LankaWayfinder.com."
   },
   es: {
     title: "Coche con Chófer en Sri Lanka (2026–27): Categorías de Vehículos y Tarifas | LankaWayfinder",
-    desc: "Tarifas de coche y furgoneta con chófer privado en Sri Lanka 2026–27 (~50–110 $/día, solo vehículo + chófer) y traslados desde el aeropuerto en LankaWayfinder.com."
+    desc: "Tarifas de coche y furgoneta con chófer privado en Sri Lanka 2026–27 (52–102 $/día en 4 categorías, solo vehículo + chófer) y traslados desde el aeropuerto en LankaWayfinder.com."
   }
 };
 
@@ -108,25 +108,32 @@ const protocols = [
 
 const fleets = [
   {
-    type: "Premium Sedan (Toyota Axio / Prius)",
+    type: "Economy Compact (Suzuki WagonR / Axia)",
+    image: "/assets/vehicles/compact-hatchback.jpg",
+    capacity: "Up to 2 Passengers • 2 Medium Bags",
+    idealFor: "Solo travelers and couples with light bags seeking budget-friendly air-conditioned transport.",
+    features: ["Compact & agile city handling", "Full expressway toll coverage", "USB mobile charging ports"]
+  },
+  {
+    type: "Comfort Hybrid Sedan (Toyota Axio / Prius)",
     image: "/assets/vehicles/comfort-hybrid-sedan.jpg",
     capacity: "Up to 3 Passengers • 2 Large Suitcases",
-    idealFor: "Couples & solo travelers connecting between airports and coastal resorts.",
-    features: ["Dual air-conditioning", "Full expressway toll coverage", "USB mobile charging ports"]
+    idealFor: "Couples & small groups connecting between airports, hill country, and coastal resorts.",
+    features: ["Dual air-conditioning", "Full expressway toll coverage", "Quiet hybrid highway ride"]
   },
   {
-    type: "High-Roof Van (Toyota KDH Commuter)",
+    type: "Executive Mini-Van (Toyota KDH Flat-Roof)",
+    image: "/assets/vehicles/executive-kdh-minivan.jpg",
+    capacity: "Up to 6 Passengers • 6 Large Suitcases",
+    idealFor: "Families needing generous luggage space, strollers, and optional child safety seats.",
+    features: ["Dual-zone rear cabin AC", "Reclining captain seats", "Generous luggage hold"]
+  },
+  {
+    type: "Grand High-Roof Van (Toyota KDH Commuter)",
     image: "/assets/vehicles/grand-highroof-van.jpg",
-    capacity: "Up to 7 Passengers • 8 Large Bags",
-    idealFor: "Families and small groups with surfboards, child seats, and extensive safari camera equipment.",
-    features: ["Elevated panoramic windows", "Separate rear luggage hold", "Reclining captain chairs"]
-  },
-  {
-    type: "Compact SUV (Toyota Vezel / Raize)",
-    image: "/assets/vehicles/crossover-suv.jpg",
-    capacity: "Up to 3 Passengers • 3 Medium Bags",
-    idealFor: "Scenic hill country mountain passes and tea plantation estate switchbacks.",
-    features: ["High road clearance", "Smooth suspension", "Quiet hybrid engine"]
+    capacity: "Up to 9 Passengers • 8–10 Large Bags",
+    idealFor: "Larger families and small groups with surfboards, child seats, and extensive safari camera equipment.",
+    features: ["Elevated panoramic windows", "Separate rear luggage hold", "Stand-up high-roof cabin"]
   }
 ];
 ---
@@ -372,7 +379,7 @@ const fleets = [
         </p>
       </div>
 
-      <div class="grid-3" data-ui>
+      <div class="grid-2" data-ui>
         {fleets.map((f) => (
           <div style="background:#FFFFFF;border-radius:var(--radius-lg);border:1px solid var(--border-subtle);overflow:hidden;display:flex;flex-direction:column;">
             <img

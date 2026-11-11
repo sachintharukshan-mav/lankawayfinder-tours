@@ -246,12 +246,12 @@ import BaseLayout from "../layouts/BaseLayout.astro";
     const sig = params.get("sig") || "";
 
     let state = {
-      bookingId,
-      invoiceId,
-      status: params.get("status") || (hasBookingIdParam ? "VERIFYING" : "UNVERIFIED"),
-      customerName: params.get("name") || "Valued Guest",
-      customerEmail: params.get("email") || "lankawayfinder@gmail.com",
-      customerPhone: params.get("phone") || "+94 77 405 2202",
+      bookingId: hasBookingIdParam ? rawBookingId : `UNVERIFIED`,
+      invoiceId: hasBookingIdParam ? (params.get("inv") || `INV-${bookingId}`) : `UNVERIFIED`,
+      status: hasBookingIdParam ? "VERIFYING" : "UNVERIFIED",
+      customerName: hasBookingIdParam ? (params.get("name") || "Valued Guest") : "Unverified Guest",
+      customerEmail: hasBookingIdParam ? (params.get("email") || "lankawayfinder@gmail.com") : "—",
+      customerPhone: hasBookingIdParam ? (params.get("phone") || "+94 77 405 2202") : "—",
       tripMode: params.get("mode") || "transfer",
       tourDays: params.get("days") || "7",
       originName: params.get("origin") || "Bandaranaike Int'l Airport (CMB)",
@@ -273,11 +273,12 @@ import BaseLayout from "../layouts/BaseLayout.astro";
       paymentPlan: params.get("plan") || "full",
       totalUsd: Number(params.get("totalUsd") || 68),
       totalLkr: Number(params.get("totalLkr") || 20400),
-      paidUsd: Number(params.get("paidUsd") || 68),
-      paidLkr: Number(params.get("paidLkr") || 20400),
-      genieTransactionId: params.get("transactionId") || params.get("tx") || "Dialog Genie IPG"
+      paidUsd: hasBookingIdParam ? Number(params.get("paidUsd") || 68) : 0,
+      paidLkr: hasBookingIdParam ? Number(params.get("paidLkr") || 20400) : 0,
+      genieTransactionId: hasBookingIdParam ? (params.get("transactionId") || params.get("tx") || "Dialog Genie IPG") : "Not Verified"
     };
 
+    let serverVerified = false;
     let verificationErrorType: null | "forbidden" | "not_found" | "server_error" | "network_error" = null;
 
     // Fetch server-verified state from `/api/booking-status?id=...&sig=...` whenever `id` is provided
@@ -290,6 +291,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
           const data = await res.json().catch(() => null);
           if (data?.ok && data.booking) {
             const b = data.booking;
+            serverVerified = true;
             state = {
               bookingId: b.bookingId,
               invoiceId: b.invoiceId,
@@ -366,6 +368,8 @@ import BaseLayout from "../layouts/BaseLayout.astro";
       .toUpperCase()
       .trim();
     const isConfirmed =
+      hasBookingIdParam &&
+      serverVerified &&
       !verificationErrorType &&
       (upperStatus === "CONFIRMED" || upperStatus === "PAID" || upperStatus === "CONFIRMED_VOUCHER");
 

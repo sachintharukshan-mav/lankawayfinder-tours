@@ -64,12 +64,12 @@ assert(
 
 // 4. Check 100% 6-language localization of dropdown eyebrow & badges (no English leftovers)
 for (const [lang, html, expectedEyebrow, expectedBadge] of [
-  ["en", enHome, "Strictly Vehicle + Driver Only • You Book Your Own Hotels", "5 Categories"],
-  ["de", deHome, "Nur Fahrzeug + Fahrer • Hotels buchen Sie selbst", "5 Kategorien"],
-  ["fr", frHome, "Véhicule + Chauffeur uniquement • Hôtels réservés par vous", "5 Catégories"],
-  ["ru", ruHome, "Только авто с водителем • Отели вы бронируете сами", "5 категорий"],
-  ["it", itHome, "Solo Auto + Autista • Hotel prenotati da te", "5 Categorie"],
-  ["es", esHome, "Solo Vehículo + Chófer • Usted reserva sus propios hoteles", "5 Categorías"],
+  ["en", enHome, "Strictly Vehicle + Driver Only • You Book Your Own Hotels", "4 Categories"],
+  ["de", deHome, "Nur Fahrzeug + Fahrer • Hotels buchen Sie selbst", "4 Kategorien"],
+  ["fr", frHome, "Véhicule + Chauffeur uniquement • Hôtels réservés par vous", "4 Catégories"],
+  ["ru", ruHome, "Только авто с водителем • Отели вы бронируете сами", "4 категории"],
+  ["it", itHome, "Solo Auto + Autista • Hotel prenotati da te", "4 Categorie"],
+  ["es", esHome, "Solo Vehículo + Chófer • Usted reserva sus propios hoteles", "4 Categorías"],
 ]) {
   assert(
     html.includes(expectedEyebrow) && html.includes(expectedBadge),
