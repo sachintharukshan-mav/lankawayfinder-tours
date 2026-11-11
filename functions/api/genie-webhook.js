@@ -24,6 +24,86 @@ function isConfirmedPaymentState(rawState) {
   return s === "CONFIRMED" || s === "COMPLETED" || s === "PAID" || s === "CAPTURED" || s === "SETTLED";
 }
 
+async function postResendEmail(apiKey, payload) {
+  const res = await fetch("https://api.resend.com/emails", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${apiKey.trim()}`
+    },
+    body: JSON.stringify(payload)
+  });
+  const data = await res.json().catch(() => ({}));
+  return { ok: res.ok, status: res.status, data };
+}
+
+async function sendAdminEmailWithResendFallback({ apiKey, senderEmail, adminEmail, replyTo, subject, html }) {
+  const primary = await postResendEmail(apiKey, {
+    from: senderEmail,
+    to: [adminEmail],
+    ...(replyTo ? { reply_to: replyTo } : {}),
+    subject,
+    html
+  });
+  if (primary.ok) {
+    return {
+      ok: true,
+      channel: "resend",
+      deliveredTo: adminEmail,
+      domainVerified: true,
+      id: primary.data?.id || ""
+    };
+  }
+
+  const onboardingSender = "LankaWayfinder Dispatch <onboarding@resend.dev>";
+  const second = await postResendEmail(apiKey, {
+    from: onboardingSender,
+    to: [adminEmail],
+    ...(replyTo ? { reply_to: replyTo } : {}),
+    subject,
+    html
+  });
+  if (second.ok) {
+    return {
+      ok: true,
+      channel: "resend-onboarding",
+      deliveredTo: adminEmail,
+      domainVerified: false,
+      id: second.data?.id || ""
+    };
+  }
+
+  // Extract Resend sandbox owner email if domain isn't verified yet (e.g. "(sachintha.bit@gmail.com)")
+  const msg = String(second.data?.message || "");
+  const ownerMatch = msg.match(/\(([a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,})\)/);
+  if (ownerMatch && ownerMatch[1] && ownerMatch[1].toLowerCase() !== adminEmail.toLowerCase()) {
+    const ownerEmail = ownerMatch[1];
+    const third = await postResendEmail(apiKey, {
+      from: onboardingSender,
+      to: [ownerEmail],
+      ...(replyTo ? { reply_to: replyTo } : {}),
+      subject,
+      html
+    });
+    if (third.ok) {
+      return {
+        ok: true,
+        channel: "resend-owner-fallback",
+        deliveredTo: ownerEmail,
+        domainVerified: false,
+        id: third.data?.id || "",
+        note: `Verify lankawayfinder.tours in Resend Domains to also deliver to ${adminEmail} and customers; delivered to Resend owner (${ownerEmail}).`
+      };
+    }
+  }
+
+  return {
+    ok: false,
+    channel: "none",
+    error: second.data?.message || primary.data?.message || `Resend HTTP ${second.status}`
+  };
+}
+
 async function sha256Hex(input) {
   const bytes = new TextEncoder().encode(input);
   const digest = await crypto.subtle.digest("SHA-256", bytes);
@@ -461,31 +541,28 @@ export async function onRequestPost(context) {
 
     // 5. Handle ad-hoc Global Webhook payments (e.g. direct Payment Links created inside Dialog Genie Dashboard)
     if (!booking) {
-      let genericMailChannel = "none";
+      let genericResult = { ok: false, channel: "none", deliveredTo: adminEmail, note: "" };
       if (env && env.RESEND_API_KEY) {
         const senderEmail = env.SENDER_EMAIL || "LankaWayfinder Bookings <bookings@lankawayfinder.tours>";
-        const r = await fetch("https://api.resend.com/emails", {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            Authorization: `Bearer ${env.RESEND_API_KEY}`
-          },
-          body: JSON.stringify({
-            from: senderEmail,
-            to: [adminEmail],
-            subject: `✅ Dialog Genie Payment Received (${payload.amountFormatted || genieTxId})`,
-            html: buildGenericPaymentAlertHtml(payload, genieTxId)
-          })
+        genericResult = await sendAdminEmailWithResendFallback({
+          apiKey: env.RESEND_API_KEY,
+          senderEmail,
+          adminEmail,
+          subject: `✅ Dialog Genie Payment Received (${payload.amountFormatted || genieTxId})`,
+          html: buildGenericPaymentAlertHtml(payload, genieTxId)
         });
-        if (r.ok) genericMailChannel = "resend";
       }
       return new Response(
         JSON.stringify({
           ok: true,
           transactionId: genieTxId,
           bookingId: bookingId || null,
-          emailChannel: genericMailChannel,
-          note: "Global webhook CONFIRMED transaction processed (no local booking record matched)."
+          dispatchedTo: genericResult.deliveredTo || adminEmail,
+          emailChannel: genericResult.channel || "none",
+          note:
+            genericResult.note ||
+            genericResult.error ||
+            "Global webhook CONFIRMED transaction processed (no local booking record matched)."
         }),
         { status: 200, headers: { "Content-Type": "application/json" } }
       );
@@ -498,50 +575,42 @@ export async function onRequestPost(context) {
         ? `${booking.returnDate} at ${booking.returnTime || "12:00"} (10% Round-Trip Applied)`
         : "";
     let emailDispatchedVia = "none";
+    let dispatchedToAddress = adminEmail;
     let emailNote = "";
 
     // 6. Primary Automated Email Channel: Resend API (3,000 emails/mo free) when RESEND_API_KEY is set
     if (env && env.RESEND_API_KEY) {
       const senderEmail = env.SENDER_EMAIL || "LankaWayfinder Bookings <bookings@lankawayfinder.tours>";
 
-      const adminRes = await fetch("https://api.resend.com/emails", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: `Bearer ${env.RESEND_API_KEY}`
-        },
-        body: JSON.stringify({
-          from: senderEmail,
-          to: [adminEmail],
-          reply_to: booking.customerEmail,
-          subject: `✅ CONFIRMED BOOKING ${booking.bookingId} [✈️ ${flightNo}]: ${booking.originName} -> ${booking.destName} (LKR ${Number(
-            booking.chargeLkr
-          ).toLocaleString()} / $${booking.chargeUsd} USD)`,
-          html: buildAdminDispatchEmailHtml(booking, siteOrigin)
-        })
+      const adminSend = await sendAdminEmailWithResendFallback({
+        apiKey: env.RESEND_API_KEY,
+        senderEmail,
+        adminEmail,
+        replyTo: booking.customerEmail,
+        subject: `✅ CONFIRMED BOOKING ${booking.bookingId} [✈️ ${flightNo}]: ${booking.originName} -> ${booking.destName} (LKR ${Number(
+          booking.chargeLkr
+        ).toLocaleString()} / $${booking.chargeUsd} USD)`,
+        html: buildAdminDispatchEmailHtml(booking, siteOrigin)
       });
 
-      await fetch("https://api.resend.com/emails", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: `Bearer ${env.RESEND_API_KEY}`
-        },
-        body: JSON.stringify({
+      if (adminSend.ok) {
+        emailDispatchedVia = adminSend.channel;
+        dispatchedToAddress = adminSend.deliveredTo;
+        if (adminSend.note) emailNote = adminSend.note;
+      } else if (adminSend.error) {
+        emailNote = adminSend.error;
+      }
+
+      // Send customer invoice copy when custom domain is verified on Resend
+      if (adminSend.domainVerified && booking.customerEmail) {
+        await postResendEmail(env.RESEND_API_KEY, {
           from: senderEmail,
           to: [booking.customerEmail],
           cc: [adminEmail],
           reply_to: adminEmail,
           subject: `Your Official Invoice & Chauffeur Voucher (${booking.invoiceId} • Flight ${flightNo}) — LankaWayfinder.tours`,
           html: buildCustomerInvoiceEmailHtml(booking, siteOrigin)
-        })
-      });
-
-      if (adminRes.ok) {
-        emailDispatchedVia = "resend";
-      } else {
-        const errData = await adminRes.json().catch(() => ({}));
-        emailNote = errData?.message || `Resend HTTP ${adminRes.status}`;
+        });
       }
     }
 
@@ -642,7 +711,7 @@ export async function onRequestPost(context) {
         bookingId: booking.bookingId,
         invoiceId: booking.invoiceId,
         flightNumber: flightNo,
-        dispatchedTo: adminEmail,
+        dispatchedTo: dispatchedToAddress,
         emailChannel: emailDispatchedVia,
         ...(emailNote ? { emailNote } : {})
       }),
