@@ -203,7 +203,7 @@ const sampleTours = tours.slice(0, 3);
         <!-- Direct Message Dispatch Form -->
         <div class="guidance-block animate-enter">
           <h2>Send a Dispatch Message</h2>
-          <form class="contact-form" onsubmit="event.preventDefault(); alert('Thank you for your dispatch. Our Colombo team reviews all correspondence and will reply via email within 1 business day.');">
+          <form class="contact-form" id="contact-dispatch-form" action="/api/contact" method="POST" novalidate>
             <div class="form-row">
               <div class="form-group">
                 <label for="contact-name">Your Name</label>
@@ -231,13 +231,15 @@ const sampleTours = tours.slice(0, 3);
               <textarea id="contact-message" name="message" rows="5" required placeholder="Include specific dates, vehicle requirements, or route observations..."></textarea>
             </div>
 
+            <div id="contact-form-status" class="contact-status" role="status" aria-live="polite" hidden></div>
+
             <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;">
-              <button type="submit" class="btn btn--primary">
-                <span>Send to Dispatch Desk</span>
+              <button type="submit" id="contact-submit-btn" class="btn btn--primary">
+                <span id="contact-submit-label">Send to Dispatch Desk</span>
                 <span>→</span>
               </button>
               <span style="font-size:var(--step-small);color:var(--ink-muted);">
-                Encrypted &amp; delivered directly to dispatch@lankawayfinder.com
+                Encrypted &amp; delivered directly to lankawayfinder@gmail.com
               </span>
             </div>
           </form>
@@ -441,4 +443,135 @@ const sampleTours = tours.slice(0, 3);
     resize: vertical;
     min-height: 120px;
   }
+
+  .contact-status {
+    border-radius: var(--radius);
+    padding: 0.9rem 1.1rem;
+    font-size: 0.92rem;
+    line-height: 1.5;
+    font-weight: 500;
+  }
+
+  .contact-status[hidden] {
+    display: none !important;
+  }
+
+  .contact-status--loading {
+    background-color: #FFFBEB;
+    border: 1px solid #F59E0B;
+    color: #92400E;
+  }
+
+  .contact-status--success {
+    background-color: #EAF6EE;
+    border: 1px solid #0E6A3B;
+    color: #0E6A3B;
+  }
+
+  .contact-status--error {
+    background-color: #FEF2F2;
+    border: 1px solid #DC2626;
+    color: #991B1B;
+  }
 </style>
+
+<script>
+  function initContactForm() {
+    const form = document.getElementById("contact-dispatch-form") as HTMLFormElement | null;
+    if (!form || form.dataset.initialized === "true") return;
+    form.dataset.initialized = "true";
+
+    const nameInput = document.getElementById("contact-name") as HTMLInputElement | null;
+    const emailInput = document.getElementById("contact-email") as HTMLInputElement | null;
+    const topicSelect = document.getElementById("contact-topic") as HTMLSelectElement | null;
+    const messageInput = document.getElementById("contact-message") as HTMLTextAreaElement | null;
+    const statusBox = document.getElementById("contact-form-status") as HTMLElement | null;
+    const submitBtn = document.getElementById("contact-submit-btn") as HTMLButtonElement | null;
+    const submitLabel = document.getElementById("contact-submit-label") as HTMLElement | null;
+
+    function setStatus(variant: "loading" | "success" | "error", text: string, includeWhatsAppFallback = false) {
+      if (!statusBox) return;
+      statusBox.className = `contact-status contact-status--${variant}`;
+      statusBox.replaceChildren(document.createTextNode(text));
+      if (includeWhatsAppFallback) {
+        statusBox.appendChild(document.createTextNode(" You can also reach us directly on "));
+        const waLink = document.createElement("a");
+        waLink.href = "https://wa.me/94774052202";
+        waLink.target = "_blank";
+        waLink.rel = "noopener noreferrer";
+        waLink.style.fontWeight = "700";
+        waLink.style.textDecoration = "underline";
+        waLink.style.color = "inherit";
+        waLink.textContent = "WhatsApp (+94 77 405 2202)";
+        statusBox.appendChild(waLink);
+        statusBox.appendChild(document.createTextNode("."));
+      }
+      statusBox.hidden = false;
+    }
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!nameInput || !emailInput || !topicSelect || !messageInput) return;
+
+      const name = nameInput.value.trim();
+      const email = emailInput.value.trim();
+      const topic = topicSelect.value.trim();
+      const message = messageInput.value.trim();
+
+      if (!name) {
+        setStatus("error", "Please enter your name before sending.");
+        nameInput.focus();
+        return;
+      }
+      if (!email || !/^\S+@\S+\.\S+$/.test(email)) {
+        setStatus("error", "Please enter a valid email address so our dispatch desk can reply.");
+        emailInput.focus();
+        return;
+      }
+      if (!message) {
+        setStatus("error", "Please enter your message before sending.");
+        messageInput.focus();
+        return;
+      }
+
+      const origLabel = submitLabel?.textContent || "Send to Dispatch Desk";
+      if (submitBtn) submitBtn.disabled = true;
+      if (submitLabel) submitLabel.textContent = "Sending Dispatch...";
+      setStatus("loading", "Sending your dispatch message to our Colombo desk...");
+
+      try {
+        const res = await fetch("/api/contact", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ name, email, topic, message })
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || !data.ok) {
+          throw new Error(data.error || `Unable to deliver message (HTTP ${res.status}).`);
+        }
+
+        setStatus(
+          "success",
+          "Thank you for your dispatch. Our Colombo team has received your message and will reply via email within 1 business day (UTC+5:30)."
+        );
+        form.reset();
+      } catch (err: any) {
+        setStatus(
+          "error",
+          err?.message || "Could not send your message right now. Please try again.",
+          true
+        );
+      } finally {
+        if (submitBtn) submitBtn.disabled = false;
+        if (submitLabel) submitLabel.textContent = origLabel;
+      }
+    });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initContactForm);
+  } else {
+    initContactForm();
+  }
+  document.addEventListener("astro:page-load", initContactForm);
+</script>

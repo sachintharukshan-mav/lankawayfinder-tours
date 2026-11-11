@@ -29,32 +29,39 @@ const protocols = [
 
 const fleets = [
   {
-    type: "Premium Sedan (Toyota Axio / Prius)",
+    type: "Economy Compact (Suzuki WagonR / Axia)",
+    image: "/assets/vehicles/compact-hatchback.jpg",
+    capacity: "Up to 2 Passengers • 2 Medium Bags",
+    idealFor: "Solo travelers and couples with light bags seeking budget-friendly air-conditioned transport.",
+    features: ["Compact & agile city handling", "Full expressway toll coverage", "USB mobile charging ports"]
+  },
+  {
+    type: "Comfort Hybrid Sedan (Toyota Axio / Prius)",
     image: "/assets/vehicles/comfort-hybrid-sedan.jpg",
     capacity: "Up to 3 Passengers • 2 Large Suitcases",
-    idealFor: "Couples & solo travelers connecting between airports and coastal resorts.",
-    features: ["Dual air-conditioning", "Full expressway toll coverage", "USB mobile charging ports"]
+    idealFor: "Couples & small groups connecting between airports, hill country, and coastal resorts.",
+    features: ["Dual air-conditioning", "Full expressway toll coverage", "Quiet hybrid highway ride"]
   },
   {
-    type: "High-Roof Van (Toyota KDH Commuter)",
+    type: "Executive Mini-Van (Toyota KDH Flat-Roof)",
+    image: "/assets/vehicles/executive-kdh-minivan.jpg",
+    capacity: "Up to 6 Passengers • 6 Large Suitcases",
+    idealFor: "Families needing generous luggage space, strollers, and optional child safety seats.",
+    features: ["Dual-zone rear cabin AC", "Reclining captain seats", "Generous luggage hold"]
+  },
+  {
+    type: "Grand High-Roof Van (Toyota KDH Commuter)",
     image: "/assets/vehicles/grand-highroof-van.jpg",
-    capacity: "Up to 7 Passengers • 8 Large Bags",
-    idealFor: "Families and small groups with surfboards, child seats, and extensive safari camera equipment.",
-    features: ["Elevated panoramic windows", "Separate rear luggage hold", "Reclining captain chairs"]
-  },
-  {
-    type: "Compact SUV (Toyota Vezel / Raize)",
-    image: "/assets/vehicles/crossover-suv.jpg",
-    capacity: "Up to 3 Passengers • 3 Medium Bags",
-    idealFor: "Scenic hill country mountain passes and tea plantation estate switchbacks.",
-    features: ["High road clearance", "Smooth suspension", "Quiet hybrid engine"]
+    capacity: "Up to 9 Passengers • 8–10 Large Bags",
+    idealFor: "Larger families and small groups with surfboards, child seats, and extensive safari camera equipment.",
+    features: ["Elevated panoramic windows", "Separate rear luggage hold", "Stand-up high-roof cabin"]
   }
 ];
 ---
 
 <BaseLayout
   title="Hire Car or Van with Driver Sri Lanka (2026–27): Vehicle Categories & Rates"
-  description="2026–27 Sri Lanka car and van with driver rates (~$50–$110/day by vehicle category, strictly vehicle + driver only) plus fixed airport transfers via LankaWayfinder.com."
+  description="2026–27 Sri Lanka car and van with driver rates ($52–$102/day across 4 vehicle categories, strictly vehicle + driver only) plus fixed airport transfers via LankaWayfinder.com."
   currentPath="/getting-around/"
 >
   <!-- Page Hero -->
@@ -64,7 +71,7 @@ const fleets = [
         <span class="section-pill">Strictly Vehicle &amp; Driver Only • Zero Hotel Bundling</span>
         <h1 style="margin-bottom:1rem;">Sri Lanka Private Car &amp; Van with Driver: Vehicle Categories &amp; 2026–27 Rates</h1>
         <p class="section-subtitle" style="margin-bottom:1.75rem;">
-          Compare our 5 insured vehicle categories with approximate all-inclusive daily rates (~$50–$110/day including fuel, expressway tolls, and the driver's own lodging &amp; meals). We strictly provide the vehicle and driver only—you book your own hotels with 100% freedom.
+          Compare our 4 insured vehicle categories with all-inclusive daily rates ($52–$102/day including fuel, expressway tolls, and the driver's own lodging &amp; meals). We strictly provide the vehicle and driver only—you book your own hotels with 100% freedom.
         </p>
         <div style="display:flex;flex-wrap:wrap;gap:0.85rem;align-items:center;" data-ui>
           <a href="#uber-map-booking" class="btn btn--amber">
@@ -352,7 +359,7 @@ const fleets = [
         </p>
       </div>
 
-      <div class="grid-3" data-ui>
+      <div class="grid-2" data-ui>
         {fleets.map((f) => (
           <div style="background:#FFFFFF;border-radius:var(--radius-lg);border:1px solid var(--border-subtle);overflow:hidden;display:flex;flex-direction:column;">
             <img
@@ -406,7 +413,7 @@ const fleets = [
             <span style="color:var(--accent-amber);font-size:1.25rem;font-weight:bold;">+</span>
           </summary>
           <p style="margin-top:0.85rem;color:var(--ink-body);font-size:0.9375rem;line-height:1.65;">
-            In 2026, approximate all-inclusive daily rates (strictly vehicle and driver only—you book your own hotels) by vehicle category are: <strong>Economy Compact (~$50–$55/day)</strong>, <strong>Comfort Hybrid Sedan (~$65–$70/day)</strong>, <strong>Compact Crossover SUV (~$75–$80/day)</strong>, <strong>Executive Toyota KDH Mini-Van (~$80–$90/day)</strong>, and <strong>Grand High-Roof Commuter Van (~$95–$110/day)</strong>. Rates include fuel (up to 150 km/day averaged), expressway tolls, insurance, and the driver's own meals and overnight accommodation.
+            In 2026, all-inclusive daily rates (strictly vehicle and driver only—you book your own hotels) by vehicle category are: <strong>Economy Compact ($52/day)</strong>, <strong>Comfort Hybrid Sedan ($68/day)</strong>, <strong>Executive Toyota KDH Mini-Van ($85/day)</strong>, and <strong>Grand High-Roof Commuter Van ($102/day)</strong>. Rates include fuel (up to 150 km/day averaged), expressway tolls, insurance, and the driver's own meals and overnight accommodation.
           </p>
         </details>
 
@@ -483,37 +490,30 @@ const fleets = [
                 {
                   "@type": "Offer",
                   "name": "Economy Compact Car with Driver (Suzuki WagonR / Axia, 1–2 Pax)",
-                  "price": "50.00",
+                  "price": "52.00",
                   "priceCurrency": "USD",
-                  "description": "Approx. $50–$55/day including vehicle, driver, fuel (150km/day), tolls, and driver lodging/meals. Strictly vehicle and driver only."
+                  "description": "$52/day including vehicle, driver, fuel (150km/day), tolls, and driver lodging/meals. Strictly vehicle and driver only."
                 },
                 {
                   "@type": "Offer",
                   "name": "Comfort Hybrid Sedan with Driver (Toyota Prius / Axio, 1–3 Pax)",
-                  "price": "65.00",
+                  "price": "68.00",
                   "priceCurrency": "USD",
-                  "description": "Approx. $65–$70/day including vehicle, driver, fuel (150km/day), expressway tolls, train luggage relay, and driver lodging/meals."
-                },
-                {
-                  "@type": "Offer",
-                  "name": "Compact Crossover SUV with Driver (Toyota Raize / Honda Vezel, 1–3 Pax)",
-                  "price": "75.00",
-                  "priceCurrency": "USD",
-                  "description": "Approx. $75–$80/day high-clearance SUV with driver, fuel, tolls, and driver lodging/meals."
+                  "description": "$68/day including vehicle, driver, fuel (150km/day), expressway tolls, train luggage relay, and driver lodging/meals."
                 },
                 {
                   "@type": "Offer",
                   "name": "Executive Family Mini-Van with Driver (Toyota KDH Flat-Roof, 4–6 Pax)",
-                  "price": "80.00",
+                  "price": "85.00",
                   "priceCurrency": "USD",
-                  "description": "Approx. $80–$90/day family van with driver, fuel, tolls, optional child car seat, and driver lodging/meals."
+                  "description": "$85/day family van with driver, fuel, tolls, optional child car seat, and driver lodging/meals."
                 },
                 {
                   "@type": "Offer",
                   "name": "Grand High-Roof Commuter Van with Driver (Toyota KDH High-Roof, 6–9 Pax)",
-                  "price": "95.00",
+                  "price": "102.00",
                   "priceCurrency": "USD",
-                  "description": "Approx. $95–$110/day high-roof group van with driver, fuel, tolls, 8–10 suitcase hold, and driver lodging/meals."
+                  "description": "$102/day high-roof group van with driver, fuel, tolls, 8–10 suitcase hold, and driver lodging/meals."
                 }
               ]
             }
@@ -526,7 +526,7 @@ const fleets = [
                 "name": "How much does a car or van with a private driver cost per day in Sri Lanka (2026)?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "In 2026, approximate all-inclusive daily rates (strictly vehicle and driver only—you book your own hotels) by vehicle category are: Economy Compact (~$50–$55/day), Comfort Hybrid Sedan (~$65–$70/day), Compact Crossover SUV (~$75–$80/day), Executive Toyota KDH Mini-Van (~$80–$90/day), and Grand High-Roof Commuter Van (~$95–$110/day). Rates include fuel (up to 150 km/day averaged), expressway tolls, insurance, and the driver's own meals and overnight accommodation."
+                  "text": "In 2026, all-inclusive daily rates (strictly vehicle and driver only—you book your own hotels) by vehicle category are: Economy Compact ($52/day), Comfort Hybrid Sedan ($68/day), Executive Toyota KDH Mini-Van ($85/day), and Grand High-Roof Commuter Van ($102/day). Rates include fuel (up to 150 km/day averaged), expressway tolls, insurance, and the driver's own meals and overnight accommodation."
                 }
               },
               {
@@ -568,7 +568,7 @@ const fleets = [
         Lock in Your Vehicle Category or Airport Transfer
       </h2>
       <p style="font-size:1.125rem;color:var(--ink-muted-on-dark);line-height:1.6;margin-bottom:2rem;">
-        Message our dispatch desk on WhatsApp to reserve a multi-day vehicle &amp; driver (~$50–$110/day with zero spice-garden detours), or book a single point-to-point airport transfer directly on LankaWayfinder.com.
+        Message our dispatch desk on WhatsApp to reserve a multi-day vehicle &amp; driver ($52–$102/day with zero spice-garden detours), or book a single point-to-point airport transfer directly on LankaWayfinder.com.
       </p>
       <div style="display:flex;flex-wrap:wrap;gap:1rem;justify-content:center;" data-ui>
         <a

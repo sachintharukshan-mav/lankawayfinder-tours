@@ -12,11 +12,11 @@ import BaseLayout from "../layouts/BaseLayout.astro";
       <!-- Top Action Bar (Hidden in Print Mode) -->
       <div class="invoice-actions-bar no-print">
         <div class="invoice-status-banner" id="inv-top-banner">
-          <span class="invoice-check-icon" aria-hidden="true">✓</span>
+          <span class="invoice-check-icon" id="inv-banner-icon" aria-hidden="true">⏳</span>
           <div>
-            <strong id="inv-banner-title">Booking Recorded &amp; Official Invoice Generated</strong>
+            <strong id="inv-banner-title">Verifying Your Booking &amp; Payment Status</strong>
             <p id="inv-banner-sub">
-              A copy of your booking details has been dispatched to <strong>lankawayfinder@gmail.com</strong> and your email address. Save your PDF invoice below or send your voucher directly to our 24/7 Chauffeur Desk on WhatsApp.
+              Checking your official booking confirmation with our dispatch server. Save your PDF voucher below or contact our 24/7 Chauffeur Desk on WhatsApp (+94 77 405 2202).
             </p>
           </div>
         </div>
@@ -69,7 +69,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
           </div>
 
           <div class="invoice-meta-box">
-            <div class="invoice-paid-stamp" id="inv-stamp-badge">CONFIRMED VOUCHER</div>
+            <div class="invoice-paid-stamp" id="inv-stamp-badge">VERIFYING STATUS</div>
             <div class="invoice-meta-row">
               <span>Invoice No:</span>
               <strong id="inv-number">INV-LWF-2026-849201</strong>
@@ -230,15 +230,25 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 </BaseLayout>
 
 <script>
+  function getColomboDateStr(offsetDays = 0): string {
+    return new Date(Date.now() + offsetDays * 86400000).toLocaleDateString("en-CA", {
+      timeZone: "Asia/Colombo"
+    });
+  }
+
   async function initInvoicePage() {
     const params = new URLSearchParams(window.location.search);
-    const bookingId = params.get("id") || `LWF-${new Date().getFullYear()}-849201`;
+    const rawBookingId = (params.get("id") || "").trim();
+    const hasBookingIdParam = rawBookingId.length > 0;
+    const colomboYear = getColomboDateStr(0).slice(0, 4);
+    const bookingId = rawBookingId || `LWF-${colomboYear}-849201`;
     const invoiceId = params.get("inv") || `INV-${bookingId}`;
+    const sig = params.get("sig") || "";
 
     let state = {
       bookingId,
       invoiceId,
-      status: params.get("status") || "PAID",
+      status: params.get("status") || (hasBookingIdParam ? "VERIFYING" : "UNVERIFIED"),
       customerName: params.get("name") || "Valued Guest",
       customerEmail: params.get("email") || "lankawayfinder@gmail.com",
       customerPhone: params.get("phone") || "+94 77 405 2202",
@@ -248,7 +258,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
       destName: params.get("dest") || "Sigiriya Cultural Triangle",
       waypointLabel: params.get("waypoint") || "Direct Express Transfer",
       vehicleLabel: params.get("vehicle") || "Comfort Hybrid Sedan",
-      pickupDate: params.get("date") || new Date(Date.now() + 86400000).toISOString().split("T")[0],
+      pickupDate: params.get("date") || getColomboDateStr(1),
       pickupTime: params.get("time") || "09:00",
       isRoundTrip: params.get("roundTrip") === "1" || params.get("roundTrip") === "true",
       returnDate: params.get("returnDate") || "",
@@ -265,16 +275,20 @@ import BaseLayout from "../layouts/BaseLayout.astro";
       totalLkr: Number(params.get("totalLkr") || 20400),
       paidUsd: Number(params.get("paidUsd") || 68),
       paidLkr: Number(params.get("paidLkr") || 20400),
-      genieTransactionId: params.get("transactionId") || params.get("tx") || "Dialog Genie IPG Verified"
+      genieTransactionId: params.get("transactionId") || params.get("tx") || "Dialog Genie IPG"
     };
 
-    // Also try fetching latest server-verified state from `/api/booking-status?id=...` if D1 database is active
-    if (params.get("id")) {
+    let verificationErrorType: null | "forbidden" | "not_found" | "server_error" | "network_error" = null;
+
+    // Fetch server-verified state from `/api/booking-status?id=...&sig=...` whenever `id` is provided
+    if (hasBookingIdParam) {
       try {
-        const res = await fetch(`/api/booking-status?id=${encodeURIComponent(bookingId)}`);
+        const res = await fetch(
+          `/api/booking-status?id=${encodeURIComponent(bookingId)}&sig=${encodeURIComponent(sig)}`
+        );
         if (res.ok) {
-          const data = await res.json();
-          if (data.ok && data.booking) {
+          const data = await res.json().catch(() => null);
+          if (data?.ok && data.booking) {
             const b = data.booking;
             state = {
               bookingId: b.bookingId,
@@ -291,9 +305,9 @@ import BaseLayout from "../layouts/BaseLayout.astro";
               vehicleLabel: b.vehicleLabel,
               pickupDate: b.pickupDate,
               pickupTime: b.pickupTime,
-              isRoundTrip: Boolean(b.isRoundTrip) || params.get("roundTrip") === "1",
-              returnDate: b.returnDate || params.get("returnDate") || "",
-              returnTime: b.returnTime || params.get("returnTime") || "12:00",
+              isRoundTrip: Boolean(b.isRoundTrip),
+              returnDate: b.returnDate || "",
+              returnTime: b.returnTime || "12:00",
               flightNumber: b.flightNumber || params.get("flightNo") || b.flightOrHotel || "Standard Pickup",
               flightOrHotel: b.flightOrHotel || params.get("flight") || "Standard Pickup",
               dropoffDetail: b.dropoffDetail || params.get("dropoff") || b.destName || "Standard Drop-off",
@@ -308,9 +322,26 @@ import BaseLayout from "../layouts/BaseLayout.astro";
               paidLkr: Number(b.chargeLkr),
               genieTransactionId: b.genieTransactionId || "Dialog Genie IPG Verified"
             };
+          } else {
+            verificationErrorType = "server_error";
+            state.status = "VERIFICATION_ERROR";
+          }
+        } else {
+          if (res.status === 403) {
+            verificationErrorType = "forbidden";
+            state.status = "UNVERIFIED";
+          } else if (res.status === 404) {
+            verificationErrorType = "not_found";
+            state.status = "NOT_FOUND";
+          } else {
+            verificationErrorType = "server_error";
+            state.status = "VERIFICATION_ERROR";
           }
         }
-      } catch {}
+      } catch {
+        verificationErrorType = "network_error";
+        state.status = "VERIFICATION_ERROR";
+      }
     }
 
     const setText = (id: string, val: string) => {
@@ -328,36 +359,109 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 
     setText("inv-number", state.invoiceId);
     setText("inv-booking-id", state.bookingId);
-    setText("inv-issue-date", new Date().toISOString().split("T")[0]);
+    setText("inv-issue-date", getColomboDateStr(0));
     setText("inv-gateway-ref", state.genieTransactionId);
 
-    const upperStatus = String(state.status || "PAID").toUpperCase();
+    const upperStatus = String(state.status || (hasBookingIdParam ? "VERIFYING" : "UNVERIFIED"))
+      .toUpperCase()
+      .trim();
+    const isConfirmed =
+      !verificationErrorType &&
+      (upperStatus === "CONFIRMED" || upperStatus === "PAID" || upperStatus === "CONFIRMED_VOUCHER");
+
     const stampEl = document.getElementById("inv-stamp-badge");
     const bannerEl = document.getElementById("inv-top-banner");
+    const bannerIconEl = document.getElementById("inv-banner-icon");
     const bannerTitleEl = document.getElementById("inv-banner-title");
     const bannerSubEl = document.getElementById("inv-banner-sub");
 
-    if (upperStatus === "CANCELLED" || upperStatus === "FAILED" || upperStatus === "VOIDED") {
-      setText("inv-stamp-badge", `PAYMENT ${upperStatus}`);
-      if (stampEl) stampEl.style.background = "#991B1B";
+    const setBannerStyle = (bg: string, border: string, iconChar: string, iconBg: string, stampText: string, stampBg: string) => {
+      setText("inv-stamp-badge", stampText);
+      if (stampEl) stampEl.style.background = stampBg;
       if (bannerEl) {
-        bannerEl.style.background = "#FEF2F2";
-        bannerEl.style.borderColor = "#DC2626";
+        bannerEl.style.background = bg;
+        bannerEl.style.borderColor = border;
       }
+      if (bannerIconEl) {
+        bannerIconEl.textContent = iconChar;
+        bannerIconEl.style.background = iconBg;
+      }
+    };
+
+    if (verificationErrorType === "forbidden") {
+      setBannerStyle("#FEF2F2", "#DC2626", "!", "#991B1B", "UNVERIFIED LINK", "#991B1B");
+      if (bannerTitleEl) bannerTitleEl.textContent = "Verification Failed — Invalid or Missing Signature";
+      if (bannerSubEl) {
+        bannerSubEl.textContent =
+          "We could not verify access to this booking record (invalid or missing security signature). No dispatch confirmation email is confirmed here. Please open the exact signed confirmation link from your email or contact WhatsApp (+94 77 405 2202) with your Booking Ref.";
+      }
+    } else if (verificationErrorType === "not_found" || upperStatus === "NOT_FOUND") {
+      setBannerStyle("#FEF2F2", "#DC2626", "!", "#991B1B", "BOOKING NOT FOUND", "#991B1B");
+      if (bannerTitleEl) bannerTitleEl.textContent = "Booking Record Not Found";
+      if (bannerSubEl) {
+        bannerSubEl.textContent =
+          "No booking matching this reference was found in our dispatch system. No confirmation email or chauffeur dispatch has been issued. Please verify your Booking Ref or message our 24/7 Chauffeur Desk on WhatsApp (+94 77 405 2202).";
+      }
+    } else if (
+      verificationErrorType === "server_error" ||
+      verificationErrorType === "network_error" ||
+      upperStatus === "VERIFICATION_ERROR"
+    ) {
+      setBannerStyle("#FEF2F2", "#DC2626", "!", "#991B1B", "VERIFICATION ERROR", "#991B1B");
+      if (bannerTitleEl) bannerTitleEl.textContent = "Verification Error — Unable to Confirm Payment Status";
+      if (bannerSubEl) {
+        bannerSubEl.textContent =
+          "We could not reach the verification server to confirm payment status. Do not assume this booking is paid or confirmed—please refresh in a moment or contact WhatsApp (+94 77 405 2202) with your Booking Ref.";
+      }
+    } else if (upperStatus === "CANCELLED" || upperStatus === "FAILED" || upperStatus === "VOIDED") {
+      setBannerStyle("#FEF2F2", "#DC2626", "✕", "#991B1B", `PAYMENT ${upperStatus}`, "#991B1B");
       if (bannerTitleEl) bannerTitleEl.textContent = `Payment ${upperStatus} — Booking Not Paid Yet`;
       if (bannerSubEl) {
-        bannerSubEl.innerHTML = `Your card/QR payment was marked <strong>${upperStatus}</strong> on Dialog Genie. No funds were captured. Please return to the booking engine to try again or message us on WhatsApp (+94 77 405 2202).`;
+        const strongStatus = document.createElement("strong");
+        strongStatus.textContent = upperStatus;
+        bannerSubEl.replaceChildren(
+          document.createTextNode("Your card/QR payment was marked "),
+          strongStatus,
+          document.createTextNode(
+            " on Dialog Genie. No funds were captured and no confirmation email was sent. Please return to the booking engine to try again or message us on WhatsApp (+94 77 405 2202)."
+          )
+        );
       }
     } else if (upperStatus === "PENDING_PAYMENT" || upperStatus === "VERIFYING") {
-      setText("inv-stamp-badge", "AWAITING PAYMENT CONFIRMATION");
-      if (stampEl) stampEl.style.background = "#B45309";
-      if (bannerEl) {
-        bannerEl.style.background = "#FFFBEB";
-        bannerEl.style.borderColor = "#F59E0B";
-      }
+      setBannerStyle("#FFFBEB", "#F59E0B", "⏳", "#B45309", "AWAITING PAYMENT CONFIRMATION", "#B45309");
       if (bannerTitleEl) bannerTitleEl.textContent = "Awaiting Final Payment Verification";
+      if (bannerSubEl) {
+        bannerSubEl.textContent =
+          "Your reservation record is saved and awaiting final payment confirmation from Dialog Genie. Your official tax invoice and dispatch email will be sent only once payment is verified. Refresh shortly or message WhatsApp (+94 77 405 2202) if you have completed payment.";
+      }
+    } else if (isConfirmed) {
+      setBannerStyle(
+        "#EAF6EE",
+        "#0E6A3B",
+        "✓",
+        "#0E6A3B",
+        isDeposit ? "25% DEPOSIT CONFIRMED" : "PAID & CONFIRMED",
+        "#0E6A3B"
+      );
+      if (bannerTitleEl) bannerTitleEl.textContent = "Booking Confirmed & Official Invoice Generated";
+      if (bannerSubEl) {
+        const strongEmail = document.createElement("strong");
+        strongEmail.textContent = "lankawayfinder@gmail.com";
+        bannerSubEl.replaceChildren(
+          document.createTextNode("A copy of your confirmed booking details has been dispatched to "),
+          strongEmail,
+          document.createTextNode(
+            " and your email address. Save your PDF invoice below or send your voucher directly to our 24/7 Chauffeur Desk on WhatsApp."
+          )
+        );
+      }
     } else {
-      setText("inv-stamp-badge", isDeposit ? "25% DEPOSIT CONFIRMED" : "PAID & CONFIRMED");
+      setBannerStyle("#FFFBEB", "#F59E0B", "!", "#B45309", "UNVERIFIED BOOKING", "#B45309");
+      if (bannerTitleEl) bannerTitleEl.textContent = "Unverified Booking — Payment Not Confirmed";
+      if (bannerSubEl) {
+        bannerSubEl.textContent =
+          "This booking has not been verified with a confirmed Booking ID and payment record. No confirmation email has been dispatched. Please complete checkout in the booking engine or contact WhatsApp (+94 77 405 2202).";
+      }
     }
 
     setText("inv-cust-name", state.customerName);
@@ -393,17 +497,30 @@ import BaseLayout from "../layouts/BaseLayout.astro";
     setText("inv-notes-text", state.specialNotes || "Standard Meet & Greet with Paging Board.");
 
     setText("inv-total-both", `$${state.totalUsd}.00 USD (LKR ${state.totalLkr.toLocaleString()})`);
+    setText(
+      "inv-paid-label",
+      isConfirmed ? "Amount Paid / Authorized (Dialog Genie IPG):" : "Scheduled Payment Amount (Pending Verification):"
+    );
     setText("inv-paid-both", `LKR ${state.paidLkr.toLocaleString()} (~$${state.paidUsd}.00 USD)`);
     setText(
       "inv-balance-both",
-      balanceUsd > 0 ? `$${balanceUsd}.00 USD (LKR ${balanceLkr.toLocaleString()})` : "$0.00 (PAID IN FULL)"
+      isConfirmed
+        ? balanceUsd > 0
+          ? `$${balanceUsd}.00 USD (LKR ${balanceLkr.toLocaleString()})`
+          : "$0.00 (PAID IN FULL)"
+        : upperStatus === "PENDING_PAYMENT" || upperStatus === "VERIFYING"
+        ? "Pending Final Payment Verification"
+        : "Not Paid / Unverified"
     );
 
     // Wire 1-Click WhatsApp Voucher Button to +94 77 405 2202 (with explicit Flight Number)
     const waBtn = document.getElementById("btn-whatsapp-voucher") as HTMLAnchorElement | null;
     if (waBtn) {
+      const waHeader = isConfirmed
+        ? "✅ *CONFIRMED LANKAWAYFINDER VOUCHER*"
+        : `ℹ️ *LANKAWAYFINDER BOOKING INQUIRY (${upperStatus})*`;
       const waMessage =
-        `✅ *CONFIRMED LANKAWAYFINDER VOUCHER*\n` +
+        `${waHeader}\n` +
         `• Booking ID: ${state.bookingId}\n` +
         `• Invoice No: ${state.invoiceId}\n` +
         `• ✈️ Flight Number: *${state.flightNumber || "N/A"}*\n` +
@@ -418,7 +535,9 @@ import BaseLayout from "../layouts/BaseLayout.astro";
         `• Vehicle: ${state.vehicleLabel} (${state.passengersSummary})\n` +
         `• Total Fare: $${state.totalUsd} USD (LKR ${state.totalLkr.toLocaleString()})\n` +
         `• Online Payment: LKR ${state.paidLkr.toLocaleString()} (~$${state.paidUsd} USD)\n` +
-        `• Balance on Arrival: ${balanceUsd > 0 ? `$${balanceUsd} USD` : "$0 (Paid in Full)"}`;
+        `• Balance on Arrival: ${
+          isConfirmed ? (balanceUsd > 0 ? `$${balanceUsd} USD` : "$0 (Paid in Full)") : upperStatus
+        }`;
       waBtn.href = `https://wa.me/94774052202?text=${encodeURIComponent(waMessage)}`;
     }
 
@@ -630,6 +749,10 @@ import BaseLayout from "../layouts/BaseLayout.astro";
     gap: 0.75rem;
     font-size: 0.85rem;
     padding: 0.28rem 0;
+  }
+
+  .invoice-kv[hidden] {
+    display: none !important;
   }
 
   .invoice-kv span {

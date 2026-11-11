@@ -206,7 +206,7 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
           </div>
         </div>
 
-        <div class="bar-divider" aria-hidden="true"></div>
+        <div class="bar-divider" id="bar-divider-return" aria-hidden="true"></div>
 
         <!-- SEGMENT 4: + ADD RETURN -->
         <div class="bar-segment bar-segment--return" id="bar-seg-return">
@@ -338,6 +338,9 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
               </select>
             </div>
           </div>
+
+          <!-- Capacity Warning / Guard Notice -->
+          <div id="uber-capacity-notice" class="uber-capacity-notice" hidden role="status" aria-live="polite"></div>
 
           <!-- Vehicle Radios Group -->
           <div class="uber-vehicle-cards" id="uber-vehicle-cards" role="radiogroup" aria-label="Available Private Vehicles">
@@ -599,6 +602,7 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
             id="flight-number"
             name="flightNumber"
             class="lwf-input"
+            maxlength="32"
             placeholder="e.g. UL 504 / EK 650 / QR 668 / FZ 547"
             required
           />
@@ -720,18 +724,44 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
     {
       label: string;
       models: string;
+      maxPax: number;
       baseTransferUsd: number;
       perKmUsd: number;
       dailyMultiDayUsd: number;
     }
   > = {
-    compact: { label: "Economy Compact Car", models: "Suzuki WagonR / Axia", baseTransferUsd: 20, perKmUsd: 0.25, dailyMultiDayUsd: 52 },
-    sedan: { label: "Comfort Hybrid Sedan", models: "Toyota Prius / Axio", baseTransferUsd: 24, perKmUsd: 0.31, dailyMultiDayUsd: 68 },
-    minivan: { label: "Executive KDH Mini-Van", models: "Toyota KDH Flat-Roof", baseTransferUsd: 34, perKmUsd: 0.39, dailyMultiDayUsd: 85 },
-    hiace: { label: "Grand High-Roof KDH Van", models: "Toyota KDH High-Roof", baseTransferUsd: 40, perKmUsd: 0.45, dailyMultiDayUsd: 102 }
+    compact: { label: "Economy Compact Car", models: "Suzuki WagonR / Axia", maxPax: 2, baseTransferUsd: 20, perKmUsd: 0.25, dailyMultiDayUsd: 52 },
+    sedan: { label: "Comfort Hybrid Sedan", models: "Toyota Prius / Axio", maxPax: 3, baseTransferUsd: 24, perKmUsd: 0.31, dailyMultiDayUsd: 68 },
+    minivan: { label: "Executive KDH Mini-Van", models: "Toyota KDH Flat-Roof", maxPax: 6, baseTransferUsd: 34, perKmUsd: 0.39, dailyMultiDayUsd: 85 },
+    hiace: { label: "Grand High-Roof KDH Van", models: "Toyota KDH High-Roof", maxPax: 9, baseTransferUsd: 40, perKmUsd: 0.45, dailyMultiDayUsd: 102 }
   };
 
   const USD_TO_LKR = 300;
+
+  function getColomboDateStr(offsetDays = 0): string {
+    return new Date(Date.now() + offsetDays * 86400000).toLocaleDateString("en-CA", {
+      timeZone: "Asia/Colombo"
+    });
+  }
+
+  function createEl<K extends keyof HTMLElementTagNameMap>(
+    tag: K,
+    opts?: { className?: string; id?: string; text?: string },
+    children?: Array<Node | string> | string
+  ): HTMLElementTagNameMap[K] {
+    const el = document.createElement(tag);
+    if (opts?.className) el.className = opts.className;
+    if (opts?.id) el.id = opts.id;
+    if (opts?.text !== undefined) el.textContent = opts.text;
+    if (typeof children === "string") {
+      el.textContent = children;
+    } else if (Array.isArray(children)) {
+      for (const child of children) {
+        el.appendChild(typeof child === "string" ? document.createTextNode(child) : child);
+      }
+    }
+    return el;
+  }
 
   function straightLineKm(a: { lat: number; lng: number }, b: { lat: number; lng: number }): number {
     const R = 6371;
@@ -813,6 +843,8 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
     const dateSegment = document.getElementById("bar-seg-date")!;
 
     // Return Toggle
+    const returnSeg = document.getElementById("bar-seg-return") as HTMLElement | null;
+    const returnDivider = document.getElementById("bar-divider-return") as HTMLElement | null;
     const returnBtn = document.getElementById("bar-return-btn") as HTMLButtonElement;
     const returnText = document.getElementById("bar-return-text")!;
     const returnPopover = document.getElementById("bar-return-popover")!;
@@ -886,19 +918,21 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
       }
     });
 
-    // Default Date (Tomorrow at 10:00 AM)
-    const tomorrow = new Date(Date.now() + 86400000);
-    const tomorrowStr = tomorrow.toISOString().split("T")[0];
+    // Default Date (Tomorrow at 10:00 AM, Sri Lanka Asia/Colombo local date)
+    const todayStr = getColomboDateStr(0);
+    const tomorrowStr = getColomboDateStr(1);
     if (nativeDateInput) {
       nativeDateInput.value = tomorrowStr;
-      nativeDateInput.min = new Date().toISOString().split("T")[0];
+      nativeDateInput.min = todayStr;
+    }
+    if (modalPickupDate) {
+      modalPickupDate.min = todayStr;
     }
     if (nativeTimeInput && !nativeTimeInput.value) {
       nativeTimeInput.value = "10:00";
     }
     if (returnDateInput) {
-      const returnDay = new Date(Date.now() + 86400000 * 4);
-      returnDateInput.value = returnDay.toISOString().split("T")[0];
+      returnDateInput.value = getColomboDateStr(4);
       returnDateInput.min = tomorrowStr;
     }
     dateDisplay.textContent = formatDisplayDate(nativeDateInput.value, nativeTimeInput.value);
@@ -1239,8 +1273,11 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
         console.warn("Places Text Search proxy lookup failed:", e);
       }
 
-      // 2. Fallback: Direct Places API (New) Text Search REST call
+      // 2. Fallback: Direct Places API (New) Text Search REST call (only if client API key exists)
       try {
+        const fallbackApiKey =
+          (window as any).__LWF_GMAPS_KEY__ || new URLSearchParams(window.location.search).get("gmapsKey") || "";
+        if (!fallbackApiKey) return null;
         const searchText = /sri\s*lanka/i.test(q) ? q : `${q}, Sri Lanka`;
         const reqBody: any = {
           textQuery: searchText,
@@ -1259,7 +1296,7 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
           method: "POST",
           headers: {
             "Content-Type": "application/json",
-            "X-Goog-Api-Key": gmpApiKey,
+            "X-Goog-Api-Key": fallbackApiKey,
             "X-Goog-FieldMask": "places.id,places.displayName,places.formattedAddress,places.location"
           },
           body: JSON.stringify(reqBody)
@@ -1303,9 +1340,16 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
             geoblockAlert.hidden = false;
             const alertText = geoblockAlert.querySelector(".bar-geoblock-text");
             if (alertText) {
-              alertText.innerHTML = `
-                <strong>25 km Airport Dispatch Rule:</strong> Point-to-Point transfers depart strictly within 25 km of Bandaranaike International Airport (CMB / Katunayake / Negombo). <strong>${shortLabel}</strong> (${displayLabel}) is <strong>${Math.round(distToCmb)} km</strong> away from CMB Airport. Please select an airport area pickup or switch to <strong>Multi-Day Private Chauffeur</strong>.
-              `;
+              alertText.replaceChildren(
+                createEl("strong", {}, "25 km Airport Dispatch Rule:"),
+                " Point-to-Point transfers depart strictly within 25 km of Bandaranaike International Airport (CMB / Katunayake / Negombo). ",
+                createEl("strong", {}, shortLabel),
+                ` (${displayLabel}) is `,
+                createEl("strong", {}, `${Math.round(distToCmb)} km`),
+                " away from CMB Airport. Please select an airport area pickup or switch to ",
+                createEl("strong", {}, "Multi-Day Private Chauffeur"),
+                "."
+              );
             }
           } else {
             geoblockAlert.hidden = true;
@@ -1412,35 +1456,37 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
 
       if (q.length < 2) {
         clearTimeout(isPickup ? fromDebounceTimeout : toDebounceTimeout);
-        targetList.innerHTML = `
-          <div class="bar-drop-prompt">
-            <span class="bar-drop-prompt-icon">🔍</span>
-            <span>Type any hotel, airport terminal, villa, street address, or Plus Code in Sri Lanka...</span>
-          </div>
-        `;
+        targetList.replaceChildren(
+          createEl("div", { className: "bar-drop-prompt" }, [
+            createEl("span", { className: "bar-drop-prompt-icon" }, "🔍"),
+            createEl("span", {}, "Type any hotel, airport terminal, villa, street address, or Plus Code in Sri Lanka...")
+          ])
+        );
         return;
       }
 
-      targetList.innerHTML = `
-        <div class="bar-drop-loading">
-          <span class="bar-spinner" aria-hidden="true"></span>
-          <span>Searching Google Maps in Sri Lanka...</span>
-        </div>
-      `;
+      const spinnerEl = createEl("span", { className: "bar-spinner" });
+      spinnerEl.setAttribute("aria-hidden", "true");
+      targetList.replaceChildren(
+        createEl("div", { className: "bar-drop-loading" }, [
+          spinnerEl,
+          createEl("span", {}, "Searching Google Maps in Sri Lanka...")
+        ])
+      );
 
       const appendCustomTextSearchButton = () => {
         const customBtn = document.createElement("button");
         customBtn.type = "button";
         customBtn.className = "bar-drop-item bar-drop-item--custom";
         customBtn.id = "bar-custom-use-btn";
-        customBtn.innerHTML = `
-          <span class="bar-drop-icon">🎯</span>
-          <div class="bar-drop-content">
-            <strong class="bar-drop-title">Pin exact custom address: "${q}"</strong>
-            <span class="bar-drop-sub">Resolve coordinates via Google Places Text Search</span>
-          </div>
-          <span class="bar-drop-gmp-tag">Text Search</span>
-        `;
+        customBtn.replaceChildren(
+          createEl("span", { className: "bar-drop-icon" }, "🎯"),
+          createEl("div", { className: "bar-drop-content" }, [
+            createEl("strong", { className: "bar-drop-title" }, `Pin exact custom address: "${q}"`),
+            createEl("span", { className: "bar-drop-sub" }, "Resolve coordinates via Google Places Text Search")
+          ]),
+          createEl("span", { className: "bar-drop-gmp-tag" }, "Text Search")
+        );
         customBtn.addEventListener("click", async () => {
           customBtn.classList.add("bar-drop-item--loading");
           await applyCustomAddressSelection(type, q);
@@ -1451,12 +1497,12 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
 
       const executeQuery = async () => {
         const predictions = await fetchGoogleMapsPredictions(q, isPickup);
-        targetList.innerHTML = "";
+        targetList.replaceChildren();
 
         if (predictions.length === 0) {
-          const emptyDiv = document.createElement("div");
-          emptyDiv.className = "bar-drop-empty";
-          emptyDiv.innerHTML = `<span>No dropdown suggestions for "${q}". Use direct Google Text Search below:</span>`;
+          const emptyDiv = createEl("div", { className: "bar-drop-empty" }, [
+            createEl("span", {}, `No dropdown suggestions for "${q}". Use direct Google Text Search below:`)
+          ]);
           targetList.appendChild(emptyDiv);
           appendCustomTextSearchButton();
           return;
@@ -1467,14 +1513,14 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
           item.type = "button";
           item.className = "bar-drop-item";
           item.setAttribute("role", "option");
-          item.innerHTML = `
-            <span class="bar-drop-icon">📍</span>
-            <div class="bar-drop-content">
-              <strong class="bar-drop-title">${pred.mainText}</strong>
-              <span class="bar-drop-sub">${pred.secondaryText || pred.fullText}</span>
-            </div>
-            <span class="bar-drop-gmp-tag">Google Maps</span>
-          `;
+          item.replaceChildren(
+            createEl("span", { className: "bar-drop-icon" }, "📍"),
+            createEl("div", { className: "bar-drop-content" }, [
+              createEl("strong", { className: "bar-drop-title" }, pred.mainText),
+              createEl("span", { className: "bar-drop-sub" }, pred.secondaryText || pred.fullText)
+            ]),
+            createEl("span", { className: "bar-drop-gmp-tag" }, "Google Maps")
+          );
 
           item.addEventListener("click", async () => {
             item.classList.add("bar-drop-item--loading");
@@ -1668,13 +1714,58 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
 
     const syncDateDisplay = () => {
       dateDisplay.textContent = formatDisplayDate(nativeDateInput.value, nativeTimeInput.value);
+      if (returnDateInput && nativeDateInput.value) {
+        returnDateInput.min = nativeDateInput.value;
+        if (returnDateInput.value && returnDateInput.value < nativeDateInput.value) {
+          returnDateInput.value = nativeDateInput.value;
+        }
+      }
     };
     nativeDateInput.addEventListener("change", syncDateDisplay);
     nativeTimeInput.addEventListener("change", syncDateDisplay);
 
+    // Vehicle Tier Sync & Capacity Helpers
+    const vehicleCards = document.querySelectorAll<HTMLElement>(".uber-v-card");
+    const capacityNotice = document.getElementById("uber-capacity-notice") as HTMLElement | null;
+
+    function showCapacityNotice(msg: string) {
+      if (!capacityNotice) return;
+      capacityNotice.textContent = msg;
+      capacityNotice.hidden = false;
+    }
+
+    function hideCapacityNotice() {
+      if (!capacityNotice) return;
+      capacityNotice.textContent = "";
+      capacityNotice.hidden = true;
+    }
+
+    function selectVehicleTier(tier: string) {
+      if (!VEHICLE_TIERS[tier]) return;
+      selectedVehicleTier = tier;
+      vehicleCards.forEach((c) => {
+        const isMatch = c.dataset.tier === tier;
+        c.classList.toggle("uber-v-card--selected", isMatch);
+        const radio = c.querySelector('input[type="radio"]') as HTMLInputElement | null;
+        if (radio) radio.checked = isMatch;
+      });
+    }
+
+    function resetRoundTripSelection() {
+      isRoundTripActive = false;
+      returnBtn.setAttribute("aria-pressed", "false");
+      returnBtn.classList.remove("bar-return-toggle-btn--active");
+      returnText.textContent = "Add return";
+      returnPopover.hidden = true;
+    }
+
     // Return Toggle
     returnBtn.addEventListener("click", (e) => {
       e.stopPropagation();
+      if (currentTripMode === "multiday") {
+        resetRoundTripSelection();
+        return;
+      }
       isRoundTripActive = !isRoundTripActive;
       returnBtn.setAttribute("aria-pressed", String(isRoundTripActive));
       returnPopover.hidden = !isRoundTripActive;
@@ -1693,24 +1784,36 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
       if (passengerCount > 1) {
         passengerCount--;
         paxCountEl.textContent = String(passengerCount);
-        if (passengerCount <= 2 && selectedVehicleTier === "minivan") {
-          selectedVehicleTier = "sedan";
+        hideCapacityNotice();
+        if (passengerCount <= 6 && selectedVehicleTier === "hiace") {
+          selectVehicleTier(passengerCount <= 3 ? "sedan" : "minivan");
+        } else if (passengerCount <= 3 && selectedVehicleTier === "minivan") {
+          selectVehicleTier("sedan");
         }
         updateBookingState(false);
       }
     });
 
     paxPlus.addEventListener("click", () => {
-      if (passengerCount < 15) {
-        passengerCount++;
-        paxCountEl.textContent = String(passengerCount);
-        if (passengerCount >= 4 && selectedVehicleTier !== "hiace") {
-          selectedVehicleTier = "minivan";
-        } else if (passengerCount >= 7) {
-          selectedVehicleTier = "hiace";
-        }
-        updateBookingState(false);
+      if (passengerCount >= 9) {
+        showCapacityNotice(
+          "Grand High-Roof KDH Van seats up to 9 passengers. For 10+ travelers, please contact WhatsApp dispatch (+94 77 405 2202) for multiple vehicles or a coach."
+        );
+        return;
       }
+      passengerCount++;
+      paxCountEl.textContent = String(passengerCount);
+      hideCapacityNotice();
+      if (passengerCount >= 7) {
+        if (selectedVehicleTier !== "hiace") selectVehicleTier("hiace");
+      } else if (passengerCount >= 4) {
+        if (selectedVehicleTier === "compact" || selectedVehicleTier === "sedan") {
+          selectVehicleTier("minivan");
+        }
+      } else if (passengerCount === 3 && selectedVehicleTier === "compact") {
+        selectVehicleTier("sedan");
+      }
+      updateBookingState(false);
     });
 
     // Mode Switcher (Transfer vs Multi-day)
@@ -1728,6 +1831,9 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
           barToLabel.textContent = "Tour Circuit / Base";
           toInput.value = "Kandy, Ella & South Coast Circuit";
           geoblockAlert.hidden = true;
+          if (returnSeg) returnSeg.hidden = true;
+          if (returnDivider) returnDivider.hidden = true;
+          resetRoundTripSelection();
           if (flightNumberInput) flightNumberInput.required = false;
           if (flightReqStar) flightReqStar.hidden = true;
           flightNumberInput?.classList.remove("user-invalid-fallback");
@@ -1735,6 +1841,8 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
           multidayBanner.hidden = true;
           barToLabel.textContent = "To";
           toInput.value = isDestSelected ? destPlaceName : "";
+          if (returnSeg) returnSeg.hidden = false;
+          if (returnDivider) returnDivider.hidden = false;
           if (flightNumberInput) flightNumberInput.required = true;
           if (flightReqStar) flightReqStar.hidden = false;
           const distToCmb = straightLineKm(originCoords, CMB_AIRPORT_COORDS);
@@ -1762,21 +1870,30 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
     });
     waypointSelect.addEventListener("change", () => updateBookingState(false));
 
-    // Vehicle Cards Listener
-    const vehicleCards = document.querySelectorAll<HTMLElement>(".uber-v-card");
+    // Vehicle Cards Listener (synced via selectVehicleTier + capacity guard)
+    function handleVehicleTierAttempt(tier: string | undefined, e?: Event) {
+      if (!tier || !VEHICLE_TIERS[tier]) return;
+      const spec = VEHICLE_TIERS[tier];
+      if (passengerCount > spec.maxPax) {
+        e?.preventDefault();
+        selectVehicleTier(selectedVehicleTier);
+        showCapacityNotice(
+          `${spec.label} fits up to ${spec.maxPax} passenger${spec.maxPax > 1 ? "s" : ""} (you selected ${passengerCount}). Reduce passengers to ${spec.maxPax} or choose a larger vehicle.`
+        );
+        return;
+      }
+      hideCapacityNotice();
+      selectVehicleTier(tier);
+      updateBookingState(false);
+    }
+
     vehicleCards.forEach((card) => {
-      card.addEventListener("click", () => {
-        const tier = card.dataset.tier;
-        if (tier && VEHICLE_TIERS[tier]) {
-          selectedVehicleTier = tier;
-          vehicleCards.forEach((c) => {
-            const isMatch = c.dataset.tier === tier;
-            c.classList.toggle("uber-v-card--selected", isMatch);
-            const radio = c.querySelector('input[type="radio"]') as HTMLInputElement;
-            if (radio) radio.checked = isMatch;
-          });
-          updateBookingState(false);
-        }
+      card.addEventListener("click", (e) => {
+        handleVehicleTierAttempt(card.dataset.tier, e);
+      });
+      const radio = card.querySelector('input[type="radio"]') as HTMLInputElement | null;
+      radio?.addEventListener("change", () => {
+        handleVehicleTierAttempt(card.dataset.tier);
       });
     });
 
@@ -1954,6 +2071,8 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
 
     // Open Modal Checkout (enforces non-empty selections + 25km CMB Geoblock for Point-to-Point mode)
     openCheckoutBtn.addEventListener("click", () => {
+      checkoutAlert.hidden = true;
+      checkoutAlert.replaceChildren();
       updateBookingState(false);
       if (currentTripMode === "transfer") {
         if (!isOriginSelected || !fromInput.value.trim()) {
@@ -2060,15 +2179,20 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
       const chargeLkr = isDeposit ? currentState.depositLkr : currentState.totalLkr;
 
       const rawFlightVal = flightNumberInput?.value.trim() || "";
-      const cleanFlightNumber = rawFlightVal
-        ? rawFlightVal
-        : currentState.tripMode === "multiday"
-        ? "Multi-Day Tour"
-        : "Hotel Pickup (No Flight)";
+      const cleanFlightNumber = (
+        rawFlightVal
+          ? rawFlightVal
+          : currentState.tripMode === "multiday"
+          ? "Multi-Day Tour"
+          : "Hotel Pickup (No Flight)"
+      ).slice(0, 32);
       const cleanPickupDetail = flightHotelInput.value.trim() || currentState.originName;
       const cleanDropoffDetail = dropoffHotelInput.value.trim() || currentState.destName;
       const cleanSpecialNotes = (document.getElementById("special-requests") as HTMLTextAreaElement)?.value.trim() || "";
       const paxSummary = `${passengerCount} Passenger${passengerCount > 1 ? "s" : ""}`;
+      const effectiveRoundTrip = currentState.tripMode === "transfer" && isRoundTripActive;
+      const effectivePickupDate = modalPickupDate.value || nativeDateInput.value;
+      const effectiveReturnDate = effectiveRoundTrip ? (returnDateInput?.value || effectivePickupDate) : "";
 
       const payload = {
         tripMode: currentState.tripMode,
@@ -2079,6 +2203,8 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
         destName: currentState.destName,
         pickupLat: originCoords.lat,
         pickupLng: originCoords.lng,
+        destLat: destCoords.lat,
+        destLng: destCoords.lng,
         waypointKey: currentState.waypointKey,
         waypointLabel: currentState.waypointLabel,
         vehicleTier: currentState.vehicleTier,
@@ -2095,10 +2221,10 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
         customerName: nameEl.value.trim(),
         customerEmail: emailEl.value.trim(),
         customerPhone: phoneEl.value.trim(),
-        pickupDate: modalPickupDate.value || nativeDateInput.value,
+        pickupDate: effectivePickupDate,
         pickupTime: modalPickupTime.value || nativeTimeInput.value,
-        returnDate: isRoundTripActive ? (returnDateInput?.value || "") : "",
-        returnTime: isRoundTripActive ? (returnTimeInput?.value || "12:00") : "",
+        returnDate: effectiveReturnDate,
+        returnTime: effectiveRoundTrip ? (returnTimeInput?.value || "12:00") : "",
         flightNumber: cleanFlightNumber,
         flightOrHotel: `${cleanFlightNumber} • ${cleanPickupDetail}`,
         pickupDetail: cleanPickupDetail,
@@ -2107,14 +2233,13 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
         specialNotes: cleanSpecialNotes,
         passengers: passengerCount,
         passengersSummary: paxSummary,
-        isRoundTrip: isRoundTripActive
+        isRoundTrip: effectiveRoundTrip
       };
 
       submitPayBtn.disabled = true;
       const originalBtnLabel = submitPayText.textContent || "";
       submitPayText.textContent = "Connecting to Dialog Genie IPG...";
 
-      let isValidationError = false;
       try {
         const response = await fetch("/api/create-payment", {
           method: "POST",
@@ -2124,8 +2249,7 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
 
         const data = await response.json().catch(() => ({}));
         if (!response.ok || !data.ok) {
-          isValidationError = response.status >= 400 && response.status < 500;
-          throw new Error(data.error || "Payment gateway connection failed. Please try again.");
+          throw new Error(data.error || `Payment gateway connection failed (HTTP ${response.status}).`);
         }
 
         if (data.paymentUrl) {
@@ -2134,39 +2258,25 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
           throw new Error("Invalid payment gateway response. Please contact support.");
         }
       } catch (err: any) {
-        checkoutAlert.textContent = err.message || "An unexpected error occurred. Please try again or contact WhatsApp dispatch.";
+        const errMsg = err?.message || "Payment gateway connection failed. Please try again.";
+        const waFallbackHref = `https://wa.me/94774052202?text=${encodeURIComponent(
+          `Hi LankaWayfinder, I tried to book ${payload.vehicleLabel} (${payload.originName} -> ${payload.destName} on ${payload.pickupDate}) and need checkout assistance.`
+        )}`;
+        const waLink = document.createElement("a");
+        waLink.href = waFallbackHref;
+        waLink.target = "_blank";
+        waLink.rel = "noopener noreferrer";
+        waLink.textContent = "WhatsApp Dispatch (+94 77 405 2202)";
+
+        checkoutAlert.replaceChildren(
+          createEl("strong", {}, "Checkout Error — Payment Not Processed: "),
+          document.createTextNode(`${errMsg} `),
+          createEl("span", {}, "Please check your details and click the payment button below to retry, or reserve directly via "),
+          waLink,
+          document.createTextNode(".")
+        );
         checkoutAlert.hidden = false;
-        if (!isValidationError) {
-          const fallbackParams = new URLSearchParams({
-            id: `LWF-${Date.now().toString().slice(-6)}`,
-            name: payload.customerName,
-            email: payload.customerEmail,
-            phone: payload.customerPhone,
-            mode: payload.tripMode,
-            origin: payload.originName,
-            dest: payload.destName,
-            waypoint: payload.waypointLabel,
-            vehicle: payload.vehicleLabel,
-            date: payload.pickupDate,
-            time: payload.pickupTime,
-            roundTrip: payload.isRoundTrip ? "1" : "0",
-            returnDate: payload.returnDate,
-            returnTime: payload.returnTime,
-            flightNo: payload.flightNumber,
-            flight: payload.pickupDetail,
-            dropoff: payload.dropoffDetail,
-            pax: payload.passengersSummary,
-            notes: payload.specialNotes,
-            km: String(payload.distanceKm),
-            duration: payload.durationText,
-            plan: payload.paymentPlan,
-            totalUsd: String(payload.totalUsd),
-            totalLkr: String(payload.totalLkr),
-            paidUsd: String(payload.chargeUsd),
-            paidLkr: String(payload.chargeLkr)
-          });
-          window.location.href = `/booking-confirmation/?${fallbackParams.toString()}`;
-        }
+        checkoutAlert.scrollIntoView({ behavior: "smooth", block: "nearest" });
       } finally {
         submitPayBtn.disabled = false;
         submitPayText.textContent = originalBtnLabel;
@@ -2396,7 +2506,7 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
           const shortFrom = formatPinLabel(fromInput.value || originPlaceName, "CMB Airport");
           pickupMarker.setLatLng([o.lat, o.lng]);
           if (!map.hasLayer(pickupMarker)) pickupMarker.addTo(map);
-          pickupMarker.setTooltipContent(`From: ${shortFrom}`);
+          pickupMarker.setTooltipContent(createEl("span", {}, `From: ${shortFrom}`));
         } else if (map.hasLayer(pickupMarker)) {
           map.removeLayer(pickupMarker);
         }
@@ -2407,7 +2517,7 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
           const shortTo = formatPinLabel(toInput.value || destPlaceName, fallbackTo);
           dropoffMarker.setLatLng([d.lat, d.lng]);
           if (!map.hasLayer(dropoffMarker)) dropoffMarker.addTo(map);
-          dropoffMarker.setTooltipContent(`To: ${shortTo}`);
+          dropoffMarker.setTooltipContent(createEl("span", {}, `To: ${shortTo}`));
         } else if (map.hasLayer(dropoffMarker)) {
           map.removeLayer(dropoffMarker);
         }
@@ -4075,7 +4185,37 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
     padding: 0.75rem 1rem;
     font-size: 0.85rem;
     font-weight: 600;
+    line-height: 1.5;
     margin-bottom: 1rem;
+  }
+
+  .lwf-checkout-alert a {
+    color: #991B1B;
+    font-weight: 800;
+    text-decoration: underline;
+  }
+
+  .uber-capacity-notice {
+    background: #FFFBEB;
+    color: #92400E;
+    border: 1px solid #F59E0B;
+    border-radius: 10px;
+    padding: 0.65rem 0.9rem;
+    font-size: 0.82rem;
+    font-weight: 600;
+    line-height: 1.45;
+    margin-bottom: 0.85rem;
+  }
+
+  .bar-segment[hidden],
+  .bar-divider[hidden],
+  .bar-geoblock-alert[hidden],
+  .bar-return-popover[hidden],
+  .uber-multiday-banner[hidden],
+  .uber-waypoint-drawer[hidden],
+  .uber-capacity-notice[hidden],
+  .lwf-checkout-alert[hidden] {
+    display: none !important;
   }
 
   .lwf-dialog-actions {
