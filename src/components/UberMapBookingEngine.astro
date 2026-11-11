@@ -6,7 +6,6 @@ interface Props {
 }
 
 const { lang = defaultLang } = Astro.props;
-const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
 ---
 
 <section class="uber-engine-section" id="uber-map-booking" data-ui>
@@ -685,11 +684,6 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
   </dialog>
 </section>
 
-<!-- Inject Google Maps API Key into window runtime -->
-<script is:inline define:vars={{ googleMapsApiKey }}>
-  window.__LWF_GMAPS_KEY__ = googleMapsApiKey || "";
-</script>
-
 <script>
   import L from "leaflet";
   import "leaflet/dist/leaflet.css";
@@ -993,69 +987,19 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
     }
 
     // =========================================================================
-    // GOOGLE MAPS LIVE PLACES & AUTOCOMPLETE SERVICE (NO PRE-DEFINED LISTS)
+    // GOOGLE MAPS LIVE PLACES & AUTOCOMPLETE SERVICE (SERVER-PROXIED)
     // =========================================================================
-    let placesLib: any = null;
-    let sessionToken: any = null;
-    let gmapsLoadPromise: Promise<void> | null = null;
 
-    function ensureGoogleMapsLoaded(): Promise<void> {
-      if ((window as any).google?.maps) return Promise.resolve();
-      if (gmapsLoadPromise) return gmapsLoadPromise;
-      const apiKey = (window as any).__LWF_GMAPS_KEY__ || new URLSearchParams(window.location.search).get("gmapsKey");
-      if (!apiKey) return Promise.reject(new Error("No Google Maps API key found"));
-
-      gmapsLoadPromise = new Promise((resolve, reject) => {
-        const existing = document.getElementById("gmaps-api-script");
-        if (existing) {
-          if ((window as any).google?.maps) {
-            resolve();
-          } else {
-            existing.addEventListener("load", () => resolve());
-            existing.addEventListener("error", () => reject(new Error("Failed to load Google Maps script")));
-          }
-          return;
-        }
-        const s = document.createElement("script");
-        s.id = "gmaps-api-script";
-        s.src = `https://maps.googleapis.com/maps/api/js?key=${apiKey}&libraries=places,geometry&v=weekly`;
-        s.async = true;
-        s.defer = true;
-        s.onload = () => resolve();
-        s.onerror = () => reject(new Error("Google Maps script failed to load"));
-        document.head.appendChild(s);
-      });
-      return gmapsLoadPromise;
-    }
-
-    async function getPlacesLibrary() {
-      await ensureGoogleMapsLoaded().catch(() => {});
-      if (!placesLib && (window as any).google?.maps?.importLibrary) {
-        try {
-          placesLib = await (window as any).google.maps.importLibrary("places");
-          if (placesLib?.AutocompleteSessionToken) {
-            sessionToken = new placesLib.AutocompleteSessionToken();
-          }
-        } catch (e) {
-          console.warn("Could not import places library:", e);
-        }
-      }
-      return placesLib;
-    }
-
-    // Fetches live place predictions exclusively from Google Maps API across Sri Lanka
+    // Fetches live place predictions via the server-side Cloudflare proxy
     async function fetchGoogleMapsPredictions(query: string, isPickup: boolean): Promise<Array<{
       placeId: string;
       mainText: string;
       secondaryText: string;
       fullText: string;
-      rawSuggestion?: any;
-      geometry?: any;
     }>> {
       const q = query.trim();
       if (!q || q.length < 2) return [];
 
-      // 1. Primary: Serverless Cloudflare proxy (authorized Referer, zero CORS / Referer restrictions)
       try {
         const res = await fetch(`/api/places-autocomplete?q=${encodeURIComponent(q)}&isPickup=${isPickup}`);
         if (res.ok) {
@@ -1065,80 +1009,7 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
           }
         }
       } catch (proxyErr) {
-        console.warn("Places proxy call failed, falling back to direct browser SDK:", proxyErr);
-      }
-
-      // 2. Direct browser Google Maps SDK fallback
-      await ensureGoogleMapsLoaded().catch(() => {});
-      const googleMaps = (window as any).google?.maps;
-      if (!googleMaps) return [];
-
-      // Try modern Places API (New) AutocompleteSuggestion
-      try {
-        const lib = await getPlacesLibrary();
-        if (lib?.AutocompleteSuggestion) {
-          if (!sessionToken && lib.AutocompleteSessionToken) {
-            sessionToken = new lib.AutocompleteSessionToken();
-          }
-          const req: any = {
-            input: q,
-            sessionToken: sessionToken,
-            region: "lk",
-            language: "en",
-            locationBias: isPickup
-              ? { center: CMB_AIRPORT_COORDS, radius: 25000 }
-              : undefined,
-            internalUsageAttributionIds: ["gmp_git_agentskills_v1"]
-          };
-          const res = await lib.AutocompleteSuggestion.fetchAutocompleteSuggestions(req);
-          if (res?.suggestions && res.suggestions.length > 0) {
-            return res.suggestions.map((s: any) => {
-              const pred = s.placePrediction;
-              return {
-                placeId: pred.placeId,
-                mainText: pred.mainText?.toString() || pred.text?.toString() || q,
-                secondaryText: pred.secondaryText?.toString() || "",
-                fullText: pred.text?.toString() || q,
-                rawSuggestion: s
-              };
-            });
-          }
-        }
-      } catch (err) {
-        console.warn("Places API (New) AutocompleteSuggestion failed, checking fallback:", err);
-      }
-
-      // Fallback: Google Maps Geocoder across Sri Lanka
-      if (googleMaps.Geocoder) {
-        try {
-          const geocoder = new googleMaps.Geocoder();
-          const geoResults: any[] = await new Promise((resolve) => {
-            geocoder.geocode(
-              {
-                address: q,
-                componentRestrictions: { country: "lk" }
-              },
-              (results: any, status: string) => {
-                if (status === "OK" && results) {
-                  resolve(results);
-                } else {
-                  resolve([]);
-                }
-              }
-            );
-          });
-          if (geoResults && geoResults.length > 0) {
-            return geoResults.slice(0, 6).map((g: any) => ({
-              placeId: g.place_id,
-              mainText: g.address_components?.[0]?.long_name || g.formatted_address,
-              secondaryText: g.formatted_address,
-              fullText: g.formatted_address,
-              geometry: g.geometry
-            }));
-          }
-        } catch (err) {
-          console.warn("Geocoder query fallback error:", err);
-        }
+        console.warn("Places proxy call failed:", proxyErr);
       }
 
       return [];
@@ -1150,10 +1021,7 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
       mainText: string;
       secondaryText: string;
       fullText: string;
-      rawSuggestion?: any;
-      geometry?: any;
     }): Promise<{ lat: number; lng: number; name: string; address: string } | null> {
-      // 1. Primary: Serverless Cloudflare proxy
       if (pred.placeId) {
         try {
           const res = await fetch(`/api/places-details?placeId=${encodeURIComponent(pred.placeId)}`);
@@ -1169,81 +1037,14 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
             }
           }
         } catch (detailProxyErr) {
-          console.warn("Places details proxy error, trying client SDK:", detailProxyErr);
-        }
-      }
-
-      // 2. If toPlace() is available from Places API (New)
-      if (pred.rawSuggestion?.placePrediction?.toPlace) {
-        try {
-          const place = pred.rawSuggestion.placePrediction.toPlace();
-          await place.fetchFields({ fields: ["displayName", "formattedAddress", "location"] });
-          const lib = await getPlacesLibrary();
-          if (lib?.AutocompleteSessionToken) {
-            sessionToken = new lib.AutocompleteSessionToken();
-          }
-          if (place.location) {
-            const lat = typeof place.location.lat === "function" ? place.location.lat() : place.location.lat;
-            const lng = typeof place.location.lng === "function" ? place.location.lng() : place.location.lng;
-            return {
-              lat,
-              lng,
-              name: place.displayName || pred.mainText,
-              address: place.formattedAddress || pred.fullText
-            };
-          }
-        } catch (e) {
-          console.warn("fetchFields via toPlace failed:", e);
-        }
-      }
-
-      // 3. If geometry is already provided
-      if (pred.geometry?.location) {
-        const loc = pred.geometry.location;
-        const lat = typeof loc.lat === "function" ? loc.lat() : loc.lat;
-        const lng = typeof loc.lng === "function" ? loc.lng() : loc.lng;
-        return {
-          lat,
-          lng,
-          name: pred.mainText,
-          address: pred.fullText
-        };
-      }
-
-      // 4. Geocoder lookup with placeId
-      const googleMaps = (window as any).google?.maps;
-      if (googleMaps?.Geocoder && pred.placeId) {
-        try {
-          const geocoder = new googleMaps.Geocoder();
-          const geoRes: any = await new Promise((resolve) => {
-            geocoder.geocode({ placeId: pred.placeId }, (results: any, status: string) => {
-              if (status === "OK" && results && results[0]) {
-                resolve(results[0]);
-              } else {
-                resolve(null);
-              }
-            });
-          });
-          if (geoRes?.geometry?.location) {
-            const loc = geoRes.geometry.location;
-            const lat = typeof loc.lat === "function" ? loc.lat() : loc.lat;
-            const lng = typeof loc.lng === "function" ? loc.lng() : loc.lng;
-            return {
-              lat,
-              lng,
-              name: pred.mainText,
-              address: geoRes.formatted_address || pred.fullText
-            };
-          }
-        } catch (e) {
-          console.warn("Geocoder placeId lookup error:", e);
+          console.warn("Places details proxy error:", detailProxyErr);
         }
       }
 
       return null;
     }
 
-    // Upgrade 1: Resolve free-form pasted street addresses, Plus Codes, or GPS coordinates via Places API (New) Text Search
+    // Upgrade 1: Resolve free-form pasted street addresses, Plus Codes, or GPS coordinates via server proxy
     async function resolveCustomAddressText(
       rawQuery: string,
       isPickup: boolean
@@ -1251,7 +1052,6 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
       const q = rawQuery.trim();
       if (!q) return null;
 
-      // 1. Try server-side /api/places-text-search endpoint first (authorized Referer)
       try {
         const res = await fetch("/api/places-text-search", {
           method: "POST",
@@ -1271,50 +1071,6 @@ const googleMapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
         }
       } catch (e) {
         console.warn("Places Text Search proxy lookup failed:", e);
-      }
-
-      // 2. Fallback: Direct Places API (New) Text Search REST call (only if client API key exists)
-      try {
-        const fallbackApiKey =
-          (window as any).__LWF_GMAPS_KEY__ || new URLSearchParams(window.location.search).get("gmapsKey") || "";
-        if (!fallbackApiKey) return null;
-        const searchText = /sri\s*lanka/i.test(q) ? q : `${q}, Sri Lanka`;
-        const reqBody: any = {
-          textQuery: searchText,
-          regionCode: "LK",
-          languageCode: "en"
-        };
-        if (isPickup) {
-          reqBody.locationBias = {
-            circle: {
-              center: { latitude: CMB_AIRPORT_COORDS.lat, longitude: CMB_AIRPORT_COORDS.lng },
-              radius: 25000.0
-            }
-          };
-        }
-        const gmpRes = await fetch("https://places.googleapis.com/v1/places:searchText", {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            "X-Goog-Api-Key": fallbackApiKey,
-            "X-Goog-FieldMask": "places.id,places.displayName,places.formattedAddress,places.location"
-          },
-          body: JSON.stringify(reqBody)
-        });
-        if (gmpRes.ok) {
-          const gmpData = await gmpRes.json();
-          const top = gmpData.places?.[0];
-          if (top?.location) {
-            return {
-              lat: top.location.latitude,
-              lng: top.location.longitude,
-              name: top.displayName?.text || q,
-              address: top.formattedAddress || searchText
-            };
-          }
-        }
-      } catch (e) {
-        console.warn("Direct Places Text Search fallback failed:", e);
       }
 
       return null;
