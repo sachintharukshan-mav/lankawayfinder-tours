@@ -40,4 +40,4 @@ include: /llms-full.txt
 exclude: /404.html
 
 [metadata]
-last_updated: 2026-10-26
+last_updated: 2026-11-11
