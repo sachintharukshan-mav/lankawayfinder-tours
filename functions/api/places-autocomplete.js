@@ -1,50 +1,74 @@
 /**
  * Cloudflare Pages Function: /api/places-autocomplete
- * Proxy to Google Maps Places API (New) with authorized Referer.
- * Guarantees zero 403 HTTP Referrer blocks across all preview and production environments.
+ * Proxy to Google Maps Places API (New) with authorized Referer and origin restrictions.
  */
 
-const DEFAULT_KEY = "AIzaSyC2vYagaN4E-ic-fYQZeFuVumknfRoB_Hg";
+import {
+  MIN_QUERY_LENGTH,
+  getGoogleMapsApiKey,
+  googleMapsHeaders,
+  guardMapsProxyRequest,
+  jsonResponse,
+  parseRequestParams,
+  readStringField,
+  validateQueryText,
+  validateSessionToken
+} from "./_lib/google-maps.js";
+
 const CMB_AIRPORT_COORDS = { lat: 7.1808, lng: 79.8841 };
 
 export async function onRequest(context) {
   const { request, env } = context;
 
-  if (request.method === "OPTIONS") {
-    return new Response(null, {
-      status: 204,
-      headers: {
-        "Access-Control-Allow-Origin": "*",
-        "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
-        "Access-Control-Allow-Headers": "Content-Type"
-      }
-    });
+  const guard = guardMapsProxyRequest(request);
+  if (guard.response) {
+    return guard.response;
   }
+  const { allowedOrigin } = guard;
 
   try {
-    let query = "";
-    let isPickup = false;
-    let sessionToken = "";
-
-    if (request.method === "POST") {
-      const body = await request.json().catch(() => ({}));
-      query = (body.query || body.q || body.input || "").trim();
-      isPickup = Boolean(body.isPickup);
-      sessionToken = body.sessionToken || "";
-    } else {
-      const url = new URL(request.url);
-      query = (url.searchParams.get("query") || url.searchParams.get("q") || "").trim();
-      isPickup = url.searchParams.get("isPickup") === "true" || url.searchParams.get("type") === "from";
-      sessionToken = url.searchParams.get("sessionToken") || "";
+    const params = await parseRequestParams(request);
+    if (!params.ok) {
+      return jsonResponse({ suggestions: [], error: params.error }, { status: 400, allowedOrigin });
     }
 
-    if (!query || query.length < 2) {
-      return new Response(JSON.stringify({ suggestions: [] }), {
-        headers: { "Content-Type": "application/json", "Access-Control-Allow-Origin": "*" }
-      });
+    const queryKeys = params.isPost ? ["query", "q", "input"] : ["query", "q"];
+    const queryField = readStringField(params, queryKeys);
+    if (!queryField.ok) {
+      return jsonResponse({ suggestions: [], error: queryField.error }, { status: 400, allowedOrigin });
     }
 
-    const apiKey = env.PUBLIC_GOOGLE_MAPS_API_KEY || DEFAULT_KEY;
+    const queryCheck = validateQueryText(queryField.value);
+    if (!queryCheck.ok) {
+      return jsonResponse({ suggestions: [], error: queryCheck.error }, { status: 400, allowedOrigin });
+    }
+    const query = queryCheck.value;
+
+    const tokenField = readStringField(params, ["sessionToken"]);
+    if (!tokenField.ok) {
+      return jsonResponse({ suggestions: [], error: tokenField.error }, { status: 400, allowedOrigin });
+    }
+    const tokenCheck = validateSessionToken(tokenField.value);
+    if (!tokenCheck.ok) {
+      return jsonResponse({ suggestions: [], error: tokenCheck.error }, { status: 400, allowedOrigin });
+    }
+    const sessionToken = tokenCheck.sessionToken;
+
+    if (!query || query.length < MIN_QUERY_LENGTH) {
+      return jsonResponse({ suggestions: [] }, { allowedOrigin });
+    }
+
+    const apiKey = getGoogleMapsApiKey(env);
+    if (!apiKey) {
+      return jsonResponse(
+        { error: "Google Maps API key not configured" },
+        { status: 503, allowedOrigin }
+      );
+    }
+
+    const isPickup = params.isPost
+      ? Boolean(params.get("isPickup"))
+      : params.get("isPickup") === "true" || params.get("type") === "from";
 
     const payload = {
       input: query,
@@ -67,21 +91,24 @@ export async function onRequest(context) {
 
     const gmpRes = await fetch("https://places.googleapis.com/v1/places:autocomplete", {
       method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        "X-Goog-Api-Key": apiKey,
-        "Referer": "https://www.lankawayfinder.tours/"
-      },
+      headers: googleMapsHeaders(apiKey, { "Content-Type": "application/json" }),
       body: JSON.stringify(payload)
     });
 
-    const data = await gmpRes.json();
+    const data = await gmpRes.json().catch(() => ({}));
 
-    if (!gmpRes.ok || !data.suggestions) {
-      return new Response(JSON.stringify({ suggestions: [], error: data.error?.message || "Google Places query failed" }), {
-        status: gmpRes.status,
-        headers: { "Content-Type": "application/json", "Access-Control-Allow-Origin": "*" }
-      });
+    if (!gmpRes.ok) {
+      return jsonResponse(
+        { suggestions: [], error: data.error?.message || "Google Places query failed" },
+        { status: gmpRes.status >= 400 ? gmpRes.status : 502, allowedOrigin }
+      );
+    }
+
+    if (!Array.isArray(data.suggestions)) {
+      return jsonResponse(
+        { suggestions: [] },
+        { allowedOrigin, cacheControl: "private, max-age=300" }
+      );
     }
 
     const suggestions = data.suggestions.map((s) => {
@@ -98,17 +125,14 @@ export async function onRequest(context) {
       };
     });
 
-    return new Response(JSON.stringify({ suggestions }), {
-      headers: {
-        "Content-Type": "application/json",
-        "Cache-Control": "public, max-age=300",
-        "Access-Control-Allow-Origin": "*"
-      }
-    });
+    return jsonResponse(
+      { suggestions },
+      { allowedOrigin, cacheControl: "private, max-age=300" }
+    );
   } catch (err) {
-    return new Response(JSON.stringify({ suggestions: [], error: err.message }), {
-      status: 500,
-      headers: { "Content-Type": "application/json", "Access-Control-Allow-Origin": "*" }
-    });
+    return jsonResponse(
+      { suggestions: [], error: err?.message || "Autocomplete request failed" },
+      { status: 500, allowedOrigin }
+    );
   }
 }

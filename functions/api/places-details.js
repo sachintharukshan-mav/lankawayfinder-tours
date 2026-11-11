@@ -3,46 +3,60 @@
  * Fetches place coordinates and address from Google Maps Places API (New) with authorized Referer.
  */
 
-const DEFAULT_KEY = "AIzaSyC2vYagaN4E-ic-fYQZeFuVumknfRoB_Hg";
+import {
+  getGoogleMapsApiKey,
+  googleMapsHeaders,
+  guardMapsProxyRequest,
+  jsonResponse,
+  parseRequestParams,
+  readStringField,
+  validatePlaceId,
+  validateSessionToken
+} from "./_lib/google-maps.js";
 
 export async function onRequest(context) {
   const { request, env } = context;
 
-  if (request.method === "OPTIONS") {
-    return new Response(null, {
-      status: 204,
-      headers: {
-        "Access-Control-Allow-Origin": "*",
-        "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
-        "Access-Control-Allow-Headers": "Content-Type"
-      }
-    });
+  const guard = guardMapsProxyRequest(request);
+  if (guard.response) {
+    return guard.response;
   }
+  const { allowedOrigin } = guard;
 
   try {
-    let placeId = "";
-    let sessionToken = "";
-
-    if (request.method === "POST") {
-      const body = await request.json().catch(() => ({}));
-      placeId = (body.placeId || body.id || "").trim();
-      sessionToken = body.sessionToken || "";
-    } else {
-      const url = new URL(request.url);
-      placeId = (url.searchParams.get("placeId") || url.searchParams.get("id") || "").trim();
-      sessionToken = url.searchParams.get("sessionToken") || "";
+    const params = await parseRequestParams(request);
+    if (!params.ok) {
+      return jsonResponse({ error: params.error }, { status: 400, allowedOrigin });
     }
 
-    if (!placeId) {
-      return new Response(JSON.stringify({ error: "Missing placeId" }), {
-        status: 400,
-        headers: { "Content-Type": "application/json", "Access-Control-Allow-Origin": "*" }
-      });
+    const idField = readStringField(params, ["placeId", "id"]);
+    if (!idField.ok) {
+      return jsonResponse({ error: idField.error }, { status: 400, allowedOrigin });
     }
 
-    // Clean up placeId if prefixed with places/
-    const cleanId = placeId.startsWith("places/") ? placeId.replace("places/", "") : placeId;
-    const apiKey = env.PUBLIC_GOOGLE_MAPS_API_KEY || DEFAULT_KEY;
+    const idCheck = validatePlaceId(idField.value);
+    if (!idCheck.ok) {
+      return jsonResponse({ error: idCheck.error }, { status: 400, allowedOrigin });
+    }
+    const cleanId = idCheck.placeId;
+
+    const tokenField = readStringField(params, ["sessionToken"]);
+    if (!tokenField.ok) {
+      return jsonResponse({ error: tokenField.error }, { status: 400, allowedOrigin });
+    }
+    const tokenCheck = validateSessionToken(tokenField.value);
+    if (!tokenCheck.ok) {
+      return jsonResponse({ error: tokenCheck.error }, { status: 400, allowedOrigin });
+    }
+    const sessionToken = tokenCheck.sessionToken;
+
+    const apiKey = getGoogleMapsApiKey(env);
+    if (!apiKey) {
+      return jsonResponse(
+        { error: "Google Maps API key not configured" },
+        { status: 503, allowedOrigin }
+      );
+    }
 
     let targetUrl = `https://places.googleapis.com/v1/places/${encodeURIComponent(cleanId)}`;
     if (sessionToken) {
@@ -50,41 +64,38 @@ export async function onRequest(context) {
     }
 
     const gmpRes = await fetch(targetUrl, {
-      headers: {
-        "X-Goog-Api-Key": apiKey,
-        "X-Goog-FieldMask": "id,displayName,formattedAddress,location",
-        "Referer": "https://www.lankawayfinder.tours/"
-      }
+      headers: googleMapsHeaders(apiKey, {
+        "X-Goog-FieldMask": "id,displayName,formattedAddress,location"
+      })
     });
 
-    const data = await gmpRes.json();
+    const data = await gmpRes.json().catch(() => ({}));
 
-    if (!gmpRes.ok || !data.location) {
-      return new Response(JSON.stringify({ error: data.error?.message || "Could not resolve place location" }), {
-        status: gmpRes.status,
-        headers: { "Content-Type": "application/json", "Access-Control-Allow-Origin": "*" }
-      });
+    if (
+      !gmpRes.ok ||
+      !data.location ||
+      !Number.isFinite(data.location.latitude) ||
+      !Number.isFinite(data.location.longitude)
+    ) {
+      return jsonResponse(
+        { error: data.error?.message || "Could not resolve place location" },
+        { status: gmpRes.ok ? 404 : (gmpRes.status >= 400 ? gmpRes.status : 502), allowedOrigin }
+      );
     }
 
-    return new Response(
-      JSON.stringify({
+    return jsonResponse(
+      {
         lat: data.location.latitude,
         lng: data.location.longitude,
         name: data.displayName?.text || "",
         address: data.formattedAddress || ""
-      }),
-      {
-        headers: {
-          "Content-Type": "application/json",
-          "Cache-Control": "public, max-age=86400",
-          "Access-Control-Allow-Origin": "*"
-        }
-      }
+      },
+      { allowedOrigin, cacheControl: "private, max-age=86400" }
     );
   } catch (err) {
-    return new Response(JSON.stringify({ error: err.message }), {
-      status: 500,
-      headers: { "Content-Type": "application/json", "Access-Control-Allow-Origin": "*" }
-    });
+    return jsonResponse(
+      { error: err?.message || "Place details lookup failed" },
+      { status: 500, allowedOrigin }
+    );
   }
 }

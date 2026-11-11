@@ -4,94 +4,105 @@
  * in Sri Lanka to exact { lat, lng, name, address, placeId } using Google Maps Places API (New) Text Search.
  */
 
-const DEFAULT_KEY = "AIzaSyC2vYagaN4E-ic-fYQZeFuVumknfRoB_Hg";
+import {
+  MIN_QUERY_LENGTH,
+  fetchNearestGooglePlace,
+  getGoogleMapsApiKey,
+  googleMapsHeaders,
+  guardMapsProxyRequest,
+  isWithinSriLankaBounds,
+  jsonResponse,
+  parseRequestParams,
+  parseStrictNumber,
+  readStringField,
+  validateQueryText
+} from "./_lib/google-maps.js";
+
 const CMB_AIRPORT = { latitude: 7.1808, longitude: 79.8841 };
+const RAW_COORDS_REGEX = /^(-?\d+(?:\.\d+)?)\s*,\s*(-?\d+(?:\.\d+)?)$/;
 
 export async function onRequest(context) {
   const { request, env } = context;
 
-  if (request.method === "OPTIONS") {
-    return new Response(null, {
-      status: 204,
-      headers: {
-        "Access-Control-Allow-Origin": "*",
-        "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
-        "Access-Control-Allow-Headers": "Content-Type"
-      }
-    });
+  const guard = guardMapsProxyRequest(request);
+  if (guard.response) {
+    return guard.response;
   }
+  const { allowedOrigin } = guard;
 
   try {
-    let query = "";
-    let isPickup = false;
-
-    if (request.method === "POST") {
-      const body = await request.json().catch(() => ({}));
-      query = (body.query || body.textQuery || "").trim();
-      isPickup = Boolean(body.isPickup);
-    } else {
-      const url = new URL(request.url);
-      query = (url.searchParams.get("q") || url.searchParams.get("query") || "").trim();
-      isPickup = url.searchParams.get("isPickup") === "true";
+    const params = await parseRequestParams(request);
+    if (!params.ok) {
+      return jsonResponse({ error: params.error }, { status: 400, allowedOrigin });
     }
 
-    if (!query || query.length < 2) {
-      return new Response(JSON.stringify({ error: "Query too short" }), {
-        status: 400,
-        headers: { "Content-Type": "application/json", "Access-Control-Allow-Origin": "*" }
-      });
+    const queryKeys = params.isPost ? ["query", "textQuery"] : ["q", "query"];
+    const queryField = readStringField(params, queryKeys);
+    if (!queryField.ok) {
+      return jsonResponse({ error: queryField.error }, { status: 400, allowedOrigin });
     }
 
-    const apiKey = env.PUBLIC_GOOGLE_MAPS_API_KEY || DEFAULT_KEY;
+    const queryCheck = validateQueryText(queryField.value);
+    if (!queryCheck.ok) {
+      return jsonResponse({ error: queryCheck.error }, { status: 400, allowedOrigin });
+    }
+    const query = queryCheck.value;
 
-    // 1. Check if the user pasted raw decimal GPS coordinates (e.g. "7.2355, 79.8412")
-    const coordMatch = query.match(/^(-?\d+(?:\.\d+)?)\s*,\s*(-?\d+(?:\.\d+)?)$/);
+    if (!query || query.length < MIN_QUERY_LENGTH) {
+      return jsonResponse({ error: "Query too short" }, { status: 400, allowedOrigin });
+    }
+
+    const coordMatch = query.match(RAW_COORDS_REGEX);
+    let parsedCoords = null;
     if (coordMatch) {
-      const lat = parseFloat(coordMatch[1]);
-      const lng = parseFloat(coordMatch[2]);
-      if (lat >= 5.8 && lat <= 10.0 && lng >= 79.4 && lng <= 82.0) {
-        // Resolve nearest landmark/address around those coordinates via Nearby Search
-        const nearbyRes = await fetch("https://places.googleapis.com/v1/places:searchNearby", {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            "X-Goog-Api-Key": apiKey,
-            "X-Goog-FieldMask": "places.id,places.displayName,places.formattedAddress,places.location",
-            "Referer": "https://www.lankawayfinder.tours/"
-          },
-          body: JSON.stringify({
-            maxResultCount: 1,
-            locationRestriction: {
-              circle: {
-                center: { latitude: lat, longitude: lng },
-                radius: 500.0
-              }
-            }
-          })
-        });
-        const nearbyData = await nearbyRes.json().catch(() => ({}));
-        const nearest = nearbyData.places?.[0];
-        return new Response(
-          JSON.stringify({
-            lat,
-            lng,
-            placeId: nearest?.id || "",
-            name: nearest?.displayName?.text || `Pinned Location (${lat.toFixed(4)}, ${lng.toFixed(4)})`,
-            address: nearest?.formattedAddress || `${lat.toFixed(5)}, ${lng.toFixed(5)}, Sri Lanka`,
-            source: "coordinates"
-          }),
-          {
-            headers: {
-              "Content-Type": "application/json",
-              "Cache-Control": "public, max-age=3600",
-              "Access-Control-Allow-Origin": "*"
-            }
-          }
+      const lat = parseStrictNumber(coordMatch[1]);
+      const lng = parseStrictNumber(coordMatch[2]);
+      if (!isWithinSriLankaBounds(lat, lng)) {
+        return jsonResponse(
+          { error: "Coordinates must be inside Sri Lanka" },
+          { status: 400, allowedOrigin }
         );
       }
+      parsedCoords = { lat, lng };
+    }
+
+    const apiKey = getGoogleMapsApiKey(env);
+    if (!apiKey) {
+      return jsonResponse(
+        { error: "Google Maps API key not configured" },
+        { status: 503, allowedOrigin }
+      );
+    }
+
+    // 1. Raw decimal GPS coordinates inside Sri Lanka
+    if (parsedCoords) {
+      const { lat, lng } = parsedCoords;
+      const nearest = await fetchNearestGooglePlace(apiKey, {
+        lat,
+        lng,
+        radiusMeters: 500.0,
+        maxResultCount: 1,
+        includePlusCode: false
+      });
+
+      return jsonResponse(
+        {
+          lat,
+          lng,
+          placeId: nearest?.id || "",
+          name: nearest?.displayName?.text || `Pinned Location (${lat.toFixed(4)}, ${lng.toFixed(4)})`,
+          address: nearest?.formattedAddress || `${lat.toFixed(5)}, ${lng.toFixed(5)}, Sri Lanka`,
+          source: "coordinates"
+        },
+        { allowedOrigin, cacheControl: "private, max-age=3600" }
+      );
     }
 
     // 2. Append "Sri Lanka" if not already present so street addresses and Plus Codes stay anchored to LK
+    const isPickup = params.isPost
+      ? Boolean(params.get("isPickup"))
+      : params.get("isPickup") === "true";
+
     const searchText = /sri\s*lanka/i.test(query) ? query : `${query}, Sri Lanka`;
 
     const requestBody = {
@@ -111,32 +122,30 @@ export async function onRequest(context) {
 
     const gmpRes = await fetch("https://places.googleapis.com/v1/places:searchText", {
       method: "POST",
-      headers: {
+      headers: googleMapsHeaders(apiKey, {
         "Content-Type": "application/json",
-        "X-Goog-Api-Key": apiKey,
-        "X-Goog-FieldMask": "places.id,places.displayName,places.formattedAddress,places.location,places.plusCode",
-        "Referer": "https://www.lankawayfinder.tours/"
-      },
+        "X-Goog-FieldMask": "places.id,places.displayName,places.formattedAddress,places.location,places.plusCode"
+      }),
       body: JSON.stringify(requestBody)
     });
 
-    const data = await gmpRes.json();
+    const data = await gmpRes.json().catch(() => ({}));
     const topPlace = data.places?.[0];
 
-    if (!gmpRes.ok || !topPlace?.location) {
-      return new Response(
-        JSON.stringify({
-          error: data.error?.message || "No matching address found in Sri Lanka"
-        }),
-        {
-          status: gmpRes.ok ? 404 : gmpRes.status,
-          headers: { "Content-Type": "application/json", "Access-Control-Allow-Origin": "*" }
-        }
+    if (
+      !gmpRes.ok ||
+      !topPlace?.location ||
+      !Number.isFinite(topPlace.location.latitude) ||
+      !Number.isFinite(topPlace.location.longitude)
+    ) {
+      return jsonResponse(
+        { error: data.error?.message || "No matching address found in Sri Lanka" },
+        { status: gmpRes.ok ? 404 : (gmpRes.status >= 400 ? gmpRes.status : 502), allowedOrigin }
       );
     }
 
-    return new Response(
-      JSON.stringify({
+    return jsonResponse(
+      {
         lat: topPlace.location.latitude,
         lng: topPlace.location.longitude,
         placeId: topPlace.id || "",
@@ -144,19 +153,13 @@ export async function onRequest(context) {
         address: topPlace.formattedAddress || searchText,
         plusCode: topPlace.plusCode?.compoundCode || topPlace.plusCode?.globalCode || "",
         source: "places-text-search"
-      }),
-      {
-        headers: {
-          "Content-Type": "application/json",
-          "Cache-Control": "public, max-age=3600",
-          "Access-Control-Allow-Origin": "*"
-        }
-      }
+      },
+      { allowedOrigin, cacheControl: "private, max-age=3600" }
     );
   } catch (err) {
-    return new Response(JSON.stringify({ error: err.message }), {
-      status: 500,
-      headers: { "Content-Type": "application/json", "Access-Control-Allow-Origin": "*" }
-    });
+    return jsonResponse(
+      { error: err?.message || "Places text search failed" },
+      { status: 500, allowedOrigin }
+    );
   }
 }

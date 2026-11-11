@@ -4,7 +4,15 @@
  * to fetch real traffic-aware distance, duration, and road polyline across Sri Lanka.
  */
 
-const DEFAULT_KEY = "AIzaSyC2vYagaN4E-ic-fYQZeFuVumknfRoB_Hg";
+import {
+  getGoogleMapsApiKey,
+  googleMapsHeaders,
+  guardMapsProxyRequest,
+  isWithinSriLankaBounds,
+  jsonResponse,
+  parseRequestParams,
+  parseStrictNumber
+} from "./_lib/google-maps.js";
 
 // Standard Google Encoded Polyline decoder
 function decodePolyline(encoded) {
@@ -44,52 +52,52 @@ function decodePolyline(encoded) {
 export async function onRequest(context) {
   const { request, env } = context;
 
-  if (request.method === "OPTIONS") {
-    return new Response(null, {
-      status: 204,
-      headers: {
-        "Access-Control-Allow-Origin": "*",
-        "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
-        "Access-Control-Allow-Headers": "Content-Type"
-      }
-    });
+  const guard = guardMapsProxyRequest(request);
+  if (guard.response) {
+    return guard.response;
   }
+  const { allowedOrigin } = guard;
 
   try {
-    let oLat, oLng, dLat, dLng;
-
-    if (request.method === "POST") {
-      const body = await request.json().catch(() => ({}));
-      oLat = parseFloat(body.originLat);
-      oLng = parseFloat(body.originLng);
-      dLat = parseFloat(body.destLat);
-      dLng = parseFloat(body.destLng);
-    } else {
-      const url = new URL(request.url);
-      oLat = parseFloat(url.searchParams.get("originLat") || "");
-      oLng = parseFloat(url.searchParams.get("originLng") || "");
-      dLat = parseFloat(url.searchParams.get("destLat") || "");
-      dLng = parseFloat(url.searchParams.get("destLng") || "");
+    const params = await parseRequestParams(request);
+    if (!params.ok) {
+      return jsonResponse({ error: params.error }, { status: 400, allowedOrigin });
     }
 
-    if ([oLat, oLng, dLat, dLng].some((v) => Number.isNaN(v))) {
-      return new Response(JSON.stringify({ error: "Missing valid coordinates" }), {
-        status: 400,
-        headers: { "Content-Type": "application/json", "Access-Control-Allow-Origin": "*" }
-      });
+    const oLat = parseStrictNumber(params.get("originLat"));
+    const oLng = parseStrictNumber(params.get("originLng"));
+    const dLat = parseStrictNumber(params.get("destLat"));
+    const dLng = parseStrictNumber(params.get("destLng"));
+
+    if ([oLat, oLng, dLat, dLng].some((v) => !Number.isFinite(v))) {
+      return jsonResponse(
+        { error: "Missing valid coordinates" },
+        { status: 400, allowedOrigin }
+      );
     }
 
-    const apiKey = env.PUBLIC_GOOGLE_MAPS_API_KEY || DEFAULT_KEY;
+    if (!isWithinSriLankaBounds(oLat, oLng) || !isWithinSriLankaBounds(dLat, dLng)) {
+      return jsonResponse(
+        { error: "Origin and destination coordinates must be inside Sri Lanka" },
+        { status: 400, allowedOrigin }
+      );
+    }
+
+    const apiKey = getGoogleMapsApiKey(env);
+    if (!apiKey) {
+      return jsonResponse(
+        { error: "Google Maps API key not configured" },
+        { status: 503, allowedOrigin }
+      );
+    }
 
     // 1. Primary: Google Maps Routes API v2
     const gmpRes = await fetch("https://routes.googleapis.com/directions/v2:computeRoutes", {
       method: "POST",
-      headers: {
+      headers: googleMapsHeaders(apiKey, {
         "Content-Type": "application/json",
-        "X-Goog-Api-Key": apiKey,
-        "X-Goog-FieldMask": "routes.duration,routes.distanceMeters,routes.polyline.encodedPolyline",
-        "Referer": "https://www.lankawayfinder.tours/"
-      },
+        "X-Goog-FieldMask": "routes.duration,routes.distanceMeters,routes.polyline.encodedPolyline"
+      }),
       body: JSON.stringify({
         origin: { location: { latLng: { latitude: oLat, longitude: oLng } } },
         destination: { location: { latLng: { latitude: dLat, longitude: dLng } } },
@@ -101,27 +109,21 @@ export async function onRequest(context) {
     const gmpData = await gmpRes.json().catch(() => ({}));
     const route = gmpData.routes?.[0];
 
-    if (gmpRes.ok && route && route.distanceMeters) {
+    if (gmpRes.ok && route && typeof route.distanceMeters === "number" && route.distanceMeters >= 0) {
       const distanceKm = Math.max(5, Math.round(route.distanceMeters / 1000));
       const durationSec = parseInt(String(route.duration || "0").replace("s", ""), 10) || 0;
       const durationMins = Math.max(15, Math.round(durationSec / 60));
       const encoded = route.polyline?.encodedPolyline || "";
       const coordinates = encoded ? decodePolyline(encoded) : [[oLat, oLng], [dLat, dLng]];
 
-      return new Response(
-        JSON.stringify({
+      return jsonResponse(
+        {
           provider: "google_routes",
           distanceKm,
           durationMins,
           coordinates
-        }),
-        {
-          headers: {
-            "Content-Type": "application/json",
-            "Cache-Control": "public, max-age=1800",
-            "Access-Control-Allow-Origin": "*"
-          }
-        }
+        },
+        { allowedOrigin, cacheControl: "private, max-age=1800" }
       );
     }
 
@@ -132,36 +134,27 @@ export async function onRequest(context) {
     const osrmData = await osrmRes.json().catch(() => ({}));
     const osrmRoute = osrmData.routes?.[0];
 
-    if (osrmRes.ok && osrmRoute) {
+    if (osrmRes.ok && osrmRoute && typeof osrmRoute.distance === "number") {
       const distanceKm = Math.max(5, Math.round(osrmRoute.distance / 1000));
-      const durationMins = Math.max(15, Math.round(osrmRoute.duration / 60));
+      const durationMins = Math.max(15, Math.round((osrmRoute.duration || 0) / 60));
       const coordinates = (osrmRoute.geometry?.coordinates || []).map(([lng, lat]) => [lat, lng]);
 
-      return new Response(
-        JSON.stringify({
+      return jsonResponse(
+        {
           provider: "osrm_fallback",
           distanceKm,
           durationMins,
           coordinates
-        }),
-        {
-          headers: {
-            "Content-Type": "application/json",
-            "Cache-Control": "public, max-age=1800",
-            "Access-Control-Allow-Origin": "*"
-          }
-        }
+        },
+        { allowedOrigin, cacheControl: "private, max-age=1800" }
       );
     }
 
-    return new Response(JSON.stringify({ error: "Could not compute route" }), {
-      status: 502,
-      headers: { "Content-Type": "application/json", "Access-Control-Allow-Origin": "*" }
-    });
+    return jsonResponse({ error: "Could not compute route" }, { status: 502, allowedOrigin });
   } catch (err) {
-    return new Response(JSON.stringify({ error: err.message }), {
-      status: 500,
-      headers: { "Content-Type": "application/json", "Access-Control-Allow-Origin": "*" }
-    });
+    return jsonResponse(
+      { error: err?.message || "Route calculation failed" },
+      { status: 500, allowedOrigin }
+    );
   }
 }
