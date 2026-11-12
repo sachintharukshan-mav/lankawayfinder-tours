@@ -8,11 +8,11 @@
 
 import { getBookingTokenSecret, signBookingToken } from "./_lib/booking-token.js";
 import {
-  ADMIN_EMAIL_DEFAULT,
   dispatchConfirmedBookingNotifications,
   getGenieBaseHost,
   isValidEmail
 } from "./_lib/dispatch.js";
+import { buildCorsHeaders, evaluateRequestCors } from "./_lib/google-maps.js";
 
 const USD_TO_LKR = 300;
 const CMB_LAT = 7.1808;
@@ -32,14 +32,14 @@ const VEHICLE_RATES = {
   hiace: { label: "Grand High-Roof KDH Van", baseTransferUsd: 40, perKmUsd: 0.45, dailyMultiDayUsd: 102 }
 };
 
-const WAYPOINT_EXTRAS = {
-  none: 0,
-  pinnawala: 15,
-  dambulla: 15,
-  "sigiriya-stop": 22,
-  "udawalawe-safari": 25,
-  "galle-stop": 15,
-  "train-relay": 20
+const WAYPOINT_SPECS = {
+  none: { label: "Direct Express Transfer", extraUsd: 0, extraMins: 0 },
+  pinnawala: { label: "Pinnawala Elephant Stopover", extraUsd: 15, extraMins: 120 },
+  dambulla: { label: "Dambulla Cave Temple Stopover", extraUsd: 15, extraMins: 120 },
+  "sigiriya-stop": { label: "Sigiriya Lion Rock Stopover", extraUsd: 22, extraMins: 210 },
+  "udawalawe-safari": { label: "Udawalawe 3.5h Safari Handover", extraUsd: 25, extraMins: 210 },
+  "galle-stop": { label: "Galle Fort Guided Walk Stopover", extraUsd: 15, extraMins: 120 },
+  "train-relay": { label: "Scenic Train Station Luggage Relay", extraUsd: 20, extraMins: 90 }
 };
 
 const ALLOWED_AIRPORT_HUBS = {
@@ -62,15 +62,28 @@ const REQUIRED_MIGRATION_COLUMNS = [
 // Isolate-level cache keyed by D1 binding so schema init runs at most once per Worker cold start
 const schemaReadyByDb = new WeakMap();
 
-function jsonResponse(data, status = 200) {
+function jsonResponse(data, status = 200, allowedOrigin = null) {
   return new Response(JSON.stringify(data), {
     status,
-    headers: { "Content-Type": "application/json" }
+    headers: buildCorsHeaders(allowedOrigin, {
+      "Content-Type": "application/json",
+      "Cache-Control": "no-store",
+      "X-Content-Type-Options": "nosniff",
+      "X-Robots-Tag": "noindex, nofollow"
+    })
   });
 }
 
-function jsonError(error, status = 400) {
-  return jsonResponse({ ok: false, error }, status);
+function jsonError(error, status = 400, allowedOrigin = null) {
+  return jsonResponse({ ok: false, error }, status, allowedOrigin);
+}
+
+function formatDuration(mins) {
+  const clean = Math.max(15, Math.round(mins));
+  const h = Math.floor(clean / 60);
+  const m = clean % 60;
+  if (h === 0) return `${m} mins`;
+  return m > 0 ? `${h} hrs ${m} mins` : `${h} hrs`;
 }
 
 function isPresent(val) {
@@ -188,10 +201,10 @@ async function ensureD1Table(db) {
 }
 
 /**
- * Computes driving distance (km) server-side via Google Routes v2 or OSRM,
- * returning null if both external services fail or time out.
+ * Computes driving distance (km) and duration (minutes) server-side via Google Routes v2
+ * or OSRM, returning null if both external services fail or time out.
  */
-async function fetchServerRouteDistanceKm(oLat, oLng, dLat, dLng, env) {
+async function fetchServerRouteMetrics(oLat, oLng, dLat, dLng, env) {
   const mapsApiKey = String(env?.GOOGLE_MAPS_SERVER_KEY || env?.PUBLIC_GOOGLE_MAPS_API_KEY || "").trim();
 
   if (mapsApiKey) {
@@ -201,7 +214,7 @@ async function fetchServerRouteDistanceKm(oLat, oLng, dLat, dLng, env) {
         headers: {
           "Content-Type": "application/json",
           "X-Goog-Api-Key": mapsApiKey,
-          "X-Goog-FieldMask": "routes.distanceMeters",
+          "X-Goog-FieldMask": "routes.distanceMeters,routes.duration",
           Referer: "https://www.lankawayfinder.tours/"
         },
         body: JSON.stringify({
@@ -210,14 +223,19 @@ async function fetchServerRouteDistanceKm(oLat, oLng, dLat, dLng, env) {
           travelMode: "DRIVE",
           routingPreference: "TRAFFIC_AWARE"
         }),
-        signal: AbortSignal.timeout(3500)
+        signal: AbortSignal.timeout(5000)
       });
 
       if (gmpRes.ok) {
         const gmpData = await gmpRes.json().catch(() => null);
-        const meters = Number(gmpData?.routes?.[0]?.distanceMeters);
+        const route = gmpData?.routes?.[0];
+        const meters = Number(route?.distanceMeters);
         if (Number.isFinite(meters) && meters > 0) {
-          return clampDistanceKm(meters / 1000);
+          const distanceKm = clampDistanceKm(meters / 1000);
+          const durationSec = parseInt(String(route?.duration || "0").replace("s", ""), 10) || 0;
+          const durationMins =
+            durationSec > 0 ? Math.max(15, Math.round(durationSec / 60)) : Math.max(20, Math.round((distanceKm / 52) * 60));
+          return { distanceKm, durationMins };
         }
       }
     } catch {}
@@ -226,13 +244,20 @@ async function fetchServerRouteDistanceKm(oLat, oLng, dLat, dLng, env) {
   try {
     const osrmRes = await fetch(
       `https://router.project-osrm.org/route/v1/driving/${oLng},${oLat};${dLng},${dLat}?overview=false`,
-      { signal: AbortSignal.timeout(3500) }
+      { signal: AbortSignal.timeout(5000) }
     );
     if (osrmRes.ok) {
       const osrmData = await osrmRes.json().catch(() => null);
-      const meters = Number(osrmData?.routes?.[0]?.distance);
+      const route = osrmData?.routes?.[0];
+      const meters = Number(route?.distance);
       if (Number.isFinite(meters) && meters > 0) {
-        return clampDistanceKm(meters / 1000);
+        const distanceKm = clampDistanceKm(meters / 1000);
+        const durationSec = Number(route?.duration);
+        const durationMins =
+          Number.isFinite(durationSec) && durationSec > 0
+            ? Math.max(15, Math.round(durationSec / 60))
+            : Math.max(20, Math.round((distanceKm / 52) * 60));
+        return { distanceKm, durationMins };
       }
     }
   } catch {}
@@ -241,14 +266,14 @@ async function fetchServerRouteDistanceKm(oLat, oLng, dLat, dLng, env) {
 }
 
 /**
- * Resolves and validates transfer coordinates and distanceKm, rejecting tampered
- * client distances below straight-line Haversine distance.
+ * Resolves and validates transfer destination coordinates, distanceKm, and driving duration,
+ * rejecting omitted transfer coordinates or tampered client distances below Haversine distance.
  */
-async function resolveTransferDistanceKm(body, originCoords, env) {
+async function resolveTransferRouteMetrics(body, originCoords, env) {
   const hasDestLat = isPresent(body.destLat);
   const hasDestLng = isPresent(body.destLng);
-  if (hasDestLat !== hasDestLng) {
-    return { error: "Both destLat and destLng must be provided together." };
+  if (!hasDestLat || !hasDestLng) {
+    return { error: "Destination coordinates (destLat and destLng) are required for transfer bookings." };
   }
 
   const hasClientDist = isPresent(body.distanceKm);
@@ -261,38 +286,40 @@ async function resolveTransferDistanceKm(body, originCoords, env) {
     clientDistKm = Math.round(parsedDist);
   }
 
-  if (hasDestLat && hasDestLng) {
-    const dLat = Number(body.destLat);
-    const dLng = Number(body.destLng);
-    if (!isWithinSriLankaBounds(dLat, dLng)) {
-      return { error: "Destination coordinates must be within Sri Lanka service bounds." };
-    }
-
-    const straightKm = haversineKm(originCoords.lat, originCoords.lng, dLat, dLng);
-    const minStraightKm = Math.max(5, Math.round(straightKm * 1.0));
-    if (clientDistKm !== null && clientDistKm < minStraightKm) {
-      return { error: "Supplied distanceKm is below the minimum straight-line distance for this route." };
-    }
-
-    const serverRouteKm = await fetchServerRouteDistanceKm(originCoords.lat, originCoords.lng, dLat, dLng, env);
-    if (serverRouteKm !== null) {
-      return { distanceKm: Math.max(minStraightKm, serverRouteKm) };
-    }
-
-    const haversineFloorKm = clampDistanceKm(straightKm * 1.34);
-    const finalKm = clientDistKm !== null ? clampDistanceKm(Math.max(clientDistKm, haversineFloorKm)) : haversineFloorKm;
-    return { distanceKm: finalKm };
+  const dLat = Number(body.destLat);
+  const dLng = Number(body.destLng);
+  if (!isWithinSriLankaBounds(dLat, dLng)) {
+    return { error: "Destination coordinates must be within Sri Lanka service bounds." };
   }
 
-  if (clientDistKm === null) {
-    return { error: "distanceKm is required for transfer bookings when destination coordinates are omitted." };
+  const straightKm = haversineKm(originCoords.lat, originCoords.lng, dLat, dLng);
+  const minStraightKm = Math.max(5, Math.round(straightKm * 1.0));
+  if (clientDistKm !== null && clientDistKm < minStraightKm) {
+    return { error: "Supplied distanceKm is below the minimum straight-line distance for this route." };
   }
 
-  return { distanceKm: clientDistKm };
+  const serverMetrics = await fetchServerRouteMetrics(originCoords.lat, originCoords.lng, dLat, dLng, env);
+  if (serverMetrics !== null) {
+    return {
+      distanceKm: Math.max(minStraightKm, serverMetrics.distanceKm),
+      durationMins: serverMetrics.durationMins
+    };
+  }
+
+  const haversineFloorKm = clampDistanceKm(straightKm * 1.34);
+  const finalKm = clientDistKm !== null ? clampDistanceKm(Math.max(clientDistKm, haversineFloorKm)) : haversineFloorKm;
+  const estDurationMins = Math.max(20, Math.round((finalKm / 52) * 60));
+  return { distanceKm: finalKm, durationMins: estDurationMins };
 }
 
 export async function onRequestPost(context) {
   const { request, env } = context;
+  const cors = evaluateRequestCors(request);
+  if (!cors.ok) {
+    return jsonError("Forbidden origin.", 403);
+  }
+  const { allowedOrigin } = cors;
+
   const url = new URL(request.url);
   const siteOrigin = url.origin || "https://lankawayfinder.tours";
 
@@ -303,11 +330,15 @@ export async function onRequestPost(context) {
       try {
         body = await request.json();
       } catch {
-        return jsonError("Invalid JSON request payload.", 400);
+        return jsonError("Invalid JSON request payload.", 400, allowedOrigin);
       }
     } else {
       const formData = await request.formData();
       body = Object.fromEntries(formData.entries());
+    }
+
+    if (!body || typeof body !== "object" || Array.isArray(body)) {
+      return jsonError("Request payload must be a JSON object.", 400, allowedOrigin);
     }
 
     const customerName = String(body.customerName || "").trim();
@@ -317,36 +348,36 @@ export async function onRequestPost(context) {
     const pickupTime = String(body.pickupTime || "09:00").trim() || "09:00";
 
     if (!customerName || !customerEmail || !customerPhone || !pickupDate) {
-      return jsonError("Please complete your Full Name, Email, WhatsApp Number, and Pickup Date.", 400);
+      return jsonError("Please complete your Full Name, Email, WhatsApp Number, and Pickup Date.", 400, allowedOrigin);
     }
 
     if (!isValidEmail(customerEmail)) {
-      return jsonError("Please enter a valid email address.", 400);
+      return jsonError("Please enter a valid email address.", 400, allowedOrigin);
     }
 
     if (!isValidIsoDate(pickupDate)) {
-      return jsonError("Please enter a valid pickup date in YYYY-MM-DD format.", 400);
+      return jsonError("Please enter a valid pickup date in YYYY-MM-DD format.", 400, allowedOrigin);
     }
 
     const tripMode = body.tripMode === "multiday" ? "multiday" : "transfer";
 
     // Validate pickup coordinates / 25 km CMB airport zone geoblock
     const originKey = String(body.originKey || "cmb-airport").trim();
-    const hubInfo = ALLOWED_AIRPORT_HUBS[originKey];
+    const hubInfo = Object.hasOwn(ALLOWED_AIRPORT_HUBS, originKey) ? ALLOWED_AIRPORT_HUBS[originKey] : null;
     let originCoords = hubInfo ? { lat: hubInfo.lat, lng: hubInfo.lng } : { lat: CMB_LAT, lng: CMB_LNG };
     let isWithin25kmAirportZone = Boolean(hubInfo);
 
     const hasPickupLat = isPresent(body.pickupLat);
     const hasPickupLng = isPresent(body.pickupLng);
     if (hasPickupLat !== hasPickupLng) {
-      return jsonError("Both pickupLat and pickupLng must be provided together.", 400);
+      return jsonError("Both pickupLat and pickupLng must be provided together.", 400, allowedOrigin);
     }
 
     if (hasPickupLat && hasPickupLng) {
       const pLat = Number(body.pickupLat);
       const pLng = Number(body.pickupLng);
       if (!isWithinSriLankaBounds(pLat, pLng)) {
-        return jsonError("Pickup coordinates must be within Sri Lanka service bounds.", 400);
+        return jsonError("Pickup coordinates must be within Sri Lanka service bounds.", 400, allowedOrigin);
       }
       originCoords = { lat: pLat, lng: pLng };
       const distFromCmbKm = haversineKm(CMB_LAT, CMB_LNG, pLat, pLng);
@@ -356,22 +387,24 @@ export async function onRequestPost(context) {
     if (tripMode === "transfer" && !isWithin25kmAirportZone) {
       return jsonError(
         "Starting pickup for Point-to-Point transfers must be within 25 km of Bandaranaike International Airport (CMB / Katunayake / Negombo). For pickups outside this 25km zone, please choose Multi-Day Chauffeur Hire or contact dispatch on WhatsApp.",
-        400
+        400,
+        allowedOrigin
       );
     }
 
     const verifiedOriginName = hubInfo?.label || String(body.originName || "Bandaranaike Int'l Airport (CMB)").trim();
 
-    // Validate vehicle tier
+    // Validate vehicle tier using own-property check
     const requestedTier = String(body.vehicleTier || "sedan").toLowerCase().trim();
     if (requestedTier === "suv") {
       return jsonError(
         "The Crossover SUV category is currently disabled in the booking engine. Please select Economy Compact, Comfort Hybrid Sedan, Executive KDH Mini-Van, or Grand High-Roof KDH Van.",
-        400
+        400,
+        allowedOrigin
       );
     }
-    if (!VEHICLE_RATES[requestedTier]) {
-      return jsonError("Invalid vehicle category selected.", 400);
+    if (!Object.hasOwn(VEHICLE_RATES, requestedTier)) {
+      return jsonError("Invalid vehicle category selected.", 400, allowedOrigin);
     }
     const vehicleTier = requestedTier;
     const vSpec = VEHICLE_RATES[vehicleTier];
@@ -381,31 +414,36 @@ export async function onRequestPost(context) {
     if (isPresent(body.tourDays)) {
       const parsedDays = Number(body.tourDays);
       if (!Number.isFinite(parsedDays) || !Number.isInteger(parsedDays) || parsedDays < 1 || parsedDays > 21) {
-        return jsonError("Invalid tourDays: must be a whole number between 1 and 21.", 400);
+        return jsonError("Invalid tourDays: must be a whole number between 1 and 21.", 400, allowedOrigin);
       }
       tourDays = parsedDays;
     } else if (tripMode === "multiday" && (body.tourDays === null || body.tourDays === "")) {
-      return jsonError("Invalid tourDays: must be a whole number between 1 and 21.", 400);
+      return jsonError("Invalid tourDays: must be a whole number between 1 and 21.", 400, allowedOrigin);
     }
 
-    // Safe numeric parsing + coordinate verification for distanceKm
+    // Resolve server-authoritative waypoint addon using own-property check
+    const rawWaypointKey = typeof body.waypointKey === "string" ? body.waypointKey.trim() : "none";
+    const waypointKey = Object.hasOwn(WAYPOINT_SPECS, rawWaypointKey) ? rawWaypointKey : "none";
+    const wpSpec = WAYPOINT_SPECS[waypointKey];
+    const waypointExtraUsd = wpSpec.extraUsd;
+
+    // Safe numeric parsing + coordinate verification for distanceKm and server-computed duration
     let distanceKm = 0;
+    let routeDurationMins = 0;
     if (tripMode === "transfer") {
-      const distResult = await resolveTransferDistanceKm(body, originCoords, env);
+      const distResult = await resolveTransferRouteMetrics(body, originCoords, env);
       if (distResult.error) {
-        return jsonError(distResult.error, 400);
+        return jsonError(distResult.error, 400, allowedOrigin);
       }
       distanceKm = distResult.distanceKm;
+      routeDurationMins = distResult.durationMins;
     } else if (isPresent(body.distanceKm)) {
       const parsedDist = Number(body.distanceKm);
       if (!Number.isFinite(parsedDist) || parsedDist < 0 || parsedDist > 3500) {
-        return jsonError("Invalid distanceKm value.", 400);
+        return jsonError("Invalid distanceKm value.", 400, allowedOrigin);
       }
       distanceKm = Math.round(parsedDist);
     }
-
-    const waypointKey = WAYPOINT_EXTRAS[body.waypointKey] !== undefined ? body.waypointKey : "none";
-    const waypointExtraUsd = WAYPOINT_EXTRAS[waypointKey] || 0;
 
     // Validate round-trip rules
     const isRoundTrip = tripMode === "transfer" ? parseBoolean(body.isRoundTrip) : false;
@@ -415,8 +453,29 @@ export async function onRequestPost(context) {
       returnDate = String(body.returnDate || "").trim();
       returnTime = String(body.returnTime || "12:00").trim() || "12:00";
       if (!returnDate || !isValidIsoDate(returnDate) || returnDate < pickupDate) {
-        return jsonError("Round-trip transfers require a valid returnDate on or after pickupDate.", 400);
+        return jsonError("Round-trip transfers require a valid returnDate on or after pickupDate.", 400, allowedOrigin);
       }
+    }
+
+    // Fail closed before booking insert if payment gateway is unconfigured outside explicit sandbox mode
+    // or if BOOKING_TOKEN_SECRET is missing (so redirect confirmation signatures are never unsigned).
+    const hasGenieKey = Boolean(env?.GENIE_API_KEY && String(env.GENIE_API_KEY).trim());
+    const isExplicitSandbox = String(env?.GENIE_ENV || "").trim().toLowerCase() === "sandbox";
+    if (!hasGenieKey && !isExplicitSandbox) {
+      return jsonError(
+        "Online payment gateway is temporarily unavailable. Please try again later or reserve via WhatsApp dispatch.",
+        503,
+        allowedOrigin
+      );
+    }
+
+    const tokenSecret = getBookingTokenSecret(env);
+    if (!tokenSecret) {
+      return jsonError(
+        "Booking verification service is temporarily unavailable. Your card was not charged; please contact WhatsApp dispatch.",
+        503,
+        allowedOrigin
+      );
     }
 
     // Server-side fare calculation (synced 1:1 with frontend UI to prevent tampering)
@@ -453,7 +512,12 @@ export async function onRequestPost(context) {
     ).trim();
     const specialNotes = String(body.specialNotes || body.specialRequests || "").trim();
 
-    const hasGenieKey = Boolean(env?.GENIE_API_KEY && env.GENIE_API_KEY.trim());
+    const serverWaypointLabel = wpSpec.label;
+    const serverDurationText =
+      tripMode === "multiday"
+        ? `${tourDays} Days / ${tourDays - 1} Nights`
+        : formatDuration(routeDurationMins + wpSpec.extraMins);
+
     const sandboxTxId = hasGenieKey ? null : `GENIE-READY-${randCode}`;
 
     const bookingRecord = {
@@ -464,12 +528,12 @@ export async function onRequestPost(context) {
       tripMode,
       originName: verifiedOriginName,
       destName: String(body.destName || "Sigiriya").trim(),
-      waypointLabel: String(body.waypointLabel || "Direct Express Transfer").trim(),
+      waypointLabel: serverWaypointLabel,
       tourDays,
       vehicleTier,
       vehicleLabel: vSpec.label,
       distanceKm,
-      durationText: String(body.durationText || "3 hrs 15 mins").trim(),
+      durationText: serverDurationText,
       totalUsd,
       totalLkr,
       chargeUsd,
@@ -547,12 +611,12 @@ export async function onRequestPost(context) {
         console.error("D1 insert failed:", dbErr);
         return jsonError(
           "Booking database is temporarily unavailable. Your card was not charged; please retry or message WhatsApp dispatch.",
-          503
+          503,
+          allowedOrigin
         );
       }
     }
 
-    const tokenSecret = getBookingTokenSecret(env);
     const sig = await signBookingToken(bookingRecord.bookingId, bookingRecord.invoiceId, tokenSecret);
 
     // 2. Live Dialog Genie Business IPG Session
@@ -565,11 +629,9 @@ export async function onRequestPost(context) {
       const genieRedirectParams = new URLSearchParams({
         id: bookingRecord.bookingId,
         inv: bookingRecord.invoiceId,
-        status: "VERIFYING"
+        status: "VERIFYING",
+        sig
       });
-      if (sig) {
-        genieRedirectParams.set("sig", sig);
-      }
 
       const redirectUrl = `${siteOrigin}/booking-confirmation/?${genieRedirectParams.toString()}`;
       const webhookUrl = `${siteOrigin}/api/genie-webhook`;
@@ -591,7 +653,8 @@ export async function onRequestPost(context) {
           ),
           redirectUrl,
           webhook: webhookUrl
-        })
+        }),
+        signal: AbortSignal.timeout(8000)
       });
 
       const genieData = await genieRes.json().catch(() => ({}));
@@ -603,27 +666,30 @@ export async function onRequestPost(context) {
               .run();
           } catch {}
         }
-        return jsonResponse({
-          ok: true,
-          bookingId: bookingRecord.bookingId,
-          invoiceId: bookingRecord.invoiceId,
-          sig,
-          transactionId: genieData.id || "",
-          paymentUrl: genieData.url
-        });
+        return jsonResponse(
+          {
+            ok: true,
+            bookingId: bookingRecord.bookingId,
+            invoiceId: bookingRecord.invoiceId,
+            sig,
+            transactionId: genieData.id || "",
+            paymentUrl: genieData.url
+          },
+          200,
+          allowedOrigin
+        );
       }
 
+      console.error("Genie IPG session creation failed:", genieRes.status, genieData?.message || genieData?.error);
       return jsonError(
-        genieData?.message || genieData?.error || `Dialog Genie gateway returned HTTP ${genieRes.status}`,
-        422
+        "Unable to initialize payment gateway session. Please try again or contact WhatsApp dispatch.",
+        422,
+        allowedOrigin
       );
     }
 
-    // 3. Sandbox / Instant Voucher Fallback (in-process notification dispatch when GENIE_API_KEY is unset)
-    let dispatchOutcome = {
-      emailChannel: "none",
-      dispatchedTo: (env && env.ADMIN_EMAIL) || ADMIN_EMAIL_DEFAULT
-    };
+    // 3. Explicit Sandbox Instant Voucher Fallback (`GENIE_ENV === "sandbox"` when GENIE_API_KEY is unset)
+    let dispatchOutcome = { emailChannel: "none" };
     try {
       dispatchOutcome = await dispatchConfirmedBookingNotifications(env, bookingRecord, { siteOrigin });
     } catch (dispatchErr) {
@@ -633,56 +699,30 @@ export async function onRequestPost(context) {
     const confirmParams = new URLSearchParams({
       id: bookingRecord.bookingId,
       inv: bookingRecord.invoiceId,
-      status: "CONFIRMED_VOUCHER"
+      status: "CONFIRMED_VOUCHER",
+      sig
     });
-    if (sig) {
-      confirmParams.set("sig", sig);
-    }
     if (dispatchOutcome.emailChannel) {
       confirmParams.set("mail", dispatchOutcome.emailChannel);
-    }
-    if (!env?.DB) {
-      confirmParams.set("name", bookingRecord.customerName);
-      confirmParams.set("email", bookingRecord.customerEmail);
-      confirmParams.set("phone", bookingRecord.customerPhone);
-      confirmParams.set("mode", bookingRecord.tripMode);
-      confirmParams.set("days", String(bookingRecord.tourDays));
-      confirmParams.set("origin", bookingRecord.originName);
-      confirmParams.set("dest", bookingRecord.destName);
-      confirmParams.set("waypoint", bookingRecord.waypointLabel);
-      confirmParams.set("vehicle", bookingRecord.vehicleLabel);
-      confirmParams.set("date", bookingRecord.pickupDate);
-      confirmParams.set("time", bookingRecord.pickupTime);
-      confirmParams.set("roundTrip", bookingRecord.isRoundTrip ? "1" : "0");
-      confirmParams.set("returnDate", bookingRecord.returnDate);
-      confirmParams.set("returnTime", bookingRecord.returnTime);
-      confirmParams.set("flightNo", bookingRecord.flightNumber);
-      confirmParams.set("flight", bookingRecord.flightOrHotel);
-      confirmParams.set("dropoff", bookingRecord.dropoffDetail);
-      confirmParams.set("pax", bookingRecord.passengersSummary);
-      confirmParams.set("notes", bookingRecord.specialNotes);
-      confirmParams.set("km", String(bookingRecord.distanceKm));
-      confirmParams.set("duration", bookingRecord.durationText);
-      confirmParams.set("plan", bookingRecord.paymentPlan);
-      confirmParams.set("totalUsd", String(bookingRecord.totalUsd));
-      confirmParams.set("totalLkr", String(bookingRecord.totalLkr));
-      confirmParams.set("paidUsd", String(bookingRecord.chargeUsd));
-      confirmParams.set("paidLkr", String(bookingRecord.chargeLkr));
     }
 
     const fallbackUrl = `${siteOrigin}/booking-confirmation/?${confirmParams.toString()}`;
 
-    return jsonResponse({
-      ok: true,
-      bookingId: bookingRecord.bookingId,
-      invoiceId: bookingRecord.invoiceId,
-      sig,
-      transactionId: sandboxTxId,
-      paymentUrl: fallbackUrl,
-      adminEmail: dispatchOutcome.dispatchedTo || (env && env.ADMIN_EMAIL) || ADMIN_EMAIL_DEFAULT,
-      emailChannel: dispatchOutcome.emailChannel || "none"
-    });
+    return jsonResponse(
+      {
+        ok: true,
+        bookingId: bookingRecord.bookingId,
+        invoiceId: bookingRecord.invoiceId,
+        sig,
+        transactionId: sandboxTxId,
+        paymentUrl: fallbackUrl,
+        emailChannel: dispatchOutcome.emailChannel || "none"
+      },
+      200,
+      allowedOrigin
+    );
   } catch (err) {
-    return jsonResponse({ error: err?.message || "Payment gateway initialization failed." }, 500);
+    console.error("create-payment unhandled error:", err);
+    return jsonError("Payment gateway initialization failed.", 500, allowedOrigin);
   }
 }

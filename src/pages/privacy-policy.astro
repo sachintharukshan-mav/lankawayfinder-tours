@@ -1,0 +1,246 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout
+  title="Privacy Policy | LankaWayfinder.tours"
+  description="How LankaWayfinder.tours protects guest privacy: strict data minimization, hosted Dialog Genie payments, cookieless/limited PostHog telemetry, and simple deletion rights."
+  currentPath="/privacy-policy/"
+>
+  <!-- Page Header -->
+  <section class="section" style="padding-top:clamp(3.5rem, 6vw, 5rem);padding-bottom:clamp(2.5rem, 4vw, 3.5rem);">
+    <div class="container" style="max-width:960px;">
+      <!-- Breadcrumbs -->
+      <nav aria-label="Breadcrumb" style="font-size:var(--step-small);color:var(--ink-muted);margin-bottom:1.25rem;display:flex;align-items:center;gap:0.5rem;" data-ui>
+        <a href="/" style="color:var(--accent-amber);">Field Dispatch</a>
+        <span>/</span>
+        <span>Legal &amp; Trust</span>
+        <span>/</span>
+        <span style="color:var(--ink-primary);font-weight:600;">Privacy Policy</span>
+      </nav>
+
+      <h1 class="animate-enter" style="margin-bottom:1rem;">Privacy Policy</h1>
+      <p class="lead animate-enter" style="max-width:60ch;margin-bottom:2rem;">
+        Built around strict data minimization: if we do not need a piece of data to dispatch your chauffeur or verify a payment, we do not ask for it or store it.
+      </p>
+
+      <!-- JSON-LD BreadcrumbList Schema -->
+      <script type="application/ld+json" set:html={JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://lankawayfinder.tours/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Privacy Policy",
+            "item": "https://lankawayfinder.tours/privacy-policy/"
+          }
+        ]
+      })} />
+    </div>
+  </section>
+
+  <!-- Content Section -->
+  <section class="section--surface" style="padding-top:clamp(3rem, 5vw, 4.5rem);padding-bottom:clamp(4rem, 6vw, 6rem);">
+    <div class="container" style="max-width:960px;">
+      <article class="policy-content animate-enter" data-ui>
+        <!-- In Short Summary Box -->
+        <div class="summary-box animate-enter">
+          <strong style="font-family:var(--font-serif);font-size:1.25rem;color:var(--ink-primary);display:block;margin-bottom:0.6rem;font-weight:500;">
+            Privacy at a Glance
+          </strong>
+          <p style="margin:0;font-size:var(--step-body);color:var(--ink-body);line-height:1.65;">
+            We do not require user accounts or sell visitor profiles. Chauffeur booking details are used solely to dispatch your driver and send your receipt. Card details are entered exclusively on Dialog Genie's hosted checkout page, never on LankaWayfinder servers. Analytics omit session replay and autocapture, and are disabled completely on Contact and Booking Confirmation pages.
+          </p>
+        </div>
+
+        <section class="policy-block animate-enter">
+          <h2>1. What We Collect &amp; Why (Data Minimization)</h2>
+          <div class="rules-grid">
+            <div class="rule-card">
+              <strong>Guest Chauffeur Reservations</strong>
+              <p>
+                No account creation is required. When you reserve a transfer or multi-day car and driver charter, we collect only your name, email address, WhatsApp/phone number, pickup/drop-off points, travel date/time, flight number (optional or for CMB arrivals), passenger count, and charter notes so our dispatch desk can coordinate your pickup.
+              </p>
+            </div>
+
+            <div class="rule-card">
+              <strong>Contact Desk Inquiries</strong>
+              <p>
+                When you submit the inquiry form on our Contact page, we collect only your name, reply email, topic, and message text so we can respond to your route or dispatch question. We never repurpose dispatch details for unrelated marketing blasts.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section class="policy-block animate-enter">
+          <h2>2. Payments &amp; Booking Confirmation Security</h2>
+          <div class="partners-stack">
+            <div class="partner-card">
+              <div class="partner-card__title">Hosted Dialog Genie Business IPG</div>
+              <p>
+                Online payments (full charter fare or 25% deposit in LKR/USD) are processed exclusively inside Dialog Genie's PCI-compliant payment environment. LankaWayfinder.tours never collects, sees, or stores your card number, expiry date, or CVV.
+              </p>
+            </div>
+
+            <div class="partner-card">
+              <div class="partner-card__title">Signed Verification Links (No PII in URLs)</div>
+              <p>
+                Confirmation links use a booking reference paired with an HMAC-SHA256 cryptographic signature (<code>?id=...&amp;sig=...</code>). Passenger names, emails, phone numbers, and payment amounts are never placed in URL query parameters or referrer headers, and confirmation pages carry <code>noindex, follow</code> and <code>Cache-Control: no-store</code> directives.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section class="policy-block animate-enter">
+          <h2>3. Analytics, Telemetry &amp; Third-Party Services</h2>
+          <ul class="criteria-list">
+            <li>
+              <strong>Privacy-first PostHog configuration:</strong> Public guide and planning pages load PostHog telemetry with <code>autocapture: false</code>, <code>disable_session_recording: true</code>, and <code>person_profiles: "identified_only"</code>. Recorded outbound partner clicks strip all URL query strings before transmission.
+            </li>
+            <li>
+              <strong>No analytics on sensitive pages:</strong> Both analytics scripts and affiliate partner widget scripts are completely disabled on <code>/contact/</code> and <code>/booking-confirmation/</code>.
+            </li>
+            <li>
+              <strong>Server-proxied route lookup:</strong> Destination search and road-distance estimation inside the booking map proxy queries through our Cloudflare Workers endpoint (validated to Sri Lanka service bounds) rather than exposing unrestricted client mapping credentials.
+            </li>
+            <li>
+              <strong>External booking partners:</strong> Following affiliate links to GetYourGuide or Trip.com takes you to their respective platforms, governed by their own privacy notices.
+            </li>
+          </ul>
+        </section>
+
+        <section class="policy-block animate-enter">
+          <h2>4. Retention, Access, Correction &amp; Deletion Rights</h2>
+          <p style="font-size:var(--step-body);color:var(--ink-body);line-height:1.65;margin:0;">
+            We retain reservation records only as long as needed to fulfill your trip, provide payment reconciliation, and honor statutory bookkeeping obligations. You have the right to request a copy of your personal booking data, correct inaccurate details, or ask for deletion at any time.
+          </p>
+          <p style="font-size:var(--step-body);color:var(--ink-body);line-height:1.65;margin:0;">
+            Email <a href="mailto:lankawayfinder@gmail.com" style="color:var(--accent-gold);text-decoration:underline;font-weight:600;">lankawayfinder@gmail.com</a> with your Booking Reference (or message via our <a href="/contact/" style="color:var(--accent-gold);text-decoration:underline;font-weight:600;">Contact Desk</a>), and our team will process your access or erasure request promptly without barriers.
+          </p>
+        </section>
+      </article>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .policy-content {
+    display: flex;
+    flex-direction: column;
+    gap: 2.75rem;
+  }
+
+  .summary-box {
+    background-color: #FFFFFF;
+    border: 1px solid var(--border-subtle);
+    border-left: 4px solid var(--accent-amber);
+    padding: clamp(1.5rem, 3.5vw, 2.25rem);
+    border-radius: var(--radius-lg);
+  }
+
+  .policy-block {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .policy-block h2 {
+    font-size: clamp(1.5rem, 1.35rem + 0.9vw, 2rem);
+    margin: 0;
+  }
+
+  .partners-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    margin-top: 0.25rem;
+  }
+
+  .partner-card {
+    background-color: #FFFFFF;
+    border: 1px solid var(--border-subtle);
+    padding: 1.75rem;
+    border-radius: var(--radius-lg);
+  }
+
+  .partner-card__title {
+    font-family: var(--font-serif);
+    font-size: 1.25rem;
+    color: var(--ink-primary);
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+  }
+
+  .partner-card p {
+    margin: 0;
+    font-size: var(--step-body);
+    color: var(--ink-body);
+    line-height: 1.6;
+  }
+
+  .rules-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+    margin-top: 0.25rem;
+  }
+
+  @media (min-width: 640px) {
+    .rules-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  .rule-card {
+    background-color: #FFFFFF;
+    border: 1px solid var(--border-subtle);
+    padding: 1.5rem;
+    border-radius: var(--radius-lg);
+  }
+
+  .rule-card strong {
+    display: block;
+    font-family: var(--font-serif);
+    font-size: 1.15rem;
+    color: var(--accent-amber);
+    margin-bottom: 0.45rem;
+    font-weight: 600;
+  }
+
+  .rule-card p {
+    margin: 0;
+    font-size: var(--step-body);
+    color: var(--ink-body);
+    line-height: 1.55;
+  }
+
+  .criteria-list {
+    list-style: none;
+    padding: 0;
+    margin: 0.25rem 0 0 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .criteria-list li {
+    background-color: #FFFFFF;
+    border: 1px solid var(--border-subtle);
+    padding: 1.25rem 1.5rem;
+    border-radius: var(--radius);
+    font-size: var(--step-body);
+    color: var(--ink-body);
+    line-height: 1.6;
+  }
+
+  .criteria-list strong {
+    color: var(--ink-primary);
+  }
+</style>

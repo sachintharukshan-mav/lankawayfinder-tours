@@ -35,9 +35,12 @@ include: /getting-around/
 include: /destinations/
 include: /where-to-stay/
 include: /travel-guide/*
+include: /privacy-policy/
 include: /llms.txt
 include: /llms-full.txt
 exclude: /404.html
+exclude: /booking-confirmation/
+exclude: /api/*
 
 [metadata]
-last_updated: 2026-11-11
+last_updated: 2026-11-12

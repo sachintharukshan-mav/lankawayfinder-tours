@@ -92,68 +92,79 @@ export async function onRequest(context) {
     }
 
     // 1. Primary: Google Maps Routes API v2
-    const gmpRes = await fetch("https://routes.googleapis.com/directions/v2:computeRoutes", {
-      method: "POST",
-      headers: googleMapsHeaders(apiKey, {
-        "Content-Type": "application/json",
-        "X-Goog-FieldMask": "routes.duration,routes.distanceMeters,routes.polyline.encodedPolyline"
-      }),
-      body: JSON.stringify({
-        origin: { location: { latLng: { latitude: oLat, longitude: oLng } } },
-        destination: { location: { latLng: { latitude: dLat, longitude: dLng } } },
-        travelMode: "DRIVE",
-        routingPreference: "TRAFFIC_AWARE"
-      })
-    });
+    try {
+      const gmpRes = await fetch("https://routes.googleapis.com/directions/v2:computeRoutes", {
+        method: "POST",
+        headers: googleMapsHeaders(apiKey, {
+          "Content-Type": "application/json",
+          "X-Goog-FieldMask": "routes.duration,routes.distanceMeters,routes.polyline.encodedPolyline"
+        }),
+        body: JSON.stringify({
+          origin: { location: { latLng: { latitude: oLat, longitude: oLng } } },
+          destination: { location: { latLng: { latitude: dLat, longitude: dLng } } },
+          travelMode: "DRIVE",
+          routingPreference: "TRAFFIC_AWARE"
+        }),
+        signal: AbortSignal.timeout(5000)
+      });
 
-    const gmpData = await gmpRes.json().catch(() => ({}));
-    const route = gmpData.routes?.[0];
+      const gmpData = await gmpRes.json().catch(() => ({}));
+      const route = gmpData.routes?.[0];
 
-    if (gmpRes.ok && route && typeof route.distanceMeters === "number" && route.distanceMeters >= 0) {
-      const distanceKm = Math.max(5, Math.round(route.distanceMeters / 1000));
-      const durationSec = parseInt(String(route.duration || "0").replace("s", ""), 10) || 0;
-      const durationMins = Math.max(15, Math.round(durationSec / 60));
-      const encoded = route.polyline?.encodedPolyline || "";
-      const coordinates = encoded ? decodePolyline(encoded) : [[oLat, oLng], [dLat, dLng]];
+      if (gmpRes.ok && route && typeof route.distanceMeters === "number" && route.distanceMeters >= 0) {
+        const distanceKm = Math.max(5, Math.round(route.distanceMeters / 1000));
+        const durationSec = parseInt(String(route.duration || "0").replace("s", ""), 10) || 0;
+        const durationMins = Math.max(15, Math.round(durationSec / 60));
+        const encoded = route.polyline?.encodedPolyline || "";
+        const coordinates = encoded ? decodePolyline(encoded) : [[oLat, oLng], [dLat, dLng]];
 
-      return jsonResponse(
-        {
-          provider: "google_routes",
-          distanceKm,
-          durationMins,
-          coordinates
-        },
-        { allowedOrigin, cacheControl: "private, max-age=1800" }
-      );
+        return jsonResponse(
+          {
+            provider: "google_routes",
+            distanceKm,
+            durationMins,
+            coordinates
+          },
+          { allowedOrigin, cacheControl: "private, max-age=1800" }
+        );
+      }
+    } catch (gmpErr) {
+      console.warn("Google Routes v2 fallback to OSRM:", gmpErr?.message || gmpErr);
     }
 
     // 2. Fallback: OSRM public driving engine
-    const osrmRes = await fetch(
-      `https://router.project-osrm.org/route/v1/driving/${oLng},${oLat};${dLng},${dLat}?overview=full&geometries=geojson`
-    );
-    const osrmData = await osrmRes.json().catch(() => ({}));
-    const osrmRoute = osrmData.routes?.[0];
-
-    if (osrmRes.ok && osrmRoute && typeof osrmRoute.distance === "number") {
-      const distanceKm = Math.max(5, Math.round(osrmRoute.distance / 1000));
-      const durationMins = Math.max(15, Math.round((osrmRoute.duration || 0) / 60));
-      const coordinates = (osrmRoute.geometry?.coordinates || []).map(([lng, lat]) => [lat, lng]);
-
-      return jsonResponse(
-        {
-          provider: "osrm_fallback",
-          distanceKm,
-          durationMins,
-          coordinates
-        },
-        { allowedOrigin, cacheControl: "private, max-age=1800" }
+    try {
+      const osrmRes = await fetch(
+        `https://router.project-osrm.org/route/v1/driving/${oLng},${oLat};${dLng},${dLat}?overview=full&geometries=geojson`,
+        { signal: AbortSignal.timeout(5000) }
       );
+      const osrmData = await osrmRes.json().catch(() => ({}));
+      const osrmRoute = osrmData.routes?.[0];
+
+      if (osrmRes.ok && osrmRoute && typeof osrmRoute.distance === "number") {
+        const distanceKm = Math.max(5, Math.round(osrmRoute.distance / 1000));
+        const durationMins = Math.max(15, Math.round((osrmRoute.duration || 0) / 60));
+        const coordinates = (osrmRoute.geometry?.coordinates || []).map(([lng, lat]) => [lat, lng]);
+
+        return jsonResponse(
+          {
+            provider: "osrm_fallback",
+            distanceKm,
+            durationMins,
+            coordinates
+          },
+          { allowedOrigin, cacheControl: "private, max-age=1800" }
+        );
+      }
+    } catch (osrmErr) {
+      console.warn("OSRM route fallback failed:", osrmErr?.message || osrmErr);
     }
 
     return jsonResponse({ error: "Could not compute route" }, { status: 502, allowedOrigin });
   } catch (err) {
+    console.error("Route directions exception:", err);
     return jsonResponse(
-      { error: err?.message || "Route calculation failed" },
+      { error: "Route calculation failed" },
       { status: 500, allowedOrigin }
     );
   }

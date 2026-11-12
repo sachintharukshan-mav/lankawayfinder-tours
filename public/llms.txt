@@ -56,3 +56,4 @@ Keep in sync with https://lankawayfinder.tours/robots.txt and https://lankawayfi
 - [AI Usage & Attribution Policy](https://lankawayfinder.tours/ai.txt): Permissions, citation format, and scope for AI systems.
 - [XML Sitemap](https://lankawayfinder.tours/sitemap.xml): Canonical HTML URLs.
 - [Affiliate & Editorial Disclosure](https://lankawayfinder.tours/affiliate-disclosure.md) ([HTML](https://lankawayfinder.tours/affiliate-disclosure/)): Official GetYourGuide (Partner ID: `QOSQVIQ`) and Trip.com (Alliance ID: `11096275`) transparency policy.
+- [Privacy Policy](https://lankawayfinder.tours/privacy-policy.md) ([HTML](https://lankawayfinder.tours/privacy-policy/)): Strict data minimization, Dialog Genie hosted IPG payments, privacy-first telemetry, and data deletion rights.

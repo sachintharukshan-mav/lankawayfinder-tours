@@ -6,6 +6,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
   title="Official Booking Invoice & Chauffeur Voucher | LankaWayfinder.tours"
   description="Your verified LankaWayfinder private vehicle and chauffeur booking confirmation, official tax invoice, and dispatch voucher."
   currentPath="/booking-confirmation/"
+  noindex={true}
 >
   <section class="invoice-section" data-ui>
     <div class="container" style="max-width:880px;">
@@ -69,22 +70,22 @@ import BaseLayout from "../layouts/BaseLayout.astro";
           </div>
 
           <div class="invoice-meta-box">
-            <div class="invoice-paid-stamp" id="inv-stamp-badge">VERIFYING STATUS</div>
+            <div class="invoice-paid-stamp" id="inv-stamp-badge">UNVERIFIED</div>
             <div class="invoice-meta-row">
               <span>Invoice No:</span>
-              <strong id="inv-number">INV-LWF-2026-849201</strong>
+              <strong id="inv-number">—</strong>
             </div>
             <div class="invoice-meta-row">
               <span>Booking Ref:</span>
-              <strong id="inv-booking-id">LWF-2026-849201</strong>
+              <strong id="inv-booking-id">—</strong>
             </div>
             <div class="invoice-meta-row">
               <span>Date Issued:</span>
-              <strong id="inv-issue-date">2026-11-09</strong>
+              <strong id="inv-issue-date">—</strong>
             </div>
             <div class="invoice-meta-row">
               <span>Gateway Ref:</span>
-              <strong id="inv-gateway-ref">Dialog Genie IPG</strong>
+              <strong id="inv-gateway-ref">Pending Verification</strong>
             </div>
           </div>
         </header>
@@ -97,19 +98,19 @@ import BaseLayout from "../layouts/BaseLayout.astro";
             <h2 class="invoice-box__title">1. Billed To (Passenger &amp; Paging Name)</h2>
             <div class="invoice-kv">
               <span>Full Name:</span>
-              <strong id="inv-cust-name">Valued Guest</strong>
+              <strong id="inv-cust-name">—</strong>
             </div>
             <div class="invoice-kv">
               <span>Email Address:</span>
-              <strong id="inv-cust-email">guest@example.com</strong>
+              <strong id="inv-cust-email">—</strong>
             </div>
             <div class="invoice-kv">
               <span>WhatsApp / Phone:</span>
-              <strong id="inv-cust-phone">+94 77 405 2202</strong>
+              <strong id="inv-cust-phone">—</strong>
             </div>
             <div class="invoice-kv">
               <span>Passengers &amp; Bags:</span>
-              <strong id="inv-cust-pax">2 Adults • 2 Large Suitcases</strong>
+              <strong id="inv-cust-pax">—</strong>
             </div>
           </div>
 
@@ -117,27 +118,27 @@ import BaseLayout from "../layouts/BaseLayout.astro";
             <h2 class="invoice-box__title">2. Pickup, Flight &amp; Chauffeur Handover Details</h2>
             <div class="invoice-kv" style="background:#FEF3C7;padding:0.35rem 0.55rem;border-radius:6px;margin-bottom:0.35rem;border:1px solid #F59E0B;">
               <span style="color:#92400E;font-weight:800;">✈️ Flight Number:</span>
-              <strong id="inv-flight-no" style="color:#92400E;font-size:0.95rem;">UL 504 (Tracked by Dispatch)</strong>
+              <strong id="inv-flight-no" style="color:#92400E;font-size:0.95rem;">—</strong>
             </div>
             <div class="invoice-kv">
               <span>Pickup Location:</span>
-              <strong id="inv-origin">Bandaranaike Int'l Airport (CMB)</strong>
+              <strong id="inv-origin">—</strong>
             </div>
             <div class="invoice-kv">
               <span>Terminal / Pickup Hotel:</span>
-              <strong id="inv-flight">CMB Arrivals Meet &amp; Greet Paging Board</strong>
+              <strong id="inv-flight">—</strong>
             </div>
             <div class="invoice-kv">
               <span>Drop-off Destination:</span>
-              <strong id="inv-dest">Sigiriya Cultural Triangle</strong>
+              <strong id="inv-dest">—</strong>
             </div>
             <div class="invoice-kv">
               <span>Drop-off Hotel / Villa:</span>
-              <strong id="inv-dropoff-detail">Sigiriya Hotel / Resort</strong>
+              <strong id="inv-dropoff-detail">—</strong>
             </div>
             <div class="invoice-kv">
               <span>Pickup Date &amp; Time:</span>
-              <strong id="inv-datetime" style="color:#B26A06;">Tomorrow at 09:00</strong>
+              <strong id="inv-datetime" style="color:#B26A06;">—</strong>
             </div>
             <div class="invoice-kv" id="inv-return-row" hidden>
               <span>Return Pickup:</span>
@@ -159,25 +160,25 @@ import BaseLayout from "../layouts/BaseLayout.astro";
             <tbody>
               <tr>
                 <td>
-                  <strong id="inv-vehicle-title">Comfort Hybrid Sedan + Licensed Driver</strong>
+                  <strong id="inv-vehicle-title">Unverified Charter Record</strong>
                   <div class="invoice-subtext" id="inv-service-mode">
-                    Point-to-Point Private Transfer (Strictly Vehicle &amp; Driver Only)
+                    Requires signed verification link (Strictly Vehicle &amp; Driver Only)
                   </div>
                 </td>
                 <td>
                   <div id="inv-route-desc">
-                    <strong>CMB Airport &rarr; Sigiriya</strong> (148 km • ~3 hrs 15 mins)
+                    Route details hidden until booking link is verified.
                   </div>
                   <div class="invoice-subtext" id="inv-waypoint-desc">
-                    Stopover: Direct Express Transfer
+                    Stopover: —
                   </div>
                   <div class="invoice-subtext" style="color:#0E6A3B;font-weight:600;margin-top:0.2rem;">
                     ✓ Fuel, Expressway Tolls, Commercial Insurance &amp; Driver Meals/Lodging Included
                   </div>
                 </td>
                 <td style="text-align:right;vertical-align:top;">
-                  <strong id="inv-line-usd" style="font-size:1.05rem;">$68.00 USD</strong>
-                  <div class="invoice-subtext" id="inv-line-lkr">LKR 20,400.00</div>
+                  <strong id="inv-line-usd" style="font-size:1.05rem;">$0.00 USD</strong>
+                  <div class="invoice-subtext" id="inv-line-lkr">LKR 0</div>
                 </td>
               </tr>
             </tbody>
@@ -187,7 +188,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
         <!-- Special Notes -->
         <div class="invoice-notes-box" id="inv-notes-box">
           <strong>Special Instructions / Drop-off Notes:</strong>
-          <span id="inv-notes-text">Driver will meet you with a LankaWayfinder paging board bearing your name.</span>
+          <span id="inv-notes-text">—</span>
         </div>
 
         <!-- Financial Totals Summary -->
@@ -202,15 +203,15 @@ import BaseLayout from "../layouts/BaseLayout.astro";
           <div class="invoice-totals-box">
             <div class="invoice-total-row">
               <span>Total All-Inclusive Fare:</span>
-              <strong id="inv-total-both">$68.00 USD (LKR 20,400)</strong>
+              <strong id="inv-total-both">$0.00 USD (LKR 0)</strong>
             </div>
             <div class="invoice-total-row invoice-total-row--paid">
               <span id="inv-paid-label">Amount Paid / Authorized (Dialog Genie IPG):</span>
-              <strong id="inv-paid-both">LKR 20,400 (~$68.00 USD)</strong>
+              <strong id="inv-paid-both">LKR 0 ($0.00 USD)</strong>
             </div>
             <div class="invoice-total-row invoice-total-row--balance">
               <span>Remaining Balance Due on Arrival:</span>
-              <strong id="inv-balance-both">$0.00 (PAID IN FULL)</strong>
+              <strong id="inv-balance-both">Unverified</strong>
             </div>
           </div>
         </div>
@@ -236,53 +237,58 @@ import BaseLayout from "../layouts/BaseLayout.astro";
     });
   }
 
-  async function initInvoicePage() {
-    const params = new URLSearchParams(window.location.search);
-    const rawBookingId = (params.get("id") || "").trim();
-    const hasBookingIdParam = rawBookingId.length > 0;
-    const colomboYear = getColomboDateStr(0).slice(0, 4);
-    const bookingId = rawBookingId || `LWF-${colomboYear}-849201`;
-    const invoiceId = params.get("inv") || `INV-${bookingId}`;
-    const sig = params.get("sig") || "";
+  let invoiceInitRan = false;
 
+  async function initInvoicePage() {
+    if (invoiceInitRan) return;
+    invoiceInitRan = true;
+
+    const params = new URLSearchParams(window.location.search);
+    const bookingId = (params.get("id") || "").trim();
+    const sig = (params.get("sig") || "").trim();
+    const hasBookingIdParam = bookingId.length > 0;
+
+    // Never trust or hydrate customer PII, amounts, or itinerary fields from URL query strings.
     let state = {
-      bookingId: hasBookingIdParam ? rawBookingId : `UNVERIFIED`,
-      invoiceId: hasBookingIdParam ? (params.get("inv") || `INV-${bookingId}`) : `UNVERIFIED`,
-      status: hasBookingIdParam ? "VERIFYING" : "UNVERIFIED",
-      customerName: hasBookingIdParam ? (params.get("name") || "Valued Guest") : "Unverified Guest",
-      customerEmail: hasBookingIdParam ? (params.get("email") || "lankawayfinder@gmail.com") : "—",
-      customerPhone: hasBookingIdParam ? (params.get("phone") || "+94 77 405 2202") : "—",
-      tripMode: params.get("mode") || "transfer",
-      tourDays: params.get("days") || "7",
-      originName: params.get("origin") || "Bandaranaike Int'l Airport (CMB)",
-      destName: params.get("dest") || "Sigiriya Cultural Triangle",
-      waypointLabel: params.get("waypoint") || "Direct Express Transfer",
-      vehicleLabel: params.get("vehicle") || "Comfort Hybrid Sedan",
-      pickupDate: params.get("date") || getColomboDateStr(1),
-      pickupTime: params.get("time") || "09:00",
-      isRoundTrip: params.get("roundTrip") === "1" || params.get("roundTrip") === "true",
-      returnDate: params.get("returnDate") || "",
-      returnTime: params.get("returnTime") || "12:00",
-      flightNumber: params.get("flightNo") || params.get("flight") || "Tracked on Arrival",
-      flightOrHotel: params.get("flight") || "Arrivals Lobby Paging Board",
-      dropoffDetail: params.get("dropoff") || params.get("dest") || "Sigiriya Cultural Triangle",
-      passengersSummary: params.get("pax") || "2 Adults • 2 Suitcases",
-      specialNotes: params.get("notes") || "Driver will meet you with a LankaWayfinder paging sign.",
-      distanceKm: params.get("km") || "148",
-      durationText: params.get("duration") || "3 hrs 15 mins",
-      paymentPlan: params.get("plan") || "full",
-      totalUsd: Number(params.get("totalUsd") || 68),
-      totalLkr: Number(params.get("totalLkr") || 20400),
-      paidUsd: hasBookingIdParam ? Number(params.get("paidUsd") || 68) : 0,
-      paidLkr: hasBookingIdParam ? Number(params.get("paidLkr") || 20400) : 0,
-      genieTransactionId: hasBookingIdParam ? (params.get("transactionId") || params.get("tx") || "Dialog Genie IPG") : "Not Verified"
+      bookingId: "—",
+      invoiceId: "—",
+      status: "UNVERIFIED",
+      customerName: "—",
+      customerEmail: "—",
+      customerPhone: "—",
+      tripMode: "transfer",
+      tourDays: "—",
+      originName: "—",
+      destName: "—",
+      waypointLabel: "—",
+      vehicleLabel: "Private Chauffeur Charter",
+      pickupDate: "—",
+      pickupTime: "",
+      isRoundTrip: false,
+      returnDate: "",
+      returnTime: "",
+      flightNumber: "—",
+      flightOrHotel: "—",
+      dropoffDetail: "—",
+      passengersSummary: "—",
+      specialNotes: "—",
+      distanceKm: "—",
+      durationText: "—",
+      paymentPlan: "full",
+      totalUsd: 0,
+      totalLkr: 0,
+      paidUsd: 0,
+      paidLkr: 0,
+      genieTransactionId: "Pending Verification"
     };
 
     let serverVerified = false;
-    let verificationErrorType: null | "forbidden" | "not_found" | "server_error" | "network_error" = null;
+    let verificationErrorType: null | "forbidden" | "server_error" | "network_error" = null;
 
-    // Fetch server-verified state from `/api/booking-status?id=...&sig=...` whenever `id` is provided
-    if (hasBookingIdParam) {
+    if (hasBookingIdParam && !sig) {
+      verificationErrorType = "forbidden";
+      state.status = "UNVERIFIED";
+    } else if (hasBookingIdParam && sig) {
       try {
         const res = await fetch(
           `/api/booking-status?id=${encodeURIComponent(bookingId)}&sig=${encodeURIComponent(sig)}`
@@ -293,52 +299,47 @@ import BaseLayout from "../layouts/BaseLayout.astro";
             const b = data.booking;
             serverVerified = true;
             state = {
-              bookingId: b.bookingId,
-              invoiceId: b.invoiceId,
-              status: b.status,
-              customerName: b.customerName,
-              customerEmail: b.customerEmail,
-              customerPhone: b.customerPhone,
-              tripMode: b.tripMode,
+              bookingId: b.bookingId || "—",
+              invoiceId: b.invoiceId || "—",
+              status: b.status || "VERIFYING",
+              customerName: b.customerName || "—",
+              customerEmail: b.customerEmail || "—",
+              customerPhone: b.customerPhone || "—",
+              tripMode: b.tripMode || "transfer",
               tourDays: String(b.tourDays || 7),
-              originName: b.originName,
-              destName: b.destName,
+              originName: b.originName || "—",
+              destName: b.destName || "—",
               waypointLabel: b.waypointLabel || "Direct Express Transfer",
-              vehicleLabel: b.vehicleLabel,
-              pickupDate: b.pickupDate,
-              pickupTime: b.pickupTime,
+              vehicleLabel: b.vehicleLabel || "Private Chauffeur Charter",
+              pickupDate: b.pickupDate || "—",
+              pickupTime: b.pickupTime || "",
               isRoundTrip: Boolean(b.isRoundTrip),
               returnDate: b.returnDate || "",
               returnTime: b.returnTime || "12:00",
-              flightNumber: b.flightNumber || params.get("flightNo") || b.flightOrHotel || "Standard Pickup",
-              flightOrHotel: b.flightOrHotel || params.get("flight") || "Standard Pickup",
-              dropoffDetail: b.dropoffDetail || params.get("dropoff") || b.destName || "Standard Drop-off",
-              passengersSummary: b.passengersSummary || "2 Adults",
+              flightNumber: b.flightNumber || b.flightOrHotel || "Standard Pickup",
+              flightOrHotel: b.flightOrHotel || b.originName || "Standard Pickup",
+              dropoffDetail: b.dropoffDetail || b.destName || "Standard Drop-off",
+              passengersSummary: b.passengersSummary || "—",
               specialNotes: b.specialNotes || "Standard Chauffeur Charter",
-              distanceKm: String(b.distanceKm || 148),
-              durationText: b.durationText || "3 hrs 15 mins",
+              distanceKm: String(b.distanceKm ?? 0),
+              durationText: b.durationText || "Standard Route",
               paymentPlan: b.paymentPlan || "full",
-              totalUsd: Number(b.totalUsd),
-              totalLkr: Number(b.totalLkr),
-              paidUsd: Number(b.chargeUsd),
-              paidLkr: Number(b.chargeLkr),
+              totalUsd: Number(b.totalUsd) || 0,
+              totalLkr: Number(b.totalLkr) || 0,
+              paidUsd: Number(b.chargeUsd) || 0,
+              paidLkr: Number(b.chargeLkr) || 0,
               genieTransactionId: b.genieTransactionId || "Dialog Genie IPG Verified"
             };
           } else {
             verificationErrorType = "server_error";
             state.status = "VERIFICATION_ERROR";
           }
+        } else if (res.status === 403 || res.status === 404 || res.status === 400) {
+          verificationErrorType = "forbidden";
+          state.status = "UNVERIFIED";
         } else {
-          if (res.status === 403) {
-            verificationErrorType = "forbidden";
-            state.status = "UNVERIFIED";
-          } else if (res.status === 404) {
-            verificationErrorType = "not_found";
-            state.status = "NOT_FOUND";
-          } else {
-            verificationErrorType = "server_error";
-            state.status = "VERIFICATION_ERROR";
-          }
+          verificationErrorType = "server_error";
+          state.status = "VERIFICATION_ERROR";
         }
       } catch {
         verificationErrorType = "network_error";
@@ -355,18 +356,16 @@ import BaseLayout from "../layouts/BaseLayout.astro";
     const balanceUsd = Math.max(0, state.totalUsd - state.paidUsd);
     const balanceLkr = Math.max(0, state.totalLkr - state.paidLkr);
     const returnInfo =
-      state.isRoundTrip && state.returnDate
+      serverVerified && state.isRoundTrip && state.returnDate
         ? `${state.returnDate} at ${state.returnTime || "12:00"} (10% Round-Trip Applied)`
         : "";
 
-    setText("inv-number", state.invoiceId);
-    setText("inv-booking-id", state.bookingId);
-    setText("inv-issue-date", getColomboDateStr(0));
-    setText("inv-gateway-ref", state.genieTransactionId);
+    setText("inv-number", serverVerified ? state.invoiceId : "—");
+    setText("inv-booking-id", serverVerified ? state.bookingId : "—");
+    setText("inv-issue-date", serverVerified ? getColomboDateStr(0) : "—");
+    setText("inv-gateway-ref", serverVerified ? state.genieTransactionId : "Pending Verification");
 
-    const upperStatus = String(state.status || (hasBookingIdParam ? "VERIFYING" : "UNVERIFIED"))
-      .toUpperCase()
-      .trim();
+    const upperStatus = String(state.status || "UNVERIFIED").toUpperCase().trim();
     const isConfirmed =
       hasBookingIdParam &&
       serverVerified &&
@@ -394,17 +393,10 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 
     if (verificationErrorType === "forbidden") {
       setBannerStyle("#FEF2F2", "#DC2626", "!", "#991B1B", "UNVERIFIED LINK", "#991B1B");
-      if (bannerTitleEl) bannerTitleEl.textContent = "Verification Failed — Invalid or Missing Signature";
+      if (bannerTitleEl) bannerTitleEl.textContent = "Verification Failed — Invalid, Missing, or Expired Booking Link";
       if (bannerSubEl) {
         bannerSubEl.textContent =
-          "We could not verify access to this booking record (invalid or missing security signature). No dispatch confirmation email is confirmed here. Please open the exact signed confirmation link from your email or contact WhatsApp (+94 77 405 2202) with your Booking Ref.";
-      }
-    } else if (verificationErrorType === "not_found" || upperStatus === "NOT_FOUND") {
-      setBannerStyle("#FEF2F2", "#DC2626", "!", "#991B1B", "BOOKING NOT FOUND", "#991B1B");
-      if (bannerTitleEl) bannerTitleEl.textContent = "Booking Record Not Found";
-      if (bannerSubEl) {
-        bannerSubEl.textContent =
-          "No booking matching this reference was found in our dispatch system. No confirmation email or chauffeur dispatch has been issued. Please verify your Booking Ref or message our 24/7 Chauffeur Desk on WhatsApp (+94 77 405 2202).";
+          "We could not verify access to this booking record (the booking reference or security signature is missing, invalid, or expired). No dispatch details are shown here. Please open the exact signed confirmation link from your email or contact WhatsApp (+94 77 405 2202).";
       }
     } else if (
       verificationErrorType === "server_error" ||
@@ -415,9 +407,9 @@ import BaseLayout from "../layouts/BaseLayout.astro";
       if (bannerTitleEl) bannerTitleEl.textContent = "Verification Error — Unable to Confirm Payment Status";
       if (bannerSubEl) {
         bannerSubEl.textContent =
-          "We could not reach the verification server to confirm payment status. Do not assume this booking is paid or confirmed—please refresh in a moment or contact WhatsApp (+94 77 405 2202) with your Booking Ref.";
+          "We could not reach the verification server to confirm payment status. Do not assume this booking is paid or confirmed—please refresh in a moment or contact WhatsApp (+94 77 405 2202).";
       }
-    } else if (upperStatus === "CANCELLED" || upperStatus === "FAILED" || upperStatus === "VOIDED") {
+    } else if (serverVerified && (upperStatus === "CANCELLED" || upperStatus === "FAILED" || upperStatus === "VOIDED")) {
       setBannerStyle("#FEF2F2", "#DC2626", "✕", "#991B1B", `PAYMENT ${upperStatus}`, "#991B1B");
       if (bannerTitleEl) bannerTitleEl.textContent = `Payment ${upperStatus} — Booking Not Paid Yet`;
       if (bannerSubEl) {
@@ -431,7 +423,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
           )
         );
       }
-    } else if (upperStatus === "PENDING_PAYMENT" || upperStatus === "VERIFYING") {
+    } else if (serverVerified && (upperStatus === "PENDING_PAYMENT" || upperStatus === "VERIFYING")) {
       setBannerStyle("#FFFBEB", "#F59E0B", "⏳", "#B45309", "AWAITING PAYMENT CONFIRMATION", "#B45309");
       if (bannerTitleEl) bannerTitleEl.textContent = "Awaiting Final Payment Verification";
       if (bannerSubEl) {
@@ -461,119 +453,164 @@ import BaseLayout from "../layouts/BaseLayout.astro";
       }
     } else {
       setBannerStyle("#FFFBEB", "#F59E0B", "!", "#B45309", "UNVERIFIED BOOKING", "#B45309");
-      if (bannerTitleEl) bannerTitleEl.textContent = "Unverified Booking — Payment Not Confirmed";
+      if (bannerTitleEl) bannerTitleEl.textContent = "Unverified Booking — Signed Confirmation Link Required";
       if (bannerSubEl) {
         bannerSubEl.textContent =
-          "This booking has not been verified with a confirmed Booking ID and payment record. No confirmation email has been dispatched. Please complete checkout in the booking engine or contact WhatsApp (+94 77 405 2202).";
+          "This page displays server-verified bookings only. Please open the exact signed confirmation link from your email or booking flow, or contact WhatsApp (+94 77 405 2202).";
       }
     }
 
-    setText("inv-cust-name", state.customerName);
-    setText("inv-cust-email", state.customerEmail);
-    setText("inv-cust-phone", state.customerPhone);
-    setText("inv-cust-pax", state.passengersSummary);
+    if (serverVerified) {
+      setText("inv-cust-name", state.customerName);
+      setText("inv-cust-email", state.customerEmail);
+      setText("inv-cust-phone", state.customerPhone);
+      setText("inv-cust-pax", state.passengersSummary);
 
-    setText("inv-flight-no", state.flightNumber || "Standard Pickup");
-    setText("inv-origin", state.originName);
-    setText("inv-flight", state.flightOrHotel || state.originName);
-    setText("inv-dest", state.destName);
-    setText("inv-dropoff-detail", state.dropoffDetail || state.destName);
-    setText("inv-datetime", `${state.pickupDate} at ${state.pickupTime}`);
-    const returnRow = document.getElementById("inv-return-row");
-    if (returnRow) {
-      returnRow.hidden = !returnInfo;
-      if (returnInfo) setText("inv-return-datetime", returnInfo);
+      setText("inv-flight-no", state.flightNumber || "Standard Pickup");
+      setText("inv-origin", state.originName);
+      setText("inv-flight", state.flightOrHotel || state.originName);
+      setText("inv-dest", state.destName);
+      setText("inv-dropoff-detail", state.dropoffDetail || state.destName);
+      setText("inv-datetime", state.pickupTime ? `${state.pickupDate} at ${state.pickupTime}` : state.pickupDate);
+      const returnRow = document.getElementById("inv-return-row");
+      if (returnRow) {
+        returnRow.hidden = !returnInfo;
+        if (returnInfo) setText("inv-return-datetime", returnInfo);
+      }
+
+      setText("inv-vehicle-title", `${state.vehicleLabel} + Licensed English-Speaking Chauffeur`);
+      setText(
+        "inv-service-mode",
+        state.tripMode === "multiday"
+          ? `${state.tourDays}-Day Private Chauffeur Circuit (Strictly Vehicle & Driver Only)`
+          : returnInfo
+          ? "Round-Trip Point-to-Point Highway Transfer (Strictly Vehicle & Driver Only)"
+          : "Point-to-Point Private Highway Transfer (Strictly Vehicle & Driver Only)"
+      );
+      setText("inv-route-desc", `${state.originName} → ${state.destName} (${state.distanceKm} km • ${state.durationText})`);
+      setText("inv-waypoint-desc", `Stopover / Addon: ${state.waypointLabel}`);
+      setText("inv-line-usd", `$${state.totalUsd}.00 USD`);
+      setText("inv-line-lkr", `LKR ${state.totalLkr.toLocaleString()}.00`);
+      setText("inv-notes-text", state.specialNotes || "Standard Meet & Greet with Paging Board.");
+
+      setText("inv-total-both", `$${state.totalUsd}.00 USD (LKR ${state.totalLkr.toLocaleString()})`);
+      setText(
+        "inv-paid-label",
+        isConfirmed ? "Amount Paid / Authorized (Dialog Genie IPG):" : "Scheduled Payment Amount (Pending Verification):"
+      );
+      setText("inv-paid-both", `LKR ${state.paidLkr.toLocaleString()} (~$${state.paidUsd}.00 USD)`);
+      setText(
+        "inv-balance-both",
+        isConfirmed
+          ? balanceUsd > 0
+            ? `$${balanceUsd}.00 USD (LKR ${balanceLkr.toLocaleString()})`
+            : "$0.00 (PAID IN FULL)"
+          : upperStatus === "PENDING_PAYMENT" || upperStatus === "VERIFYING"
+          ? "Pending Final Payment Verification"
+          : "Not Paid / Unverified"
+      );
+    } else {
+      setText("inv-cust-name", "—");
+      setText("inv-cust-email", "—");
+      setText("inv-cust-phone", "—");
+      setText("inv-cust-pax", "—");
+      setText("inv-flight-no", "—");
+      setText("inv-origin", "—");
+      setText("inv-flight", "—");
+      setText("inv-dest", "—");
+      setText("inv-dropoff-detail", "—");
+      setText("inv-datetime", "—");
+      const returnRow = document.getElementById("inv-return-row");
+      if (returnRow) returnRow.hidden = true;
+      setText("inv-vehicle-title", "Unverified Charter Record");
+      setText("inv-service-mode", "Requires signed verification link (Strictly Vehicle & Driver Only)");
+      setText("inv-route-desc", "Route details hidden until booking link is verified.");
+      setText("inv-waypoint-desc", "Stopover: —");
+      setText("inv-line-usd", "$0.00 USD");
+      setText("inv-line-lkr", "LKR 0");
+      setText("inv-notes-text", "—");
+      setText("inv-total-both", "$0.00 USD (LKR 0)");
+      setText("inv-paid-label", "Amount Paid / Authorized (Dialog Genie IPG):");
+      setText("inv-paid-both", "LKR 0 ($0.00 USD)");
+      setText("inv-balance-both", "Unverified");
     }
 
-    setText("inv-vehicle-title", `${state.vehicleLabel} + Licensed English-Speaking Chauffeur`);
-    setText(
-      "inv-service-mode",
-      state.tripMode === "multiday"
-        ? `${state.tourDays}-Day Private Chauffeur Circuit (Strictly Vehicle & Driver Only)`
-        : returnInfo
-        ? "Round-Trip Point-to-Point Highway Transfer (Strictly Vehicle & Driver Only)"
-        : "Point-to-Point Private Highway Transfer (Strictly Vehicle & Driver Only)"
-    );
-    setText("inv-route-desc", `${state.originName} → ${state.destName} (${state.distanceKm} km • ${state.durationText})`);
-    setText("inv-waypoint-desc", `Stopover / Addon: ${state.waypointLabel}`);
-    setText("inv-line-usd", `$${state.totalUsd}.00 USD`);
-    setText("inv-line-lkr", `LKR ${state.totalLkr.toLocaleString()}.00`);
-    setText("inv-notes-text", state.specialNotes || "Standard Meet & Greet with Paging Board.");
-
-    setText("inv-total-both", `$${state.totalUsd}.00 USD (LKR ${state.totalLkr.toLocaleString()})`);
-    setText(
-      "inv-paid-label",
-      isConfirmed ? "Amount Paid / Authorized (Dialog Genie IPG):" : "Scheduled Payment Amount (Pending Verification):"
-    );
-    setText("inv-paid-both", `LKR ${state.paidLkr.toLocaleString()} (~$${state.paidUsd}.00 USD)`);
-    setText(
-      "inv-balance-both",
-      isConfirmed
-        ? balanceUsd > 0
-          ? `$${balanceUsd}.00 USD (LKR ${balanceLkr.toLocaleString()})`
-          : "$0.00 (PAID IN FULL)"
-        : upperStatus === "PENDING_PAYMENT" || upperStatus === "VERIFYING"
-        ? "Pending Final Payment Verification"
-        : "Not Paid / Unverified"
-    );
-
-    // Wire 1-Click WhatsApp Voucher Button to +94 77 405 2202 (with explicit Flight Number)
+    // Wire WhatsApp Voucher Button to +94 77 405 2202 (redacted unless server-verified)
     const waBtn = document.getElementById("btn-whatsapp-voucher") as HTMLAnchorElement | null;
     if (waBtn) {
-      const waHeader = isConfirmed
-        ? "✅ *CONFIRMED LANKAWAYFINDER VOUCHER*"
-        : `ℹ️ *LANKAWAYFINDER BOOKING INQUIRY (${upperStatus})*`;
-      const waMessage =
-        `${waHeader}\n` +
-        `• Booking ID: ${state.bookingId}\n` +
-        `• Invoice No: ${state.invoiceId}\n` +
-        `• ✈️ Flight Number: *${state.flightNumber || "N/A"}*\n` +
-        `• Passenger Name: ${state.customerName}\n` +
-        `• Email: ${state.customerEmail}\n` +
-        `• WhatsApp/Phone: ${state.customerPhone}\n` +
-        `• Pickup: ${state.originName} (${state.flightOrHotel || "Terminal"})\n` +
-        `• Drop-off: ${state.destName} (${state.dropoffDetail || state.destName})\n` +
-        `• Stopover: ${state.waypointLabel}\n` +
-        `• Pickup Date & Time: ${state.pickupDate} at ${state.pickupTime}\n` +
-        (returnInfo ? `• Return Pickup: ${returnInfo}\n` : "") +
-        `• Vehicle: ${state.vehicleLabel} (${state.passengersSummary})\n` +
-        `• Total Fare: $${state.totalUsd} USD (LKR ${state.totalLkr.toLocaleString()})\n` +
-        `• Online Payment: LKR ${state.paidLkr.toLocaleString()} (~$${state.paidUsd} USD)\n` +
-        `• Balance on Arrival: ${
-          isConfirmed ? (balanceUsd > 0 ? `$${balanceUsd} USD` : "$0 (Paid in Full)") : upperStatus
-        }`;
-      waBtn.href = `https://wa.me/94774052202?text=${encodeURIComponent(waMessage)}`;
+      if (serverVerified) {
+        const waHeader = isConfirmed
+          ? "✅ *CONFIRMED LANKAWAYFINDER VOUCHER*"
+          : `ℹ️ *LANKAWAYFINDER BOOKING INQUIRY (${upperStatus})*`;
+        const waMessage =
+          `${waHeader}\n` +
+          `• Booking ID: ${state.bookingId}\n` +
+          `• Invoice No: ${state.invoiceId}\n` +
+          `• ✈️ Flight Number: *${state.flightNumber || "N/A"}*\n` +
+          `• Passenger Name: ${state.customerName}\n` +
+          `• Email: ${state.customerEmail}\n` +
+          `• WhatsApp/Phone: ${state.customerPhone}\n` +
+          `• Pickup: ${state.originName} (${state.flightOrHotel || "Terminal"})\n` +
+          `• Drop-off: ${state.destName} (${state.dropoffDetail || state.destName})\n` +
+          `• Stopover: ${state.waypointLabel}\n` +
+          `• Pickup Date & Time: ${state.pickupDate} at ${state.pickupTime}\n` +
+          (returnInfo ? `• Return Pickup: ${returnInfo}\n` : "") +
+          `• Vehicle: ${state.vehicleLabel} (${state.passengersSummary})\n` +
+          `• Total Fare: $${state.totalUsd} USD (LKR ${state.totalLkr.toLocaleString()})\n` +
+          `• Online Payment: LKR ${state.paidLkr.toLocaleString()} (~$${state.paidUsd} USD)\n` +
+          `• Balance on Arrival: ${
+            isConfirmed ? (balanceUsd > 0 ? `$${balanceUsd} USD` : "$0 (Paid in Full)") : upperStatus
+          }`;
+        waBtn.href = `https://wa.me/94774052202?text=${encodeURIComponent(waMessage)}`;
+      } else {
+        waBtn.href = `https://wa.me/94774052202?text=${encodeURIComponent(
+          "Hi LankaWayfinder Dispatch, I need assistance verifying my booking link."
+        )}`;
+      }
     }
 
-    // Wire Email Dispatch Link to lankawayfinder@gmail.com (with explicit Flight Number)
+    // Wire Email Dispatch Link to lankawayfinder@gmail.com (redacted unless server-verified)
     const emailBtn = document.getElementById("btn-email-copy") as HTMLAnchorElement | null;
     if (emailBtn) {
-      const subj = `Confirmed Booking ${state.bookingId} [Flight: ${state.flightNumber}] (${state.invoiceId}) — ${state.customerName}`;
-      const body =
-        `Booking Reference: ${state.bookingId}\n` +
-        `Invoice Number: ${state.invoiceId}\n` +
-        `Arrival / Departure Flight Number: ${state.flightNumber}\n` +
-        `Customer Paging Name: ${state.customerName} (${state.customerPhone})\n` +
-        `Pickup Location: ${state.originName} (${state.flightOrHotel})\n` +
-        `Drop-off Destination: ${state.destName} (${state.dropoffDetail})\n` +
-        `Pickup Date & Time: ${state.pickupDate} at ${state.pickupTime}\n` +
-        (returnInfo ? `Return Pickup: ${returnInfo}\n` : "") +
-        `Vehicle: ${state.vehicleLabel} (${state.passengersSummary})\n` +
-        `Special Notes: ${state.specialNotes}\n` +
-        `Paid Online: LKR ${state.paidLkr.toLocaleString()} (~$${state.paidUsd} USD)\n`;
-      emailBtn.href = `mailto:lankawayfinder@gmail.com?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(body)}`;
+      if (serverVerified) {
+        const subj = `Confirmed Booking ${state.bookingId} [Flight: ${state.flightNumber}] (${state.invoiceId}) — ${state.customerName}`;
+        const body =
+          `Booking Reference: ${state.bookingId}\n` +
+          `Invoice Number: ${state.invoiceId}\n` +
+          `Arrival / Departure Flight Number: ${state.flightNumber}\n` +
+          `Customer Paging Name: ${state.customerName} (${state.customerPhone})\n` +
+          `Pickup Location: ${state.originName} (${state.flightOrHotel})\n` +
+          `Drop-off Destination: ${state.destName} (${state.dropoffDetail})\n` +
+          `Pickup Date & Time: ${state.pickupDate} at ${state.pickupTime}\n` +
+          (returnInfo ? `Return Pickup: ${returnInfo}\n` : "") +
+          `Vehicle: ${state.vehicleLabel} (${state.passengersSummary})\n` +
+          `Special Notes: ${state.specialNotes}\n` +
+          `Paid Online: LKR ${state.paidLkr.toLocaleString()} (~$${state.paidUsd} USD)\n`;
+        emailBtn.href = `mailto:lankawayfinder@gmail.com?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(body)}`;
+      } else {
+        emailBtn.href = `mailto:lankawayfinder@gmail.com?subject=${encodeURIComponent(
+          "LankaWayfinder Booking Verification Help"
+        )}&body=${encodeURIComponent(
+          "Hello LankaWayfinder Dispatch,\n\nI need assistance verifying my booking link.\n"
+        )}`;
+      }
     }
 
     // Print / Download PDF Button
-    const printBtn = document.getElementById("btn-print-invoice");
-    if (printBtn) {
+    const printBtn = document.getElementById("btn-print-invoice") as HTMLButtonElement | null;
+    if (printBtn && printBtn.dataset.bound !== "1") {
+      printBtn.dataset.bound = "1";
       printBtn.addEventListener("click", () => {
         window.print();
       });
     }
   }
 
-  document.addEventListener("DOMContentLoaded", initInvoicePage);
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initInvoicePage);
+  } else {
+    void initInvoicePage();
+  }
   document.addEventListener("astro:page-load", initInvoicePage);
 </script>
 

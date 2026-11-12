@@ -79,6 +79,7 @@ const localeQuery = currentLang !== defaultLang ? `&locale=${langMeta.gygLocale}
           <li><a href={getLocalizedUrl(currentLang, "/getting-around/#driver-calc")}>{t("btn.calc_driver")}</a></li>
           <li><a href={getLocalizedUrl(currentLang, "/contact/")}>{t("nav.contact")}</a></li>
           <li><a href={getLocalizedUrl(currentLang, "/affiliate-disclosure/")}>{t("footer.disclosure")}</a></li>
+          <li><a href={getLocalizedUrl(currentLang, "/privacy-policy/")}>{t("footer.privacy")}</a></li>
           <li style="margin-top:0.75rem;">
             <a
               href={`https://www.getyourguide.com/contact/?partner_id=${site.partnerId}&utm_medium=online_publisher&cmp=${site.campaignPrefix}_footer_help_${currentLang}${localeQuery}`}

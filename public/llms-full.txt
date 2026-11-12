@@ -1,7 +1,7 @@
 # LankaWayfinder (LankaWayfinder.tours) — Full Site Content
 > Independent route intelligence, verified 4x4 safari jeeps, and private transfer logistics across Sri Lanka. Curated by licensed transport dispatchers.
-Generated: 2026-11-11
-Total Pages: 194
+Generated: 2026-11-12
+Total Pages: 198
 
 ---
 <!-- source: https://lankawayfinder.tours/ | markdown: https://lankawayfinder.tours/index.md -->
@@ -11,7 +11,7 @@ Total Pages: 194
 > Plan Sri Lanka with zero hidden fees: verified 4x4 Yala & Udawalawe safaris (from $25), Kandy-to-Ella train seat hacks, and fixed-rate chauffeur transfers.
 
 Canonical: https://lankawayfinder.tours/
-Last updated: 2026-11-11
+Last updated: 2026-11-12
 
 Curated 4×4 wildlife safaris, misty highland rail journeys, ancient UNESCO citadels, and private air-conditioned chauffeur transfers across the island.
 [Explore Tours](https://lankawayfinder.tours/#tours) [Hire Car & Driver](https://lankawayfinder.tours/getting-around/#vehicle-categories) 4.92 / 5.0 (16,000+ verified partner tour reviews) • GetYourGuide Partner • Free 24h Cancellation
@@ -181,7 +181,7 @@ All 4x4 safari experiences mapped on this site are private bookings for your par
 > Compare 10 verified Sri Lanka tours & 4x4 wildlife safaris in Yala, Udawalawe & Minneriya (from $25). Pre-cleared DWC permits & 24-hour free cancellation.
 
 Canonical: https://lankawayfinder.tours/tours/
-Last updated: 2026-11-11
+Last updated: 2026-11-12
 
 Every experience in our collection has been independently vetted for route feasibility, tracker quality, and reliable booking. Book online with instant confirmation and 24-hour free cancellation.
 Culture & Heritage
@@ -328,7 +328,7 @@ Smoothly pair any tour with private road transfers. Your luggage stays locked sa
 > 2026–27 Sri Lanka car and van with driver rates ($52–$102/day across 4 vehicle categories, strictly vehicle + driver only) plus fixed airport transfers via LankaWayfinder.com.
 
 Canonical: https://lankawayfinder.tours/getting-around/
-Last updated: 2026-11-11
+Last updated: 2026-11-12
 
 Compare our 4 insured vehicle categories with all-inclusive daily rates ($52–$102/day including fuel, expressway tolls, and the driver's own lodging & meals). We strictly provide the vehicle and driver only—you book your own hotels with 100% freedom.
 [Map Route & Book Chauffeur Online &darr;](https://lankawayfinder.tours/getting-around/#uber-map-booking) [Compare Vehicle Categories & Rates &darr;](https://lankawayfinder.tours/getting-around/#vehicle-categories) Live Google Maps Places & Route Engine Dialog Genie IPG • Visa / Mastercard / Amex / LankaQR Strictly Vehicle & Driver Only • Instant Tax Invoice & Voucher
@@ -549,7 +549,7 @@ Message our dispatch desk on WhatsApp to reserve a multi-day vehicle & driver ($
 > Explore the best things to do in Sri Lanka: Yala Block 1 leopards, Sigiriya Lion Rock ($36 ticket), Ella Nine Arch Bridge, and Mirissa blue whale cruises.
 
 Canonical: https://lankawayfinder.tours/destinations/
-Last updated: 2026-11-11
+Last updated: 2026-11-12
 
 Sri Lanka's compact geography lets you journey from arid wildlife savannahs to mist-shrouded mountain peaks and tropical coral coastlines in just a few hours. Explore each regional corridor below.
 Best Time: 05:45 AM or 02:45 PM
@@ -625,7 +625,7 @@ Pettah spice quarter street logistics, Dutch Hospital colonial architecture, and
 > Hand-picked Sri Lanka accommodation: luxury Yala safari cocoon tents, restored tea planter bungalows in Hatton & Ella, and Galle Fort heritage hotels.
 
 Canonical: https://lankawayfinder.tours/where-to-stay/
-Last updated: 2026-11-11
+Last updated: 2026-11-12
 
 From luxury cocoon tented camps beside wild leopard territory to 150-year-old restored tea planter bungalows in the misty highlands, here are our field-tested recommendations. Book securely via our official partnership with Trip.com for best rate protection and flexible cancellation on eligible dates.
 [$$$$](https://www.trip.com/hotels/detail/?hotelId=3903637&Allianceid=11096275&SID=334154717&trip_sub1=&trip_sub3=D20421816) Yala National Park • Luxury Safari Lodge
@@ -735,7 +735,7 @@ All our private chauffeur transfer drivers have direct route coordinates and gat
 > Verified Sri Lanka travel intelligence: solve sold-out Kandy to Ella train tickets, calculate real private driver fares ($65–$85/day), and check Yala DWC gate fees.
 
 Canonical: https://lankawayfinder.tours/travel-guide/
-Last updated: 2026-11-11
+Last updated: 2026-11-12
 
 Unvarnished logistical advice backed by empirical traveler evidence, Department of Wildlife Conservation (DWC) tariffs, and licensed transport dispatchers. No commission kickbacks, no hidden gate fees.
 ## Transparent Travel Cost Calculators
@@ -863,7 +863,7 @@ Pick up a local Dialog or Mobitel tourist SIM or activate an eSIM upon landing a
 > Get in touch with the LankaWayfinder route desk: corrections, gate opening inquiries, chauffeur network bookings, and partnership inquiries.
 
 Canonical: https://lankawayfinder.tours/contact/
-Last updated: 2026-11-11
+Last updated: 2026-11-12
 
 [Field Dispatch](https://lankawayfinder.tours/) / Desk / Contact
 Route corrections, gate timing questions, and partnership inquiries — we review all correspondence.
@@ -941,7 +941,7 @@ Price per person $30 USD Check availability →
 > Colombo & CMB 2026 travel guide: verified 4x4 safaris, optimal gate hours (08:30 AM – 12:00 PM or 05:00 PM), road transfer fares, and luggage custody protocols.
 
 Canonical: https://lankawayfinder.tours/colombo-cmb/
-Last updated: 2026-11-11
+Last updated: 2026-11-12
 
 Pettah spice quarter street logistics, Dutch Hospital colonial architecture, and 24-hour airport transfers.
 **Optimal Hours:** 08:30 AM – 12:00 PM or 05:00 PM **Key Access Gates:** CMB Arrivals Canopy, Colombo Fort Station, Dutch Hospital Precinct **Transfer Sync:** Highway ticket desks are integrated directly into all chauffeur dispatch bookings.
@@ -1007,7 +1007,7 @@ View Guide →
 > Ella Hill Country 2026 travel guide: verified 4x4 safaris, optimal gate hours (07:00 AM – 11:30 AM), road transfer fares, and luggage custody protocols.
 
 Canonical: https://lankawayfinder.tours/ella-hill-country/
-Last updated: 2026-11-11
+Last updated: 2026-11-12
 
 Demodara rail loop schedules, Ella Rock ridge trails, and private station luggage handling for the scenic line.
 **Optimal Hours:** 07:00 AM – 11:30 AM **Key Access Gates:** Demodara Viaduct Path, Ravana Fall Valley, Ella Main Street Desk **Transfer Sync:** Chauffeurs meet you with luggage at Ella or Nanu Oya station after you take the observation car train. Interactive Route & Altitude Engine
@@ -1118,7 +1118,7 @@ Board on the right-hand side. As the train leaves Peradeniya, right windows capt
 > Mirissa & Galle 2026 travel guide: verified 4x4 safaris, optimal gate hours (06:15 AM (Boats) • 04:30 PM (Fort Ramparts)), road transfer fares, and luggage custody protocols.
 
 Canonical: https://lankawayfinder.tours/mirissa-galle/
-Last updated: 2026-11-11
+Last updated: 2026-11-12
 
 Continental shelf blue whale sightings out of Mirissa Fishery Harbor alongside 17th-century Dutch rampart walks in Galle.
 **Optimal Hours:** 06:15 AM (Boats) • 04:30 PM (Fort Ramparts) **Key Access Gates:** Mirissa Commercial Fisheries Pier 2, Galle Old Gate **Transfer Sync:** Direct 120-minute highway run from Colombo Airport via Southern Expressway (E01).
@@ -1209,7 +1209,7 @@ View Guide →
 > Sigiriya & Minneriya 2026 travel guide: verified 4x4 safaris, optimal gate hours (06:30 AM (Sigiriya) • 03:00 PM (Minneriya)), road transfer fares, and luggage custody protocols.
 
 Canonical: https://lankawayfinder.tours/sigiriya-minneriya/
-Last updated: 2026-11-11
+Last updated: 2026-11-12
 
 Ancient 5th-century granite citadel ascents paired with seasonal water-reservoir elephant herds at Minneriya and Kaudulla.
 **Optimal Hours:** 06:30 AM (Sigiriya) • 03:00 PM (Minneriya) **Key Access Gates:** Sigiriya Western Water Gate, Moragaswewa Gate, Kaudulla Entry **Transfer Sync:** 3.5 hours from Colombo Airport via Kurunegala highway connection.
@@ -1300,7 +1300,7 @@ View Guide →
 > Yala & Udawalawe 2026 travel guide: verified 4x4 safaris, optimal gate hours (05:45 AM or 02:45 PM), road transfer fares, and luggage custody protocols.
 
 Canonical: https://lankawayfinder.tours/yala-udawalawe/
-Last updated: 2026-11-11
+Last updated: 2026-11-12
 
 Palatupana Block 1 leopard tracking, Katagamuwa buffer access, and year-round Udawalawe elephant tank crossings.
 **Optimal Hours:** 05:45 AM or 02:45 PM **Key Access Gates:** Palatupana (Yala Block 1), Katagamuwa, Udawalawe Main Barrier **Transfer Sync:** Most travelers run Udawalawe as an en-route stopover between Ella and southern beach villas.
@@ -2474,7 +2474,7 @@ Connect directly with LankaWayfinder's transport coordinators for zero-commissio
 > How LankaWayfinder.tours is funded in plain language: our GetYourGuide partnership, independent vetting, and zero paid placement guarantee.
 
 Canonical: https://lankawayfinder.tours/affiliate-disclosure/
-Last updated: 2026-11-11
+Last updated: 2026-11-12
 
 [Field Dispatch](https://lankawayfinder.tours/) / Transparency / Affiliate Disclosure
 How this site is funded, in plain language.
@@ -2549,37 +2549,6 @@ Mobile e-Ticket
 Price per person $30 USD Check availability →
 
 ---
-<!-- source: https://lankawayfinder.tours/booking-confirmation/ | markdown: https://lankawayfinder.tours/booking-confirmation.md -->
-
-# LankaWayfinder.tours
-
-> Your verified LankaWayfinder private vehicle and chauffeur booking confirmation, official tax invoice, and dispatch voucher.
-
-Canonical: https://lankawayfinder.tours/booking-confirmation/
-Last updated: 2026-11-11
-
-⏳ **Verifying Your Booking & Payment Status**
-Checking your official booking confirmation with our dispatch server. Save your PDF voucher below or contact our 24/7 Chauffeur Desk on WhatsApp (+94 77 405 2202).
-Download / Print Official PDF Invoice [Send Confirmed Voucher to Chauffeur on WhatsApp (+94 77 405 2202)](https://wa.me/94774052202) [Email Dispatch Desk (lankawayfinder@gmail.com)](mailto:lankawayfinder@gmail.com) Official Tax Invoice & Chauffeur Dispatch Voucher
-Sri Lanka Private Chauffeur & Highway Transfer Division
-24/7 Dispatch Desk: **+94 77 405 2202** • Email: **lankawayfinder@gmail.com**
-Web: **https://lankawayfinder.tours**
-VERIFYING STATUS Invoice No: **INV-LWF-2026-849201** Booking Ref: **LWF-2026-849201** Date Issued: **2026-11-09** Gateway Ref: **Dialog Genie IPG**
-## 1. Billed To (Passenger & Paging Name)
-Full Name: **Valued Guest** Email Address: **guest@example.com** WhatsApp / Phone: **+94 77 405 2202** Passengers & Bags: **2 Adults • 2 Large Suitcases**
-## 2. Pickup, Flight & Chauffeur Handover Details
-✈️ Flight Number: **UL 504 (Tracked by Dispatch)** Pickup Location: **Bandaranaike Int'l Airport (CMB)** Terminal / Pickup Hotel: **CMB Arrivals Meet & Greet Paging Board** Drop-off Destination: **Sigiriya Cultural Triangle** Drop-off Hotel / Villa: **Sigiriya Hotel / Resort** Pickup Date & Time: **Tomorrow at 09:00** Return Pickup: **—**
-
-| Service & Vehicle Specification | Route & Charter Terms | Total Fare |
-| --- | --- | --- |
-| **Comfort Hybrid Sedan + Licensed Driver** Point-to-Point Private Transfer (Strictly Vehicle & Driver Only) | **CMB Airport → Sigiriya** (148 km • ~3 hrs 15 mins) Stopover: Direct Express Transfer ✓ Fuel, Expressway Tolls, Commercial Insurance & Driver Meals/Lodging Included | **$68.00 USD** LKR 20,400.00 |
-
-**Special Instructions / Drop-off Notes:** Driver will meet you with a LankaWayfinder paging board bearing your name. **Strictly Vehicle & Driver Only Charter Guarantee:**
-This official voucher covers your private air-conditioned vehicle, licensed English-speaking chauffeur, fuel, expressway tolls, and the driver's own meals and accommodation. Client hotel stays are not bundled. Zero forced shopping detours guaranteed in writing.
-Total All-Inclusive Fare: **$68.00 USD (LKR 20,400)** Amount Paid / Authorized (Dialog Genie IPG): **LKR 20,400 (~$68.00 USD)** Remaining Balance Due on Arrival: **$0.00 (PAID IN FULL)** **LankaWayfinder Chauffeur Dispatch Desk** • WhatsApp: +94 77 405 2202 • lankawayfinder@gmail.com
-Computer-generated official tax invoice & booking voucher — valid without physical signature.
-
----
 <!-- source: https://lankawayfinder.tours/de/ | markdown: https://lankawayfinder.tours/de.md -->
 
 # Sri Lanka Safaris, Panoramazüge & Chauffeur-Reisen
@@ -2587,7 +2556,7 @@ Computer-generated official tax invoice & booking voucher — valid without phys
 > Unabhängige Sri Lanka Routenplanung: verifizierte 4x4 Safaris in Yala & Udawalawe, Kandy-nach-Ella Panoramazug-Lösungen und Chauffeurtransfers zum Festpreis.
 
 Canonical: https://lankawayfinder.tours/de/
-Last updated: 2026-11-11
+Last updated: 2026-11-12
 
 Unabhängig geprüfte Reise-Logistik für Reisende, die Planungssicherheit schätzen. Chauffeur-Festpreise, offizielle DWC-Safarigenehmigungen und reservierte Aussichtsplätze.
 [Alle Touren ansehen](https://lankawayfinder.tours/de/#tours) [Auto & Fahrer](https://lankawayfinder.tours/de/getting-around/) 4.92 / 5.0 (16,000+ verified partner tour reviews) • GetYourGuide Partner • Kostenlose Stornierung bis 24h
@@ -2735,7 +2704,7 @@ All 4x4 safari experiences mapped on this site are private bookings for your par
 > Transparenz zur Finanzierung von LankaWayfinder.tours: GetYourGuide Partnerschaft, unabhängige Qualitätsprüfung und keine bezahlten Platzierungen.
 
 Canonical: https://lankawayfinder.tours/de/affiliate-disclosure/
-Last updated: 2026-11-11
+Last updated: 2026-11-12
 
 Transparenz zur Finanzierung von LankaWayfinder.tours: GetYourGuide Partnerschaft, unabhängige Qualitätsprüfung und keine bezahlten Platzierungen.
 In Short
@@ -2765,7 +2734,7 @@ Field inspections, chauffeur vetting, web hosting, and continuous verification o
 > Colombo & CMB Reiseführer 2026: geprüfte 4x4-Safaris, optimale Besuchszeiten (08:30 AM – 12:00 PM or 05:00 PM), Chauffeur-Preise und Gepäcksicherheit.
 
 Canonical: https://lankawayfinder.tours/de/colombo-cmb/
-Last updated: 2026-11-11
+Last updated: 2026-11-12
 
 Pettah spice quarter street logistics, Dutch Hospital colonial architecture, and 24-hour airport transfers.
 **Optimal Hours:** 08:30 AM – 12:00 PM or 05:00 PM **Key Access Gates:** CMB Arrivals Canopy, Colombo Fort Station, Dutch Hospital Precinct **Transfer Sync:** Highway ticket desks are integrated directly into all chauffeur dispatch bookings.
@@ -2831,7 +2800,7 @@ View Guide →
 > Kontaktieren Sie unseren Kundenservice: Routen-Updates, Nationalpark-Öffnungszeiten und Chauffeur-Buchungen in Sri Lanka.
 
 Canonical: https://lankawayfinder.tours/de/contact/
-Last updated: 2026-11-11
+Last updated: 2026-11-12
 
 Kontaktieren Sie unseren Kundenservice: Routen-Updates, Nationalpark-Öffnungszeiten und Chauffeur-Buchungen in Sri Lanka.
 ### Official Phone Support
@@ -2859,7 +2828,7 @@ Detailed itineraries, drive times, and verified safari contacts for each region:
 > Entdecken Sie die 5 wichtigsten Reise-Korridore in Sri Lanka: Yala & Udawalawe, Ella Bergland, Kulturdreieck Sigiriya, Mirissa Südküste und Colombo Transit.
 
 Canonical: https://lankawayfinder.tours/de/destinations/
-Last updated: 2026-11-11
+Last updated: 2026-11-12
 
 Optimierte Routenübersichten basierend auf realistischen Fahrzeiten, Straßenverhältnissen und saisonalen Tiermigrationen.
 ### Yala & Udawalawe
@@ -2891,7 +2860,7 @@ View Route Guide →
 > Ella Hill Country Reiseführer 2026: geprüfte 4x4-Safaris, optimale Besuchszeiten (07:00 AM – 11:30 AM), Chauffeur-Preise und Gepäcksicherheit.
 
 Canonical: https://lankawayfinder.tours/de/ella-hill-country/
-Last updated: 2026-11-11
+Last updated: 2026-11-12
 
 Demodara rail loop schedules, Ella Rock ridge trails, and private station luggage handling for the scenic line.
 **Optimal Hours:** 07:00 AM – 11:30 AM **Key Access Gates:** Demodara Viaduct Path, Ravana Fall Valley, Ella Main Street Desk **Transfer Sync:** Chauffeurs meet you with luggage at Ella or Nanu Oya station after you take the observation car train. Interaktives Höhenprofil & Zug-Wegweiser
@@ -2994,7 +2963,7 @@ View Guide →
 > Preise für private Autos und Vans mit Fahrer in Sri Lanka 2026–27 (52–102 $/Tag über 4 Kategorien, nur Fahrzeug + Fahrer) sowie feste Flughafentransfers auf LankaWayfinder.com.
 
 Canonical: https://lankawayfinder.tours/de/getting-around/
-Last updated: 2026-11-11
+Last updated: 2026-11-12
 
 Preise für private Autos und Vans mit Fahrer in Sri Lanka 2026–27 (52–102 $/Tag über 4 Kategorien, nur Fahrzeug + Fahrer) sowie feste Flughafentransfers auf LankaWayfinder.com.
 [Map Route & Book Chauffeur Online &darr;](https://lankawayfinder.tours/de/getting-around/#uber-map-booking) [Compare Vehicle Categories &darr;](https://lankawayfinder.tours/de/getting-around/#vehicle-categories) Live Google Maps Places & Route Engine Dialog Genie IPG • Visa / Mastercard / Amex / LankaQR Strictly Vehicle & Driver Only • Instant Tax Invoice & Voucher
@@ -3181,7 +3150,7 @@ Larger families and small groups with surfboards, child seats, and extensive saf
 > Geprüfte Routenpläne für 5, 7 und 10 Tage mit privatem Fahrer. Realistische Fahrzeiten, freie Hotelwahl und garantierte Festpreise inklusive Maut.
 
 Canonical: https://lankawayfinder.tours/de/itineraries/
-Last updated: 2026-11-11
+Last updated: 2026-11-12
 
 Geprüfte Routenpläne für 5, 7 und 10 Tage mit privatem Fahrer. Realistische Fahrzeiten, freie Hotelwahl und garantierte Festpreise inklusive Maut.
 [Alle Touren ansehen &darr;](https://lankawayfinder.tours/de/itineraries/#itinerary-cards) [Fahrerkosten berechnen](https://lankawayfinder.tours/de/getting-around/#driver-calc/) 7 Touring Days • ~1,050 km Colombo Airport (CMB) → Sigiriya → Kandy → Nuwara Eliya → Ella → Udawalawe Safari → Mirissa / Galle
@@ -3242,7 +3211,7 @@ Every LankaWayfinder vehicle comes with an English-speaking driver who signs our
 > 10-Day Sri Lanka Grand Heritage & Wildlife Itinerary (2026–27): Negombo → Anuradhapura → Sigiriya → Kandy → Nuwara Eliya → Horton Plains → Ella → Yala → Mirissa → Galle → Colombo. Estimated chauffeur cost: $680 USD ($68/day). Realistic driving times, day-by-day stops, and zero hotel lock-in.
 
 Canonical: https://lankawayfinder.tours/de/itineraries/10-days-sri-lanka-classic-route-cost/
-Last updated: 2026-11-11
+Last updated: 2026-11-12
 
 Nur Fahrzeug + Fahrer • Hotels buchen Sie selbst
 The comprehensive island expedition. Adds ancient ruins in Anuradhapura or Polonnaruwa, Horton Plains World's End trekking, leopard safari in Yala, and south coast ocean relaxation to the classic route.
@@ -3335,7 +3304,7 @@ A comfortable Toyota hybrid sedan with driver is $680 USD ($68/day) for the enti
 > 5-Day Sri Lanka Highlights: Cultural Triangle & Hill Country Express (2026–27): CMB Airport → Sigiriya → Kandy → Nuwara Eliya → Colombo Airport / South Coast. Estimated chauffeur cost: $340 USD ($68/day). Realistic driving times, day-by-day stops, and zero hotel lock-in.
 
 Canonical: https://lankawayfinder.tours/de/itineraries/5-days-sri-lanka-express-driver-route/
-Last updated: 2026-11-11
+Last updated: 2026-11-12
 
 Nur Fahrzeug + Fahrer • Hotels buchen Sie selbst
 Designed for travelers with limited vacation days who want to experience the core highlights: Sigiriya Rock, elephant safari, Kandy Tooth Relic Temple, tea highlands, and scenic train without wasting a single hour.
@@ -3407,7 +3376,7 @@ A private hybrid sedan is $340 USD total ($68/day). An executive minivan is $425
 > 7-Day Sri Lanka Classic Island Loop with Private Driver (2026–27): Colombo Airport (CMB) → Sigiriya → Kandy → Nuwara Eliya → Ella → Udawalawe Safari → Mirissa / Galle. Estimated chauffeur cost: $476 USD ($68/day). Realistic driving times, day-by-day stops, and zero hotel lock-in.
 
 Canonical: https://lankawayfinder.tours/de/itineraries/7-days-sri-lanka-car-and-driver-itinerary/
-Last updated: 2026-11-11
+Last updated: 2026-11-12
 
 Nur Fahrzeug + Fahrer • Hotels buchen Sie selbst
 The gold-standard Sri Lanka travel route. Connect ancient UNESCO citadels in Sigiriya, royal Buddhist temples in Kandy, misty tea plantations in Nuwara Eliya, the scenic mountain railway to Ella, wild elephant safari in Udawalawe, and colonial ramparts in Galle—all with seamless door-to-door luggage custody.
@@ -3492,7 +3461,7 @@ Yes! Because LankaWayfinder provides strictly vehicle and driver service without
 > Mirissa & Galle Reiseführer 2026: geprüfte 4x4-Safaris, optimale Besuchszeiten (06:15 AM (Boats) • 04:30 PM (Fort Ramparts)), Chauffeur-Preise und Gepäcksicherheit.
 
 Canonical: https://lankawayfinder.tours/de/mirissa-galle/
-Last updated: 2026-11-11
+Last updated: 2026-11-12
 
 Continental shelf blue whale sightings out of Mirissa Fishery Harbor alongside 17th-century Dutch rampart walks in Galle.
 **Optimal Hours:** 06:15 AM (Boats) • 04:30 PM (Fort Ramparts) **Key Access Gates:** Mirissa Commercial Fisheries Pier 2, Galle Old Gate **Transfer Sync:** Direct 120-minute highway run from Colombo Airport via Southern Expressway (E01).
@@ -3576,6 +3545,41 @@ Capital Port City & Airport Transit Logistics
 View Guide →
 
 ---
+<!-- source: https://lankawayfinder.tours/de/privacy-policy/ | markdown: https://lankawayfinder.tours/de/privacy-policy.md -->
+
+# Datenschutzerklärung
+
+> Datenschutz bei LankaWayfinder.tours: strenge Datensparsamkeit, Zahlung über Dialog Genie, reduzierte Telemetrie ohne Session-Replay und klare Löschrechte.
+
+Canonical: https://lankawayfinder.tours/de/privacy-policy/
+Last updated: 2026-11-12
+
+Nach dem Prinzip der Datenminimierung aufgebaut: Was wir für die Disposition Ihres Chauffeurs oder die Zahlungsprüfung nicht benötigen, erheben oder speichern wir nicht.
+**Datenschutz auf einen Blick**
+Es ist kein Benutzerkonto erforderlich und wir verkaufen keine Besucherprofile. Buchungsdaten dienen ausschließlich der Fahrer-Disposition und Rechnungserstellung. Kartendaten werden ausschließlich auf der gehosteten Checkout-Seite von Dialog Genie verarbeitet, niemals auf unseren Servern. Telemetrie arbeitet ohne Autocapture und ohne Session-Recording und ist auf Kontakt- sowie Bestätigungsseiten vollständig deaktiviert.
+## 1. Welche Daten wir erheben (Datensparsamkeit)
+**Gast-Buchungen für Fahrzeug & Fahrer**
+Kein Kundenkonto nötig. Für Transfers oder Mehrtagestouren erfassen wir ausschließlich Name, E-Mail, WhatsApp/Telefonnummer, Abhol- und Zielort, Datum/Uhrzeit, Flugnummer, Personenzahl sowie Fahrtnotizen zur Durchführung der Fahrt.
+**Anfragen über das Kontaktformular**
+Bei Kontaktanfragen speichern wir lediglich Name, Antwort-E-Mail, Thema und Nachricht zur Bearbeitung Ihres Anliegens. Eine zweckfremde Nutzung für Werbeverteiler findet nicht statt.
+## 2. Zahlungsabwicklung & Bestätigungssicherheit
+Gehostetes Dialog Genie Payment Gateway
+Online-Zahlungen werden direkt über die Zahlungsseite von Dialog Genie abgewickelt. LankaWayfinder.tours speichert oder sieht zu keinem Zeitpunkt vollständige Kreditkartendaten oder Prüfnummern.
+Signierte Buchungslinks (keine personenbezogenen URL-Parameter)
+Bestätigungslinks verwenden eine Buchungsnummer mit HMAC-SHA256-Signatur (?id=...&sig=...). Namen, E-Mails oder Beträge werden nicht in der URL übermittelt; die Seite sendet noindex und Cache-Control: no-store.
+## 3. Analyse & Drittanbieter-Dienste
+
+- **Datensparsame Reichweitenmessung:** Auf öffentlichen Ratgeberseiten läuft PostHog mit deaktiviertem Autocapture, ohne Session-Aufzeichnung, mit identified_only-Profilen und gekürzten Link-Parametern.
+- **Keine Telemetrie auf sensiblen Seiten:** Auf /contact/ und /booking-confirmation/ werden weder PostHog noch Partner-Widgets geladen.
+- **Serverseitiger Karten-Proxy:** Orts- und Distanzabfragen laufen über unsere auf Sri Lanka begrenzten Cloudflare-Worker-Endpunkte statt ungeschützter Client-API-Schlüssel.
+- **Affiliate-Partner:** Beim Wechsel über Buchungslinks zu GetYourGuide oder Trip.com gelten die jeweiligen Datenschutzbestimmungen dieser Plattformen.
+## 4. Speicherdauer & Ihre Rechte
+
+Wir speichern Buchungsdaten nur so lange, wie dies für die Durchführung Ihrer Reise, Zahlungsabwicklung und gesetzliche Aufbewahrungsfristen erforderlich ist. Sie können jederzeit Auskunft, Berichtigung oder Löschung verlangen.
+
+Kontaktieren Sie uns per E-Mail an lankawayfinder@gmail.com oder über unser Kontaktformular: [Kontakt](https://lankawayfinder.tours/de/contact/)
+
+---
 <!-- source: https://lankawayfinder.tours/de/sigiriya-minneriya/ | markdown: https://lankawayfinder.tours/de/sigiriya-minneriya.md -->
 
 # Sigiriya & Minneriya
@@ -3583,7 +3587,7 @@ View Guide →
 > Sigiriya & Minneriya Reiseführer 2026: geprüfte 4x4-Safaris, optimale Besuchszeiten (06:30 AM (Sigiriya) • 03:00 PM (Minneriya)), Chauffeur-Preise und Gepäcksicherheit.
 
 Canonical: https://lankawayfinder.tours/de/sigiriya-minneriya/
-Last updated: 2026-11-11
+Last updated: 2026-11-12
 
 Ancient 5th-century granite citadel ascents paired with seasonal water-reservoir elephant herds at Minneriya and Kaudulla.
 **Optimal Hours:** 06:30 AM (Sigiriya) • 03:00 PM (Minneriya) **Key Access Gates:** Sigiriya Western Water Gate, Moragaswewa Gate, Kaudulla Entry **Transfer Sync:** 3.5 hours from Colombo Airport via Kurunegala highway connection.
@@ -3674,7 +3678,7 @@ View Guide →
 > Vergleichen Sie 10 geprüfte Sri Lanka Safaris in Yala, Udawalawe & Minneriya (ab 25 $). Inklusive DWC-Genehmigung & kostenloser Stornierung bis 24 Std.
 
 Canonical: https://lankawayfinder.tours/de/tours/
-Last updated: 2026-11-11
+Last updated: 2026-11-12
 
 Jedes Erlebnis unserer Kollektion ist unabhängig auf Routenqualität, professionelle Tracker und zuverlässige Buchung geprüft. Online buchbar mit 24h-Stornierungsgarantie.
 Culture & Heritage
@@ -3821,7 +3825,7 @@ Smoothly pair any tour with private road transfers. Your luggage stays locked sa
 > Geprüfte Sri Lanka Reise-Tipps: Kandy-Ella Zugtickets bei Ausverkauf, echte Chauffeurpreise und Safari-Genehmigungen im Detail.
 
 Canonical: https://lankawayfinder.tours/de/travel-guide/
-Last updated: 2026-11-11
+Last updated: 2026-11-12
 
 Geprüfte Sri Lanka Reise-Tipps: Kandy-Ella Zugtickets bei Ausverkauf, echte Chauffeurpreise und Safari-Genehmigungen im Detail.
 ## 2026 Sri Lanka Travel Calculators
@@ -4957,7 +4961,7 @@ Connect directly with LankaWayfinder's transport coordinators for zero-commissio
 > Ausgewählte Unterkünfte in Sri Lanka: Luxus-Safarizelte in Yala, restaurierte Teeplantagen-Bungalows und historische Kolonialhotels in Galle Fort.
 
 Canonical: https://lankawayfinder.tours/de/where-to-stay/
-Last updated: 2026-11-11
+Last updated: 2026-11-12
 
 Ausgewählte Unterkünfte in Sri Lanka: Luxus-Safarizelte in Yala, restaurierte Teeplantagen-Bungalows und historische Kolonialhotels in Galle Fort.
 [$$$$](https://www.trip.com/hotels/detail/?hotelId=3903637&Allianceid=11096275&SID=334154717&trip_sub1=&trip_sub3=D20421816) Yala National Park • Luxury Safari Lodge
@@ -5050,7 +5054,7 @@ Best rates & flexible cancel
 > Yala & Udawalawe Reiseführer 2026: geprüfte 4x4-Safaris, optimale Besuchszeiten (05:45 AM or 02:45 PM), Chauffeur-Preise und Gepäcksicherheit.
 
 Canonical: https://lankawayfinder.tours/de/yala-udawalawe/
-Last updated: 2026-11-11
+Last updated: 2026-11-12
 
 Palatupana Block 1 leopard tracking, Katagamuwa buffer access, and year-round Udawalawe elephant tank crossings.
 **Optimal Hours:** 05:45 AM or 02:45 PM **Key Access Gates:** Palatupana (Yala Block 1), Katagamuwa, Udawalawe Main Barrier **Transfer Sync:** Most travelers run Udawalawe as an en-route stopover between Ella and southern beach villas.
@@ -5144,7 +5148,7 @@ View Guide →
 > Coordinación independiente de viajes en Sri Lanka: safaris 4x4 en Yala y Udawalawe, billetes del tren Kandy-Ella y chóferes privados a precio fijo garantizado.
 
 Canonical: https://lankawayfinder.tours/es/
-Last updated: 2026-11-11
+Last updated: 2026-11-12
 
 Información y logística comprobada para viajeros que valoran su tiempo. Tarifas de transporte fijas, permisos de parques DWC incluidos y asientos reservados de tren.
 [Ver todos los tours](https://lankawayfinder.tours/es/#tours) [Coche con Chófer](https://lankawayfinder.tours/es/getting-around/) 4.92 / 5.0 (16,000+ verified partner tour reviews) • GetYourGuide Partner • Cancelación gratuita hasta 24h
@@ -5292,7 +5296,7 @@ All 4x4 safari experiences mapped on this site are private bookings for your par
 > Transparencia editorial: nuestro acuerdo oficial con GetYourGuide y Trip.com, auditorías de campo y cero pagos por recomendaciones.
 
 Canonical: https://lankawayfinder.tours/es/affiliate-disclosure/
-Last updated: 2026-11-11
+Last updated: 2026-11-12
 
 Transparencia editorial: nuestro acuerdo oficial con GetYourGuide y Trip.com, auditorías de campo y cero pagos por recomendaciones.
 In Short
@@ -5322,7 +5326,7 @@ Field inspections, chauffeur vetting, web hosting, and continuous verification o
 > Colombo & CMB Guía 2026: safaris 4x4 comprobados, mejores horarios (08:30 AM – 12:00 PM or 05:00 PM), tarifas de traslado y seguridad de equipaje.
 
 Canonical: https://lankawayfinder.tours/es/colombo-cmb/
-Last updated: 2026-11-11
+Last updated: 2026-11-12
 
 Pettah spice quarter street logistics, Dutch Hospital colonial architecture, and 24-hour airport transfers.
 **Optimal Hours:** 08:30 AM – 12:00 PM or 05:00 PM **Key Access Gates:** CMB Arrivals Canopy, Colombo Fort Station, Dutch Hospital Precinct **Transfer Sync:** Highway ticket desks are integrated directly into all chauffeur dispatch bookings.
@@ -5388,7 +5392,7 @@ View Guide →
 > Contacta con nuestro equipo de asistencia: resolución de dudas sobre rutas, horarios de parques y reservas de chóferes en Sri Lanka.
 
 Canonical: https://lankawayfinder.tours/es/contact/
-Last updated: 2026-11-11
+Last updated: 2026-11-12
 
 Contacta con nuestro equipo de asistencia: resolución de dudas sobre rutas, horarios de parques y reservas de chóferes en Sri Lanka.
 ### Official Phone Support
@@ -5416,7 +5420,7 @@ Detailed itineraries, drive times, and verified safari contacts for each region:
 > Descubre los 5 corredores turísticos de Sri Lanka: safaris de Yala y Udawalawe, montañas de Ella, Triángulo Cultural, costa sur de Mirissa y Colombo.
 
 Canonical: https://lankawayfinder.tours/es/destinations/
-Last updated: 2026-11-11
+Last updated: 2026-11-12
 
 Itinerarios diseñados en base a tiempos de conducción reales, carreteras de montaña y movimientos de fauna estacional.
 ### Yala & Udawalawe
@@ -5448,7 +5452,7 @@ View Route Guide →
 > Ella Hill Country Guía 2026: safaris 4x4 comprobados, mejores horarios (07:00 AM – 11:30 AM), tarifas de traslado y seguridad de equipaje.
 
 Canonical: https://lankawayfinder.tours/es/ella-hill-country/
-Last updated: 2026-11-11
+Last updated: 2026-11-12
 
 Demodara rail loop schedules, Ella Rock ridge trails, and private station luggage handling for the scenic line.
 **Optimal Hours:** 07:00 AM – 11:30 AM **Key Access Gates:** Demodara Viaduct Path, Ravana Fall Valley, Ella Main Street Desk **Transfer Sync:** Chauffeurs meet you with luggage at Ella or Nanu Oya station after you take the observation car train. Perfil Altimétrico Interactivo
@@ -5551,7 +5555,7 @@ View Guide →
 > Tarifas de coche y furgoneta con chófer privado en Sri Lanka 2026–27 (52–102 $/día en 4 categorías, solo vehículo + chófer) y traslados desde el aeropuerto en LankaWayfinder.com.
 
 Canonical: https://lankawayfinder.tours/es/getting-around/
-Last updated: 2026-11-11
+Last updated: 2026-11-12
 
 Tarifas de coche y furgoneta con chófer privado en Sri Lanka 2026–27 (52–102 $/día en 4 categorías, solo vehículo + chófer) y traslados desde el aeropuerto en LankaWayfinder.com.
 [Map Route & Book Chauffeur Online &darr;](https://lankawayfinder.tours/es/getting-around/#uber-map-booking) [Compare Vehicle Categories &darr;](https://lankawayfinder.tours/es/getting-around/#vehicle-categories) Live Google Maps Places & Route Engine Dialog Genie IPG • Visa / Mastercard / Amex / LankaQR Strictly Vehicle & Driver Only • Instant Tax Invoice & Voucher
@@ -5738,7 +5742,7 @@ Larger families and small groups with surfboards, child seats, and extensive saf
 > Itinerarios de 5, 7 y 10 días con coche y conductor privado en Sri Lanka. Tiempos de conducción realistas, hoteles a tu elección y peajes incluidos.
 
 Canonical: https://lankawayfinder.tours/es/itineraries/
-Last updated: 2026-11-11
+Last updated: 2026-11-12
 
 Itinerarios de 5, 7 y 10 días con coche y conductor privado en Sri Lanka. Tiempos de conducción realistas, hoteles a tu elección y peajes incluidos.
 [Ver todos los tours &darr;](https://lankawayfinder.tours/es/itineraries/#itinerary-cards) [Calcular tarifa de chófer](https://lankawayfinder.tours/es/getting-around/#driver-calc/) 7 Touring Days • ~1,050 km Colombo Airport (CMB) → Sigiriya → Kandy → Nuwara Eliya → Ella → Udawalawe Safari → Mirissa / Galle
@@ -5799,7 +5803,7 @@ Every LankaWayfinder vehicle comes with an English-speaking driver who signs our
 > 10-Day Sri Lanka Grand Heritage & Wildlife Itinerary (2026–27): Negombo → Anuradhapura → Sigiriya → Kandy → Nuwara Eliya → Horton Plains → Ella → Yala → Mirissa → Galle → Colombo. Estimated chauffeur cost: $680 USD ($68/day). Realistic driving times, day-by-day stops, and zero hotel lock-in.
 
 Canonical: https://lankawayfinder.tours/es/itineraries/10-days-sri-lanka-classic-route-cost/
-Last updated: 2026-11-11
+Last updated: 2026-11-12
 
 Solo Vehículo + Chófer • Usted reserva sus propios hoteles
 The comprehensive island expedition. Adds ancient ruins in Anuradhapura or Polonnaruwa, Horton Plains World's End trekking, leopard safari in Yala, and south coast ocean relaxation to the classic route.
@@ -5892,7 +5896,7 @@ A comfortable Toyota hybrid sedan with driver is $680 USD ($68/day) for the enti
 > 5-Day Sri Lanka Highlights: Cultural Triangle & Hill Country Express (2026–27): CMB Airport → Sigiriya → Kandy → Nuwara Eliya → Colombo Airport / South Coast. Estimated chauffeur cost: $340 USD ($68/day). Realistic driving times, day-by-day stops, and zero hotel lock-in.
 
 Canonical: https://lankawayfinder.tours/es/itineraries/5-days-sri-lanka-express-driver-route/
-Last updated: 2026-11-11
+Last updated: 2026-11-12
 
 Solo Vehículo + Chófer • Usted reserva sus propios hoteles
 Designed for travelers with limited vacation days who want to experience the core highlights: Sigiriya Rock, elephant safari, Kandy Tooth Relic Temple, tea highlands, and scenic train without wasting a single hour.
@@ -5964,7 +5968,7 @@ A private hybrid sedan is $340 USD total ($68/day). An executive minivan is $425
 > 7-Day Sri Lanka Classic Island Loop with Private Driver (2026–27): Colombo Airport (CMB) → Sigiriya → Kandy → Nuwara Eliya → Ella → Udawalawe Safari → Mirissa / Galle. Estimated chauffeur cost: $476 USD ($68/day). Realistic driving times, day-by-day stops, and zero hotel lock-in.
 
 Canonical: https://lankawayfinder.tours/es/itineraries/7-days-sri-lanka-car-and-driver-itinerary/
-Last updated: 2026-11-11
+Last updated: 2026-11-12
 
 Solo Vehículo + Chófer • Usted reserva sus propios hoteles
 The gold-standard Sri Lanka travel route. Connect ancient UNESCO citadels in Sigiriya, royal Buddhist temples in Kandy, misty tea plantations in Nuwara Eliya, the scenic mountain railway to Ella, wild elephant safari in Udawalawe, and colonial ramparts in Galle—all with seamless door-to-door luggage custody.
@@ -6049,7 +6053,7 @@ Yes! Because LankaWayfinder provides strictly vehicle and driver service without
 > Mirissa & Galle Guía 2026: safaris 4x4 comprobados, mejores horarios (06:15 AM (Boats) • 04:30 PM (Fort Ramparts)), tarifas de traslado y seguridad de equipaje.
 
 Canonical: https://lankawayfinder.tours/es/mirissa-galle/
-Last updated: 2026-11-11
+Last updated: 2026-11-12
 
 Continental shelf blue whale sightings out of Mirissa Fishery Harbor alongside 17th-century Dutch rampart walks in Galle.
 **Optimal Hours:** 06:15 AM (Boats) • 04:30 PM (Fort Ramparts) **Key Access Gates:** Mirissa Commercial Fisheries Pier 2, Galle Old Gate **Transfer Sync:** Direct 120-minute highway run from Colombo Airport via Southern Expressway (E01).
@@ -6133,6 +6137,41 @@ Capital Port City & Airport Transit Logistics
 View Guide →
 
 ---
+<!-- source: https://lankawayfinder.tours/es/privacy-policy/ | markdown: https://lankawayfinder.tours/es/privacy-policy.md -->
+
+# Política de Privacidad
+
+> Cómo protege tu privacidad LankaWayfinder.tours: minimización estricta de datos, pasarela segura Dialog Genie, telemetría limitada y derechos de acceso y supresión.
+
+Canonical: https://lankawayfinder.tours/es/privacy-policy/
+Last updated: 2026-11-12
+
+Diseñada bajo el principio de minimización de datos: si un dato no es indispensable para coordinar tu chófer o verificar un pago, no lo solicitamos ni lo almacenamos.
+**Resumen de privacidad**
+No exigimos crear cuentas ni comercializamos perfiles. Los datos de reserva se utilizan únicamente para coordinar al chófer y emitir tu comprobante. Los datos de tarjeta se introducen exclusivamente en la pasarela alojada de Dialog Genie. La analítica desactiva la captura automática y las grabaciones de sesión, y permanece deshabilitada en Contacto y Confirmación de Reserva.
+## 1. Qué datos recogemos y para qué
+**Reservas como invitado sin cuenta**
+Sin registro previo. Solo solicitamos nombre, correo, WhatsApp/teléfono, origen y destino, fecha/hora, número de vuelo, pasajeros e instrucciones para prestar el servicio.
+**Consultas al centro de contacto**
+Únicamente recogemos tu nombre, correo de respuesta, tema y mensaje para contestar tu consulta de logística o ruta, sin envíos comerciales posteriores.
+## 2. Seguridad en pagos y comprobantes
+Pasarela alojada Dialog Genie IPG
+El cobro con tarjeta se realiza íntegramente en la pasarela segura de Dialog Genie. LankaWayfinder.tours nunca accede ni almacena números de tarjeta ni códigos CVV.
+Enlaces firmados sin datos personales en la URL
+Las confirmaciones emplean firma HMAC-SHA256 (?id=...&sig=...) sin exponer datos personales en la URL e incluyen cabeceras noindex y Cache-Control: no-store.
+## 3. Telemetría y servicios externos
+
+- **Analítica respetuosa con la privacidad:** Las páginas públicas usan PostHog sin autocapture, sin grabación de sesión, con perfiles identified_only y eliminando parámetros de consulta en enlaces salientes.
+- **Páginas sensibles sin rastreadores:** En /contact/ y /booking-confirmation/ no se cargan scripts de analítica ni de widgets de afiliados.
+- **Proxy de mapas en servidor:** Las búsquedas de lugares y cálculo de distancias pasan por Cloudflare Workers limitados geográficamente a Sri Lanka.
+- **Socios de reservas:** Las reservas de tours en GetYourGuide o alojamientos en Trip.com se rigen por las políticas de privacidad de cada plataforma.
+## 4. Conservación y tus derechos
+
+Guardamos los registros solo durante el tiempo necesario para ejecutar tu viaje y cumplir obligaciones contables. Puedes solicitar acceso, rectificación o eliminación de tus datos en cualquier momento.
+
+Escríbenos a lankawayfinder@gmail.com o utiliza nuestro formulario de contacto: [Contacto](https://lankawayfinder.tours/es/contact/)
+
+---
 <!-- source: https://lankawayfinder.tours/es/sigiriya-minneriya/ | markdown: https://lankawayfinder.tours/es/sigiriya-minneriya.md -->
 
 # Sigiriya & Minneriya
@@ -6140,7 +6179,7 @@ View Guide →
 > Sigiriya & Minneriya Guía 2026: safaris 4x4 comprobados, mejores horarios (06:30 AM (Sigiriya) • 03:00 PM (Minneriya)), tarifas de traslado y seguridad de equipaje.
 
 Canonical: https://lankawayfinder.tours/es/sigiriya-minneriya/
-Last updated: 2026-11-11
+Last updated: 2026-11-12
 
 Ancient 5th-century granite citadel ascents paired with seasonal water-reservoir elephant herds at Minneriya and Kaudulla.
 **Optimal Hours:** 06:30 AM (Sigiriya) • 03:00 PM (Minneriya) **Key Access Gates:** Sigiriya Western Water Gate, Moragaswewa Gate, Kaudulla Entry **Transfer Sync:** 3.5 hours from Colombo Airport via Kurunegala highway connection.
@@ -6231,7 +6270,7 @@ View Guide →
 > Compara 10 safaris en 4x4 en Yala, Udawalawe y Minneriya (desde 25 $). Entradas DWC incluidas y cancelación gratuita hasta 24 horas antes.
 
 Canonical: https://lankawayfinder.tours/es/tours/
-Last updated: 2026-11-11
+Last updated: 2026-11-12
 
 Cada excursión de nuestra colección ha sido verificada en cuanto a seguridad, calidad de guías y fiabilidad. Reserva con confirmación inmediata y cancelación gratuita 24h.
 Culture & Heritage
@@ -6378,7 +6417,7 @@ Smoothly pair any tour with private road transfers. Your luggage stays locked sa
 > Consejos prácticos comprobados: qué hacer si el tren Kandy-Ella está agotado, precios reales de chóferes y tarifas de safaris DWC.
 
 Canonical: https://lankawayfinder.tours/es/travel-guide/
-Last updated: 2026-11-11
+Last updated: 2026-11-12
 
 Consejos prácticos comprobados: qué hacer si el tren Kandy-Ella está agotado, precios reales de chóferes y tarifas de safaris DWC.
 ## 2026 Sri Lanka Travel Calculators
@@ -7542,7 +7581,7 @@ Connect directly with LankaWayfinder's transport coordinators for zero-commissio
 > Alojamientos recomendados en Sri Lanka: tiendas de lujo en Yala, bungalows coloniales en las plantaciones de té y hoteles boutique en Galle Fort.
 
 Canonical: https://lankawayfinder.tours/es/where-to-stay/
-Last updated: 2026-11-11
+Last updated: 2026-11-12
 
 Alojamientos recomendados en Sri Lanka: tiendas de lujo en Yala, bungalows coloniales en las plantaciones de té y hoteles boutique en Galle Fort.
 [$$$$](https://www.trip.com/hotels/detail/?hotelId=3903637&Allianceid=11096275&SID=334154717&trip_sub1=&trip_sub3=D20421816) Yala National Park • Luxury Safari Lodge
@@ -7635,7 +7674,7 @@ Best rates & flexible cancel
 > Yala & Udawalawe Guía 2026: safaris 4x4 comprobados, mejores horarios (05:45 AM or 02:45 PM), tarifas de traslado y seguridad de equipaje.
 
 Canonical: https://lankawayfinder.tours/es/yala-udawalawe/
-Last updated: 2026-11-11
+Last updated: 2026-11-12
 
 Palatupana Block 1 leopard tracking, Katagamuwa buffer access, and year-round Udawalawe elephant tank crossings.
 **Optimal Hours:** 05:45 AM or 02:45 PM **Key Access Gates:** Palatupana (Yala Block 1), Katagamuwa, Udawalawe Main Barrier **Transfer Sync:** Most travelers run Udawalawe as an en-route stopover between Ella and southern beach villas.
@@ -7729,7 +7768,7 @@ View Guide →
 > Coordination d’itinéraires indépendante au Sri Lanka : safaris 4x4 à Yala et Udawalawe, billets de train Kandy-Ella et chauffeurs privés climatisés à tarif fixe.
 
 Canonical: https://lankawayfinder.tours/fr/
-Last updated: 2026-11-11
+Last updated: 2026-11-12
 
 Renseignements d’itinéraires certifiés pour les voyageurs exigeants. Tarifs de transfert fixes, permis officiels DWC inclus et sièges de train réservés.
 [Voir tous les circuits](https://lankawayfinder.tours/fr/#tours) [Voiture & Chauffeur](https://lankawayfinder.tours/fr/getting-around/) 4.92 / 5.0 (16,000+ verified partner tour reviews) • GetYourGuide Partner • Annulation gratuite jusqu’à 24h
@@ -7877,7 +7916,7 @@ All 4x4 safari experiences mapped on this site are private bookings for your par
 > Notre modèle de transparence : partenariats certifiés GetYourGuide et Trip.com, sélection indépendante et garantie sans placement payant.
 
 Canonical: https://lankawayfinder.tours/fr/affiliate-disclosure/
-Last updated: 2026-11-11
+Last updated: 2026-11-12
 
 Notre modèle de transparence : partenariats certifiés GetYourGuide et Trip.com, sélection indépendante et garantie sans placement payant.
 In Short
@@ -7907,7 +7946,7 @@ Field inspections, chauffeur vetting, web hosting, and continuous verification o
 > Colombo & CMB Guide 2026 : safaris 4x4 vérifiés, meilleurs horaires (08:30 AM – 12:00 PM or 05:00 PM), tarifs chauffeurs et consigne bagages.
 
 Canonical: https://lankawayfinder.tours/fr/colombo-cmb/
-Last updated: 2026-11-11
+Last updated: 2026-11-12
 
 Pettah spice quarter street logistics, Dutch Hospital colonial architecture, and 24-hour airport transfers.
 **Optimal Hours:** 08:30 AM – 12:00 PM or 05:00 PM **Key Access Gates:** CMB Arrivals Canopy, Colombo Fort Station, Dutch Hospital Precinct **Transfer Sync:** Highway ticket desks are integrated directly into all chauffeur dispatch bookings.
@@ -7973,7 +8012,7 @@ View Guide →
 > Contactez notre équipe de coordination au Sri Lanka : questions d
 
 Canonical: https://lankawayfinder.tours/fr/contact/
-Last updated: 2026-11-11
+Last updated: 2026-11-12
 
 Contactez notre équipe de coordination au Sri Lanka : questions d'itinéraires, horaires des parcs et réservation de chauffeurs privés.
 ### Official Phone Support
@@ -8001,7 +8040,7 @@ Detailed itineraries, drive times, and verified safari contacts for each region:
 > Découvrez 5 régions majeures du Sri Lanka : safaris de Yala & Udawalawe, hautes terres d
 
 Canonical: https://lankawayfinder.tours/fr/destinations/
-Last updated: 2026-11-11
+Last updated: 2026-11-12
 
 Aperçus d'itinéraires conçus selon les temps de trajet réels, le relief montagnard et les saisons de passage des éléphants.
 ### Yala & Udawalawe
@@ -8033,7 +8072,7 @@ View Route Guide →
 > Ella Hill Country Guide 2026 : safaris 4x4 vérifiés, meilleurs horaires (07:00 AM – 11:30 AM), tarifs chauffeurs et consigne bagages.
 
 Canonical: https://lankawayfinder.tours/fr/ella-hill-country/
-Last updated: 2026-11-11
+Last updated: 2026-11-12
 
 Demodara rail loop schedules, Ella Rock ridge trails, and private station luggage handling for the scenic line.
 **Optimal Hours:** 07:00 AM – 11:30 AM **Key Access Gates:** Demodara Viaduct Path, Ravana Fall Valley, Ella Main Street Desk **Transfer Sync:** Chauffeurs meet you with luggage at Ella or Nanu Oya station after you take the observation car train. Profil d'Altitude & Guide des Sièges
@@ -8136,7 +8175,7 @@ View Guide →
 > Tarifs des voitures et vans avec chauffeur privé au Sri Lanka 2026–27 (52–102 $/jour pour 4 catégories, strictement véhicule + chauffeur) et transferts aéroport sur LankaWayfinder.com.
 
 Canonical: https://lankawayfinder.tours/fr/getting-around/
-Last updated: 2026-11-11
+Last updated: 2026-11-12
 
 Tarifs des voitures et vans avec chauffeur privé au Sri Lanka 2026–27 (52–102 $/jour pour 4 catégories, strictement véhicule + chauffeur) et transferts aéroport sur LankaWayfinder.com.
 [Map Route & Book Chauffeur Online &darr;](https://lankawayfinder.tours/fr/getting-around/#uber-map-booking) [Compare Vehicle Categories &darr;](https://lankawayfinder.tours/fr/getting-around/#vehicle-categories) Live Google Maps Places & Route Engine Dialog Genie IPG • Visa / Mastercard / Amex / LankaQR Strictly Vehicle & Driver Only • Instant Tax Invoice & Voucher
@@ -8323,7 +8362,7 @@ Larger families and small groups with surfboards, child seats, and extensive saf
 > Itinéraires de 5, 7 et 10 jours avec voiture et chauffeur au Sri Lanka. Temps de route réels, hôtels réservés par vous-même, péages inclus.
 
 Canonical: https://lankawayfinder.tours/fr/itineraries/
-Last updated: 2026-11-11
+Last updated: 2026-11-12
 
 Itinéraires de 5, 7 et 10 jours avec voiture et chauffeur au Sri Lanka. Temps de route réels, hôtels réservés par vous-même, péages inclus.
 [Voir tous les circuits &darr;](https://lankawayfinder.tours/fr/itineraries/#itinerary-cards) [Calculer le tarif chauffeur](https://lankawayfinder.tours/fr/getting-around/#driver-calc/) 7 Touring Days • ~1,050 km Colombo Airport (CMB) → Sigiriya → Kandy → Nuwara Eliya → Ella → Udawalawe Safari → Mirissa / Galle
@@ -8384,7 +8423,7 @@ Every LankaWayfinder vehicle comes with an English-speaking driver who signs our
 > 10-Day Sri Lanka Grand Heritage & Wildlife Itinerary (2026–27): Negombo → Anuradhapura → Sigiriya → Kandy → Nuwara Eliya → Horton Plains → Ella → Yala → Mirissa → Galle → Colombo. Estimated chauffeur cost: $680 USD ($68/day). Realistic driving times, day-by-day stops, and zero hotel lock-in.
 
 Canonical: https://lankawayfinder.tours/fr/itineraries/10-days-sri-lanka-classic-route-cost/
-Last updated: 2026-11-11
+Last updated: 2026-11-12
 
 Véhicule + Chauffeur uniquement • Hôtels réservés par vous
 The comprehensive island expedition. Adds ancient ruins in Anuradhapura or Polonnaruwa, Horton Plains World's End trekking, leopard safari in Yala, and south coast ocean relaxation to the classic route.
@@ -8477,7 +8516,7 @@ A comfortable Toyota hybrid sedan with driver is $680 USD ($68/day) for the enti
 > 5-Day Sri Lanka Highlights: Cultural Triangle & Hill Country Express (2026–27): CMB Airport → Sigiriya → Kandy → Nuwara Eliya → Colombo Airport / South Coast. Estimated chauffeur cost: $340 USD ($68/day). Realistic driving times, day-by-day stops, and zero hotel lock-in.
 
 Canonical: https://lankawayfinder.tours/fr/itineraries/5-days-sri-lanka-express-driver-route/
-Last updated: 2026-11-11
+Last updated: 2026-11-12
 
 Véhicule + Chauffeur uniquement • Hôtels réservés par vous
 Designed for travelers with limited vacation days who want to experience the core highlights: Sigiriya Rock, elephant safari, Kandy Tooth Relic Temple, tea highlands, and scenic train without wasting a single hour.
@@ -8549,7 +8588,7 @@ A private hybrid sedan is $340 USD total ($68/day). An executive minivan is $425
 > 7-Day Sri Lanka Classic Island Loop with Private Driver (2026–27): Colombo Airport (CMB) → Sigiriya → Kandy → Nuwara Eliya → Ella → Udawalawe Safari → Mirissa / Galle. Estimated chauffeur cost: $476 USD ($68/day). Realistic driving times, day-by-day stops, and zero hotel lock-in.
 
 Canonical: https://lankawayfinder.tours/fr/itineraries/7-days-sri-lanka-car-and-driver-itinerary/
-Last updated: 2026-11-11
+Last updated: 2026-11-12
 
 Véhicule + Chauffeur uniquement • Hôtels réservés par vous
 The gold-standard Sri Lanka travel route. Connect ancient UNESCO citadels in Sigiriya, royal Buddhist temples in Kandy, misty tea plantations in Nuwara Eliya, the scenic mountain railway to Ella, wild elephant safari in Udawalawe, and colonial ramparts in Galle—all with seamless door-to-door luggage custody.
@@ -8634,7 +8673,7 @@ Yes! Because LankaWayfinder provides strictly vehicle and driver service without
 > Mirissa & Galle Guide 2026 : safaris 4x4 vérifiés, meilleurs horaires (06:15 AM (Boats) • 04:30 PM (Fort Ramparts)), tarifs chauffeurs et consigne bagages.
 
 Canonical: https://lankawayfinder.tours/fr/mirissa-galle/
-Last updated: 2026-11-11
+Last updated: 2026-11-12
 
 Continental shelf blue whale sightings out of Mirissa Fishery Harbor alongside 17th-century Dutch rampart walks in Galle.
 **Optimal Hours:** 06:15 AM (Boats) • 04:30 PM (Fort Ramparts) **Key Access Gates:** Mirissa Commercial Fisheries Pier 2, Galle Old Gate **Transfer Sync:** Direct 120-minute highway run from Colombo Airport via Southern Expressway (E01).
@@ -8718,6 +8757,41 @@ Capital Port City & Airport Transit Logistics
 View Guide →
 
 ---
+<!-- source: https://lankawayfinder.tours/fr/privacy-policy/ | markdown: https://lankawayfinder.tours/fr/privacy-policy.md -->
+
+# Politique de Confidentialité
+
+> Comment LankaWayfinder.tours protège vos données : minimisation stricte, paiement hébergé Dialog Genie, télémétrie limitée sans enregistrement de session et droits d
+
+Canonical: https://lankawayfinder.tours/fr/privacy-policy/
+Last updated: 2026-11-12
+
+Conçue selon le principe de minimisation des données : toute information inutile à la mise en place de votre chauffeur ou au contrôle du paiement n'est ni demandée ni conservée.
+**En bref**
+Aucun compte client n'est requis et nous ne vendons aucun profil. Vos données de réservation servent uniquement à organiser votre chauffeur et émettre votre reçu. Les coordonnées bancaires sont saisies uniquement sur la page sécurisée de Dialog Genie. La télémétrie fonctionne sans autocapture ni enregistrement d'écran, et reste totalement désactivée sur les pages Contact et Confirmation.
+## 1. Données collectées et finalité
+**Réservations de chauffeur en tant qu'invité**
+Sans création de compte. Nous recueillons uniquement nom, e-mail, WhatsApp/téléphone, lieux de prise en charge et de dépôt, date/heure, numéro de vol, nombre de passagers et instructions pour assurer votre trajet.
+**Demandes via le bureau de contact**
+Seuls votre nom, votre e-mail de réponse, votre sujet et votre message sont transmis afin de traiter votre demande. Vos données ne sont jamais réutilisées à des fins publicitaires.
+## 2. Sécurité des paiements et reçus
+Passerelle hébergée Dialog Genie IPG
+Les paiements en ligne transitent directement par l'interface sécurisée Dialog Genie. LankaWayfinder.tours ne consulte ni ne stocke jamais vos numéros de carte ou codes CVV.
+Liens signés sans données personnelles dans l'URL
+Les liens de confirmation reposent sur une signature HMAC-SHA256 (?id=...&sig=...) sans exposer d'e-mail, nom ou montant dans l'URL, avec en-têtes noindex et Cache-Control: no-store.
+## 3. Mesure d'audience et partenaires tiers
+
+- **Télémétrie respectueuse :** Les pages publiques utilisent PostHog sans autocapture, sans replay vidéo de session, avec profils identified_only et suppression des paramètres d'URL sortants.
+- **Pages sensibles protégées :** Aucun script PostHog ni widget partenaire n'est chargé sur /contact/ et /booking-confirmation/.
+- **Proxy cartographique serveur :** Les recherches d'adresse et de distance transitent par nos Workers Cloudflare restreints aux coordonnées du Sri Lanka.
+- **Partenaires affiliés :** Lorsque vous réservez sur GetYourGuide ou Trip.com via nos liens, leurs politiques de confidentialité respectives s'appliquent.
+## 4. Conservation et exercice de vos droits
+
+Les dossiers sont conservés uniquement pendant la durée nécessaire à votre voyage, au suivi comptable et aux obligations légales. Vous pouvez demander l'accès, la rectification ou la suppression de vos données à tout moment.
+
+Écrivez à lankawayfinder@gmail.com ou utilisez notre formulaire : [Contact](https://lankawayfinder.tours/fr/contact/)
+
+---
 <!-- source: https://lankawayfinder.tours/fr/sigiriya-minneriya/ | markdown: https://lankawayfinder.tours/fr/sigiriya-minneriya.md -->
 
 # Sigiriya & Minneriya
@@ -8725,7 +8799,7 @@ View Guide →
 > Sigiriya & Minneriya Guide 2026 : safaris 4x4 vérifiés, meilleurs horaires (06:30 AM (Sigiriya) • 03:00 PM (Minneriya)), tarifs chauffeurs et consigne bagages.
 
 Canonical: https://lankawayfinder.tours/fr/sigiriya-minneriya/
-Last updated: 2026-11-11
+Last updated: 2026-11-12
 
 Ancient 5th-century granite citadel ascents paired with seasonal water-reservoir elephant herds at Minneriya and Kaudulla.
 **Optimal Hours:** 06:30 AM (Sigiriya) • 03:00 PM (Minneriya) **Key Access Gates:** Sigiriya Western Water Gate, Moragaswewa Gate, Kaudulla Entry **Transfer Sync:** 3.5 hours from Colombo Airport via Kurunegala highway connection.
@@ -8816,7 +8890,7 @@ View Guide →
 > Comparez 10 safaris et circuits vérifiés à Yala, Udawalawe et Minneriya (dès 25 $). Permis d
 
 Canonical: https://lankawayfinder.tours/fr/tours/
-Last updated: 2026-11-11
+Last updated: 2026-11-12
 
 Toutes nos excursions ont été sélectionnées pour leur fiabilité, la qualité des guides et la facilité de réservation. Confirmation immédiate et annulation gratuite sous 24h.
 Culture & Heritage
@@ -8963,7 +9037,7 @@ Smoothly pair any tour with private road transfers. Your luggage stays locked sa
 > Conseils vérifiés : billets de train Kandy-Ella complets, tarifs réels des chauffeurs privés et permis DWC pour les parcs nationaux.
 
 Canonical: https://lankawayfinder.tours/fr/travel-guide/
-Last updated: 2026-11-11
+Last updated: 2026-11-12
 
 Conseils vérifiés : billets de train Kandy-Ella complets, tarifs réels des chauffeurs privés et permis DWC pour les parcs nationaux.
 ## 2026 Sri Lanka Travel Calculators
@@ -10127,7 +10201,7 @@ Connect directly with LankaWayfinder's transport coordinators for zero-commissio
 > Notre sélection au Sri Lanka : tentes safari de luxe à Yala, bungalows historiques dans les plantations de thé et hôtels de charme à Galle.
 
 Canonical: https://lankawayfinder.tours/fr/where-to-stay/
-Last updated: 2026-11-11
+Last updated: 2026-11-12
 
 Notre sélection au Sri Lanka : tentes safari de luxe à Yala, bungalows historiques dans les plantations de thé et hôtels de charme à Galle.
 [$$$$](https://www.trip.com/hotels/detail/?hotelId=3903637&Allianceid=11096275&SID=334154717&trip_sub1=&trip_sub3=D20421816) Yala National Park • Luxury Safari Lodge
@@ -10220,7 +10294,7 @@ Best rates & flexible cancel
 > Yala & Udawalawe Guide 2026 : safaris 4x4 vérifiés, meilleurs horaires (05:45 AM or 02:45 PM), tarifs chauffeurs et consigne bagages.
 
 Canonical: https://lankawayfinder.tours/fr/yala-udawalawe/
-Last updated: 2026-11-11
+Last updated: 2026-11-12
 
 Palatupana Block 1 leopard tracking, Katagamuwa buffer access, and year-round Udawalawe elephant tank crossings.
 **Optimal Hours:** 05:45 AM or 02:45 PM **Key Access Gates:** Palatupana (Yala Block 1), Katagamuwa, Udawalawe Main Barrier **Transfer Sync:** Most travelers run Udawalawe as an en-route stopover between Ella and southern beach villas.
@@ -10307,18 +10381,6 @@ Capital Port City & Airport Transit Logistics
 View Guide →
 
 ---
-<!-- source: https://lankawayfinder.tours/ | markdown: https://lankawayfinder.tours/googleHgYszjZCVL6jre3cyqc7fNsKAkmcdBaG80uoFp_r1IM.md -->
-
-# LankaWayfinder
-
-> Independent route intelligence, verified 4x4 safari jeeps, and private transfer logistics across Sri Lanka. Curated by licensed transport dispatchers.
-
-Canonical: https://lankawayfinder.tours/
-Last updated: 2026-11-11
-
-google-site-verification: googleHgYszjZCVL6jre3cyqc7fNsKAkmcdBaG80uoFp_r1IM.html
-
----
 <!-- source: https://lankawayfinder.tours/it/ | markdown: https://lankawayfinder.tours/it.md -->
 
 # Safari in Sri Lanka, Treni Panoramici & Autisti Privati
@@ -10326,7 +10388,7 @@ google-site-verification: googleHgYszjZCVL6jre3cyqc7fNsKAkmcdBaG80uoFp_r1IM.html
 > Guida indipendente per viaggiare in Sri Lanka: safari a Yala e Udawalawe, biglietti treno panoramico Kandy-Ella e autisti privati a tariffa fissa.
 
 Canonical: https://lankawayfinder.tours/it/
-Last updated: 2026-11-11
+Last updated: 2026-11-12
 
 Consulenza di viaggio verificata per chi desidera il massimo dal proprio tempo. Tariffe fisse senza sorprese, permessi DWC inclusi e posti panoramici garantiti.
 [Esplora tutti i tour](https://lankawayfinder.tours/it/#tours) [Auto con Autista](https://lankawayfinder.tours/it/getting-around/) 4.92 / 5.0 (16,000+ verified partner tour reviews) • GetYourGuide Partner • Cancellazione gratuita fino a 24h
@@ -10474,7 +10536,7 @@ All 4x4 safari experiences mapped on this site are private bookings for your par
 > Trasparenza editoriale: partnership ufficiale con GetYourGuide e Trip.com, verifiche sul campo e nessuna sponsorizzazione a pagamento.
 
 Canonical: https://lankawayfinder.tours/it/affiliate-disclosure/
-Last updated: 2026-11-11
+Last updated: 2026-11-12
 
 Trasparenza editoriale: partnership ufficiale con GetYourGuide e Trip.com, verifiche sul campo e nessuna sponsorizzazione a pagamento.
 In Short
@@ -10504,7 +10566,7 @@ Field inspections, chauffeur vetting, web hosting, and continuous verification o
 > Colombo & CMB Guida 2026: safari in 4x4 verificati, orari migliori (08:30 AM – 12:00 PM or 05:00 PM), tariffe transfer e custodia bagagli.
 
 Canonical: https://lankawayfinder.tours/it/colombo-cmb/
-Last updated: 2026-11-11
+Last updated: 2026-11-12
 
 Pettah spice quarter street logistics, Dutch Hospital colonial architecture, and 24-hour airport transfers.
 **Optimal Hours:** 08:30 AM – 12:00 PM or 05:00 PM **Key Access Gates:** CMB Arrivals Canopy, Colombo Fort Station, Dutch Hospital Precinct **Transfer Sync:** Highway ticket desks are integrated directly into all chauffeur dispatch bookings.
@@ -10570,7 +10632,7 @@ View Guide →
 > Contatta il nostro team di supporto: consigli di viaggio, orari di apertura dei parchi naturali e prenotazione autisti privati.
 
 Canonical: https://lankawayfinder.tours/it/contact/
-Last updated: 2026-11-11
+Last updated: 2026-11-12
 
 Contatta il nostro team di supporto: consigli di viaggio, orari di apertura dei parchi naturali e prenotazione autisti privati.
 ### Official Phone Support
@@ -10598,7 +10660,7 @@ Detailed itineraries, drive times, and verified safari contacts for each region:
 > Scopri i 5 corridoi principali dello Sri Lanka: safari a Yala e Udawalawe, montagne di Ella, Triangolo Culturale, spiagge di Mirissa e hub di Colombo.
 
 Canonical: https://lankawayfinder.tours/it/destinations/
-Last updated: 2026-11-11
+Last updated: 2026-11-12
 
 Itinerari strategici calcolati su tempi di guida reali, altimetria stradale e stagionalità dei parchi naturali.
 ### Yala & Udawalawe
@@ -10630,7 +10692,7 @@ View Route Guide →
 > Ella Hill Country Guida 2026: safari in 4x4 verificati, orari migliori (07:00 AM – 11:30 AM), tariffe transfer e custodia bagagli.
 
 Canonical: https://lankawayfinder.tours/it/ella-hill-country/
-Last updated: 2026-11-11
+Last updated: 2026-11-12
 
 Demodara rail loop schedules, Ella Rock ridge trails, and private station luggage handling for the scenic line.
 **Optimal Hours:** 07:00 AM – 11:30 AM **Key Access Gates:** Demodara Viaduct Path, Ravana Fall Valley, Ella Main Street Desk **Transfer Sync:** Chauffeurs meet you with luggage at Ella or Nanu Oya station after you take the observation car train. Profilo Altimetrico Interattivo
@@ -10733,7 +10795,7 @@ View Guide →
 > Tariffe per auto e van con autista privato in Sri Lanka 2026–27 (52–102 $/giorno in 4 categorie, solo veicolo + autista) e transfer fissi dall
 
 Canonical: https://lankawayfinder.tours/it/getting-around/
-Last updated: 2026-11-11
+Last updated: 2026-11-12
 
 Tariffe per auto e van con autista privato in Sri Lanka 2026–27 (52–102 $/giorno in 4 categorie, solo veicolo + autista) e transfer fissi dall'aeroporto su LankaWayfinder.com.
 [Map Route & Book Chauffeur Online &darr;](https://lankawayfinder.tours/it/getting-around/#uber-map-booking) [Compare Vehicle Categories &darr;](https://lankawayfinder.tours/it/getting-around/#vehicle-categories) Live Google Maps Places & Route Engine Dialog Genie IPG • Visa / Mastercard / Amex / LankaQR Strictly Vehicle & Driver Only • Instant Tax Invoice & Voucher
@@ -10920,7 +10982,7 @@ Larger families and small groups with surfboards, child seats, and extensive saf
 > Itinerari collaudati di 5, 7 e 10 giorni con auto e autista privato. Tempi di percorrenza realistici, piena libertà di alloggio e pedaggi inclusi.
 
 Canonical: https://lankawayfinder.tours/it/itineraries/
-Last updated: 2026-11-11
+Last updated: 2026-11-12
 
 Itinerari collaudati di 5, 7 e 10 giorni con auto e autista privato. Tempi di percorrenza realistici, piena libertà di alloggio e pedaggi inclusi.
 [Esplora tutti i tour &darr;](https://lankawayfinder.tours/it/itineraries/#itinerary-cards) [Calcola tariffa autista](https://lankawayfinder.tours/it/getting-around/#driver-calc/) 7 Touring Days • ~1,050 km Colombo Airport (CMB) → Sigiriya → Kandy → Nuwara Eliya → Ella → Udawalawe Safari → Mirissa / Galle
@@ -10981,7 +11043,7 @@ Every LankaWayfinder vehicle comes with an English-speaking driver who signs our
 > 10-Day Sri Lanka Grand Heritage & Wildlife Itinerary (2026–27): Negombo → Anuradhapura → Sigiriya → Kandy → Nuwara Eliya → Horton Plains → Ella → Yala → Mirissa → Galle → Colombo. Estimated chauffeur cost: $680 USD ($68/day). Realistic driving times, day-by-day stops, and zero hotel lock-in.
 
 Canonical: https://lankawayfinder.tours/it/itineraries/10-days-sri-lanka-classic-route-cost/
-Last updated: 2026-11-11
+Last updated: 2026-11-12
 
 Solo Auto + Autista • Hotel prenotati da te
 The comprehensive island expedition. Adds ancient ruins in Anuradhapura or Polonnaruwa, Horton Plains World's End trekking, leopard safari in Yala, and south coast ocean relaxation to the classic route.
@@ -11074,7 +11136,7 @@ A comfortable Toyota hybrid sedan with driver is $680 USD ($68/day) for the enti
 > 5-Day Sri Lanka Highlights: Cultural Triangle & Hill Country Express (2026–27): CMB Airport → Sigiriya → Kandy → Nuwara Eliya → Colombo Airport / South Coast. Estimated chauffeur cost: $340 USD ($68/day). Realistic driving times, day-by-day stops, and zero hotel lock-in.
 
 Canonical: https://lankawayfinder.tours/it/itineraries/5-days-sri-lanka-express-driver-route/
-Last updated: 2026-11-11
+Last updated: 2026-11-12
 
 Solo Auto + Autista • Hotel prenotati da te
 Designed for travelers with limited vacation days who want to experience the core highlights: Sigiriya Rock, elephant safari, Kandy Tooth Relic Temple, tea highlands, and scenic train without wasting a single hour.
@@ -11146,7 +11208,7 @@ A private hybrid sedan is $340 USD total ($68/day). An executive minivan is $425
 > 7-Day Sri Lanka Classic Island Loop with Private Driver (2026–27): Colombo Airport (CMB) → Sigiriya → Kandy → Nuwara Eliya → Ella → Udawalawe Safari → Mirissa / Galle. Estimated chauffeur cost: $476 USD ($68/day). Realistic driving times, day-by-day stops, and zero hotel lock-in.
 
 Canonical: https://lankawayfinder.tours/it/itineraries/7-days-sri-lanka-car-and-driver-itinerary/
-Last updated: 2026-11-11
+Last updated: 2026-11-12
 
 Solo Auto + Autista • Hotel prenotati da te
 The gold-standard Sri Lanka travel route. Connect ancient UNESCO citadels in Sigiriya, royal Buddhist temples in Kandy, misty tea plantations in Nuwara Eliya, the scenic mountain railway to Ella, wild elephant safari in Udawalawe, and colonial ramparts in Galle—all with seamless door-to-door luggage custody.
@@ -11231,7 +11293,7 @@ Yes! Because LankaWayfinder provides strictly vehicle and driver service without
 > Mirissa & Galle Guida 2026: safari in 4x4 verificati, orari migliori (06:15 AM (Boats) • 04:30 PM (Fort Ramparts)), tariffe transfer e custodia bagagli.
 
 Canonical: https://lankawayfinder.tours/it/mirissa-galle/
-Last updated: 2026-11-11
+Last updated: 2026-11-12
 
 Continental shelf blue whale sightings out of Mirissa Fishery Harbor alongside 17th-century Dutch rampart walks in Galle.
 **Optimal Hours:** 06:15 AM (Boats) • 04:30 PM (Fort Ramparts) **Key Access Gates:** Mirissa Commercial Fisheries Pier 2, Galle Old Gate **Transfer Sync:** Direct 120-minute highway run from Colombo Airport via Southern Expressway (E01).
@@ -11315,6 +11377,41 @@ Capital Port City & Airport Transit Logistics
 View Guide →
 
 ---
+<!-- source: https://lankawayfinder.tours/it/privacy-policy/ | markdown: https://lankawayfinder.tours/it/privacy-policy.md -->
+
+# Informativa sulla Privacy
+
+> Come LankaWayfinder.tours protegge la tua privacy: minimizzazione dei dati, pagamenti ospitati su Dialog Genie, telemetria ridotta e diritti di cancellazione.
+
+Canonical: https://lankawayfinder.tours/it/privacy-policy/
+Last updated: 2026-11-12
+
+Progettata secondo il principio della minimizzazione dei dati: se un'informazione non serve per assegnare il tuo autista o verificare un pagamento, non la raccogliamo.
+**In sintesi**
+Non è richiesto alcun account e non vendiamo dati dei visitatori. I dati di prenotazione servono esclusivamente a coordinare l'autista e inviare la ricevuta. I dati della carta sono trattati solo dal gateway ospitato Dialog Genie. La telemetria disattiva autocapture e registrazione delle sessioni ed è spenta sulle pagine Contatti e Conferma Prenotazione.
+## 1. Dati raccolti e finalità (Minimizzazione)
+**Prenotazioni ospite senza account**
+Nessuna registrazione obbligatoria. Per transfer o tour con autista raccogliamo solo nome, email, WhatsApp/telefono, punti di prelievo e destinazione, data/ora, numero volo, passeggeri e note operative.
+**Richieste dal modulo di contatto**
+Raccogliamo esclusivamente nome, email di risposta, argomento e testo del messaggio per rispondere alla tua domanda senza riutilizzi promozionali.
+## 2. Pagamenti e sicurezza dei voucher
+Gateway ospitato Dialog Genie IPG
+I pagamenti avvengono direttamente sull'ambiente sicuro di Dialog Genie. LankaWayfinder.tours non vede né memorizza mai numeri di carta o CVV.
+Link firmati privi di dati personali nell'URL
+I link di conferma utilizzano una firma HMAC-SHA256 (?id=...&sig=...) senza inserire dati personali negli URL e applicano direttive noindex e Cache-Control: no-store.
+## 3. Statistiche e partner terzi
+
+- **Telemetria essenziale:** Sulle guide pubbliche PostHog opera con autocapture disattivato, senza session replay, con profili identified_only e rimozione dei parametri query.
+- **Nessun tracciamento sulle pagine sensibili:** Su /contact/ e /booking-confirmation/ script di analisi e widget affiliati sono disabilitati.
+- **Proxy server per mappe e distanze:** Ricerca luoghi e calcolo percorso passano attraverso Cloudflare Workers limitati ai confini dello Sri Lanka.
+- **Partner affiliati:** Quando prenoti escursioni su GetYourGuide o hotel su Trip.com si applicano le rispettive informative sulla privacy.
+## 4. Conservazione e diritti dell'utente
+
+I dati delle prenotazioni vengono conservati solo per il tempo necessario all'esecuzione del servizio e agli obblighi contabili. Puoi chiedere accesso, rettifica o cancellazione in qualsiasi momento.
+
+Scrivi a lankawayfinder@gmail.com o usa il modulo di contatto: [Contatti](https://lankawayfinder.tours/it/contact/)
+
+---
 <!-- source: https://lankawayfinder.tours/it/sigiriya-minneriya/ | markdown: https://lankawayfinder.tours/it/sigiriya-minneriya.md -->
 
 # Sigiriya & Minneriya
@@ -11322,7 +11419,7 @@ View Guide →
 > Sigiriya & Minneriya Guida 2026: safari in 4x4 verificati, orari migliori (06:30 AM (Sigiriya) • 03:00 PM (Minneriya)), tariffe transfer e custodia bagagli.
 
 Canonical: https://lankawayfinder.tours/it/sigiriya-minneriya/
-Last updated: 2026-11-11
+Last updated: 2026-11-12
 
 Ancient 5th-century granite citadel ascents paired with seasonal water-reservoir elephant herds at Minneriya and Kaudulla.
 **Optimal Hours:** 06:30 AM (Sigiriya) • 03:00 PM (Minneriya) **Key Access Gates:** Sigiriya Western Water Gate, Moragaswewa Gate, Kaudulla Entry **Transfer Sync:** 3.5 hours from Colombo Airport via Kurunegala highway connection.
@@ -11413,7 +11510,7 @@ View Guide →
 > Confronta 10 safari in 4x4 a Yala, Udawalawe e Minneriya (da 25 $). Permessi DWC inclusi e cancellazione gratuita fino a 24 ore prima.
 
 Canonical: https://lankawayfinder.tours/it/tours/
-Last updated: 2026-11-11
+Last updated: 2026-11-12
 
 Ogni tour è stato testato per affidabilità dell'itinerario e professionalità delle guide. Prenotazione immediata e cancellazione gratuita fino a 24 ore prima.
 Culture & Heritage
@@ -11560,7 +11657,7 @@ Smoothly pair any tour with private road transfers. Your luggage stays locked sa
 > Consigli pratici verificati: biglietti treno Kandy-Ella esauriti, tariffe trasparenti per autisti privati e permessi safari a Yala.
 
 Canonical: https://lankawayfinder.tours/it/travel-guide/
-Last updated: 2026-11-11
+Last updated: 2026-11-12
 
 Consigli pratici verificati: biglietti treno Kandy-Ella esauriti, tariffe trasparenti per autisti privati e permessi safari a Yala.
 ## 2026 Sri Lanka Travel Calculators
@@ -12724,7 +12821,7 @@ Connect directly with LankaWayfinder's transport coordinators for zero-commissio
 > Alloggi selezionati in Sri Lanka: tende safari di lusso a Yala, bungalow storici nelle piantagioni di tè e dimore coloniali a Galle Fort.
 
 Canonical: https://lankawayfinder.tours/it/where-to-stay/
-Last updated: 2026-11-11
+Last updated: 2026-11-12
 
 Alloggi selezionati in Sri Lanka: tende safari di lusso a Yala, bungalow storici nelle piantagioni di tè e dimore coloniali a Galle Fort.
 [$$$$](https://www.trip.com/hotels/detail/?hotelId=3903637&Allianceid=11096275&SID=334154717&trip_sub1=&trip_sub3=D20421816) Yala National Park • Luxury Safari Lodge
@@ -12817,7 +12914,7 @@ Best rates & flexible cancel
 > Yala & Udawalawe Guida 2026: safari in 4x4 verificati, orari migliori (05:45 AM or 02:45 PM), tariffe transfer e custodia bagagli.
 
 Canonical: https://lankawayfinder.tours/it/yala-udawalawe/
-Last updated: 2026-11-11
+Last updated: 2026-11-12
 
 Palatupana Block 1 leopard tracking, Katagamuwa buffer access, and year-round Udawalawe elephant tank crossings.
 **Optimal Hours:** 05:45 AM or 02:45 PM **Key Access Gates:** Palatupana (Yala Block 1), Katagamuwa, Udawalawe Main Barrier **Transfer Sync:** Most travelers run Udawalawe as an en-route stopover between Ella and southern beach villas.
@@ -12911,7 +13008,7 @@ View Guide →
 > Explore field-tested 5, 7, and 10-day Sri Lanka private car and driver itineraries. Realistic driving hours, zero hotel lock-in, all expressway tolls included.
 
 Canonical: https://lankawayfinder.tours/itineraries/
-Last updated: 2026-11-11
+Last updated: 2026-11-12
 
 Compare field-tested route blueprints designed specifically for touring Sri Lanka with a private chauffeur. Every itinerary accounts for realistic mountain speeds, incorporates luggage custody during train rides and safaris, and comes with transparent, fixed vehicle rates.
 [Explore Route Blueprints &darr;](https://lankawayfinder.tours/itineraries/#itinerary-cards) [Custom Fare Calculator](https://lankawayfinder.tours/getting-around/#driver-calc) 7 Touring Days • ~1,050 km Colombo Airport (CMB) → Sigiriya → Kandy → Nuwara Eliya → Ella → Udawalawe Safari → Mirissa / Galle
@@ -12972,7 +13069,7 @@ Every LankaWayfinder vehicle comes with an English-speaking driver who signs our
 > 10-Day Sri Lanka Grand Heritage & Wildlife Itinerary (2026–27): Negombo → Anuradhapura → Sigiriya → Kandy → Nuwara Eliya → Horton Plains → Ella → Yala → Mirissa → Galle → Colombo. Estimated chauffeur cost: $680 USD ($68/day). Realistic driving times, day-by-day stops, and zero hotel lock-in.
 
 Canonical: https://lankawayfinder.tours/itineraries/10-days-sri-lanka-classic-route-cost/
-Last updated: 2026-11-11
+Last updated: 2026-11-12
 
 Strictly Vehicle + Driver Only • You Book Your Own Hotels
 The comprehensive island expedition. Adds ancient ruins in Anuradhapura or Polonnaruwa, Horton Plains World's End trekking, leopard safari in Yala, and south coast ocean relaxation to the classic route.
@@ -13065,7 +13162,7 @@ A comfortable Toyota hybrid sedan with driver is $680 USD ($68/day) for the enti
 > 5-Day Sri Lanka Highlights: Cultural Triangle & Hill Country Express (2026–27): CMB Airport → Sigiriya → Kandy → Nuwara Eliya → Colombo Airport / South Coast. Estimated chauffeur cost: $340 USD ($68/day). Realistic driving times, day-by-day stops, and zero hotel lock-in.
 
 Canonical: https://lankawayfinder.tours/itineraries/5-days-sri-lanka-express-driver-route/
-Last updated: 2026-11-11
+Last updated: 2026-11-12
 
 Strictly Vehicle + Driver Only • You Book Your Own Hotels
 Designed for travelers with limited vacation days who want to experience the core highlights: Sigiriya Rock, elephant safari, Kandy Tooth Relic Temple, tea highlands, and scenic train without wasting a single hour.
@@ -13137,7 +13234,7 @@ A private hybrid sedan is $340 USD total ($68/day). An executive minivan is $425
 > 7-Day Sri Lanka Classic Island Loop with Private Driver (2026–27): Colombo Airport (CMB) → Sigiriya → Kandy → Nuwara Eliya → Ella → Udawalawe Safari → Mirissa / Galle. Estimated chauffeur cost: $476 USD ($68/day). Realistic driving times, day-by-day stops, and zero hotel lock-in.
 
 Canonical: https://lankawayfinder.tours/itineraries/7-days-sri-lanka-car-and-driver-itinerary/
-Last updated: 2026-11-11
+Last updated: 2026-11-12
 
 Strictly Vehicle + Driver Only • You Book Your Own Hotels
 The gold-standard Sri Lanka travel route. Connect ancient UNESCO citadels in Sigiriya, royal Buddhist temples in Kandy, misty tea plantations in Nuwara Eliya, the scenic mountain railway to Ella, wild elephant safari in Udawalawe, and colonial ramparts in Galle—all with seamless door-to-door luggage custody.
@@ -13215,6 +13312,41 @@ A comfortable air-conditioned hybrid sedan (Toyota Axio / Prius) costs $476 USD 
 Yes! Because LankaWayfinder provides strictly vehicle and driver service without hotel lock-in, you can adjust daily stops, add extra days in Ella, or end with a 3-day beach stay in Tangalle or Mirissa.
 
 ---
+<!-- source: https://lankawayfinder.tours/privacy-policy/ | markdown: https://lankawayfinder.tours/privacy-policy.md -->
+
+# Privacy Policy
+
+> How LankaWayfinder.tours protects guest privacy: strict data minimization, hosted Dialog Genie payments, cookieless/limited PostHog telemetry, and simple deletion rights.
+
+Canonical: https://lankawayfinder.tours/privacy-policy/
+Last updated: 2026-11-12
+
+Built around strict data minimization: if we do not need a piece of data to dispatch your chauffeur or verify a payment, we do not ask for it or store it.
+Privacy at a Glance
+We do not require user accounts or sell visitor profiles. Chauffeur booking details are used solely to dispatch your driver and send your receipt. Card details are entered exclusively on Dialog Genie's hosted checkout page, never on LankaWayfinder servers. Analytics omit session replay and autocapture, and are disabled completely on Contact and Booking Confirmation pages.
+## 1. What We Collect & Why (Data Minimization)
+**Guest Chauffeur Reservations**
+No account creation is required. When you reserve a transfer or multi-day car and driver charter, we collect only your name, email address, WhatsApp/phone number, pickup/drop-off points, travel date/time, flight number (optional or for CMB arrivals), passenger count, and charter notes so our dispatch desk can coordinate your pickup.
+**Contact Desk Inquiries**
+When you submit the inquiry form on our Contact page, we collect only your name, reply email, topic, and message text so we can respond to your route or dispatch question. We never repurpose dispatch details for unrelated marketing blasts.
+## 2. Payments & Booking Confirmation Security
+Hosted Dialog Genie Business IPG
+Online payments (full charter fare or 25% deposit in LKR/USD) are processed exclusively inside Dialog Genie's PCI-compliant payment environment. LankaWayfinder.tours never collects, sees, or stores your card number, expiry date, or CVV.
+Signed Verification Links (No PII in URLs)
+Confirmation links use a booking reference paired with an HMAC-SHA256 cryptographic signature ( ?id=...&sig=... ). Passenger names, emails, phone numbers, and payment amounts are never placed in URL query parameters or referrer headers, and confirmation pages carry noindex, follow and Cache-Control: no-store directives.
+## 3. Analytics, Telemetry & Third-Party Services
+
+- **Privacy-first PostHog configuration:** Public guide and planning pages load PostHog telemetry with autocapture: false , disable_session_recording: true , and person_profiles: "identified_only" . Recorded outbound partner clicks strip all URL query strings before transmission.
+- **No analytics on sensitive pages:** Both analytics scripts and affiliate partner widget scripts are completely disabled on /contact/ and /booking-confirmation/ .
+- **Server-proxied route lookup:** Destination search and road-distance estimation inside the booking map proxy queries through our Cloudflare Workers endpoint (validated to Sri Lanka service bounds) rather than exposing unrestricted client mapping credentials.
+- **External booking partners:** Following affiliate links to GetYourGuide or Trip.com takes you to their respective platforms, governed by their own privacy notices.
+## 4. Retention, Access, Correction & Deletion Rights
+
+We retain reservation records only as long as needed to fulfill your trip, provide payment reconciliation, and honor statutory bookkeeping obligations. You have the right to request a copy of your personal booking data, correct inaccurate details, or ask for deletion at any time.
+
+Email [lankawayfinder@gmail.com](mailto:lankawayfinder@gmail.com) with your Booking Reference (or message via our [Contact Desk](https://lankawayfinder.tours/contact/)), and our team will process your access or erasure request promptly without barriers.
+
+---
 <!-- source: https://lankawayfinder.tours/ru/ | markdown: https://lankawayfinder.tours/ru.md -->
 
 # Сафари по Шри-Ланке, Поезда в горах и Персональные водители
@@ -13222,7 +13354,7 @@ Yes! Because LankaWayfinder provides strictly vehicle and driver service without
 > Независимый путеводитель по Шри-Ланке: проверенные джип-сафари в Яле и Удавалаве, билеты на поезд Канди — Элла и персональные трансферы по фиксированным ценам.
 
 Canonical: https://lankawayfinder.tours/ru/
-Last updated: 2026-11-11
+Last updated: 2026-11-12
 
 Независимая координация маршрутов без переплат и сюрпризов. Фиксированные тарифы с кондиционером, официальные пропуска в парки DWC и гарантированные места на поезд.
 [Смотреть все туры](https://lankawayfinder.tours/ru/#tours) [Авто с водителем](https://lankawayfinder.tours/ru/getting-around/) 4.92 / 5.0 (16,000+ verified partner tour reviews) • GetYourGuide Partner • Бесплатная отмена за 24 ч
@@ -13370,7 +13502,7 @@ All 4x4 safari experiences mapped on this site are private bookings for your par
 > Как финансируется LankaWayfinder.tours: официальное партнерство с GetYourGuide, независимая проверка качества и отсутствие платных позиций.
 
 Canonical: https://lankawayfinder.tours/ru/affiliate-disclosure/
-Last updated: 2026-11-11
+Last updated: 2026-11-12
 
 Как финансируется LankaWayfinder.tours: официальное партнерство с GetYourGuide, независимая проверка качества и отсутствие платных позиций.
 In Short
@@ -13400,7 +13532,7 @@ Field inspections, chauffeur vetting, web hosting, and continuous verification o
 > Colombo & CMB Путеводитель 2026: проверенные джип-сафари 4x4, лучшее время (08:30 AM – 12:00 PM or 05:00 PM), трансферы и сохранность багажа.
 
 Canonical: https://lankawayfinder.tours/ru/colombo-cmb/
-Last updated: 2026-11-11
+Last updated: 2026-11-12
 
 Pettah spice quarter street logistics, Dutch Hospital colonial architecture, and 24-hour airport transfers.
 **Optimal Hours:** 08:30 AM – 12:00 PM or 05:00 PM **Key Access Gates:** CMB Arrivals Canopy, Colombo Fort Station, Dutch Hospital Precinct **Transfer Sync:** Highway ticket desks are integrated directly into all chauffeur dispatch bookings.
@@ -13466,7 +13598,7 @@ View Guide →
 > Свяжитесь со службой координации маршрутов: вопросы по сафари-паркам, поездам и бронированию персональных водителей.
 
 Canonical: https://lankawayfinder.tours/ru/contact/
-Last updated: 2026-11-11
+Last updated: 2026-11-12
 
 Свяжитесь со службой координации маршрутов: вопросы по сафари-паркам, поездам и бронированию персональных водителей.
 ### Official Phone Support
@@ -13494,7 +13626,7 @@ Detailed itineraries, drive times, and verified safari contacts for each region:
 > 5 ключевых маршрутов Шри-Ланки: сафари в Яле и Удавалаве, горы Эллы, Культурный треугольник Сигирии, пляжи Мириссы и транзит в Коломбо.
 
 Canonical: https://lankawayfinder.tours/ru/destinations/
-Last updated: 2026-11-11
+Last updated: 2026-11-12
 
 Маршруты, рассчитанные с учетом реального времени в пути, горного рельефа и сезонной миграции слонов и леопардов.
 ### Yala & Udawalawe
@@ -13526,7 +13658,7 @@ View Route Guide →
 > Ella Hill Country Путеводитель 2026: проверенные джип-сафари 4x4, лучшее время (07:00 AM – 11:30 AM), трансферы и сохранность багажа.
 
 Canonical: https://lankawayfinder.tours/ru/ella-hill-country/
-Last updated: 2026-11-11
+Last updated: 2026-11-12
 
 Demodara rail loop schedules, Ella Rock ridge trails, and private station luggage handling for the scenic line.
 **Optimal Hours:** 07:00 AM – 11:30 AM **Key Access Gates:** Demodara Viaduct Path, Ravana Fall Valley, Ella Main Street Desk **Transfer Sync:** Chauffeurs meet you with luggage at Ella or Nanu Oya station after you take the observation car train. Интерактивный профиль высоты поезда
@@ -13629,7 +13761,7 @@ View Guide →
 > Цены на аренду автомобиля или минивэна с водителем на Шри-Ланке 2026–27 ($52–$102/день в 4 категориях, только авто с водителем) и трансферы из аэропорта на LankaWayfinder.com.
 
 Canonical: https://lankawayfinder.tours/ru/getting-around/
-Last updated: 2026-11-11
+Last updated: 2026-11-12
 
 Цены на аренду автомобиля или минивэна с водителем на Шри-Ланке 2026–27 ($52–$102/день в 4 категориях, только авто с водителем) и трансферы из аэропорта на LankaWayfinder.com.
 [Map Route & Book Chauffeur Online &darr;](https://lankawayfinder.tours/ru/getting-around/#uber-map-booking) [Compare Vehicle Categories &darr;](https://lankawayfinder.tours/ru/getting-around/#vehicle-categories) Live Google Maps Places & Route Engine Dialog Genie IPG • Visa / Mastercard / Amex / LankaQR Strictly Vehicle & Driver Only • Instant Tax Invoice & Voucher
@@ -13816,7 +13948,7 @@ Larger families and small groups with surfboards, child seats, and extensive saf
 > Проверенные маршруты на автомобиле с водителем: Сигирия, Канди, чайные плантации, поезд в Эллу и сафари. Честные цены без навязанных отелей.
 
 Canonical: https://lankawayfinder.tours/ru/itineraries/
-Last updated: 2026-11-11
+Last updated: 2026-11-12
 
 Проверенные маршруты на автомобиле с водителем: Сигирия, Канди, чайные плантации, поезд в Эллу и сафари. Честные цены без навязанных отелей.
 [Смотреть все туры &darr;](https://lankawayfinder.tours/ru/itineraries/#itinerary-cards) [Калькулятор водителя](https://lankawayfinder.tours/ru/getting-around/#driver-calc/) 7 Touring Days • ~1,050 km Colombo Airport (CMB) → Sigiriya → Kandy → Nuwara Eliya → Ella → Udawalawe Safari → Mirissa / Galle
@@ -13877,7 +14009,7 @@ Every LankaWayfinder vehicle comes with an English-speaking driver who signs our
 > 10-Day Sri Lanka Grand Heritage & Wildlife Itinerary (2026–27): Negombo → Anuradhapura → Sigiriya → Kandy → Nuwara Eliya → Horton Plains → Ella → Yala → Mirissa → Galle → Colombo. Estimated chauffeur cost: $680 USD ($68/day). Realistic driving times, day-by-day stops, and zero hotel lock-in.
 
 Canonical: https://lankawayfinder.tours/ru/itineraries/10-days-sri-lanka-classic-route-cost/
-Last updated: 2026-11-11
+Last updated: 2026-11-12
 
 Только авто с водителем • Отели вы бронируете сами
 The comprehensive island expedition. Adds ancient ruins in Anuradhapura or Polonnaruwa, Horton Plains World's End trekking, leopard safari in Yala, and south coast ocean relaxation to the classic route.
@@ -13970,7 +14102,7 @@ A comfortable Toyota hybrid sedan with driver is $680 USD ($68/day) for the enti
 > 5-Day Sri Lanka Highlights: Cultural Triangle & Hill Country Express (2026–27): CMB Airport → Sigiriya → Kandy → Nuwara Eliya → Colombo Airport / South Coast. Estimated chauffeur cost: $340 USD ($68/day). Realistic driving times, day-by-day stops, and zero hotel lock-in.
 
 Canonical: https://lankawayfinder.tours/ru/itineraries/5-days-sri-lanka-express-driver-route/
-Last updated: 2026-11-11
+Last updated: 2026-11-12
 
 Только авто с водителем • Отели вы бронируете сами
 Designed for travelers with limited vacation days who want to experience the core highlights: Sigiriya Rock, elephant safari, Kandy Tooth Relic Temple, tea highlands, and scenic train without wasting a single hour.
@@ -14042,7 +14174,7 @@ A private hybrid sedan is $340 USD total ($68/day). An executive minivan is $425
 > 7-Day Sri Lanka Classic Island Loop with Private Driver (2026–27): Colombo Airport (CMB) → Sigiriya → Kandy → Nuwara Eliya → Ella → Udawalawe Safari → Mirissa / Galle. Estimated chauffeur cost: $476 USD ($68/day). Realistic driving times, day-by-day stops, and zero hotel lock-in.
 
 Canonical: https://lankawayfinder.tours/ru/itineraries/7-days-sri-lanka-car-and-driver-itinerary/
-Last updated: 2026-11-11
+Last updated: 2026-11-12
 
 Только авто с водителем • Отели вы бронируете сами
 The gold-standard Sri Lanka travel route. Connect ancient UNESCO citadels in Sigiriya, royal Buddhist temples in Kandy, misty tea plantations in Nuwara Eliya, the scenic mountain railway to Ella, wild elephant safari in Udawalawe, and colonial ramparts in Galle—all with seamless door-to-door luggage custody.
@@ -14127,7 +14259,7 @@ Yes! Because LankaWayfinder provides strictly vehicle and driver service without
 > Mirissa & Galle Путеводитель 2026: проверенные джип-сафари 4x4, лучшее время (06:15 AM (Boats) • 04:30 PM (Fort Ramparts)), трансферы и сохранность багажа.
 
 Canonical: https://lankawayfinder.tours/ru/mirissa-galle/
-Last updated: 2026-11-11
+Last updated: 2026-11-12
 
 Continental shelf blue whale sightings out of Mirissa Fishery Harbor alongside 17th-century Dutch rampart walks in Galle.
 **Optimal Hours:** 06:15 AM (Boats) • 04:30 PM (Fort Ramparts) **Key Access Gates:** Mirissa Commercial Fisheries Pier 2, Galle Old Gate **Transfer Sync:** Direct 120-minute highway run from Colombo Airport via Southern Expressway (E01).
@@ -14211,6 +14343,41 @@ Capital Port City & Airport Transit Logistics
 View Guide →
 
 ---
+<!-- source: https://lankawayfinder.tours/ru/privacy-policy/ | markdown: https://lankawayfinder.tours/ru/privacy-policy.md -->
+
+# Политика конфиденциальности
+
+> Как LankaWayfinder.tours защищает данные: строгая минимизация данных, защищенная оплата через Dialog Genie, ограниченная телеметрия без записи сессий и право на удаление.
+
+Canonical: https://lankawayfinder.tours/ru/privacy-policy/
+Last updated: 2026-11-12
+
+Принцип минимизации данных: всё, что не требуется для подачи автомобиля с водителем или подтверждения оплаты, мы не запрашиваем и не сохраняем.
+**Главное кратко**
+Мы не требуем регистрации аккаунта и не продаем профили посетителей. Данные заказа используются только для координации водителя и оформления квитанции. Данные банковских карт вводятся исключительно на защищенной странице Dialog Genie. Аналитика отключена на страницах контактов и подтверждения бронирования и не ведет запись экрана.
+## 1. Какие данные мы собираем и зачем
+**Бронирование авто с водителем без регистрации**
+Регистрация не нужна. Для трансфера или многодневного маршрута мы запрашиваем только имя, email, номер WhatsApp/телефона, точки посадки и высадки, дату и время, номер рейса, число пассажиров и пожелания к поездке.
+**Обращения через форму обратной связи**
+При отправке сообщения через раздел контактов собираются только имя, email для ответа, тема и текст вопроса — исключительно для ответа службы поддержки.
+## 2. Безопасность платежей и ваучеров
+Платежный шлюз Dialog Genie
+Онлайн-оплата выполняется напрямую на стороне шлюза Dialog Genie. Серверы LankaWayfinder.tours никогда не получают и не хранят номера карт или CVV-коды.
+Подписанные ссылки без персональных данных в URL
+Страница подтверждения открывается по ссылке с подписью HMAC-SHA256 (?id=...&sig=...) без передачи ФИО, почты или сумм в адресе, с запретом индексации noindex и Cache-Control: no-store.
+## 3. Аналитика и сторонние сервисы
+
+- **Минимальная телеметрия:** На публичных страницах гидов PostHog работает с отключенным autocapture, без записи видео-сессий и удаляет query-параметры из внешних кликов.
+- **Защита чувствительных страниц:** На маршрутах /contact/ и /booking-confirmation/ скрипты аналитики и виджеты партнеров полностью отключены.
+- **Проксирование карт на сервере:** Поиск адресов и расчет дистанции проходят через Cloudflare Workers с проверкой географических границ Шри-Ланки.
+- **Партнерские платформы:** При переходе для бронирования туров на GetYourGuide или отелей на Trip.com действуют политики конфиденциальности этих сервисов.
+## 4. Сроки хранения и ваши права
+
+Мы храним записи о бронировании ровно столько, сколько нужно для организации поездки и финансовой отчетности. Вы можете в любой момент запросить доступ, исправление или удаление ваших данных.
+
+Напишите на lankawayfinder@gmail.com или воспользуйтесь формой связи: [Контакты](https://lankawayfinder.tours/ru/contact/)
+
+---
 <!-- source: https://lankawayfinder.tours/ru/sigiriya-minneriya/ | markdown: https://lankawayfinder.tours/ru/sigiriya-minneriya.md -->
 
 # Sigiriya & Minneriya
@@ -14218,7 +14385,7 @@ View Guide →
 > Sigiriya & Minneriya Путеводитель 2026: проверенные джип-сафари 4x4, лучшее время (06:30 AM (Sigiriya) • 03:00 PM (Minneriya)), трансферы и сохранность багажа.
 
 Canonical: https://lankawayfinder.tours/ru/sigiriya-minneriya/
-Last updated: 2026-11-11
+Last updated: 2026-11-12
 
 Ancient 5th-century granite citadel ascents paired with seasonal water-reservoir elephant herds at Minneriya and Kaudulla.
 **Optimal Hours:** 06:30 AM (Sigiriya) • 03:00 PM (Minneriya) **Key Access Gates:** Sigiriya Western Water Gate, Moragaswewa Gate, Kaudulla Entry **Transfer Sync:** 3.5 hours from Colombo Airport via Kurunegala highway connection.
@@ -14309,7 +14476,7 @@ View Guide →
 > Сравните 10 проверенных туров и сафари 4x4 в Яле, Удавалаве и Миннерии (от 25 $). Пропуска DWC включены, бесплатная отмена бронирования за 24 часа.
 
 Canonical: https://lankawayfinder.tours/ru/tours/
-Last updated: 2026-11-11
+Last updated: 2026-11-12
 
 Все туры проверены на пунктуальность, мастерство следопытов и комфорт. Моментальное онлайн-бронирование и бесплатная отмена за 24 часа.
 Culture & Heritage
@@ -14456,7 +14623,7 @@ Smoothly pair any tour with private road transfers. Your luggage stays locked sa
 > Проверенные советы: что делать при отсутствии билетов на поезд Канди — Элла, калькулятор водителя и входные билеты в парки DWC.
 
 Canonical: https://lankawayfinder.tours/ru/travel-guide/
-Last updated: 2026-11-11
+Last updated: 2026-11-12
 
 Проверенные советы: что делать при отсутствии билетов на поезд Канди — Элла, калькулятор водителя и входные билеты в парки DWC.
 ## 2026 Sri Lanka Travel Calculators
@@ -15620,7 +15787,7 @@ Connect directly with LankaWayfinder's transport coordinators for zero-commissio
 > Проверенные отели Шри-Ланки: люксовые шатры в сафари-парке Яла, чайные бунгало в горах Эллы и колониальные особняки в форте Галле.
 
 Canonical: https://lankawayfinder.tours/ru/where-to-stay/
-Last updated: 2026-11-11
+Last updated: 2026-11-12
 
 Проверенные отели Шри-Ланки: люксовые шатры в сафари-парке Яла, чайные бунгало в горах Эллы и колониальные особняки в форте Галле.
 [$$$$](https://www.trip.com/hotels/detail/?hotelId=3903637&Allianceid=11096275&SID=334154717&trip_sub1=&trip_sub3=D20421816) Yala National Park • Luxury Safari Lodge
@@ -15713,7 +15880,7 @@ Best rates & flexible cancel
 > Yala & Udawalawe Путеводитель 2026: проверенные джип-сафари 4x4, лучшее время (05:45 AM or 02:45 PM), трансферы и сохранность багажа.
 
 Canonical: https://lankawayfinder.tours/ru/yala-udawalawe/
-Last updated: 2026-11-11
+Last updated: 2026-11-12
 
 Palatupana Block 1 leopard tracking, Katagamuwa buffer access, and year-round Udawalawe elephant tank crossings.
 **Optimal Hours:** 05:45 AM or 02:45 PM **Key Access Gates:** Palatupana (Yala Block 1), Katagamuwa, Udawalawe Main Barrier **Transfer Sync:** Most travelers run Udawalawe as an en-route stopover between Ella and southern beach villas.

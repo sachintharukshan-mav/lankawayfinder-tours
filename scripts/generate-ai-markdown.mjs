@@ -362,7 +362,16 @@ ${routePricing.map((r) => `  - ${r.from} to ${r.to}: ${r.price} (${r.duration} v
 - [AI Usage & Attribution Policy](${SITE_URL}/ai.txt): Permissions, citation format, and scope for AI systems.
 - [XML Sitemap](${SITE_URL}/sitemap.xml): Canonical HTML URLs.
 - [Affiliate & Editorial Disclosure](${SITE_URL}/affiliate-disclosure.md) ([HTML](${SITE_URL}/affiliate-disclosure/)): Official GetYourGuide (Partner ID: \`${site.partnerId}\`) and Trip.com (Alliance ID: \`${site.tripAllianceId}\`) transparency policy.
+- [Privacy Policy](${SITE_URL}/privacy-policy.md) ([HTML](${SITE_URL}/privacy-policy/)): Strict data minimization, Dialog Genie hosted IPG payments, privacy-first telemetry, and data deletion rights.
 `;
+}
+
+function isExcludedHtmlRoute(relPath) {
+  const normalized = String(relPath || "").replace(/\\/g, "/");
+  if (normalized === "404.html" || normalized.startsWith("404/")) return true;
+  if (normalized === "booking-confirmation.html" || normalized.startsWith("booking-confirmation/")) return true;
+  if (/(?:^|\/)google[a-zA-Z0-9_-]+\.html$/i.test(normalized)) return true;
+  return false;
 }
 
 function buildAiTxt() {
@@ -404,9 +413,12 @@ include: /getting-around/
 include: /destinations/
 include: /where-to-stay/
 include: /travel-guide/*
+include: /privacy-policy/
 include: /llms.txt
 include: /llms-full.txt
 exclude: /404.html
+exclude: /booking-confirmation/
+exclude: /api/*
 
 [metadata]
 last_updated: ${TODAY}
@@ -423,8 +435,8 @@ function main() {
   const generatedEntries = [];
 
   for (const { fullPath, relPath } of htmlFiles) {
-    // Never expose 404 page as markdown
-    if (relPath === "404.html" || relPath.startsWith("404/")) {
+    // Never expose 404, private booking confirmation, or search-console verification files as markdown
+    if (isExcludedHtmlRoute(relPath)) {
       continue;
     }
 
@@ -518,7 +530,7 @@ ${entry.markdown.trim()}`
   }
 
   // Verification / Coverage Check: fail if any public HTML route lacks a valid .md file
-  const publicHtmlCount = htmlFiles.filter((f) => f.relPath !== "404.html" && !f.relPath.startsWith("404/")).length;
+  const publicHtmlCount = htmlFiles.filter((f) => !isExcludedHtmlRoute(f.relPath)).length;
   if (generatedEntries.length !== publicHtmlCount) {
     console.error(`Coverage check failed: ${generatedEntries.length}/${publicHtmlCount} routes generated.`);
     process.exit(1);

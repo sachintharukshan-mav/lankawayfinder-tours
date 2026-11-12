@@ -12,6 +12,7 @@ import {
   sendAdminEmailWithResendFallback,
   sendFormSubmitAjax
 } from "./_lib/dispatch.js";
+import { buildCorsHeaders, evaluateRequestCors } from "./_lib/google-maps.js";
 
 const TOPIC_LABELS = {
   "gate-correction": "On-the-ground gate / price correction",
@@ -21,10 +22,15 @@ const TOPIC_LABELS = {
   other: "Other general dispatch query"
 };
 
-function jsonResponse(data, status = 200) {
+function jsonResponse(data, status = 200, allowedOrigin = null) {
   return new Response(JSON.stringify(data), {
     status,
-    headers: { "Content-Type": "application/json" }
+    headers: buildCorsHeaders(allowedOrigin, {
+      "Content-Type": "application/json",
+      "Cache-Control": "no-store",
+      "X-Content-Type-Options": "nosniff",
+      "X-Robots-Tag": "noindex, nofollow"
+    })
   });
 }
 
@@ -55,6 +61,12 @@ function buildContactEmailHtml({ name, email, topicLabel, message, siteOrigin })
 
 export async function onRequestPost(context) {
   const { request, env } = context;
+  const cors = evaluateRequestCors(request);
+  if (!cors.ok) {
+    return jsonResponse({ ok: false, error: "Forbidden origin" }, 403);
+  }
+  const { allowedOrigin } = cors;
+
   const url = new URL(request.url);
   const siteOrigin = url.origin || "https://lankawayfinder.tours";
 
@@ -68,11 +80,11 @@ export async function onRequestPost(context) {
       body = await request.json();
     }
   } catch {
-    return jsonResponse({ ok: false, error: "Invalid request payload." }, 400);
+    return jsonResponse({ ok: false, error: "Invalid request payload." }, 400, allowedOrigin);
   }
 
-  if (!body || typeof body !== "object") {
-    return jsonResponse({ ok: false, error: "Invalid request payload." }, 400);
+  if (!body || typeof body !== "object" || Array.isArray(body)) {
+    return jsonResponse({ ok: false, error: "Invalid request payload." }, 400, allowedOrigin);
   }
 
   const name = String(body.name || "").replace(/[\r\n]+/g, " ").trim().slice(0, 120);
@@ -81,14 +93,14 @@ export async function onRequestPost(context) {
   const message = String(body.message || "").trim().slice(0, 5000);
 
   if (!name || !email || !topic || !message) {
-    return jsonResponse({ ok: false, error: "Please fill in your name, email, topic, and message." }, 400);
+    return jsonResponse({ ok: false, error: "Please fill in your name, email, topic, and message." }, 400, allowedOrigin);
   }
 
   if (!isValidEmail(email)) {
-    return jsonResponse({ ok: false, error: "Please enter a valid email address." }, 400);
+    return jsonResponse({ ok: false, error: "Please enter a valid email address." }, 400, allowedOrigin);
   }
 
-  const topicLabel = TOPIC_LABELS[topic] || topic;
+  const topicLabel = Object.hasOwn(TOPIC_LABELS, topic) ? TOPIC_LABELS[topic] : topic;
   const adminEmail = (env && env.ADMIN_EMAIL) || ADMIN_EMAIL_DEFAULT;
   const senderEmail = (env && env.SENDER_EMAIL) || SENDER_EMAIL_DEFAULT;
   const subject = `[LankaWayfinder Contact] ${topicLabel} — ${name}`.replace(/[\r\n]+/g, " ");
@@ -106,7 +118,7 @@ export async function onRequestPost(context) {
     });
 
     if (resendResult.ok) {
-      return jsonResponse({ ok: true, channel: resendResult.channel }, 200);
+      return jsonResponse({ ok: true, channel: resendResult.channel }, 200, allowedOrigin);
     }
     lastError = resendResult.error || "Resend email delivery failed.";
   }
@@ -128,14 +140,16 @@ export async function onRequestPost(context) {
   });
 
   if (fsResult.ok) {
-    return jsonResponse({ ok: true, channel: fsResult.channel }, 200);
+    return jsonResponse({ ok: true, channel: fsResult.channel }, 200, allowedOrigin);
   }
 
+  console.error("Contact dispatch delivery failed:", { lastError, fsError: fsResult.error });
   return jsonResponse(
     {
       ok: false,
-      error: fsResult.error || lastError || "Unable to send dispatch message right now."
+      error: "Unable to send dispatch message right now. Please try again or contact WhatsApp dispatch."
     },
-    502
+    502,
+    allowedOrigin
   );
 }

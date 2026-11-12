@@ -10,6 +10,7 @@ interface Props {
   currentPath?: string;
   lang?: SupportedLanguage;
   noindex?: boolean;
+  disableAnalytics?: boolean;
   ogImage?: string;
   ogType?: string;
 }
@@ -20,6 +21,7 @@ const {
   currentPath = "/",
   lang,
   noindex = false,
+  disableAnalytics = false,
   ogImage = "https://images.unsplash.com/photo-1566296314736-6eaac1ca0cb9?auto=format&fit=crop&w=1200&q=80",
   ogType = "website",
 } = Astro.props;
@@ -99,6 +101,7 @@ const markdownUrl = `https://lankawayfinder.tours${markdownPath}`;
       }
     />
     <meta name="theme-color" content="#FDF9F2" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
 
     <!-- Organization & WebSite JSON-LD Schema -->
     <script type="application/ld+json" set:html={JSON.stringify({
@@ -165,49 +168,15 @@ const markdownUrl = `https://lankawayfinder.tours${markdownPath}`;
       ]
     })} />
 
-    <!-- Official GetYourGuide Partner Widget Script -->
-    <script async defer src="https://widget.getyourguide.com/dist/pa.umd.production.min.js"></script>
+    <!-- Official GetYourGuide Partner Widget Script (disabled on sensitive/noindex pages) -->
+    {!noindex && (
+      <script async defer src="https://widget.getyourguide.com/dist/pa.umd.production.min.js"></script>
+    )}
 
-    <!-- PostHog Analytics, Heatmaps & Session Replay -->
-    <script is:inline>
-      !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init capture register register_once register_for_session unregister unregister_for_session getFeatureFlag getFeatureFlagPayload isFeatureEnabled reloadFeatureFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSessionId getSurveys getActiveMatchingSurveys renderSurvey canRenderSurvey getNextSurveyStep identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException loadToolbar get_property getSessionProperty createPersonProfile opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing clear_opt_in_out_capturing debug getPageViewId".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
-      posthog.init('phc_wj88tJxb7Yg3sLqSaCrjAjxJSiSyvGqt8oBpG6uRaUL8', {
-        api_host: 'https://us.i.posthog.com',
-        person_profiles: 'identified_only',
-        capture_pageview: true,
-        capture_pageleave: true,
-        autocapture: true
-      });
-
-      // Track GetYourGuide affiliate & WhatsApp lead conversions
-      if (typeof window !== 'undefined') {
-        document.addEventListener('click', function(e) {
-          var target = e.target && e.target.closest ? e.target.closest('a') : null;
-          if (!target || !target.href) return;
-          var href = target.href;
-          if (href.indexOf('getyourguide.com') !== -1) {
-            posthog.capture('affiliate_click', {
-              partner: 'getyourguide',
-              url: href,
-              anchor_text: target.innerText ? target.innerText.trim().slice(0, 100) : '',
-              page: window.location.pathname
-            });
-          } else if (href.indexOf('wa.me') !== -1 || href.indexOf('whatsapp.com') !== -1) {
-            posthog.capture('lead_click', {
-              channel: 'whatsapp',
-              url: href,
-              page: window.location.pathname
-            });
-          } else if (href.indexOf('lankawayfinder.com') !== -1) {
-            posthog.capture('lead_click', {
-              channel: 'lankawayfinder_com_transfer',
-              url: href,
-              page: window.location.pathname
-            });
-          }
-        });
-      }
-    </script>
+    <!-- Privacy-Respecting PostHog Analytics (disabled on sensitive/noindex & contact pages) -->
+    {!noindex && !disableAnalytics && (
+      <script defer src="/assets/telemetry.js"></script>
+    )}
   </head>
   <body id="top">
     <!-- Skip to content for accessibility -->

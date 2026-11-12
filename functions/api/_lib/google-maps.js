@@ -22,7 +22,12 @@ const PAGES_PREVIEW_HOST_REGEX = /^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.lankawa
 const CONTROL_CHARS_REGEX = /[\x00-\x08\x0B\x0C\x0E-\x1F\x7F]/;
 const STRICT_NUMBER_REGEX = /^[+-]?(?:\d+\.?\d*|\.\d+)$/;
 
-function isAllowedOriginUrl(url) {
+function isLocalHostname(hostname) {
+  const clean = String(hostname || "").toLowerCase();
+  return clean === "localhost" || clean === "127.0.0.1" || clean === "::1" || clean === "[::1]";
+}
+
+function isAllowedOriginUrl(url, allowLocalhost = false) {
   if (!url || url.username || url.password) {
     return false;
   }
@@ -42,13 +47,13 @@ function isAllowedOriginUrl(url) {
   }
 
   if (url.protocol === "http:") {
-    return host === "localhost" || host === "127.0.0.1";
+    return allowLocalhost && (host === "localhost" || host === "127.0.0.1" || host === "[::1]");
   }
 
   return false;
 }
 
-function parseExactOrigin(originHeader) {
+function parseExactOrigin(originHeader, allowLocalhost = false) {
   const trimmed = originHeader.trim();
   if (!trimmed || trimmed === "null") {
     return null;
@@ -58,13 +63,13 @@ function parseExactOrigin(originHeader) {
     if (parsed.origin !== trimmed) {
       return null;
     }
-    return isAllowedOriginUrl(parsed) ? parsed.origin : null;
+    return isAllowedOriginUrl(parsed, allowLocalhost) ? parsed.origin : null;
   } catch {
     return null;
   }
 }
 
-function parseRefererOrigin(refererHeader) {
+function parseRefererOrigin(refererHeader, allowLocalhost = false) {
   const trimmed = refererHeader.trim();
   if (!trimmed) {
     return null;
@@ -74,34 +79,51 @@ function parseRefererOrigin(refererHeader) {
     if (parsed.origin === "null") {
       return null;
     }
-    return isAllowedOriginUrl(parsed) ? parsed.origin : null;
+    return isAllowedOriginUrl(parsed, allowLocalhost) ? parsed.origin : null;
   } catch {
     return null;
   }
 }
 
 /**
- * Evaluate request Origin and Referer against the allowlist.
- * If Origin or Referer is present and not allowlisted, rejects the request.
+ * Evaluate request Origin, Referer, and Fetch Metadata against the allowlist.
+ * Requires at least one valid allowlisted Origin or Referer, and accepts
+ * http://localhost / http://127.0.0.1 origins only when requested on a local host.
  */
 export function evaluateRequestCors(request) {
+  const requestUrl = new URL(request.url);
+  const allowLocalhost = isLocalHostname(requestUrl.hostname);
+
+  const secFetchSite = (request.headers.get("Sec-Fetch-Site") || "").trim().toLowerCase();
+  if (secFetchSite === "cross-site") {
+    return { ok: false, allowedOrigin: null };
+  }
+
   const originHeader = request.headers.get("Origin");
   const refererHeader = request.headers.get("Referer");
 
   let allowedOrigin = null;
+  let hasValidOrigin = false;
+  let hasValidReferer = false;
 
   if (originHeader !== null) {
-    allowedOrigin = parseExactOrigin(originHeader);
+    allowedOrigin = parseExactOrigin(originHeader, allowLocalhost);
     if (!allowedOrigin) {
       return { ok: false, allowedOrigin: null };
     }
+    hasValidOrigin = true;
   }
 
   if (refererHeader !== null) {
-    const refererOrigin = parseRefererOrigin(refererHeader);
+    const refererOrigin = parseRefererOrigin(refererHeader, allowLocalhost);
     if (!refererOrigin) {
       return { ok: false, allowedOrigin: null };
     }
+    hasValidReferer = true;
+  }
+
+  if (!hasValidOrigin && !hasValidReferer) {
+    return { ok: false, allowedOrigin: null };
   }
 
   return { ok: true, allowedOrigin };
@@ -119,10 +141,12 @@ export function buildCorsHeaders(allowedOrigin, extraHeaders = {}) {
 }
 
 export function jsonResponse(body, { status = 200, allowedOrigin = null, cacheControl = "" } = {}) {
-  const extra = { "Content-Type": "application/json" };
-  if (cacheControl) {
-    extra["Cache-Control"] = cacheControl;
-  }
+  const extra = {
+    "Content-Type": "application/json",
+    "Cache-Control": cacheControl || "no-store",
+    "X-Content-Type-Options": "nosniff",
+    "X-Robots-Tag": "noindex, nofollow"
+  };
   return new Response(JSON.stringify(body), {
     status,
     headers: buildCorsHeaders(allowedOrigin, extra)
@@ -341,7 +365,8 @@ export async function fetchNearestGooglePlace(
       "Content-Type": "application/json",
       "X-Goog-FieldMask": fieldMask
     }),
-    body: JSON.stringify(body)
+    body: JSON.stringify(body),
+    signal: AbortSignal.timeout(5000)
   });
 
   if (!res.ok) {

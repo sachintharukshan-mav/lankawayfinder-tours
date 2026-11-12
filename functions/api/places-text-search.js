@@ -126,7 +126,8 @@ export async function onRequest(context) {
         "Content-Type": "application/json",
         "X-Goog-FieldMask": "places.id,places.displayName,places.formattedAddress,places.location,places.plusCode"
       }),
-      body: JSON.stringify(requestBody)
+      body: JSON.stringify(requestBody),
+      signal: AbortSignal.timeout(5000)
     });
 
     const data = await gmpRes.json().catch(() => ({}));
@@ -138,9 +139,12 @@ export async function onRequest(context) {
       !Number.isFinite(topPlace.location.latitude) ||
       !Number.isFinite(topPlace.location.longitude)
     ) {
+      if (!gmpRes.ok) {
+        console.error("Google Places text search failed:", gmpRes.status, data.error?.message);
+      }
       return jsonResponse(
-        { error: data.error?.message || "No matching address found in Sri Lanka" },
-        { status: gmpRes.ok ? 404 : (gmpRes.status >= 400 ? gmpRes.status : 502), allowedOrigin }
+        { error: "No matching address found in Sri Lanka" },
+        { status: gmpRes.ok ? 404 : (gmpRes.status >= 400 && gmpRes.status < 500 ? 400 : 502), allowedOrigin }
       );
     }
 
@@ -157,8 +161,9 @@ export async function onRequest(context) {
       { allowedOrigin, cacheControl: "private, max-age=3600" }
     );
   } catch (err) {
+    console.error("Places text search exception:", err);
     return jsonResponse(
-      { error: err?.message || "Places text search failed" },
+      { error: "Places text search failed" },
       { status: 500, allowedOrigin }
     );
   }

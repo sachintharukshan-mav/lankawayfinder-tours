@@ -40,9 +40,19 @@ export function constantTimeEqual(a, b) {
 
 /**
  * Resolves the active HMAC signing secret from environment bindings.
+ * Intentionally decoupled from GENIE_API_KEY so compromise or rotation of the
+ * payment gateway key cannot forge booking confirmation links.
  */
 export function getBookingTokenSecret(env) {
-  return String(env?.BOOKING_TOKEN_SECRET || env?.GENIE_API_KEY || "").trim();
+  return String(env?.BOOKING_TOKEN_SECRET || "").trim();
+}
+
+/**
+ * Resolves an optional previous HMAC secret used only for verifying links
+ * across a secret rotation window (`BOOKING_TOKEN_SECRET_PREVIOUS`).
+ */
+export function getPreviousBookingTokenSecret(env) {
+  return String(env?.BOOKING_TOKEN_SECRET_PREVIOUS || "").trim();
 }
 
 /**
@@ -69,11 +79,11 @@ export async function signBookingToken(bookingId, invoiceId, secret) {
 
 /**
  * Verifies a `sig` query token against `${bookingId}:${invoiceId}` using constant-time comparison.
- * Permits access only when no signing secret is configured.
+ * Fails closed (returns false) when no signing secret is configured or if `sig` is empty/invalid.
  */
 export async function verifyBookingToken(bookingId, invoiceId, sig, secret) {
   const cleanSecret = String(secret || "").trim();
-  if (!cleanSecret) return true;
+  if (!cleanSecret) return false;
 
   const provided = String(sig || "").trim();
   if (!provided) return false;
@@ -82,4 +92,23 @@ export async function verifyBookingToken(bookingId, invoiceId, sig, secret) {
   if (!expected) return false;
 
   return constantTimeEqual(expected, provided);
+}
+
+/**
+ * Verifies a `sig` token against `primarySecret`, with optional fallback to
+ * `previousSecret` during key rotation. Always fails closed when `primarySecret`
+ * is missing, and executes constant-work verification across configured secrets.
+ */
+export async function verifyBookingTokenAny(bookingId, invoiceId, sig, primarySecret, previousSecret = "") {
+  const cleanPrimary = String(primarySecret || "").trim();
+  if (!cleanPrimary) return false;
+
+  const primaryOk = await verifyBookingToken(bookingId, invoiceId, sig, cleanPrimary);
+  const cleanPrev = String(previousSecret || "").trim();
+  if (!cleanPrev || cleanPrev === cleanPrimary) {
+    return primaryOk;
+  }
+
+  const prevOk = await verifyBookingToken(bookingId, invoiceId, sig, cleanPrev);
+  return primaryOk || prevOk;
 }

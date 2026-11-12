@@ -97,8 +97,9 @@ export async function onRequest(context) {
       { allowedOrigin, cacheControl: "private, max-age=1800" }
     );
   } catch (err) {
+    console.error("Places nearby exception:", err);
     return jsonResponse(
-      { error: err?.message || "Nearby lookup failed" },
+      { error: "Nearby lookup failed" },
       { status: 500, allowedOrigin }
     );
   }

@@ -66,7 +66,8 @@ export async function onRequest(context) {
     const gmpRes = await fetch(targetUrl, {
       headers: googleMapsHeaders(apiKey, {
         "X-Goog-FieldMask": "id,displayName,formattedAddress,location"
-      })
+      }),
+      signal: AbortSignal.timeout(5000)
     });
 
     const data = await gmpRes.json().catch(() => ({}));
@@ -77,9 +78,12 @@ export async function onRequest(context) {
       !Number.isFinite(data.location.latitude) ||
       !Number.isFinite(data.location.longitude)
     ) {
+      if (!gmpRes.ok) {
+        console.error("Google Place details failed:", gmpRes.status, data.error?.message);
+      }
       return jsonResponse(
-        { error: data.error?.message || "Could not resolve place location" },
-        { status: gmpRes.ok ? 404 : (gmpRes.status >= 400 ? gmpRes.status : 502), allowedOrigin }
+        { error: "Could not resolve place location" },
+        { status: gmpRes.ok ? 404 : (gmpRes.status >= 400 && gmpRes.status < 500 ? 400 : 502), allowedOrigin }
       );
     }
 
@@ -93,8 +97,9 @@ export async function onRequest(context) {
       { allowedOrigin, cacheControl: "private, max-age=86400" }
     );
   } catch (err) {
+    console.error("Place details exception:", err);
     return jsonResponse(
-      { error: err?.message || "Place details lookup failed" },
+      { error: "Place details lookup failed" },
       { status: 500, allowedOrigin }
     );
   }

@@ -92,15 +92,17 @@ export async function onRequest(context) {
     const gmpRes = await fetch("https://places.googleapis.com/v1/places:autocomplete", {
       method: "POST",
       headers: googleMapsHeaders(apiKey, { "Content-Type": "application/json" }),
-      body: JSON.stringify(payload)
+      body: JSON.stringify(payload),
+      signal: AbortSignal.timeout(5000)
     });
 
     const data = await gmpRes.json().catch(() => ({}));
 
     if (!gmpRes.ok) {
+      console.error("Google Places autocomplete failed:", gmpRes.status, data.error?.message);
       return jsonResponse(
-        { suggestions: [], error: data.error?.message || "Google Places query failed" },
-        { status: gmpRes.status >= 400 ? gmpRes.status : 502, allowedOrigin }
+        { suggestions: [], error: "Google Places lookup failed" },
+        { status: gmpRes.status >= 400 && gmpRes.status < 500 ? 400 : 502, allowedOrigin }
       );
     }
 
@@ -130,8 +132,9 @@ export async function onRequest(context) {
       { allowedOrigin, cacheControl: "private, max-age=300" }
     );
   } catch (err) {
+    console.error("Autocomplete exception:", err);
     return jsonResponse(
-      { suggestions: [], error: err?.message || "Autocomplete request failed" },
+      { suggestions: [], error: "Autocomplete request failed" },
       { status: 500, allowedOrigin }
     );
   }

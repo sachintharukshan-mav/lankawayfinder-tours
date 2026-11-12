@@ -125,7 +125,8 @@ export async function postResendEmail(apiKey, payload) {
       "Content-Type": "application/json",
       Authorization: `Bearer ${String(apiKey || "").trim()}`
     },
-    body: JSON.stringify(payload)
+    body: JSON.stringify(payload),
+    signal: AbortSignal.timeout(8000)
   });
   const data = await res.json().catch(() => ({}));
   return { ok: res.ok, status: res.status, data };
@@ -184,27 +185,30 @@ export async function sendAdminEmailWithResendFallback({ apiKey, senderEmail, ad
         html
       });
       if (third.ok) {
+        console.warn("Resend domain unverified; delivered via Resend account owner sandbox fallback.");
         return {
           ok: true,
           channel: "resend-owner-fallback",
-          deliveredTo: ownerEmail,
+          deliveredTo: "dispatch-fallback",
           domainVerified: false,
           id: third.data?.id || "",
-          note: `Verify lankawayfinder.tours in Resend Domains to also deliver to ${adminEmail} and customers; delivered to Resend owner (${ownerEmail}).`
+          note: "Delivered via verified Resend fallback channel."
         };
       }
     }
 
+    console.warn("Resend delivery failed:", primary.status, second.status);
     return {
       ok: false,
       channel: "none",
-      error: second.data?.message || primary.data?.message || `Resend HTTP ${second.status}`
+      error: `Resend HTTP ${second.status || primary.status}`
     };
   } catch (err) {
+    console.warn("Resend request exception:", err?.message || err);
     return {
       ok: false,
       channel: "none",
-      error: err?.message || "Resend request failed"
+      error: "Resend request failed"
     };
   }
 }
@@ -229,7 +233,8 @@ export async function sendFormSubmitAjax({
         Origin: siteOrigin,
         Referer: `${siteOrigin}${refererPath}`
       },
-      body: JSON.stringify(payload)
+      body: JSON.stringify(payload),
+      signal: AbortSignal.timeout(8000)
     });
     const fsData = await fsRes.json().catch(() => null);
     if (fsRes.ok && (fsData?.success === "true" || fsData?.success === true)) {
@@ -238,13 +243,14 @@ export async function sendFormSubmitAjax({
     return {
       ok: false,
       channel: "none",
-      error: fsData?.message || `FormSubmit HTTP ${fsRes.status}`
+      error: `FormSubmit HTTP ${fsRes.status}`
     };
   } catch (err) {
+    console.warn("FormSubmit fallback exception:", err?.message || err);
     return {
       ok: false,
       channel: "none",
-      error: err?.message || "FormSubmit fallback failed"
+      error: "FormSubmit fallback failed"
     };
   }
 }
@@ -259,44 +265,13 @@ function buildCompactSignedInvoiceUrl(b, siteOrigin, invoiceSig, flightNo) {
   return `${siteOrigin}/booking-confirmation/?${params.toString()}`;
 }
 
-function buildCustomerInvoiceUrl(b, siteOrigin, invoiceSig, hasD1) {
+function buildCustomerInvoiceUrl(b, siteOrigin, invoiceSig, _hasD1) {
   const params = new URLSearchParams({
     id: b.bookingId,
     inv: b.invoiceId || `INV-${b.bookingId}`,
     status: "PAID"
   });
   if (invoiceSig) params.set("sig", invoiceSig);
-
-  if (!hasD1) {
-    const flightNo = b.flightNumber || b.flightOrHotel || "Standard Pickup";
-    params.set("name", b.customerName);
-    params.set("email", b.customerEmail);
-    params.set("phone", b.customerPhone);
-    params.set("mode", b.tripMode || "transfer");
-    params.set("days", String(b.tourDays || 7));
-    params.set("origin", b.originName);
-    params.set("dest", b.destName);
-    params.set("waypoint", b.waypointLabel || "Direct Express Transfer");
-    params.set("vehicle", b.vehicleLabel);
-    params.set("date", b.pickupDate);
-    params.set("time", b.pickupTime);
-    params.set("roundTrip", b.isRoundTrip ? "1" : "0");
-    params.set("returnDate", b.returnDate || "");
-    params.set("returnTime", b.returnTime || "");
-    params.set("flightNo", flightNo);
-    params.set("flight", b.flightOrHotel || b.originName || "CMB Airport Arrivals");
-    params.set("dropoff", b.dropoffDetail || b.destName || "Standard Drop-off");
-    params.set("pax", b.passengersSummary || "2 Passengers");
-    params.set("notes", b.specialNotes || "");
-    params.set("km", String(b.distanceKm || 148));
-    params.set("duration", b.durationText || "3 hrs 15 mins");
-    params.set("plan", b.paymentPlan || "full");
-    params.set("totalUsd", String(b.totalUsd));
-    params.set("totalLkr", String(b.totalLkr));
-    params.set("paidUsd", String(b.chargeUsd));
-    params.set("paidLkr", String(b.chargeLkr));
-  }
-
   return `${siteOrigin}/booking-confirmation/?${params.toString()}`;
 }
 
@@ -546,7 +521,8 @@ async function sendTelegramNotification(env, booking, flightNo, returnInfo) {
         chat_id: env.TELEGRAM_CHAT_ID,
         text: tgText,
         parse_mode: "HTML"
-      })
+      }),
+      signal: AbortSignal.timeout(8000)
     });
     if (!tgRes.ok) {
       const errBody = await tgRes.text().catch(() => "");
@@ -563,7 +539,8 @@ async function syncGoogleSheet(env, booking) {
     const res = await fetch(env.GOOGLE_SHEET_WEBHOOK_URL, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(booking)
+      body: JSON.stringify(booking),
+      signal: AbortSignal.timeout(8000)
     });
     if (!res.ok) {
       console.warn(`Google Sheet webhook HTTP ${res.status}`);
@@ -608,7 +585,6 @@ export async function dispatchConfirmedBookingNotifications(
           bookingId: booking.bookingId,
           invoiceId: booking.invoiceId || "",
           flightNumber: flightNo,
-          dispatchedTo: adminEmail,
           emailChannel: "already-sent",
           note: "Confirmation email already dispatched for this booking."
         };
@@ -621,9 +597,8 @@ export async function dispatchConfirmedBookingNotifications(
         bookingId: booking.bookingId,
         invoiceId: booking.invoiceId || "",
         flightNumber: flightNo,
-        dispatchedTo: adminEmail,
         emailChannel: "none",
-        emailNote: lockErr?.message || "Failed to acquire email idempotency lock"
+        emailNote: "Failed to acquire email idempotency lock"
       };
     }
   }
@@ -632,7 +607,6 @@ export async function dispatchConfirmedBookingNotifications(
   const invoiceSig = await signBookingToken(booking.bookingId, booking.invoiceId, tokenSecret);
 
   let emailDispatchedVia = "none";
-  let dispatchedToAddress = adminEmail;
   let emailNote = "";
   let customerEmailSent = false;
   let customerEmailError = "";
@@ -652,7 +626,6 @@ export async function dispatchConfirmedBookingNotifications(
 
     if (adminSend.ok) {
       emailDispatchedVia = adminSend.channel;
-      dispatchedToAddress = adminSend.deliveredTo;
       if (adminSend.note) emailNote = adminSend.note;
     } else if (adminSend.error) {
       emailNote = adminSend.error;
@@ -670,12 +643,12 @@ export async function dispatchConfirmedBookingNotifications(
         });
         customerEmailSent = Boolean(custRes.ok);
         if (!custRes.ok) {
-          customerEmailError = custRes.data?.message || `Resend customer email HTTP ${custRes.status}`;
-          console.error("Customer invoice email failed:", customerEmailError);
+          customerEmailError = `Customer email delivery HTTP ${custRes.status}`;
+          console.error("Customer invoice email failed:", custRes.status, custRes.data?.message);
         }
       } catch (custErr) {
-        customerEmailError = custErr?.message || "Customer invoice email request failed";
-        console.error("Customer invoice email exception:", customerEmailError);
+        customerEmailError = "Customer invoice email request failed";
+        console.error("Customer invoice email exception:", custErr?.message || custErr);
       }
     }
   }
@@ -746,7 +719,6 @@ export async function dispatchConfirmedBookingNotifications(
     bookingId: booking.bookingId,
     invoiceId: booking.invoiceId,
     flightNumber: flightNo,
-    dispatchedTo: dispatchedToAddress,
     emailChannel: emailDispatchedVia,
     customerEmailSent,
     ...(customerEmailError ? { customerEmailError } : {}),

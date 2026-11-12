@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "astro dev --host",
-    "build": "astro build && node copy-sitemap.mjs && node scripts/generate-ai-markdown.mjs",
+    "build": "astro build && node copy-sitemap.mjs && node scripts/generate-ai-markdown.mjs && node scripts/generate-security-headers.mjs",
     "preview": "astro preview",
     "indexnow": "node scripts/ping-indexnow.mjs",
     "report": "node scripts/posthog-report.mjs",

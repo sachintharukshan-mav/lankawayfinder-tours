@@ -26,7 +26,7 @@ const localeQuery = lang !== defaultLang ? `&locale=${langMeta.gygLocale}` : "";
     </p>
   </div>
 
-  <form class="safari-calc__form" id="safari-calc-form" onsubmit="return false;">
+  <form class="safari-calc__form" id="safari-calc-form">
     <fieldset class="safari-calc__fieldset">
       <legend class="safari-calc__legend">1. Select National Park</legend>
       <div class="safari-calc__radios">
@@ -223,7 +223,9 @@ const localeQuery = lang !== defaultLang ? `&locale=${langMeta.gygLocale}` : "";
 <script>
   function initSafariCalc() {
     const form = document.getElementById("safari-calc-form") as HTMLFormElement | null;
-    if (!form) return;
+    if (!form || form.dataset.bound === "1") return;
+    form.dataset.bound = "1";
+    form.addEventListener("submit", (e) => e.preventDefault());
 
     const adultsInput = document.getElementById("safari-adults") as HTMLInputElement;
     const childrenInput = document.getElementById("safari-children") as HTMLInputElement;

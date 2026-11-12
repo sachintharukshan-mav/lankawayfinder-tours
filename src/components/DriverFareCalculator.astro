@@ -21,7 +21,7 @@
     </p>
   </div>
 
-  <form class="driver-calc__form" id="driver-calc-form" onsubmit="return false;">
+  <form class="driver-calc__form" id="driver-calc-form">
     <fieldset class="driver-calc__fieldset">
       <legend class="driver-calc__legend">1. Select Chauffeur Hire Duration (Active Touring Days)</legend>
       <div class="driver-calc__radios">
@@ -239,7 +239,9 @@
 <script>
   function initDriverCalc() {
     const form = document.getElementById("driver-calc-form") as HTMLFormElement | null;
-    if (!form) return;
+    if (!form || form.dataset.bound === "1") return;
+    form.dataset.bound = "1";
+    form.addEventListener("submit", (e) => e.preventDefault());
 
     const contactBtn = document.getElementById("driver-contact-btn") as HTMLAnchorElement | null;
     const shareBtn = document.getElementById("driver-share-btn") as HTMLButtonElement | null;

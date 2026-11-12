@@ -7,7 +7,11 @@
  * notifications in-process via `_lib/dispatch.js`.
  */
 
-import { getBookingTokenSecret, verifyBookingToken } from "./_lib/booking-token.js";
+import {
+  getBookingTokenSecret,
+  getPreviousBookingTokenSecret,
+  verifyBookingTokenAny
+} from "./_lib/booking-token.js";
 import {
   dispatchConfirmedBookingNotifications,
   getGenieBaseHost,
@@ -19,7 +23,12 @@ import {
 function jsonResponse(data, status = 200) {
   return new Response(JSON.stringify(data), {
     status,
-    headers: { "Content-Type": "application/json" }
+    headers: {
+      "Content-Type": "application/json",
+      "Cache-Control": "no-store",
+      "X-Content-Type-Options": "nosniff",
+      "X-Robots-Tag": "noindex, nofollow"
+    }
   });
 }
 
@@ -31,29 +40,27 @@ export async function onRequestGet(context) {
   const sig = (url.searchParams.get("sig") || "").trim();
 
   if (!bookingId) {
-    return jsonResponse({ error: "Missing booking id" }, 400);
+    return jsonResponse({ ok: false, error: "Missing booking id" }, 400);
   }
 
-  if (!env?.DB) {
-    return jsonResponse({ ok: false, note: "No D1 database bound or record not found" }, 404);
+  if (!sig) {
+    return jsonResponse({ ok: false, error: "Invalid or missing booking access signature" }, 403);
   }
 
   const secret = getBookingTokenSecret(env);
-  if (secret && !sig) {
-    return jsonResponse({ ok: false, error: "Invalid or missing booking access signature" }, 403);
+  const previousSecret = getPreviousBookingTokenSecret(env);
+  if (!secret || !env?.DB) {
+    return jsonResponse({ ok: false, error: "Booking verification service is temporarily unavailable" }, 503);
   }
 
   try {
     let row = await env.DB.prepare(`SELECT * FROM bookings WHERE booking_id = ?`).bind(bookingId).first();
-    if (!row) {
-      return jsonResponse({ ok: false, note: "Booking record not found" }, 404);
-    }
-
-    if (secret) {
-      const validSig = await verifyBookingToken(bookingId, row.invoice_id, sig, secret);
-      if (!validSig) {
-        return jsonResponse({ ok: false, error: "Invalid or missing booking access signature" }, 403);
-      }
+    // Always perform constant-work HMAC verification even when `row` is absent
+    // so 403 status, response body, and timing do not reveal whether `bookingId` exists.
+    const invoiceIdForVerify = row?.invoice_id || `INV-${bookingId}`;
+    const validSig = await verifyBookingTokenAny(bookingId, invoiceIdForVerify, sig, secret, previousSecret);
+    if (!row || !validSig) {
+      return jsonResponse({ ok: false, error: "Invalid or missing booking access signature" }, 403);
     }
 
     // Live Dialog Genie verification if redirect beat the asynchronous webhook
@@ -66,7 +73,8 @@ export async function onRequestGet(context) {
             headers: {
               Accept: "application/json",
               Authorization: env.GENIE_API_KEY.trim()
-            }
+            },
+            signal: AbortSignal.timeout(8000)
           }
         );
 
@@ -109,6 +117,7 @@ export async function onRequestGet(context) {
       booking: mapD1RowToBooking(row)
     });
   } catch (err) {
-    return jsonResponse({ ok: false, error: err?.message }, 500);
+    console.error("Booking status lookup failed:", err);
+    return jsonResponse({ ok: false, error: "Unable to verify booking status" }, 500);
   }
 }

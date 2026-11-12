@@ -1,0 +1,512 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { nonDefaultLanguages, type SupportedLanguage, getLocalizedUrl } from "../../i18n/languages";
+import { useTranslations } from "../../i18n/ui";
+
+export function getStaticPaths() {
+  return nonDefaultLanguages.map((lang) => ({
+    params: { lang }
+  }));
+}
+
+const { lang } = Astro.params as { lang: SupportedLanguage };
+const t = useTranslations(lang);
+
+interface PrivacyCopy {
+  title: string;
+  heading: string;
+  desc: string;
+  lead: string;
+  summaryTitle: string;
+  summaryBody: string;
+  s1Title: string;
+  c1Title: string;
+  c1Body: string;
+  c2Title: string;
+  c2Body: string;
+  s2Title: string;
+  p1Title: string;
+  p1Body: string;
+  p2Title: string;
+  p2Body: string;
+  s3Title: string;
+  b1Label: string;
+  b1Body: string;
+  b2Label: string;
+  b2Body: string;
+  b3Label: string;
+  b3Body: string;
+  b4Label: string;
+  b4Body: string;
+  s4Title: string;
+  s4Body1: string;
+  s4ContactLead: string;
+}
+
+const copyByLang: Record<SupportedLanguage, PrivacyCopy> = {
+  en: {
+    title: "Privacy Policy | LankaWayfinder.tours",
+    heading: "Privacy Policy",
+    desc: "How LankaWayfinder.tours protects guest privacy: strict data minimization, hosted Dialog Genie payments, limited telemetry, and clear data rights.",
+    lead: "Built around strict data minimization: if we do not need a piece of data to dispatch your chauffeur or verify a payment, we do not ask for it or store it.",
+    summaryTitle: "Privacy at a Glance",
+    summaryBody:
+      "We do not require user accounts or sell visitor profiles. Chauffeur booking details are used solely to dispatch your driver and send your receipt. Card details are processed exclusively on Dialog Genie's hosted checkout page, never on LankaWayfinder servers. Analytics disable autocapture and session recording, and are switched off completely on Contact and Booking Confirmation pages.",
+    s1Title: "1. What We Collect & Why (Data Minimization)",
+    c1Title: "Guest Chauffeur Reservations",
+    c1Body:
+      "No account creation is required. When booking a transfer or multi-day charter, we collect only your name, email address, WhatsApp/phone number, pickup/drop-off points, date/time, flight number, passenger count, and trip notes strictly for dispatch.",
+    c2Title: "Contact Desk Inquiries",
+    c2Body:
+      "When messaging our Contact Desk, we collect only your name, reply email, topic, and message so we can answer your inquiry. We never repurpose support or booking data for unrelated advertising.",
+    s2Title: "2. Payments & Confirmation Security",
+    p1Title: "Hosted Dialog Genie Business IPG",
+    p1Body:
+      "Online card and LKR/USD payments execute directly inside Dialog Genie's hosted payment gateway. LankaWayfinder.tours never collects or stores card numbers or CVV codes.",
+    p2Title: "Signed Verification Links (No PII in URLs)",
+    p2Body:
+      "Booking vouchers use a reference and HMAC-SHA256 signature (?id=...&sig=...). Personal data and payment figures are kept out of query parameters, and confirmation pages send noindex and Cache-Control: no-store headers.",
+    s3Title: "3. Telemetry & Third-Party Partners",
+    b1Label: "Privacy-first telemetry:",
+    b1Body:
+      "Public guide pages configure PostHog with autocapture disabled, session recording disabled, identified-only profiles, and query parameters stripped from outbound link events.",
+    b2Label: "Zero analytics on sensitive routes:",
+    b2Body:
+      "Analytics and affiliate widget scripts are disabled on /contact/ and /booking-confirmation/ routes.",
+    b3Label: "Server-proxied route calculations:",
+    b3Body:
+      "Place search and road-distance estimation proxy through Cloudflare Workers restricted to Sri Lanka coordinates rather than exposing unrestricted client keys.",
+    b4Label: "Affiliate partners:",
+    b4Body:
+      "Clicking booking links to GetYourGuide or Trip.com opens their platforms under their own privacy policies.",
+    s4Title: "4. Retention & Your Data Rights",
+    s4Body1:
+      "Booking records are retained only as long as necessary to operate your trip, handle payment confirmation, and meet statutory accounting rules. You may request access to, correction of, or deletion of your data at any time.",
+    s4ContactLead: "Contact lankawayfinder@gmail.com or our dispatch form:"
+  },
+  de: {
+    title: "Datenschutzerklärung | LankaWayfinder.tours",
+    heading: "Datenschutzerklärung",
+    desc: "Datenschutz bei LankaWayfinder.tours: strenge Datensparsamkeit, Zahlung über Dialog Genie, reduzierte Telemetrie ohne Session-Replay und klare Löschrechte.",
+    lead: "Nach dem Prinzip der Datenminimierung aufgebaut: Was wir für die Disposition Ihres Chauffeurs oder die Zahlungsprüfung nicht benötigen, erheben oder speichern wir nicht.",
+    summaryTitle: "Datenschutz auf einen Blick",
+    summaryBody:
+      "Es ist kein Benutzerkonto erforderlich und wir verkaufen keine Besucherprofile. Buchungsdaten dienen ausschließlich der Fahrer-Disposition und Rechnungserstellung. Kartendaten werden ausschließlich auf der gehosteten Checkout-Seite von Dialog Genie verarbeitet, niemals auf unseren Servern. Telemetrie arbeitet ohne Autocapture und ohne Session-Recording und ist auf Kontakt- sowie Bestätigungsseiten vollständig deaktiviert.",
+    s1Title: "1. Welche Daten wir erheben (Datensparsamkeit)",
+    c1Title: "Gast-Buchungen für Fahrzeug & Fahrer",
+    c1Body:
+      "Kein Kundenkonto nötig. Für Transfers oder Mehrtagestouren erfassen wir ausschließlich Name, E-Mail, WhatsApp/Telefonnummer, Abhol- und Zielort, Datum/Uhrzeit, Flugnummer, Personenzahl sowie Fahrtnotizen zur Durchführung der Fahrt.",
+    c2Title: "Anfragen über das Kontaktformular",
+    c2Body:
+      "Bei Kontaktanfragen speichern wir lediglich Name, Antwort-E-Mail, Thema und Nachricht zur Bearbeitung Ihres Anliegens. Eine zweckfremde Nutzung für Werbeverteiler findet nicht statt.",
+    s2Title: "2. Zahlungsabwicklung & Bestätigungssicherheit",
+    p1Title: "Gehostetes Dialog Genie Payment Gateway",
+    p1Body:
+      "Online-Zahlungen werden direkt über die Zahlungsseite von Dialog Genie abgewickelt. LankaWayfinder.tours speichert oder sieht zu keinem Zeitpunkt vollständige Kreditkartendaten oder Prüfnummern.",
+    p2Title: "Signierte Buchungslinks (keine personenbezogenen URL-Parameter)",
+    p2Body:
+      "Bestätigungslinks verwenden eine Buchungsnummer mit HMAC-SHA256-Signatur (?id=...&sig=...). Namen, E-Mails oder Beträge werden nicht in der URL übermittelt; die Seite sendet noindex und Cache-Control: no-store.",
+    s3Title: "3. Analyse & Drittanbieter-Dienste",
+    b1Label: "Datensparsame Reichweitenmessung:",
+    b1Body:
+      "Auf öffentlichen Ratgeberseiten läuft PostHog mit deaktiviertem Autocapture, ohne Session-Aufzeichnung, mit identified_only-Profilen und gekürzten Link-Parametern.",
+    b2Label: "Keine Telemetrie auf sensiblen Seiten:",
+    b2Body:
+      "Auf /contact/ und /booking-confirmation/ werden weder PostHog noch Partner-Widgets geladen.",
+    b3Label: "Serverseitiger Karten-Proxy:",
+    b3Body:
+      "Orts- und Distanzabfragen laufen über unsere auf Sri Lanka begrenzten Cloudflare-Worker-Endpunkte statt ungeschützter Client-API-Schlüssel.",
+    b4Label: "Affiliate-Partner:",
+    b4Body:
+      "Beim Wechsel über Buchungslinks zu GetYourGuide oder Trip.com gelten die jeweiligen Datenschutzbestimmungen dieser Plattformen.",
+    s4Title: "4. Speicherdauer & Ihre Rechte",
+    s4Body1:
+      "Wir speichern Buchungsdaten nur so lange, wie dies für die Durchführung Ihrer Reise, Zahlungsabwicklung und gesetzliche Aufbewahrungsfristen erforderlich ist. Sie können jederzeit Auskunft, Berichtigung oder Löschung verlangen.",
+    s4ContactLead: "Kontaktieren Sie uns per E-Mail an lankawayfinder@gmail.com oder über unser Kontaktformular:"
+  },
+  fr: {
+    title: "Politique de Confidentialité | LankaWayfinder.tours",
+    heading: "Politique de Confidentialité",
+    desc: "Comment LankaWayfinder.tours protège vos données : minimisation stricte, paiement hébergé Dialog Genie, télémétrie limitée sans enregistrement de session et droits d'accès.",
+    lead: "Conçue selon le principe de minimisation des données : toute information inutile à la mise en place de votre chauffeur ou au contrôle du paiement n'est ni demandée ni conservée.",
+    summaryTitle: "En bref",
+    summaryBody:
+      "Aucun compte client n'est requis et nous ne vendons aucun profil. Vos données de réservation servent uniquement à organiser votre chauffeur et émettre votre reçu. Les coordonnées bancaires sont saisies uniquement sur la page sécurisée de Dialog Genie. La télémétrie fonctionne sans autocapture ni enregistrement d'écran, et reste totalement désactivée sur les pages Contact et Confirmation.",
+    s1Title: "1. Données collectées et finalité",
+    c1Title: "Réservations de chauffeur en tant qu'invité",
+    c1Body:
+      "Sans création de compte. Nous recueillons uniquement nom, e-mail, WhatsApp/téléphone, lieux de prise en charge et de dépôt, date/heure, numéro de vol, nombre de passagers et instructions pour assurer votre trajet.",
+    c2Title: "Demandes via le bureau de contact",
+    c2Body:
+      "Seuls votre nom, votre e-mail de réponse, votre sujet et votre message sont transmis afin de traiter votre demande. Vos données ne sont jamais réutilisées à des fins publicitaires.",
+    s2Title: "2. Sécurité des paiements et reçus",
+    p1Title: "Passerelle hébergée Dialog Genie IPG",
+    p1Body:
+      "Les paiements en ligne transitent directement par l'interface sécurisée Dialog Genie. LankaWayfinder.tours ne consulte ni ne stocke jamais vos numéros de carte ou codes CVV.",
+    p2Title: "Liens signés sans données personnelles dans l'URL",
+    p2Body:
+      "Les liens de confirmation reposent sur une signature HMAC-SHA256 (?id=...&sig=...) sans exposer d'e-mail, nom ou montant dans l'URL, avec en-têtes noindex et Cache-Control: no-store.",
+    s3Title: "3. Mesure d'audience et partenaires tiers",
+    b1Label: "Télémétrie respectueuse :",
+    b1Body:
+      "Les pages publiques utilisent PostHog sans autocapture, sans replay vidéo de session, avec profils identified_only et suppression des paramètres d'URL sortants.",
+    b2Label: "Pages sensibles protégées :",
+    b2Body:
+      "Aucun script PostHog ni widget partenaire n'est chargé sur /contact/ et /booking-confirmation/.",
+    b3Label: "Proxy cartographique serveur :",
+    b3Body:
+      "Les recherches d'adresse et de distance transitent par nos Workers Cloudflare restreints aux coordonnées du Sri Lanka.",
+    b4Label: "Partenaires affiliés :",
+    b4Body:
+      "Lorsque vous réservez sur GetYourGuide ou Trip.com via nos liens, leurs politiques de confidentialité respectives s'appliquent.",
+    s4Title: "4. Conservation et exercice de vos droits",
+    s4Body1:
+      "Les dossiers sont conservés uniquement pendant la durée nécessaire à votre voyage, au suivi comptable et aux obligations légales. Vous pouvez demander l'accès, la rectification ou la suppression de vos données à tout moment.",
+    s4ContactLead: "Écrivez à lankawayfinder@gmail.com ou utilisez notre formulaire :"
+  },
+  ru: {
+    title: "Политика конфиденциальности | LankaWayfinder.tours",
+    heading: "Политика конфиденциальности",
+    desc: "Как LankaWayfinder.tours защищает данные: строгая минимизация данных, защищенная оплата через Dialog Genie, ограниченная телеметрия без записи сессий и право на удаление.",
+    lead: "Принцип минимизации данных: всё, что не требуется для подачи автомобиля с водителем или подтверждения оплаты, мы не запрашиваем и не сохраняем.",
+    summaryTitle: "Главное кратко",
+    summaryBody:
+      "Мы не требуем регистрации аккаунта и не продаем профили посетителей. Данные заказа используются только для координации водителя и оформления квитанции. Данные банковских карт вводятся исключительно на защищенной странице Dialog Genie. Аналитика отключена на страницах контактов и подтверждения бронирования и не ведет запись экрана.",
+    s1Title: "1. Какие данные мы собираем и зачем",
+    c1Title: "Бронирование авто с водителем без регистрации",
+    c1Body:
+      "Регистрация не нужна. Для трансфера или многодневного маршрута мы запрашиваем только имя, email, номер WhatsApp/телефона, точки посадки и высадки, дату и время, номер рейса, число пассажиров и пожелания к поездке.",
+    c2Title: "Обращения через форму обратной связи",
+    c2Body:
+      "При отправке сообщения через раздел контактов собираются только имя, email для ответа, тема и текст вопроса — исключительно для ответа службы поддержки.",
+    s2Title: "2. Безопасность платежей и ваучеров",
+    p1Title: "Платежный шлюз Dialog Genie",
+    p1Body:
+      "Онлайн-оплата выполняется напрямую на стороне шлюза Dialog Genie. Серверы LankaWayfinder.tours никогда не получают и не хранят номера карт или CVV-коды.",
+    p2Title: "Подписанные ссылки без персональных данных в URL",
+    p2Body:
+      "Страница подтверждения открывается по ссылке с подписью HMAC-SHA256 (?id=...&sig=...) без передачи ФИО, почты или сумм в адресе, с запретом индексации noindex и Cache-Control: no-store.",
+    s3Title: "3. Аналитика и сторонние сервисы",
+    b1Label: "Минимальная телеметрия:",
+    b1Body:
+      "На публичных страницах гидов PostHog работает с отключенным autocapture, без записи видео-сессий и удаляет query-параметры из внешних кликов.",
+    b2Label: "Защита чувствительных страниц:",
+    b2Body:
+      "На маршрутах /contact/ и /booking-confirmation/ скрипты аналитики и виджеты партнеров полностью отключены.",
+    b3Label: "Проксирование карт на сервере:",
+    b3Body:
+      "Поиск адресов и расчет дистанции проходят через Cloudflare Workers с проверкой географических границ Шри-Ланки.",
+    b4Label: "Партнерские платформы:",
+    b4Body:
+      "При переходе для бронирования туров на GetYourGuide или отелей на Trip.com действуют политики конфиденциальности этих сервисов.",
+    s4Title: "4. Сроки хранения и ваши права",
+    s4Body1:
+      "Мы храним записи о бронировании ровно столько, сколько нужно для организации поездки и финансовой отчетности. Вы можете в любой момент запросить доступ, исправление или удаление ваших данных.",
+    s4ContactLead: "Напишите на lankawayfinder@gmail.com или воспользуйтесь формой связи:"
+  },
+  it: {
+    title: "Informativa sulla Privacy | LankaWayfinder.tours",
+    heading: "Informativa sulla Privacy",
+    desc: "Come LankaWayfinder.tours protegge la tua privacy: minimizzazione dei dati, pagamenti ospitati su Dialog Genie, telemetria ridotta e diritti di cancellazione.",
+    lead: "Progettata secondo il principio della minimizzazione dei dati: se un'informazione non serve per assegnare il tuo autista o verificare un pagamento, non la raccogliamo.",
+    summaryTitle: "In sintesi",
+    summaryBody:
+      "Non è richiesto alcun account e non vendiamo dati dei visitatori. I dati di prenotazione servono esclusivamente a coordinare l'autista e inviare la ricevuta. I dati della carta sono trattati solo dal gateway ospitato Dialog Genie. La telemetria disattiva autocapture e registrazione delle sessioni ed è spenta sulle pagine Contatti e Conferma Prenotazione.",
+    s1Title: "1. Dati raccolti e finalità (Minimizzazione)",
+    c1Title: "Prenotazioni ospite senza account",
+    c1Body:
+      "Nessuna registrazione obbligatoria. Per transfer o tour con autista raccogliamo solo nome, email, WhatsApp/telefono, punti di prelievo e destinazione, data/ora, numero volo, passeggeri e note operative.",
+    c2Title: "Richieste dal modulo di contatto",
+    c2Body:
+      "Raccogliamo esclusivamente nome, email di risposta, argomento e testo del messaggio per rispondere alla tua domanda senza riutilizzi promozionali.",
+    s2Title: "2. Pagamenti e sicurezza dei voucher",
+    p1Title: "Gateway ospitato Dialog Genie IPG",
+    p1Body:
+      "I pagamenti avvengono direttamente sull'ambiente sicuro di Dialog Genie. LankaWayfinder.tours non vede né memorizza mai numeri di carta o CVV.",
+    p2Title: "Link firmati privi di dati personali nell'URL",
+    p2Body:
+      "I link di conferma utilizzano una firma HMAC-SHA256 (?id=...&sig=...) senza inserire dati personali negli URL e applicano direttive noindex e Cache-Control: no-store.",
+    s3Title: "3. Statistiche e partner terzi",
+    b1Label: "Telemetria essenziale:",
+    b1Body:
+      "Sulle guide pubbliche PostHog opera con autocapture disattivato, senza session replay, con profili identified_only e rimozione dei parametri query.",
+    b2Label: "Nessun tracciamento sulle pagine sensibili:",
+    b2Body:
+      "Su /contact/ e /booking-confirmation/ script di analisi e widget affiliati sono disabilitati.",
+    b3Label: "Proxy server per mappe e distanze:",
+    b3Body:
+      "Ricerca luoghi e calcolo percorso passano attraverso Cloudflare Workers limitati ai confini dello Sri Lanka.",
+    b4Label: "Partner affiliati:",
+    b4Body:
+      "Quando prenoti escursioni su GetYourGuide o hotel su Trip.com si applicano le rispettive informative sulla privacy.",
+    s4Title: "4. Conservazione e diritti dell'utente",
+    s4Body1:
+      "I dati delle prenotazioni vengono conservati solo per il tempo necessario all'esecuzione del servizio e agli obblighi contabili. Puoi chiedere accesso, rettifica o cancellazione in qualsiasi momento.",
+    s4ContactLead: "Scrivi a lankawayfinder@gmail.com o usa il modulo di contatto:"
+  },
+  es: {
+    title: "Política de Privacidad | LankaWayfinder.tours",
+    heading: "Política de Privacidad",
+    desc: "Cómo protege tu privacidad LankaWayfinder.tours: minimización estricta de datos, pasarela segura Dialog Genie, telemetría limitada y derechos de acceso y supresión.",
+    lead: "Diseñada bajo el principio de minimización de datos: si un dato no es indispensable para coordinar tu chófer o verificar un pago, no lo solicitamos ni lo almacenamos.",
+    summaryTitle: "Resumen de privacidad",
+    summaryBody:
+      "No exigimos crear cuentas ni comercializamos perfiles. Los datos de reserva se utilizan únicamente para coordinar al chófer y emitir tu comprobante. Los datos de tarjeta se introducen exclusivamente en la pasarela alojada de Dialog Genie. La analítica desactiva la captura automática y las grabaciones de sesión, y permanece deshabilitada en Contacto y Confirmación de Reserva.",
+    s1Title: "1. Qué datos recogemos y para qué",
+    c1Title: "Reservas como invitado sin cuenta",
+    c1Body:
+      "Sin registro previo. Solo solicitamos nombre, correo, WhatsApp/teléfono, origen y destino, fecha/hora, número de vuelo, pasajeros e instrucciones para prestar el servicio.",
+    c2Title: "Consultas al centro de contacto",
+    c2Body:
+      "Únicamente recogemos tu nombre, correo de respuesta, tema y mensaje para contestar tu consulta de logística o ruta, sin envíos comerciales posteriores.",
+    s2Title: "2. Seguridad en pagos y comprobantes",
+    p1Title: "Pasarela alojada Dialog Genie IPG",
+    p1Body:
+      "El cobro con tarjeta se realiza íntegramente en la pasarela segura de Dialog Genie. LankaWayfinder.tours nunca accede ni almacena números de tarjeta ni códigos CVV.",
+    p2Title: "Enlaces firmados sin datos personales en la URL",
+    p2Body:
+      "Las confirmaciones emplean firma HMAC-SHA256 (?id=...&sig=...) sin exponer datos personales en la URL e incluyen cabeceras noindex y Cache-Control: no-store.",
+    s3Title: "3. Telemetría y servicios externos",
+    b1Label: "Analítica respetuosa con la privacidad:",
+    b1Body:
+      "Las páginas públicas usan PostHog sin autocapture, sin grabación de sesión, con perfiles identified_only y eliminando parámetros de consulta en enlaces salientes.",
+    b2Label: "Páginas sensibles sin rastreadores:",
+    b2Body:
+      "En /contact/ y /booking-confirmation/ no se cargan scripts de analítica ni de widgets de afiliados.",
+    b3Label: "Proxy de mapas en servidor:",
+    b3Body:
+      "Las búsquedas de lugares y cálculo de distancias pasan por Cloudflare Workers limitados geográficamente a Sri Lanka.",
+    b4Label: "Socios de reservas:",
+    b4Body:
+      "Las reservas de tours en GetYourGuide o alojamientos en Trip.com se rigen por las políticas de privacidad de cada plataforma.",
+    s4Title: "4. Conservación y tus derechos",
+    s4Body1:
+      "Guardamos los registros solo durante el tiempo necesario para ejecutar tu viaje y cumplir obligaciones contables. Puedes solicitar acceso, rectificación o eliminación de tus datos en cualquier momento.",
+    s4ContactLead: "Escríbenos a lankawayfinder@gmail.com o utiliza nuestro formulario de contacto:"
+  }
+};
+
+const c = copyByLang[lang] || copyByLang.en;
+---
+
+<BaseLayout
+  title={c.title}
+  description={c.desc}
+  currentPath={`/${lang}/privacy-policy/`}
+  lang={lang}
+>
+  <section class="section" style="padding-top:clamp(3.5rem, 6vw, 5rem);padding-bottom:clamp(2.5rem, 4vw, 3.5rem);">
+    <div class="container" style="max-width:960px;">
+      <!-- Breadcrumbs -->
+      <nav aria-label="Breadcrumb" style="font-size:0.875rem;color:var(--ink-muted);margin-bottom:1.25rem;display:flex;align-items:center;gap:0.5rem;" data-ui>
+        <a href={getLocalizedUrl(lang, "/")} style="color:var(--accent-amber);">{t("nav.home")}</a>
+        <span>/</span>
+        <span style="color:var(--ink-primary);font-weight:600;">{t("footer.privacy")}</span>
+      </nav>
+
+      <h1 class="animate-enter" style="margin-bottom:1rem;">{c.heading}</h1>
+      <p class="lead animate-enter" style="max-width:60ch;margin-bottom:2rem;">
+        {c.lead}
+      </p>
+
+      <!-- JSON-LD BreadcrumbList Schema -->
+      <script type="application/ld+json" set:html={JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": t("nav.home"),
+            "item": `https://lankawayfinder.tours${getLocalizedUrl(lang, "/")}`
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": t("footer.privacy"),
+            "item": `https://lankawayfinder.tours/${lang}/privacy-policy/`
+          }
+        ]
+      })} />
+    </div>
+  </section>
+
+  <!-- Content Section -->
+  <section class="section--surface" style="padding-top:clamp(3rem, 5vw, 4.5rem);padding-bottom:clamp(4rem, 6vw, 6rem);">
+    <div class="container" style="max-width:960px;">
+      <article class="policy-content animate-enter" data-ui>
+        <div class="summary-box animate-enter">
+          <strong style="font-family:var(--font-serif);font-size:1.25rem;color:var(--ink-primary);display:block;margin-bottom:0.6rem;font-weight:500;">
+            {c.summaryTitle}
+          </strong>
+          <p style="margin:0;font-size:1rem;color:var(--ink-body);line-height:1.65;">
+            {c.summaryBody}
+          </p>
+        </div>
+
+        <section class="policy-block animate-enter">
+          <h2>{c.s1Title}</h2>
+          <div class="rules-grid">
+            <div class="rule-card">
+              <strong>{c.c1Title}</strong>
+              <p>{c.c1Body}</p>
+            </div>
+            <div class="rule-card">
+              <strong>{c.c2Title}</strong>
+              <p>{c.c2Body}</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="policy-block animate-enter">
+          <h2>{c.s2Title}</h2>
+          <div class="partners-stack">
+            <div class="partner-card">
+              <div class="partner-card__title">{c.p1Title}</div>
+              <p>{c.p1Body}</p>
+            </div>
+            <div class="partner-card">
+              <div class="partner-card__title">{c.p2Title}</div>
+              <p>{c.p2Body}</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="policy-block animate-enter">
+          <h2>{c.s3Title}</h2>
+          <ul class="criteria-list">
+            <li><strong>{c.b1Label}</strong> {c.b1Body}</li>
+            <li><strong>{c.b2Label}</strong> {c.b2Body}</li>
+            <li><strong>{c.b3Label}</strong> {c.b3Body}</li>
+            <li><strong>{c.b4Label}</strong> {c.b4Body}</li>
+          </ul>
+        </section>
+
+        <section class="policy-block animate-enter">
+          <h2>{c.s4Title}</h2>
+          <p style="font-size:1rem;color:var(--ink-body);line-height:1.65;margin:0;">
+            {c.s4Body1}
+          </p>
+          <p style="font-size:1rem;color:var(--ink-body);line-height:1.65;margin:0;">
+            {c.s4ContactLead} <a href={getLocalizedUrl(lang, "/contact/")} style="color:var(--accent-gold);text-decoration:underline;font-weight:600;">{t("nav.contact")}</a>
+          </p>
+        </section>
+      </article>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .policy-content {
+    display: flex;
+    flex-direction: column;
+    gap: 2.75rem;
+  }
+
+  .summary-box {
+    background-color: #FFFFFF;
+    border: 1px solid var(--border-subtle);
+    border-left: 4px solid var(--accent-amber);
+    padding: clamp(1.5rem, 3.5vw, 2.25rem);
+    border-radius: var(--radius-lg);
+  }
+
+  .policy-block {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .policy-block h2 {
+    font-size: clamp(1.5rem, 1.35rem + 0.9vw, 2rem);
+    margin: 0;
+  }
+
+  .partners-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    margin-top: 0.25rem;
+  }
+
+  .partner-card {
+    background-color: #FFFFFF;
+    border: 1px solid var(--border-subtle);
+    padding: 1.75rem;
+    border-radius: var(--radius-lg);
+  }
+
+  .partner-card__title {
+    font-family: var(--font-serif);
+    font-size: 1.25rem;
+    color: var(--ink-primary);
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+  }
+
+  .partner-card p {
+    margin: 0;
+    font-size: 1rem;
+    color: var(--ink-body);
+    line-height: 1.6;
+  }
+
+  .rules-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+    margin-top: 0.25rem;
+  }
+
+  @media (min-width: 640px) {
+    .rules-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  .rule-card {
+    background-color: #FFFFFF;
+    border: 1px solid var(--border-subtle);
+    padding: 1.5rem;
+    border-radius: var(--radius-lg);
+  }
+
+  .rule-card strong {
+    display: block;
+    font-family: var(--font-serif);
+    font-size: 1.15rem;
+    color: var(--accent-amber);
+    margin-bottom: 0.45rem;
+    font-weight: 600;
+  }
+
+  .rule-card p {
+    margin: 0;
+    font-size: 1rem;
+    color: var(--ink-body);
+    line-height: 1.55;
+  }
+
+  .criteria-list {
+    list-style: none;
+    padding: 0;
+    margin: 0.25rem 0 0 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .criteria-list li {
+    background-color: #FFFFFF;
+    border: 1px solid var(--border-subtle);
+    padding: 1.25rem 1.5rem;
+    border-radius: var(--radius);
+    font-size: 1rem;
+    color: var(--ink-body);
+    line-height: 1.6;
+  }
+
+  .criteria-list strong {
+    color: var(--ink-primary);
+  }
+</style>

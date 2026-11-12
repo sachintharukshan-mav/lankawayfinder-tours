@@ -10,7 +10,6 @@
 
 import { constantTimeEqual } from "./_lib/booking-token.js";
 import {
-  ADMIN_EMAIL_DEFAULT,
   dispatchConfirmedBookingNotifications,
   dispatchGenericGenieAlert,
   getGenieBaseHost,
@@ -19,10 +18,17 @@ import {
   verifyGenieTransactionForBooking
 } from "./_lib/dispatch.js";
 
+const WEBHOOK_MAX_AGE_MS = 10 * 60 * 1000;
+
 function jsonResponse(data, status = 200) {
   return new Response(JSON.stringify(data), {
     status,
-    headers: { "Content-Type": "application/json" }
+    headers: {
+      "Content-Type": "application/json",
+      "Cache-Control": "no-store",
+      "X-Content-Type-Options": "nosniff",
+      "X-Robots-Tag": "noindex, nofollow"
+    }
   });
 }
 
@@ -34,6 +40,18 @@ async function sha256Hex(input) {
     .join("");
 }
 
+function parseWebhookTimestampMs(rawTimestamp) {
+  const trimmed = String(rawTimestamp || "").trim();
+  if (!trimmed) return NaN;
+  if (/^\d+$/.test(trimmed)) {
+    const num = Number(trimmed);
+    if (!Number.isFinite(num)) return NaN;
+    return trimmed.length <= 10 ? num * 1000 : num;
+  }
+  const parsed = Date.parse(trimmed);
+  return Number.isFinite(parsed) ? parsed : NaN;
+}
+
 async function verifyGenieWebhookSignature(request, apiKey) {
   const signature = (request.headers.get("X-Signature") || request.headers.get("x-signature") || "").trim();
   if (!signature) return { provided: false, valid: false };
@@ -41,6 +59,15 @@ async function verifyGenieWebhookSignature(request, apiKey) {
 
   const nonce = request.headers.get("X-Signature-Nonce") || request.headers.get("x-signature-nonce") || "";
   const timestamp = request.headers.get("X-Signature-Timestamp") || request.headers.get("x-signature-timestamp") || "";
+  if (!nonce.trim() || !timestamp.trim()) {
+    return { provided: true, valid: false };
+  }
+
+  const tsMs = parseWebhookTimestampMs(timestamp);
+  if (!Number.isFinite(tsMs) || Math.abs(Date.now() - tsMs) > WEBHOOK_MAX_AGE_MS) {
+    return { provided: true, valid: false };
+  }
+
   const expected = await sha256Hex(`${nonce}${timestamp}${apiKey.trim()}`);
 
   return {
@@ -55,11 +82,12 @@ async function fetchGenieTransaction(env, apiKey, genieTxId) {
     headers: {
       Accept: "application/json",
       Authorization: apiKey.trim()
-    }
+    },
+    signal: AbortSignal.timeout(8000)
   });
   if (!res.ok) return { ok: false, status: res.status, data: null };
   const data = await res.json().catch(() => null);
-  return { ok: Boolean(data && typeof data === "object"), status: res.status, data };
+  return { ok: Boolean(data && typeof data === "object" && !Array.isArray(data)), status: res.status, data };
 }
 
 export async function onRequestGet() {
@@ -92,7 +120,6 @@ export async function onRequestPost(context) {
   const { request, env } = context;
   const url = new URL(request.url);
   const siteOrigin = url.origin || "https://lankawayfinder.tours";
-  const adminEmail = (env && env.ADMIN_EMAIL) || ADMIN_EMAIL_DEFAULT;
 
   try {
     const apiKey = String(env?.GENIE_API_KEY || "").trim();
@@ -105,7 +132,15 @@ export async function onRequestPost(context) {
       return jsonResponse({ error: "Invalid webhook signature" }, 401);
     }
 
-    const payload = await request.json().catch(() => ({}));
+    let payload;
+    try {
+      payload = await request.json();
+    } catch {
+      return jsonResponse({ error: "Invalid JSON webhook payload" }, 400);
+    }
+    if (!payload || typeof payload !== "object" || Array.isArray(payload)) {
+      return jsonResponse({ error: "Webhook payload must be a JSON object" }, 400);
+    }
     let bookingId = String(payload.localId || payload.bookingId || "").trim();
     const genieTxId = String(payload.transactionId || payload.id || "").trim();
     let state = String(payload.state || payload.status || "").toUpperCase().trim();
@@ -221,12 +256,10 @@ export async function onRequestPost(context) {
         ok: true,
         transactionId: genieTxId || null,
         bookingId: bookingId || null,
-        dispatchedTo: genericResult.deliveredTo || adminEmail,
         emailChannel: genericResult.channel || "none",
         note:
           genericResult.note ||
-          genericResult.error ||
-          "Global webhook CONFIRMED transaction processed (no local booking record matched)."
+          (genericResult.error ? "Webhook alert delivery degraded." : "Global webhook CONFIRMED transaction processed (no local booking record matched).")
       });
     }
 
@@ -237,11 +270,12 @@ export async function onRequestPost(context) {
 
     const dispatchResult = await dispatchConfirmedBookingNotifications(env, booking, {
       siteOrigin,
-      forceResend: Boolean(payload.forceResend)
+      forceResend: Boolean(sigCheck.valid && payload.forceResend === true)
     });
 
     return jsonResponse(dispatchResult);
   } catch (err) {
-    return jsonResponse({ error: err?.message || "Webhook processing failed" }, 500);
+    console.error("Genie webhook processing failed:", err);
+    return jsonResponse({ error: "Webhook processing failed" }, 500);
   }
 }

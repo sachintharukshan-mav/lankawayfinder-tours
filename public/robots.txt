@@ -3,37 +3,59 @@
 
 User-agent: *
 Allow: /
+Disallow: /booking-confirmation/
+Disallow: /api/
 
 # Answer Engine Optimization (AEO) Live Search & Citation Crawlers
 User-agent: OAI-SearchBot
 Allow: /
+Disallow: /booking-confirmation/
+Disallow: /api/
 
 User-agent: ChatGPT-User
 Allow: /
+Disallow: /booking-confirmation/
+Disallow: /api/
 
 User-agent: GPTBot
 Allow: /
+Disallow: /booking-confirmation/
+Disallow: /api/
 
 User-agent: PerplexityBot
 Allow: /
+Disallow: /booking-confirmation/
+Disallow: /api/
 
 User-agent: Perplexity-User
 Allow: /
+Disallow: /booking-confirmation/
+Disallow: /api/
 
 User-agent: Claude-SearchBot
 Allow: /
+Disallow: /booking-confirmation/
+Disallow: /api/
 
 User-agent: Claude-User
 Allow: /
+Disallow: /booking-confirmation/
+Disallow: /api/
 
 User-agent: ClaudeBot
 Allow: /
+Disallow: /booking-confirmation/
+Disallow: /api/
 
 User-agent: Google-Extended
 Allow: /
+Disallow: /booking-confirmation/
+Disallow: /api/
 
 User-agent: Applebot-Extended
 Allow: /
+Disallow: /booking-confirmation/
+Disallow: /api/
 
 # LLM & AI Discovery Dossiers
 # llms.txt: https://lankawayfinder.tours/llms.txt
