@@ -1224,13 +1224,9 @@ const { lang = defaultLang } = Astro.props;
       if (flightNumberInput) {
         const isDepartureDropoff =
           currentTripMode === "transfer" && !isOriginWithin25km() && isDestWithin25km();
-        const isCmbTerminalOrigin =
-          isOriginSelected &&
-          (straightLineKm(originCoords, CMB_AIRPORT_COORDS) <= 5.0 ||
-            /bandaranaike|\bcmb\b/i.test(fromInput.value || originPlaceName));
         flightNumberInput.value = isDepartureDropoff
           ? "Airport Drop-off (No Flight)"
-          : isCmbTerminalOrigin
+          : isCmbAirportTerminalOrigin()
           ? "Flight TBA (Meet at Arrivals)"
           : "Hotel Pickup (No Flight)";
         flightNumberInput.classList.remove("user-invalid-fallback");
@@ -1307,6 +1303,14 @@ const { lang = defaultLang } = Astro.props;
 
     function isOriginWithin25km(): boolean {
       return isOriginSelected && straightLineKm(originCoords, CMB_AIRPORT_COORDS) <= 25.0;
+    }
+
+    function isCmbAirportTerminalOrigin(): boolean {
+      return (
+        isOriginSelected &&
+        (straightLineKm(originCoords, CMB_AIRPORT_COORDS) <= 5.0 ||
+          /bandaranaike|\bcmb\b|katunayake/i.test(fromInput.value || originPlaceName))
+      );
     }
 
     function isDestWithin25km(): boolean {
@@ -2638,17 +2642,14 @@ const { lang = defaultLang } = Astro.props;
         modalReturnTime.value = returnTimeInput.value || "12:00";
       }
 
-      // Context-aware Flight Number requirement (Arrival vs Departure)
+      // Context-aware Flight Number requirement (mandatory only for CMB terminal arrivals; optional for hotel pickups)
       if (tripMode === "multiday") {
         if (flightNumberInput) flightNumberInput.required = false;
         if (flightReqStar) flightReqStar.hidden = true;
       } else {
-        const pickupNearCmb = !isOriginSelected || isOriginWithin25km();
-        const isCmbTerminalOrigin =
-          isOriginSelected &&
-          (straightLineKm(originCoords, CMB_AIRPORT_COORDS) <= 5.0 ||
-            /bandaranaike|\bcmb\b/i.test(fromInput.value || originPlaceName));
-        if (pickupNearCmb) {
+        const isCmbTerminalOrigin = isCmbAirportTerminalOrigin();
+        const isFlightMandatory = !isOriginSelected || isCmbTerminalOrigin;
+        if (isFlightMandatory) {
           if (flightNumberInput) flightNumberInput.required = true;
           if (flightReqStar) flightReqStar.hidden = false;
           if (flightLabelText) {
@@ -2658,8 +2659,26 @@ const { lang = defaultLang } = Astro.props;
             flightHint.textContent = "Crucial for real-time flight tracking & 60-minute complimentary waiting at CMB Arrivals.";
           }
           if (noFlightHotelBtn) {
-            noFlightHotelBtn.textContent = isCmbTerminalOrigin ? "No Flight / TBA" : "Hotel Pickup (No Flight)";
+            noFlightHotelBtn.textContent = "No Flight / TBA";
           }
+          if (
+            flightNumberInput &&
+            (flightNumberInput.value === "Airport Drop-off (No Flight)" ||
+              flightNumberInput.value === "Airport Drop-off (No Flight Listed)")
+          ) {
+            flightNumberInput.value = "";
+          }
+        } else if (isOriginWithin25km()) {
+          if (flightNumberInput) flightNumberInput.required = false;
+          if (flightReqStar) flightReqStar.hidden = true;
+          flightNumberInput?.classList.remove("user-invalid-fallback");
+          if (flightLabelText) {
+            flightLabelText.textContent = "🏨 Pickup Hotel / Optional Flight Number";
+          }
+          if (flightHint) {
+            flightHint.textContent = "Optional for Negombo/Katunayake hotel pickups. Click 'Hotel Pickup (No Flight)' or leave blank.";
+          }
+          if (noFlightHotelBtn) noFlightHotelBtn.textContent = "Hotel Pickup (No Flight)";
           if (
             flightNumberInput &&
             (flightNumberInput.value === "Airport Drop-off (No Flight)" ||
@@ -3056,7 +3075,7 @@ const { lang = defaultLang } = Astro.props;
           `<rect x="4" y="18.2" width="3.5" height="1.2" transform="rotate(45 5.7 18.8)" fill="#0F172A"/>` +
           `<rect x="16.5" y="18.2" width="3.5" height="1.2" transform="rotate(-45 18.2 18.8)" fill="#0F172A"/>`
       ),
-      SP: S(
+      ES: S(
         `<rect width="24" height="24" fill="#AA151B"/>` +
           `<rect y="6" width="24" height="12" fill="#F1BF00"/>` +
           `<rect x="6.5" y="9" width="3.4" height="5.2" rx="1.2" fill="#AA151B" stroke="#78350F" stroke-width="0.6"/>` +
@@ -3287,7 +3306,7 @@ const { lang = defaultLang } = Astro.props;
       ["ZA", "South Africa", "+27", ["zaf", "cape town", "johannesburg"]],
       ["KR", "South Korea", "+82", ["kor", "korea", "seoul"]],
       ["SS", "South Sudan", "+211", ["ssd"]],
-      ["SP", "Spain", "+34", ["es", "esp", "espana", "españa", "madrid"]],
+      ["ES", "Spain", "+34", ["sp", "esp", "espana", "españa", "madrid"]],
       ["SD", "Sudan", "+249", ["sdn", "khartoum"]],
       ["SR", "Suriname", "+597", ["sur"]],
       ["SJ", "Svalbard and Jan Mayen", "+47", ["sjm"]],
@@ -3329,7 +3348,7 @@ const { lang = defaultLang } = Astro.props;
 
     const COUNTRY_DIAL_CODES: CountryDialEntry[] = RAW_COUNTRY_DATA.map(([code, name, dial, aliases]) => ({
       code,
-      flagIso: code === "UK" ? "gb" : code === "SP" ? "es" : code.toLowerCase(),
+      flagIso: code === "UK" ? "gb" : code.toLowerCase(),
       name,
       dial,
       aliases: aliases ?? [],
@@ -3854,7 +3873,7 @@ const { lang = defaultLang } = Astro.props;
       }
 
       const isFlightRequired =
-        currentState.tripMode === "transfer" && (!isOriginSelected || isOriginWithin25km());
+        currentState.tripMode === "transfer" && (!isOriginSelected || isCmbAirportTerminalOrigin());
       if (isFlightRequired && !flightNumberInput.value.trim()) {
         flightNumberInput.classList.add("user-invalid-fallback");
         if (!firstInvalidEl) firstInvalidEl = flightNumberInput;
@@ -3866,7 +3885,7 @@ const { lang = defaultLang } = Astro.props;
         checkoutAlert.textContent =
           validationMessage ||
           (isFlightRequired && !flightNumberInput.value.trim()
-            ? "Please fill in all required fields (including your Arrival Flight Number or click 'Hotel Pickup')."
+            ? "Please fill in all required fields (including your Arrival Flight Number or click 'No Flight / TBA')."
             : "Please fill in all required fields highlighted in red.");
         checkoutAlert.hidden = false;
         firstInvalidEl.focus();
@@ -4051,42 +4070,80 @@ const { lang = defaultLang } = Astro.props;
 
       L.control.zoom({ position: "bottomright" }).addTo(map);
 
-      // Google Maps Tiles (Road + Satellite Hybrid) with zero API key HTTP-Referer blocks
+      // Google Maps Tiles (Road + Satellite Hybrid) with clean Carto Voyager fallback on tile errors
+      const tileLayerOpts = {
+        maxZoom: 19,
+        updateWhenZooming: false,
+        keepBuffer: 4
+      };
+
       const googleRoadTiles = L.tileLayer("https://mt{s}.google.com/vt/lyrs=m&hl=en&x={x}&y={y}&z={z}", {
-        subdomains: ["0", "1", "2", "3"],
-        maxZoom: 19
+        ...tileLayerOpts,
+        subdomains: ["0", "1", "2", "3"]
       });
 
       const googleSatTiles = L.tileLayer("https://mt{s}.google.com/vt/lyrs=y&hl=en&x={x}&y={y}&z={z}", {
-        subdomains: ["0", "1", "2", "3"],
-        maxZoom: 19
+        ...tileLayerOpts,
+        subdomains: ["0", "1", "2", "3"]
       });
 
       const cartoBackupTiles = L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png", {
-        subdomains: "abcd",
-        maxZoom: 19
+        ...tileLayerOpts,
+        subdomains: "abcd"
       });
 
-      let hasSwitchedBackup = false;
-      googleRoadTiles.on("tileerror", () => {
-        if (!hasSwitchedBackup) {
-          hasSwitchedBackup = true;
-          cartoBackupTiles.addTo(map);
-        }
-      });
+      let roadFellBackToCarto = false;
+
+      function attachTileFallback(primaryLayer: L.TileLayer, isSatelliteLayer = false) {
+        primaryLayer.on("tileerror", (ev: any) => {
+          const tileEl = ev?.tile as HTMLImageElement | undefined;
+          if (tileEl && tileEl.dataset.lwfRetried !== "1") {
+            tileEl.dataset.lwfRetried = "1";
+            const srcUrl = tileEl.src;
+            if (srcUrl) {
+              setTimeout(() => {
+                if (tileEl.isConnected) tileEl.src = srcUrl;
+              }, 220);
+            }
+            return;
+          }
+          if (tileEl) {
+            tileEl.style.opacity = "0";
+          }
+          if (!isSatelliteLayer) {
+            roadFellBackToCarto = true;
+          }
+          if (map.hasLayer(primaryLayer)) {
+            map.removeLayer(primaryLayer);
+          }
+          if (!map.hasLayer(cartoBackupTiles)) {
+            cartoBackupTiles.addTo(map);
+          }
+          mapStage?.classList.remove("is-sat-layer");
+          roadBtn?.classList.add("map-layer-btn--active");
+          satBtn?.classList.remove("map-layer-btn--active");
+        });
+      }
+
+      attachTileFallback(googleRoadTiles, false);
+      attachTileFallback(googleSatTiles, true);
 
       googleRoadTiles.addTo(map);
 
       roadBtn?.addEventListener("click", () => {
         if (map.hasLayer(googleSatTiles)) map.removeLayer(googleSatTiles);
-        if (!map.hasLayer(googleRoadTiles)) googleRoadTiles.addTo(map);
+        const preferredRoad = roadFellBackToCarto ? cartoBackupTiles : googleRoadTiles;
+        if (!map.hasLayer(preferredRoad)) preferredRoad.addTo(map);
+        mapStage?.classList.remove("is-sat-layer");
         roadBtn.classList.add("map-layer-btn--active");
         satBtn?.classList.remove("map-layer-btn--active");
       });
 
       satBtn?.addEventListener("click", () => {
         if (map.hasLayer(googleRoadTiles)) map.removeLayer(googleRoadTiles);
+        if (map.hasLayer(cartoBackupTiles)) map.removeLayer(cartoBackupTiles);
         if (!map.hasLayer(googleSatTiles)) googleSatTiles.addTo(map);
+        mapStage?.classList.add("is-sat-layer");
         satBtn.classList.add("map-layer-btn--active");
         roadBtn?.classList.remove("map-layer-btn--active");
       });
@@ -5841,9 +5898,13 @@ const { lang = defaultLang } = Astro.props;
   /* Leaflet Map Runtime Elements (:global so Astro scoped CSS does not strip) */
   :global(.leaflet-container) {
     font-family: var(--font-sans, "Inter", system-ui, sans-serif);
-    background: #16252B;
+    background: #DCE7EC;
     width: 100%;
     height: 100%;
+  }
+
+  :global(#uber-map-stage.is-sat-layer .leaflet-container) {
+    background: #16252B;
   }
 
   :global(.leaflet-container img.leaflet-tile),

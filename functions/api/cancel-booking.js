@@ -184,7 +184,8 @@ export async function onRequestPost(context) {
       {
         ok: true,
         refundEligible: true,
-        autoDispatched: Boolean(dispatchResult?.ok),
+        autoDispatched: Boolean(dispatchResult?.deliveredToAdmin || dispatchResult?.customerEmailSent),
+        emailDispatch: dispatchResult || null,
         booking: cancelledBooking
       },
       200,

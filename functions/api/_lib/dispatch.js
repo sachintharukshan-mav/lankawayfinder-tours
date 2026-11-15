@@ -236,6 +236,47 @@ export async function sendAdminEmailWithResendFallback({ apiKey, senderEmail, ad
 }
 
 /**
+ * Sends a customer-facing transactional email via the configured verified sender,
+ * falling back to `onboarding@resend.dev` if domain verification is not yet active.
+ */
+async function sendCustomerEmailWithOnboardingFallback({
+  apiKey,
+  senderEmail,
+  adminEmail,
+  toEmail,
+  subject,
+  html,
+  label = "Customer email"
+}) {
+  try {
+    let res = await postResendEmail(apiKey, {
+      from: senderEmail,
+      to: [toEmail],
+      reply_to: adminEmail,
+      subject,
+      html
+    });
+    if (!res.ok) {
+      res = await postResendEmail(apiKey, {
+        from: "LankaWayfinder Bookings <onboarding@resend.dev>",
+        to: [toEmail],
+        reply_to: adminEmail,
+        subject,
+        html
+      });
+    }
+    if (res.ok) {
+      return { sent: true, error: "" };
+    }
+    console.warn(`${label} failed:`, res.status, res.data?.message);
+    return { sent: false, error: `${label} HTTP ${res.status}` };
+  } catch (err) {
+    console.warn(`${label} exception:`, err?.message || err);
+    return { sent: false, error: `${label} request failed` };
+  }
+}
+
+/**
  * Fallback email dispatch via FormSubmit AJAX API.
  */
 export async function sendFormSubmitAjax({
@@ -670,34 +711,17 @@ export async function dispatchConfirmedBookingNotifications(
 
     // Send customer invoice copy via configured sender, falling back to Resend onboarding sender if domain unverified
     if (booking.customerEmail) {
-      try {
-        const custHtml = buildCustomerInvoiceEmailHtml(booking, siteOrigin, invoiceSig, Boolean(env?.DB));
-        const custSubject = `Your Official Invoice & Chauffeur Voucher (${booking.invoiceId} • Flight ${flightNo}) — LankaWayfinder.tours`;
-        let custRes = await postResendEmail(env.RESEND_API_KEY, {
-          from: senderEmail,
-          to: [booking.customerEmail],
-          reply_to: adminEmail,
-          subject: custSubject,
-          html: custHtml
-        });
-        if (!custRes.ok) {
-          custRes = await postResendEmail(env.RESEND_API_KEY, {
-            from: "LankaWayfinder Bookings <onboarding@resend.dev>",
-            to: [booking.customerEmail],
-            reply_to: adminEmail,
-            subject: custSubject,
-            html: custHtml
-          });
-        }
-        customerEmailSent = Boolean(custRes.ok);
-        if (!custRes.ok) {
-          customerEmailError = `Customer email delivery HTTP ${custRes.status}`;
-          console.error("Customer invoice email failed:", custRes.status, custRes.data?.message);
-        }
-      } catch (custErr) {
-        customerEmailError = "Customer invoice email request failed";
-        console.error("Customer invoice email exception:", custErr?.message || custErr);
-      }
+      const custOutcome = await sendCustomerEmailWithOnboardingFallback({
+        apiKey: env.RESEND_API_KEY,
+        senderEmail,
+        adminEmail,
+        toEmail: booking.customerEmail,
+        subject: `Your Official Invoice & Chauffeur Voucher (${booking.invoiceId} • Flight ${flightNo}) — LankaWayfinder.tours`,
+        html: buildCustomerInvoiceEmailHtml(booking, siteOrigin, invoiceSig, Boolean(env?.DB)),
+        label: "Customer invoice email"
+      });
+      customerEmailSent = custOutcome.sent;
+      customerEmailError = custOutcome.error;
     }
   }
 
@@ -991,24 +1015,18 @@ export async function dispatchCancelledBookingNotifications(
         emailNote = adminSend.error;
       }
 
-      if (adminSend.domainVerified && booking.customerEmail) {
-        try {
-          const custRes = await postResendEmail(env.RESEND_API_KEY, {
-            from: senderEmail,
-            to: [booking.customerEmail],
-            reply_to: adminEmail,
-            subject: `Booking Cancelled & 100% Refund Initiated (${booking.bookingId}) — LankaWayfinder.tours`,
-            html: buildCustomerCancellationEmailHtml(booking, reason, siteOrigin, invoiceSig)
-          });
-          customerEmailSent = Boolean(custRes.ok);
-          if (!custRes.ok) {
-            customerEmailError = `Customer cancellation email HTTP ${custRes.status}`;
-            console.warn("Customer cancellation email failed:", custRes.status, custRes.data?.message);
-          }
-        } catch (custErr) {
-          customerEmailError = "Customer cancellation email request failed";
-          console.warn("Customer cancellation email exception:", custErr?.message || custErr);
-        }
+      if (booking.customerEmail) {
+        const custOutcome = await sendCustomerEmailWithOnboardingFallback({
+          apiKey: env.RESEND_API_KEY,
+          senderEmail,
+          adminEmail,
+          toEmail: booking.customerEmail,
+          subject: `Booking Cancelled & 100% Refund Initiated (${booking.bookingId}) — LankaWayfinder.tours`,
+          html: buildCustomerCancellationEmailHtml(booking, reason, siteOrigin, invoiceSig),
+          label: "Customer cancellation email"
+        });
+        customerEmailSent = custOutcome.sent;
+        customerEmailError = custOutcome.error;
       }
     }
 
@@ -1060,8 +1078,10 @@ export async function dispatchCancelledBookingNotifications(
     console.warn("Cancellation dispatch error:", err?.message || err);
   }
 
+  const emailDelivered = deliveredDirectlyToAdmin || customerEmailSent || emailDispatchedVia !== "none";
+
   return {
-    ok: true,
+    ok: emailDelivered,
     bookingId: booking.bookingId,
     invoiceId: booking.invoiceId || "",
     emailChannel: emailDispatchedVia,
