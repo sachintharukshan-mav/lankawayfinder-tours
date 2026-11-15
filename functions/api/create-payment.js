@@ -14,6 +14,8 @@ import {
 } from "./_lib/dispatch.js";
 import {
   buildCorsHeaders,
+  buildMultiStopRouteCacheKey,
+  collapseConsecutiveStops,
   evaluateRequestCors,
   normalizeCoord,
   readGoogleMapsCache,
@@ -32,10 +34,10 @@ const SRI_LANKA_BOUNDS = {
 };
 
 const VEHICLE_RATES = {
-  compact: { label: "Economy Compact Car", baseTransferUsd: 20, perKmUsd: 0.25, dailyMultiDayUsd: 52, maxPax: 2 },
-  sedan: { label: "Comfort Hybrid Sedan", baseTransferUsd: 24, perKmUsd: 0.31, dailyMultiDayUsd: 68, maxPax: 3 },
-  minivan: { label: "Executive KDH Mini-Van", baseTransferUsd: 34, perKmUsd: 0.39, dailyMultiDayUsd: 85, maxPax: 6 },
-  hiace: { label: "Grand High-Roof KDH Van", baseTransferUsd: 40, perKmUsd: 0.45, dailyMultiDayUsd: 102, maxPax: 9 }
+  compact: { label: "Economy Compact Car", baseTransferUsd: 20, perKmUsd: 0.25, dailyMultiDayUsd: 60, maxPax: 2 },
+  sedan: { label: "Comfort Hybrid Sedan", baseTransferUsd: 24, perKmUsd: 0.31, dailyMultiDayUsd: 80, maxPax: 3 },
+  minivan: { label: "Executive KDH Mini-Van", baseTransferUsd: 34, perKmUsd: 0.39, dailyMultiDayUsd: 115, maxPax: 6 },
+  hiace: { label: "Grand High-Roof KDH Van", baseTransferUsd: 40, perKmUsd: 0.45, dailyMultiDayUsd: 130, maxPax: 9 }
 };
 
 const ALLOWED_AIRPORT_HUBS = {
@@ -111,6 +113,57 @@ function isValidIsoDate(dateStr) {
   const [y, m, d] = dateStr.split("-").map(Number);
   const dt = new Date(Date.UTC(y, m - 1, d));
   return dt.getUTCFullYear() === y && dt.getUTCMonth() === m - 1 && dt.getUTCDate() === d;
+}
+
+function addIsoDays(isoDate, offsetDays) {
+  const [y, m, d] = isoDate.split("-").map(Number);
+  return new Date(Date.UTC(y, m - 1, d + offsetDays)).toISOString().slice(0, 10);
+}
+
+function diffIsoDaysInclusive(startIso, endIso) {
+  const [sy, sm, sd] = startIso.split("-").map(Number);
+  const [ey, em, ed] = endIso.split("-").map(Number);
+  return Math.round((Date.UTC(ey, em - 1, ed) - Date.UTC(sy, sm - 1, sd)) / 86400000) + 1;
+}
+
+function formatMultidayWaypointLabel(tourDays, stops) {
+  if (!Array.isArray(stops) || stops.length === 0) {
+    return "Custom Multi-Day Circuit Stops Included";
+  }
+  const chain = [];
+  for (const stop of stops) {
+    const label = String(stop.shortLabel || stop.name || "").replace(/\s+/g, " ").trim();
+    if (!label) continue;
+    const prev = chain[chain.length - 1];
+    if (!prev || prev.toLowerCase() !== label.toLowerCase()) {
+      chain.push(label);
+    }
+  }
+  if (chain.length === 0) {
+    return "Custom Multi-Day Circuit Stops Included";
+  }
+  const formatted = `${tourDays}-Day Circuit: ${chain.join(" -> ")}`;
+  if (formatted.length <= 220) return formatted;
+  return `${formatted.slice(0, 217).trimEnd()}...`;
+}
+
+function formatMultidaySpecialNotes(pickupDate, endDate, tourDays, stops, rawUserNotes) {
+  const cleanNotes = String(rawUserNotes || "").trim();
+  if (!Array.isArray(stops) || stops.length === 0) {
+    return cleanNotes.slice(0, 2000);
+  }
+  const header = `[Multi-Day Itinerary: ${pickupDate} to ${endDate} (${tourDays} Days)]`;
+  const dayLines = stops.map((s) => `Day ${s.day} (${s.date}): ${s.name}`);
+  const blocks = [header, ...dayLines];
+  if (cleanNotes && !cleanNotes.startsWith("[Multi-Day Itinerary")) {
+    blocks.push(`Passenger Notes: ${cleanNotes}`);
+  } else if (cleanNotes) {
+    const markerIdx = cleanNotes.indexOf("Passenger Notes:");
+    if (markerIdx !== -1) {
+      blocks.push(cleanNotes.slice(markerIdx));
+    }
+  }
+  return blocks.join("\n").slice(0, 2000);
 }
 
 function parseTimeMinutes(timeStr) {
@@ -543,21 +596,142 @@ export async function onRequestPost(context) {
     }
     const passengers = rawPax;
 
-    // Safe numeric parsing for tourDays (transfer bookings always store 1 day; multi-day stores 1..21)
-    let tourDays = tripMode === "transfer" ? 1 : 7;
-    if (isPresent(body.tourDays)) {
-      const parsedDays = Number(body.tourDays);
-      if (!Number.isFinite(parsedDays) || !Number.isInteger(parsedDays) || parsedDays < 1 || parsedDays > 21) {
-        return jsonError("Invalid tourDays: must be a whole number between 1 and 21.", 400, allowedOrigin);
+    // Safe numeric parsing for tourDays (transfer bookings store 1 day; multi-day validates 3..14 days & endDate)
+    let tourDays = 1;
+    let returnDate = "";
+    let returnTime = "";
+    let isRoundTrip = false;
+    let validatedMultidayStops = [];
+
+    if (tripMode === "transfer") {
+      if (isPresent(body.tourDays)) {
+        const parsedDays = Number(body.tourDays);
+        if (!Number.isFinite(parsedDays) || !Number.isInteger(parsedDays) || parsedDays < 1 || parsedDays > 21) {
+          return jsonError("Invalid tourDays: must be a whole number between 1 and 21.", 400, allowedOrigin);
+        }
       }
-      tourDays = tripMode === "transfer" ? 1 : parsedDays;
-    } else if (tripMode === "multiday" && (body.tourDays === null || body.tourDays === "")) {
-      return jsonError("Invalid tourDays: must be a whole number between 1 and 21.", 400, allowedOrigin);
+
+      isRoundTrip = parseBoolean(body.isRoundTrip);
+      if (isRoundTrip) {
+        returnDate = String(body.returnDate || "").trim();
+        returnTime = String(body.returnTime || "12:00").trim() || "12:00";
+        if (!returnDate || !isValidIsoDate(returnDate) || returnDate < pickupDate) {
+          return jsonError("Round-trip transfers require a valid returnDate on or after pickupDate.", 400, allowedOrigin);
+        }
+        const returnMins = parseTimeMinutes(returnTime);
+        if (returnMins === null) {
+          return jsonError("Invalid return pickup time format (expected HH:MM).", 400, allowedOrigin);
+        }
+        if (returnDate === pickupDate && pickupMins !== null && returnMins < pickupMins + 60) {
+          return jsonError(
+            "For same-day round trips, return pickup time must be at least 1 hour after outbound pickup time.",
+            400,
+            allowedOrigin
+          );
+        }
+      }
+    } else {
+      const rawEndDate = isPresent(body.endDate) ? String(body.endDate).trim() : "";
+      const rawReturnDate = isPresent(body.returnDate) ? String(body.returnDate).trim() : "";
+      if (rawEndDate && rawReturnDate && rawEndDate !== rawReturnDate) {
+        return jsonError("endDate and returnDate must match for multi-day tours.", 400, allowedOrigin);
+      }
+
+      const effectiveEndDate = rawEndDate || rawReturnDate;
+      if (effectiveEndDate) {
+        if (!isValidIsoDate(effectiveEndDate)) {
+          return jsonError("Please enter a valid tour endDate in YYYY-MM-DD format.", 400, allowedOrigin);
+        }
+        if (effectiveEndDate < pickupDate) {
+          return jsonError("Tour endDate cannot be earlier than pickupDate.", 400, allowedOrigin);
+        }
+        const derivedDays = diffIsoDaysInclusive(pickupDate, effectiveEndDate);
+        if (derivedDays < 3 || derivedDays > 14) {
+          return jsonError("Multi-day chauffeur tours must be between 3 and 14 days inclusive.", 400, allowedOrigin);
+        }
+        if (isPresent(body.tourDays)) {
+          const parsedDays = Number(body.tourDays);
+          if (!Number.isFinite(parsedDays) || !Number.isInteger(parsedDays) || parsedDays !== derivedDays) {
+            return jsonError(
+              "tourDays does not match the inclusive day count between pickupDate and endDate.",
+              400,
+              allowedOrigin
+            );
+          }
+        }
+        tourDays = derivedDays;
+        returnDate = effectiveEndDate;
+      } else {
+        if (body.tourDays === null || body.tourDays === "") {
+          return jsonError("Invalid tourDays: must be a whole number between 3 and 14.", 400, allowedOrigin);
+        }
+        if (isPresent(body.tourDays)) {
+          const parsedDays = Number(body.tourDays);
+          if (!Number.isFinite(parsedDays) || !Number.isInteger(parsedDays) || parsedDays < 3 || parsedDays > 14) {
+            return jsonError("Invalid tourDays: must be a whole number between 3 and 14.", 400, allowedOrigin);
+          }
+          tourDays = parsedDays;
+        } else {
+          tourDays = 7;
+        }
+        returnDate = addIsoDays(pickupDate, tourDays - 1);
+      }
+
+      if (body.multidayStops !== undefined) {
+        if (!Array.isArray(body.multidayStops) || body.multidayStops.length !== tourDays) {
+          return jsonError(
+            `Multi-day itineraries must include exactly ${tourDays} daily stops matching tourDays.`,
+            400,
+            allowedOrigin
+          );
+        }
+        for (let idx = 0; idx < body.multidayStops.length; idx++) {
+          const rawStop = body.multidayStops[idx];
+          if (!rawStop || typeof rawStop !== "object" || Array.isArray(rawStop)) {
+            return jsonError(`Invalid stop entry for Day ${idx + 1}.`, 400, allowedOrigin);
+          }
+          const stopName = String(rawStop.name || "").replace(/\s+/g, " ").trim();
+          if (!stopName) {
+            return jsonError(`Please select a valid Sri Lanka location name for Day ${idx + 1}.`, 400, allowedOrigin);
+          }
+          if (!isPresent(rawStop.lat) || !isPresent(rawStop.lng)) {
+            return jsonError(`Missing coordinates for Day ${idx + 1} (${stopName}).`, 400, allowedOrigin);
+          }
+          const sLat = Number(rawStop.lat);
+          const sLng = Number(rawStop.lng);
+          if (!isWithinSriLankaBounds(sLat, sLng)) {
+            return jsonError(
+              `Day ${idx + 1} coordinates (${stopName}) must be within Sri Lanka service bounds.`,
+              400,
+              allowedOrigin
+            );
+          }
+          const expectedDay = idx + 1;
+          if (isPresent(rawStop.day) && Number(rawStop.day) !== expectedDay) {
+            return jsonError(`Stop day index mismatch at Day ${expectedDay}.`, 400, allowedOrigin);
+          }
+          const expectedDate = addIsoDays(pickupDate, idx);
+          const rawStopDate = isPresent(rawStop.date) ? String(rawStop.date).trim() : expectedDate;
+          if (!isValidIsoDate(rawStopDate) || rawStopDate !== expectedDate) {
+            return jsonError(`Day ${expectedDay} stop date must match ${expectedDate}.`, 400, allowedOrigin);
+          }
+          const shortLabel = String(rawStop.shortLabel || stopName).replace(/\s+/g, " ").trim().slice(0, 48);
+          validatedMultidayStops.push({
+            day: expectedDay,
+            date: expectedDate,
+            name: stopName.slice(0, 140),
+            shortLabel,
+            lat: sLat,
+            lng: sLng
+          });
+        }
+      }
     }
 
     // Safe numeric parsing + coordinate verification for distanceKm and server-computed duration
     let distanceKm = 0;
     let routeDurationMins = 0;
+    let multidayCachedDurationMins = 0;
     if (tripMode === "transfer") {
       const distResult = await resolveTransferRouteMetrics(body, originCoords, env);
       if (distResult.error) {
@@ -567,28 +741,25 @@ export async function onRequestPost(context) {
       routeDurationMins = distResult.durationMins;
     } else {
       distanceKm = tourDays * 150;
-    }
-
-    // Validate round-trip rules
-    const isRoundTrip = tripMode === "transfer" ? parseBoolean(body.isRoundTrip) : false;
-    let returnDate = "";
-    let returnTime = "";
-    if (isRoundTrip) {
-      returnDate = String(body.returnDate || "").trim();
-      returnTime = String(body.returnTime || "12:00").trim() || "12:00";
-      if (!returnDate || !isValidIsoDate(returnDate) || returnDate < pickupDate) {
-        return jsonError("Round-trip transfers require a valid returnDate on or after pickupDate.", 400, allowedOrigin);
-      }
-      const returnMins = parseTimeMinutes(returnTime);
-      if (returnMins === null) {
-        return jsonError("Invalid return pickup time format (expected HH:MM).", 400, allowedOrigin);
-      }
-      if (returnDate === pickupDate && pickupMins !== null && returnMins < pickupMins + 60) {
-        return jsonError(
-          "For same-day round trips, return pickup time must be at least 1 hour after outbound pickup time.",
-          400,
-          allowedOrigin
-        );
+      if (validatedMultidayStops.length >= 2) {
+        const collapsedStops = collapseConsecutiveStops(validatedMultidayStops, 4);
+        if (collapsedStops.length < 2) {
+          distanceKm = 0;
+        } else {
+          try {
+            const routeCacheKey = await buildMultiStopRouteCacheKey(collapsedStops);
+            const cachedRoute = await readGoogleMapsCache(routeCacheKey, 604800);
+            if (cachedRoute.hit && Number.isFinite(Number(cachedRoute.data?.distanceKm))) {
+              distanceKm = Math.max(0, Math.round(Number(cachedRoute.data.distanceKm)));
+              const rawMins = Number(cachedRoute.data?.durationMins);
+              if (Number.isFinite(rawMins) && rawMins > 0) {
+                multidayCachedDurationMins = Math.round(rawMins);
+              }
+            }
+          } catch {
+            // Non-blocking: fall back cleanly to default included distance
+          }
+        }
       }
     }
 
@@ -673,9 +844,22 @@ export async function onRequestPost(context) {
       0,
       40
     );
+    const effectiveOriginCoords =
+      tripMode === "multiday" && validatedMultidayStops.length > 0
+        ? { lat: validatedMultidayStops[0].lat, lng: validatedMultidayStops[0].lng }
+        : originCoords;
+    const effectiveOriginName =
+      tripMode === "multiday" && validatedMultidayStops.length > 0
+        ? validatedMultidayStops[0].name
+        : verifiedOriginName;
+    const effectiveDestName =
+      tripMode === "multiday" && validatedMultidayStops.length > 0
+        ? validatedMultidayStops[validatedMultidayStops.length - 1].name
+        : String(body.destName || "Sigiriya").trim();
+
     const rawPickupDetail = String(body.pickupDetail || body.flightOrHotel || "").trim().slice(0, 120);
     const isCmbAirportOrigin = (() => {
-      const normalizedOrigin = String(verifiedOriginName || "").trim();
+      const normalizedOrigin = String(effectiveOriginName || "").trim();
       if (
         /\b(hotel|hotels|resort|resorts|villa|villas|inn|guest|transit|hostel|lodge|apartments|bungalow|homestay|motel|suites|retreat|beach|negombo|seeduwa|minuwangoda)\b/i.test(
           normalizedOrigin
@@ -686,29 +870,40 @@ export async function onRequestPost(context) {
       if (/(?:bandaranaike|\bcmb\b|\bbia\b|colombo\s+(?:int'?l\s+|international\s+)?airport)/i.test(normalizedOrigin)) {
         return true;
       }
-      return haversineKm(CMB_LAT, CMB_LNG, originCoords.lat, originCoords.lng) <= 1.1;
+      return haversineKm(CMB_LAT, CMB_LNG, effectiveOriginCoords.lat, effectiveOriginCoords.lng) <= 1.1;
     })();
     const isGenericOriginEcho =
       !rawPickupDetail ||
-      rawPickupDetail.toLowerCase() === verifiedOriginName.toLowerCase() ||
-      verifiedOriginName.toLowerCase().startsWith(rawPickupDetail.toLowerCase()) ||
+      rawPickupDetail.toLowerCase() === effectiveOriginName.toLowerCase() ||
+      effectiveOriginName.toLowerCase().startsWith(rawPickupDetail.toLowerCase()) ||
       (isCmbAirportOrigin && /^bandaranaike|^cmb\b|^colombo airport/i.test(rawPickupDetail));
     const pickupDetail = isGenericOriginEcho
       ? isCmbAirportOrigin
         ? "CMB International Arrivals Canopy (Meet & Greet)"
-        : verifiedOriginName
+        : effectiveOriginName
       : rawPickupDetail;
-    const dropoffDetail = String(body.dropoffDetail || body.destName || "Sigiriya").trim();
+    const dropoffDetail =
+      tripMode === "multiday" && validatedMultidayStops.length > 0
+        ? String(body.dropoffDetail || effectiveDestName).trim()
+        : String(body.dropoffDetail || body.destName || "Sigiriya").trim();
     const passengersSummary = String(
       body.passengersSummary || `${passengers} Passenger${passengers > 1 ? "s" : ""}`
     ).trim();
-    const specialNotes = String(body.specialNotes || body.specialRequests || "").trim();
+    const rawUserNotes = String(body.specialNotes || body.specialRequests || "").trim();
+    const specialNotes =
+      tripMode === "multiday"
+        ? formatMultidaySpecialNotes(pickupDate, returnDate, tourDays, validatedMultidayStops, rawUserNotes)
+        : rawUserNotes;
 
     const serverWaypointLabel =
-      tripMode === "multiday" ? "Custom Multi-Day Circuit Stops Included" : "Direct Express Transfer";
+      tripMode === "multiday"
+        ? formatMultidayWaypointLabel(tourDays, validatedMultidayStops)
+        : "Direct Express Transfer";
     const serverDurationText =
       tripMode === "multiday"
-        ? `${tourDays} Days / ${tourDays - 1} Nights`
+        ? multidayCachedDurationMins > 0
+          ? `${tourDays} Days / ${tourDays - 1} Nights (~${formatDuration(multidayCachedDurationMins)} drive)`
+          : `${tourDays} Days / ${tourDays - 1} Nights`
         : formatDuration(routeDurationMins);
 
     const sandboxTxId = hasGenieKey ? null : `GENIE-READY-${randCode}`;
@@ -719,8 +914,8 @@ export async function onRequestPost(context) {
       status: hasGenieKey ? "PENDING_PAYMENT" : "CONFIRMED",
       paymentPlan,
       tripMode,
-      originName: verifiedOriginName,
-      destName: String(body.destName || "Sigiriya").trim(),
+      originName: effectiveOriginName,
+      destName: effectiveDestName,
       waypointLabel: serverWaypointLabel,
       tourDays,
       vehicleTier,
