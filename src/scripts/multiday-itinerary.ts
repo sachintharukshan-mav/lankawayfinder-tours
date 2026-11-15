@@ -1,0 +1,1530 @@
+/**
+ * Multi-Day Private Chauffeur (3–14 Days) State, Caching & Route Sync Module
+ *
+ * Strictly isolated from Point-to-Point Transfer logic.
+ * Designed for Google Maps Platform Free Tier conservation:
+ * - Curated Sri Lanka hub catalog & 3 starter circuits require 0 Google API calls
+ * - "Same stay as Day N-1" and map click/drag pins require 0 Google API calls
+ * - Places Autocomplete (>= 3 chars, 420ms debounce, AbortController, UUID sessionToken)
+ * - In-memory Map caches ONLY (no localStorage persistence of raw Google predictions)
+ * - Consecutive identical coordinates collapsed before debounced (450ms) POST /api/route-directions
+ */
+
+export const SRI_LANKA_BOUNDS = {
+  minLat: 5.7,
+  maxLat: 10.1,
+  minLng: 79.3,
+  maxLng: 82.1
+} as const;
+
+export const SRI_LANKA_PIN_BOUNDS = {
+  minLat: 5.75,
+  maxLat: 9.95,
+  minLng: 79.45,
+  maxLng: 81.95
+} as const;
+
+export interface SriLankaHub {
+  key: string;
+  label: string;
+  shortLabel: string;
+  fullLabel: string;
+  sub: string;
+  region: string;
+  lat: number;
+  lng: number;
+  isAirportZone?: boolean;
+  aliases: string[];
+}
+
+export interface MultidayDayStop {
+  day: number;
+  date: string;
+  name: string;
+  shortLabel: string;
+  placeId?: string;
+  lat: number | null;
+  lng: number | null;
+  source: "empty" | "hub" | "places" | "map-pin" | "same-as-prev";
+}
+
+export interface MultidayLegMetric {
+  distanceKm: number;
+  durationMins: number;
+  fromDay: number;
+  toDay: number;
+  sameBase: boolean;
+}
+
+export interface MultidayRouteTelemetry {
+  routeKey: string;
+  distanceKm: number;
+  durationMins: number;
+  provider: string;
+  coordinates: [number, number][];
+  legs: Array<{ distanceKm: number; durationMins: number }>;
+  dayLegs: Array<MultidayLegMetric | null>;
+  collapsedStopCount: number;
+  apiCallsMade: number;
+  isEstimated?: boolean;
+  cacheHit?: boolean;
+}
+
+export interface MultidayApiCallStats {
+  placesCalls: number;
+  detailsCalls: number;
+  routesCalls: number;
+  placesCacheHits: number;
+  detailsCacheHits: number;
+  routesCacheHits: number;
+}
+
+export interface MultidayPreset {
+  id: string;
+  label: string;
+  badge: string;
+  description: string;
+  hubKeys: string[];
+}
+
+export interface PlacePrediction {
+  placeId: string;
+  mainText: string;
+  secondaryText: string;
+  fullText: string;
+}
+
+export interface PlaceDetailsResult {
+  lat: number;
+  lng: number;
+  name: string;
+  address: string;
+}
+
+export interface MultidayPlacesSearchResult {
+  localHubs: SriLankaHub[];
+  predictions: PlacePrediction[];
+  loading: boolean;
+  error?: string;
+  fromCache?: boolean;
+}
+
+export interface MultidayStateSnapshot {
+  startDate: string;
+  endDate: string;
+  minEndDate: string;
+  maxEndDate: string;
+  tourDays: number;
+  days: MultidayDayStop[];
+  activeDayIndex: number;
+  activePresetId: string | null;
+  route: MultidayRouteTelemetry | null;
+  isComplete: boolean;
+  incompleteDayNumber: number | null;
+  filledCount: number;
+  collapsedStopCount: number;
+  apiCallStats: MultidayApiCallStats;
+}
+
+export interface MultidayControllerOptions {
+  minDays?: number;
+  maxDays?: number;
+  todayColombo?: string;
+  initialStartDate?: string;
+  initialDaysCount?: number;
+  fetcher?: typeof fetch;
+  onStateChange: (snapshot: MultidayStateSnapshot) => void;
+  onRequestMapPickDay?: (dayIndex: number) => void;
+}
+
+export const SRI_LANKA_MULTIDAY_HUBS: SriLankaHub[] = [
+  {
+    key: "cmb-airport",
+    label: "Bandaranaike Int'l Airport (CMB)",
+    shortLabel: "CMB Airport",
+    fullLabel: "Bandaranaike International Airport (CMB), Katunayake, Sri Lanka",
+    sub: "Arrivals Terminal / Katunayake Airport Pickup",
+    region: "Airport & West",
+    lat: 7.1808,
+    lng: 79.8841,
+    isAirportZone: true,
+    aliases: ["cmb", "airport", "bandaranaike", "katunayake", "colombo airport", "bia"]
+  },
+  {
+    key: "negombo",
+    label: "Negombo Beach Resort Zone",
+    shortLabel: "Negombo",
+    fullLabel: "Negombo Beach Resort Zone, Negombo, Sri Lanka",
+    sub: "First/Last Night Coastal Base near CMB Airport",
+    region: "Airport & West",
+    lat: 7.2008,
+    lng: 79.8737,
+    isAirportZone: true,
+    aliases: ["negombo", "ethukala", "browns beach", "lagoon"]
+  },
+  {
+    key: "colombo",
+    label: "Colombo City (Galle Face / Fort)",
+    shortLabel: "Colombo",
+    fullLabel: "Colombo City, Western Province, Sri Lanka",
+    sub: "Galle Face / Cinnamon Gardens / Colombo Fort",
+    region: "Airport & West",
+    lat: 6.9271,
+    lng: 79.8612,
+    aliases: ["colombo", "galle face", "fort", "kollupitiya", "cinnamon gardens", "mount lavinia"]
+  },
+  {
+    key: "sigiriya",
+    label: "Sigiriya (Lion Rock)",
+    shortLabel: "Sigiriya",
+    fullLabel: "Sigiriya, Matale District, Sri Lanka",
+    sub: "Lion Rock / Pidurangala / Cultural Triangle",
+    region: "Cultural Triangle",
+    lat: 7.957,
+    lng: 80.7603,
+    aliases: ["sigiriya", "lion rock", "pidurangala"]
+  },
+  {
+    key: "dambulla",
+    label: "Dambulla Cave Temple",
+    shortLabel: "Dambulla",
+    fullLabel: "Dambulla, Matale District, Sri Lanka",
+    sub: "Golden Cave Temple / Cultural Triangle Crossroads",
+    region: "Cultural Triangle",
+    lat: 7.8567,
+    lng: 80.6492,
+    aliases: ["dambulla", "cave temple", "kandalama"]
+  },
+  {
+    key: "habarana",
+    label: "Habarana (Minneriya Safari Hub)",
+    shortLabel: "Habarana",
+    fullLabel: "Habarana, North Central Province, Sri Lanka",
+    sub: "Minneriya & Kaudulla Elephant Gathering Base",
+    region: "Cultural Triangle",
+    lat: 8.0362,
+    lng: 80.7544,
+    aliases: ["habarana", "minneriya", "kaudulla", "hurulu"]
+  },
+  {
+    key: "polonnaruwa",
+    label: "Polonnaruwa Ancient City",
+    shortLabel: "Polonnaruwa",
+    fullLabel: "Polonnaruwa, North Central Province, Sri Lanka",
+    sub: "UNESCO Medieval Capital & Parakrama Samudra",
+    region: "Cultural Triangle",
+    lat: 7.9403,
+    lng: 81.0188,
+    aliases: ["polonnaruwa", "gal vihara", "ancient city"]
+  },
+  {
+    key: "anuradhapura",
+    label: "Anuradhapura Sacred City",
+    shortLabel: "Anuradhapura",
+    fullLabel: "Anuradhapura, North Central Province, Sri Lanka",
+    sub: "UNESCO Sacred Stupas & Wilpattu Safari Access",
+    region: "Cultural Triangle",
+    lat: 8.3114,
+    lng: 80.4037,
+    aliases: ["anuradhapura", "mihintale", "wilpattu", "ruwanwelisaya"]
+  },
+  {
+    key: "kandy",
+    label: "Kandy (Temple of the Tooth)",
+    shortLabel: "Kandy",
+    fullLabel: "Kandy, Central Province, Sri Lanka",
+    sub: "Sacred Tooth Relic / Kandy Lake / Hill Capital",
+    region: "Hill Country",
+    lat: 7.2906,
+    lng: 80.6337,
+    aliases: ["kandy", "tooth temple", "kandy lake", "knuckles"]
+  },
+  {
+    key: "peradeniya",
+    label: "Peradeniya Botanical Gardens",
+    shortLabel: "Peradeniya",
+    fullLabel: "Peradeniya, Kandy District, Sri Lanka",
+    sub: "Royal Botanical Gardens & Scenic Rail Hub",
+    region: "Hill Country",
+    lat: 7.269,
+    lng: 80.5966,
+    aliases: ["peradeniya", "botanical gardens", "kandy gardens"]
+  },
+  {
+    key: "nuwara-eliya",
+    label: "Nuwara Eliya (Tea Country)",
+    shortLabel: "Nuwara Eliya",
+    fullLabel: "Nuwara Eliya, Central Province, Sri Lanka",
+    sub: "Highland Tea Estates / Gregory Lake / Horton Plains",
+    region: "Hill Country",
+    lat: 6.9497,
+    lng: 80.7891,
+    aliases: ["nuwara eliya", "gregory lake", "horton plains", "pedro tea"]
+  },
+  {
+    key: "nanu-oya",
+    label: "Nanu Oya Railway Station",
+    shortLabel: "Nanu Oya",
+    fullLabel: "Nanu Oya Railway Station, Nuwara Eliya, Sri Lanka",
+    sub: "Scenic Highland Train Boarding & Driver Drop/Meet",
+    region: "Hill Country",
+    lat: 6.9402,
+    lng: 80.7445,
+    aliases: ["nanu oya", "nanuoya", "train station"]
+  },
+  {
+    key: "hatton",
+    label: "Hatton / Castlereagh (Adam's Peak)",
+    shortLabel: "Hatton",
+    fullLabel: "Hatton, Nuwara Eliya District, Sri Lanka",
+    sub: "Tea Trails / Castlereagh Reservoir / Sri Pada",
+    region: "Hill Country",
+    lat: 6.8916,
+    lng: 80.5955,
+    aliases: ["hatton", "castlereagh", "adams peak", "sri pada", "tea trails"]
+  },
+  {
+    key: "ella",
+    label: "Ella (Nine Arch Bridge)",
+    shortLabel: "Ella",
+    fullLabel: "Ella, Badulla District, Sri Lanka",
+    sub: "Nine Arch Bridge / Little Adam's Peak / Ravana Falls",
+    region: "Hill Country",
+    lat: 6.8667,
+    lng: 81.0466,
+    aliases: ["ella", "nine arch", "little adams peak", "ella rock"]
+  },
+  {
+    key: "haputale",
+    label: "Haputale / Lipton's Seat",
+    shortLabel: "Haputale",
+    fullLabel: "Haputale, Badulla District, Sri Lanka",
+    sub: "Dambatenne Tea Factory / Lipton's Seat Ridge",
+    region: "Hill Country",
+    lat: 6.7686,
+    lng: 80.9598,
+    aliases: ["haputale", "liptons seat", "dambatenne", "bandarawela"]
+  },
+  {
+    key: "udawalawe",
+    label: "Udawalawe National Park",
+    shortLabel: "Udawalawe",
+    fullLabel: "Udawalawe National Park, Ratnapura District, Sri Lanka",
+    sub: "Wild Elephant Safari & Elephant Transit Home",
+    region: "Wildlife & Safaris",
+    lat: 6.4746,
+    lng: 80.8987,
+    aliases: ["udawalawe", "udawalawa", "embilipitiya", "elephant transit"]
+  },
+  {
+    key: "yala",
+    label: "Yala / Tissamaharama",
+    shortLabel: "Yala / Tissa",
+    fullLabel: "Tissamaharama / Yala National Park, Sri Lanka",
+    sub: "Yala Leopard Safari Gate & Kataragama Base",
+    region: "Wildlife & Safaris",
+    lat: 6.2792,
+    lng: 81.2877,
+    aliases: ["yala", "tissamaharama", "tissa", "kirinda", "palatupana"]
+  },
+  {
+    key: "tangalle",
+    label: "Tangalle Bay",
+    shortLabel: "Tangalle",
+    fullLabel: "Tangalle, Hambantota District, Sri Lanka",
+    sub: "Goyambokka / Rekawa Turtle Beach / Quiet Coves",
+    region: "South Coast",
+    lat: 6.024,
+    lng: 80.7941,
+    aliases: ["tangalle", "goyambokka", "rekawa", "marakolliya"]
+  },
+  {
+    key: "hiriketiya",
+    label: "Hiriketiya Bay (Dikwella)",
+    shortLabel: "Hiriketiya",
+    fullLabel: "Hiriketiya Beach, Dikwella, Sri Lanka",
+    sub: "Horseshoe Surf Cove & Boutique Beach Cafes",
+    region: "South Coast",
+    lat: 5.9639,
+    lng: 80.7068,
+    aliases: ["hiriketiya", "dikwella", "dickwella", "pehembiya"]
+  },
+  {
+    key: "mirissa",
+    label: "Mirissa Whale Coast",
+    shortLabel: "Mirissa",
+    fullLabel: "Mirissa, Matara District, Sri Lanka",
+    sub: "Coconut Tree Hill / Whale Watching Harbour",
+    region: "South Coast",
+    lat: 5.9483,
+    lng: 80.4716,
+    aliases: ["mirissa", "coconut tree hill", "matara", "kamburugamuwa"]
+  },
+  {
+    key: "weligama",
+    label: "Weligama Surf Bay",
+    shortLabel: "Weligama",
+    fullLabel: "Weligama, Matara District, Sri Lanka",
+    sub: "Beginner Surf Bay / Midigama & Ahangama",
+    region: "South Coast",
+    lat: 5.975,
+    lng: 80.4297,
+    aliases: ["weligama", "ahangama", "midigama", "taprobane"]
+  },
+  {
+    key: "unawatuna",
+    label: "Unawatuna Beach",
+    shortLabel: "Unawatuna",
+    fullLabel: "Unawatuna, Galle District, Sri Lanka",
+    sub: "Jungle Beach / Thalpe / Dalawella Swing",
+    region: "South Coast",
+    lat: 6.0102,
+    lng: 80.2496,
+    aliases: ["unawatuna", "thalpe", "dalawella", "habaraduwa"]
+  },
+  {
+    key: "galle-fort",
+    label: "Galle Fort (UNESCO)",
+    shortLabel: "Galle Fort",
+    fullLabel: "Galle Fort, Galle, Sri Lanka",
+    sub: "UNESCO Dutch Ramparts & Southern Expressway Gateway",
+    region: "South Coast",
+    lat: 6.0269,
+    lng: 80.217,
+    aliases: ["galle", "galle fort", "lighthouse", "dutch fort"]
+  },
+  {
+    key: "bentota",
+    label: "Bentota Beach Resorts",
+    shortLabel: "Bentota",
+    fullLabel: "Bentota, Southern Province, Sri Lanka",
+    sub: "Bentota River / Beruwala / Welipenna E01 Exit",
+    region: "Airport & West",
+    lat: 6.4213,
+    lng: 79.9951,
+    aliases: ["bentota", "beruwala", "aluthgama", "induruwa", "kosgoda"]
+  },
+  {
+    key: "trincomalee",
+    label: "Trincomalee / Nilaveli",
+    shortLabel: "Trincomalee",
+    fullLabel: "Trincomalee / Nilaveli, Eastern Province, Sri Lanka",
+    sub: "Nilaveli & Uppuveli Beaches / Pigeon Island",
+    region: "East Coast",
+    lat: 8.5874,
+    lng: 81.2152,
+    aliases: ["trincomalee", "trinco", "nilaveli", "uppuveli", "pigeon island"]
+  }
+];
+
+export const MULTIDAY_STARTER_PRESETS: MultidayPreset[] = [
+  {
+    id: "5-day-hills-heritage",
+    label: "5-Day Hills & Heritage",
+    badge: "5 Days",
+    description: "CMB → Sigiriya → Kandy → Ella → Galle Fort",
+    hubKeys: ["cmb-airport", "sigiriya", "kandy", "ella", "galle-fort"]
+  },
+  {
+    id: "7-day-classic-loop",
+    label: "7-Day Classic Loop",
+    badge: "7 Days",
+    description: "CMB → 2N Sigiriya → Kandy → Nuwara Eliya → Ella → Galle Fort",
+    hubKeys: ["cmb-airport", "sigiriya", "sigiriya", "kandy", "nuwara-eliya", "ella", "galle-fort"]
+  },
+  {
+    id: "10-day-island-explorer",
+    label: "10-Day Island Explorer",
+    badge: "10 Days",
+    description: "CMB → Sigiriya → Polonnaruwa → Kandy → Tea Country → Ella → Yala → Mirissa → Galle → CMB",
+    hubKeys: [
+      "cmb-airport",
+      "sigiriya",
+      "polonnaruwa",
+      "kandy",
+      "nuwara-eliya",
+      "ella",
+      "yala",
+      "mirissa",
+      "galle-fort",
+      "cmb-airport"
+    ]
+  }
+];
+
+const HUB_BY_KEY = new Map<string, SriLankaHub>(SRI_LANKA_MULTIDAY_HUBS.map((h) => [h.key, h]));
+
+const MONTH_NAMES = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+const DAY_NAMES = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+
+export function getColomboTodayStr(offsetDays = 0): string {
+  return new Date(Date.now() + offsetDays * 86400000).toLocaleDateString("en-CA", {
+    timeZone: "Asia/Colombo"
+  });
+}
+
+export function isValidIsoDate(dateStr: string): boolean {
+  const m = String(dateStr || "").trim().match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  if (!m) return false;
+  const y = Number(m[1]);
+  const mo = Number(m[2]);
+  const d = Number(m[3]);
+  const dt = new Date(Date.UTC(y, mo - 1, d));
+  return dt.getUTCFullYear() === y && dt.getUTCMonth() === mo - 1 && dt.getUTCDate() === d;
+}
+
+export function addIsoDays(isoDate: string, deltaDays: number): string {
+  if (!isValidIsoDate(isoDate)) return getColomboTodayStr(deltaDays);
+  const [y, m, d] = isoDate.split("-").map((n) => parseInt(n, 10));
+  const dt = new Date(Date.UTC(y, m - 1, d + deltaDays));
+  const yy = dt.getUTCFullYear();
+  const mm = String(dt.getUTCMonth() + 1).padStart(2, "0");
+  const dd = String(dt.getUTCDate()).padStart(2, "0");
+  return `${yy}-${mm}-${dd}`;
+}
+
+export function diffIsoDaysInclusive(startIso: string, endIso: string): number {
+  if (!isValidIsoDate(startIso) || !isValidIsoDate(endIso)) return 0;
+  const [sy, sm, sd] = startIso.split("-").map((n) => parseInt(n, 10));
+  const [ey, em, ed] = endIso.split("-").map((n) => parseInt(n, 10));
+  const tStart = Date.UTC(sy, sm - 1, sd);
+  const tEnd = Date.UTC(ey, em - 1, ed);
+  return Math.round((tEnd - tStart) / 86400000) + 1;
+}
+
+export function formatShortIsoDate(isoDate: string): string {
+  if (!isValidIsoDate(isoDate)) return isoDate;
+  const [y, m, d] = isoDate.split("-").map((n) => parseInt(n, 10));
+  const dt = new Date(Date.UTC(y, m - 1, d));
+  return `${DAY_NAMES[dt.getUTCDay()]}, ${MONTH_NAMES[dt.getUTCMonth()]} ${dt.getUTCDate()}`;
+}
+
+export function formatCompactDayDate(isoDate: string): string {
+  if (!isValidIsoDate(isoDate)) return isoDate;
+  const [, m, d] = isoDate.split("-").map((n) => parseInt(n, 10));
+  return `${MONTH_NAMES[m - 1]} ${String(d).padStart(2, "0")}`;
+}
+
+export function clampMultidayDates(
+  startDateInput: string,
+  endDateInput: string,
+  todayColombo: string,
+  minDays = 3,
+  maxDays = 14
+): {
+  startDate: string;
+  endDate: string;
+  minEndDate: string;
+  maxEndDate: string;
+  tourDays: number;
+} {
+  const safeToday = isValidIsoDate(todayColombo) ? todayColombo : getColomboTodayStr(0);
+  const startDate =
+    isValidIsoDate(startDateInput) && startDateInput >= safeToday ? startDateInput : safeToday;
+  const minEndDate = addIsoDays(startDate, minDays - 1);
+  const maxEndDate = addIsoDays(startDate, maxDays - 1);
+
+  let endDate = isValidIsoDate(endDateInput) ? endDateInput : addIsoDays(startDate, 6);
+  if (endDate < minEndDate) endDate = minEndDate;
+  if (endDate > maxEndDate) endDate = maxEndDate;
+
+  const tourDays = Math.min(maxDays, Math.max(minDays, diffIsoDaysInclusive(startDate, endDate)));
+  return { startDate, endDate, minEndDate, maxEndDate, tourDays };
+}
+
+export function isWithinSriLankaBounds(lat: number, lng: number): boolean {
+  return (
+    Number.isFinite(lat) &&
+    Number.isFinite(lng) &&
+    lat >= SRI_LANKA_BOUNDS.minLat &&
+    lat <= SRI_LANKA_BOUNDS.maxLat &&
+    lng >= SRI_LANKA_BOUNDS.minLng &&
+    lng <= SRI_LANKA_BOUNDS.maxLng
+  );
+}
+
+export function clampToSriLankaPinBounds(lat: number, lng: number): { lat: number; lng: number } {
+  const clampedLat = Math.min(SRI_LANKA_PIN_BOUNDS.maxLat, Math.max(SRI_LANKA_PIN_BOUNDS.minLat, lat));
+  const clampedLng = Math.min(SRI_LANKA_PIN_BOUNDS.maxLng, Math.max(SRI_LANKA_PIN_BOUNDS.minLng, lng));
+  return {
+    lat: Number(clampedLat.toFixed(6)),
+    lng: Number(clampedLng.toFixed(6))
+  };
+}
+
+export function straightLineKm(
+  a: { lat: number; lng: number },
+  b: { lat: number; lng: number }
+): number {
+  const R = 6371;
+  const dLat = ((b.lat - a.lat) * Math.PI) / 180;
+  const dLng = ((b.lng - a.lng) * Math.PI) / 180;
+  const s1 =
+    Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+    Math.cos((a.lat * Math.PI) / 180) *
+      Math.cos((b.lat * Math.PI) / 180) *
+      Math.sin(dLng / 2) *
+      Math.sin(dLng / 2);
+  return R * 2 * Math.atan2(Math.sqrt(s1), Math.sqrt(1 - s1));
+}
+
+export function haversineRoadKm(
+  a: { lat: number; lng: number },
+  b: { lat: number; lng: number }
+): number {
+  const straight = straightLineKm(a, b);
+  if (straight < 0.15) return 0;
+  return Math.max(5, Math.round(straight * 1.34));
+}
+
+export function coordsEqualAtPrecision(
+  a: { lat: number; lng: number },
+  b: { lat: number; lng: number },
+  precision = 4
+): boolean {
+  return a.lat.toFixed(precision) === b.lat.toFixed(precision) && a.lng.toFixed(precision) === b.lng.toFixed(precision);
+}
+
+export function collapseConsecutiveStops<T extends { lat: number; lng: number }>(
+  stops: T[],
+  precision = 4
+): T[] {
+  const collapsed: T[] = [];
+  for (const stop of stops) {
+    if (!stop || !Number.isFinite(stop.lat) || !Number.isFinite(stop.lng)) continue;
+    const prev = collapsed[collapsed.length - 1];
+    if (prev && coordsEqualAtPrecision(prev, stop, precision)) {
+      continue;
+    }
+    collapsed.push(stop);
+  }
+  return collapsed;
+}
+
+export function buildStopsSignature(stops: Array<{ lat: number; lng: number }>, precision = 4): string {
+  return stops.map((s) => `${s.lat.toFixed(precision)},${s.lng.toFixed(precision)}`).join("|");
+}
+
+export function compactShortLabel(raw: string, maxLen = 22): string {
+  const base = String(raw || "").split(",")[0].trim();
+  if (/bandaranaike/i.test(base)) return "CMB Airport";
+  if (base.length <= maxLen) return base;
+  return `${base.slice(0, maxLen - 1).trim()}…`;
+}
+
+export function matchCuratedMultidayHubs(query: string, limit = 6): SriLankaHub[] {
+  const q = String(query || "").trim().toLowerCase();
+  if (!q) {
+    return SRI_LANKA_MULTIDAY_HUBS.slice(0, limit);
+  }
+
+  const scored = SRI_LANKA_MULTIDAY_HUBS.map((hub) => {
+    const labelLow = hub.label.toLowerCase();
+    const shortLow = hub.shortLabel.toLowerCase();
+    const regionLow = hub.region.toLowerCase();
+    let score = 0;
+
+    if (shortLow === q || labelLow === q || hub.aliases.some((a) => a === q)) {
+      score += 140;
+    } else if (shortLow.startsWith(q) || labelLow.startsWith(q)) {
+      score += 100;
+    } else if (hub.aliases.some((a) => a.startsWith(q))) {
+      score += 80;
+    } else if (shortLow.includes(q) || labelLow.includes(q)) {
+      score += 60;
+    } else if (hub.aliases.some((a) => a.includes(q) || (q.length >= 4 && q.includes(a)))) {
+      score += 45;
+    } else if (regionLow.includes(q)) {
+      score += 25;
+    }
+
+    return { hub, score };
+  })
+    .filter((item) => item.score > 0)
+    .sort((a, b) => b.score - a.score);
+
+  return scored.slice(0, limit).map((item) => item.hub);
+}
+
+export function matchExactCuratedHub(query: string): SriLankaHub | null {
+  const q = String(query || "").trim().toLowerCase();
+  if (!q) return null;
+  return (
+    SRI_LANKA_MULTIDAY_HUBS.find((hub) => {
+      const base = hub.label.split(",")[0].trim().toLowerCase();
+      return (
+        q === hub.label.toLowerCase() ||
+        q === hub.shortLabel.toLowerCase() ||
+        q === hub.fullLabel.toLowerCase() ||
+        q === base ||
+        hub.aliases.some((a) => a === q)
+      );
+    }) || null
+  );
+}
+
+export function formatPinDisplayName(
+  lat: number,
+  lng: number,
+  snapRadiusKm = 2.0
+): { name: string; shortLabel: string; matchedHub: SriLankaHub | null } {
+  let closestHub: SriLankaHub | null = null;
+  let minKm = Infinity;
+
+  for (const hub of SRI_LANKA_MULTIDAY_HUBS) {
+    const d = straightLineKm({ lat, lng }, { lat: hub.lat, lng: hub.lng });
+    if (d <= snapRadiusKm && d < minKm) {
+      minKm = d;
+      closestHub = hub;
+    }
+  }
+
+  if (closestHub) {
+    return {
+      name: closestHub.label,
+      shortLabel: closestHub.shortLabel,
+      matchedHub: closestHub
+    };
+  }
+
+  return {
+    name: `Map Pin (${lat.toFixed(4)}, ${lng.toFixed(4)})`,
+    shortLabel: `Pin (${lat.toFixed(2)}, ${lng.toFixed(2)})`,
+    matchedHub: null
+  };
+}
+
+function makeEmptyDayStop(dayNumber: number, date: string): MultidayDayStop {
+  return {
+    day: dayNumber,
+    date,
+    name: "",
+    shortLabel: "",
+    lat: null,
+    lng: null,
+    source: "empty"
+  };
+}
+
+function makeHubDayStop(dayNumber: number, date: string, hub: SriLankaHub): MultidayDayStop {
+  return {
+    day: dayNumber,
+    date,
+    name: hub.label,
+    shortLabel: hub.shortLabel,
+    lat: hub.lat,
+    lng: hub.lng,
+    source: "hub"
+  };
+}
+
+function getBoundedMap<K, V>(map: Map<K, V>, key: K): V | undefined {
+  if (!map.has(key)) return undefined;
+  const val = map.get(key) as V;
+  map.delete(key);
+  map.set(key, val);
+  return val;
+}
+
+function setBoundedMap<K, V>(map: Map<K, V>, key: K, value: V, maxEntries: number): void {
+  if (map.has(key)) map.delete(key);
+  map.set(key, value);
+  if (map.size > maxEntries) {
+    const oldestKey = map.keys().next().value;
+    if (oldestKey !== undefined) map.delete(oldestKey);
+  }
+}
+
+function createUuid(): string {
+  if (typeof crypto !== "undefined" && typeof crypto.randomUUID === "function") {
+    return crypto.randomUUID();
+  }
+  return `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 12)}`;
+}
+
+interface CachedRouteEntry {
+  distanceKm: number;
+  durationMins: number;
+  provider: string;
+  coordinates: [number, number][];
+  legs: Array<{ distanceKm: number; durationMins: number }>;
+  collapsedStopCount: number;
+}
+
+export class MultidayItineraryController {
+  private readonly minDays: number;
+  private readonly maxDays: number;
+  private readonly todayColombo: string;
+  private readonly fetcher: typeof fetch;
+  private readonly onStateChange: (snapshot: MultidayStateSnapshot) => void;
+  private readonly onRequestMapPickDay?: (dayIndex: number) => void;
+
+  private startDate: string;
+  private endDate: string;
+  private minEndDate: string;
+  private maxEndDate: string;
+  private tourDays: number;
+  private days: MultidayDayStop[] = [];
+  private activeDayIndex = 0;
+  private activePresetId: string | null = null;
+  private activeRouteSignature = "";
+  private currentRoute: MultidayRouteTelemetry | null = null;
+  private isActivated = false;
+
+  // Session-only in-memory caches (never stored in localStorage)
+  private readonly predictionsCache = new Map<string, PlacePrediction[]>();
+  private readonly placeDetailsCache = new Map<string, PlaceDetailsResult>();
+  private readonly routeCache = new Map<string, CachedRouteEntry>();
+
+  // Per-row Places autocomplete debounce & session token tracking
+  private readonly daySessionTokens = new Map<number, string>();
+  private readonly dayDebounceTimers = new Map<number, ReturnType<typeof setTimeout>>();
+  private readonly dayAbortControllers = new Map<number, AbortController>();
+  private readonly daySearchSeq = new Map<number, number>();
+
+  // Route debounce & abort control
+  private routeDebounceTimer: ReturnType<typeof setTimeout> | null = null;
+  private routeAbortController: AbortController | null = null;
+  private routeRequestSeq = 0;
+
+  private readonly apiCallStats: MultidayApiCallStats = {
+    placesCalls: 0,
+    detailsCalls: 0,
+    routesCalls: 0,
+    placesCacheHits: 0,
+    detailsCacheHits: 0,
+    routesCacheHits: 0
+  };
+
+  constructor(options: MultidayControllerOptions) {
+    this.minDays = options.minDays ?? 3;
+    this.maxDays = options.maxDays ?? 14;
+    this.todayColombo =
+      options.todayColombo && isValidIsoDate(options.todayColombo)
+        ? options.todayColombo
+        : getColomboTodayStr(0);
+    this.fetcher = options.fetcher ?? ((...args) => fetch(...args));
+    this.onStateChange = options.onStateChange;
+    this.onRequestMapPickDay = options.onRequestMapPickDay;
+
+    const initialDays = Math.min(this.maxDays, Math.max(this.minDays, options.initialDaysCount ?? 7));
+    const defaultStart =
+      options.initialStartDate && isValidIsoDate(options.initialStartDate) && options.initialStartDate >= this.todayColombo
+        ? options.initialStartDate
+        : addIsoDays(this.todayColombo, 1);
+    const defaultEnd = addIsoDays(defaultStart, initialDays - 1);
+
+    const clamped = clampMultidayDates(defaultStart, defaultEnd, this.todayColombo, this.minDays, this.maxDays);
+    this.startDate = clamped.startDate;
+    this.endDate = clamped.endDate;
+    this.minEndDate = clamped.minEndDate;
+    this.maxEndDate = clamped.maxEndDate;
+    this.tourDays = clamped.tourDays;
+
+    const cmbHub = HUB_BY_KEY.get("cmb-airport") || SRI_LANKA_MULTIDAY_HUBS[0];
+    this.days = Array.from({ length: this.tourDays }, (_, idx) => {
+      const dayDate = addIsoDays(this.startDate, idx);
+      return idx === 0 && cmbHub ? makeHubDayStop(1, dayDate, cmbHub) : makeEmptyDayStop(idx + 1, dayDate);
+    });
+  }
+
+  public activate(): void {
+    this.isActivated = true;
+    this.syncRouteAndEmit();
+  }
+
+  public getApiCallStats(): MultidayApiCallStats {
+    return { ...this.apiCallStats };
+  }
+
+  public getSnapshot(): MultidayStateSnapshot {
+    const filledDays = this.getFilledDays();
+    const collapsed = collapseConsecutiveStops(
+      filledDays.map((d) => ({ lat: d.lat as number, lng: d.lng as number, day: d.day }))
+    );
+    const firstEmptyIdx = this.days.findIndex((d) => d.lat === null || d.lng === null);
+    return {
+      startDate: this.startDate,
+      endDate: this.endDate,
+      minEndDate: this.minEndDate,
+      maxEndDate: this.maxEndDate,
+      tourDays: this.tourDays,
+      days: this.days.map((d) => ({ ...d })),
+      activeDayIndex: this.activeDayIndex,
+      activePresetId: this.activePresetId,
+      route: this.currentRoute
+        ? {
+            ...this.currentRoute,
+            coordinates: this.currentRoute.coordinates.map((pt) => [pt[0], pt[1]]),
+            legs: this.currentRoute.legs.map((leg) => ({ ...leg })),
+            dayLegs: this.currentRoute.dayLegs.map((leg) => (leg ? { ...leg } : null))
+          }
+        : null,
+      isComplete: firstEmptyIdx === -1 && this.days.length >= this.minDays,
+      incompleteDayNumber: firstEmptyIdx === -1 ? null : firstEmptyIdx + 1,
+      filledCount: filledDays.length,
+      collapsedStopCount: collapsed.length,
+      apiCallStats: this.getApiCallStats()
+    };
+  }
+
+  public setDates(next: { startDate?: string; endDate?: string }): void {
+    const targetStart = next.startDate ?? this.startDate;
+    const targetEnd = next.endDate ?? this.endDate;
+    const clamped = clampMultidayDates(targetStart, targetEnd, this.todayColombo, this.minDays, this.maxDays);
+
+    const prevLen = this.days.length;
+    this.startDate = clamped.startDate;
+    this.endDate = clamped.endDate;
+    this.minEndDate = clamped.minEndDate;
+    this.maxEndDate = clamped.maxEndDate;
+    this.tourDays = clamped.tourDays;
+
+    const resized: MultidayDayStop[] = [];
+    for (let i = 0; i < this.tourDays; i++) {
+      const date = addIsoDays(this.startDate, i);
+      const existing = i < prevLen ? this.days[i] : null;
+      if (existing) {
+        resized.push({ ...existing, day: i + 1, date });
+      } else {
+        resized.push(makeEmptyDayStop(i + 1, date));
+      }
+    }
+
+    for (let i = this.tourDays; i < prevLen; i++) {
+      this.cancelDayAutocomplete(i);
+    }
+
+    this.days = resized;
+    if (this.activeDayIndex >= this.tourDays) {
+      this.activeDayIndex = Math.max(0, this.tourDays - 1);
+    }
+    if (this.activePresetId && this.activePresetId !== "blank") {
+      const preset = MULTIDAY_STARTER_PRESETS.find((p) => p.id === this.activePresetId);
+      if (preset && preset.hubKeys.length !== this.tourDays) {
+        this.activePresetId = null;
+      }
+    }
+
+    this.syncRouteAndEmit();
+  }
+
+  public applyPreset(presetId: string): void {
+    this.cancelAllDayAutocompletes();
+
+    if (presetId === "blank") {
+      this.activePresetId = "blank";
+      this.days = this.days.map((d, idx) => makeEmptyDayStop(idx + 1, d.date));
+      this.activeDayIndex = 0;
+      this.syncRouteAndEmit();
+      return;
+    }
+
+    const preset = MULTIDAY_STARTER_PRESETS.find((p) => p.id === presetId);
+    if (!preset) return;
+
+    const targetEnd = addIsoDays(this.startDate, preset.hubKeys.length - 1);
+    const clamped = clampMultidayDates(this.startDate, targetEnd, this.todayColombo, this.minDays, this.maxDays);
+    this.startDate = clamped.startDate;
+    this.endDate = clamped.endDate;
+    this.minEndDate = clamped.minEndDate;
+    this.maxEndDate = clamped.maxEndDate;
+    this.tourDays = clamped.tourDays;
+    this.activePresetId = preset.id;
+
+    this.days = preset.hubKeys.slice(0, this.tourDays).map((hubKey, idx) => {
+      const date = addIsoDays(this.startDate, idx);
+      const hub = HUB_BY_KEY.get(hubKey);
+      return hub ? makeHubDayStop(idx + 1, date, hub) : makeEmptyDayStop(idx + 1, date);
+    });
+    this.activeDayIndex = 0;
+    this.syncRouteAndEmit();
+  }
+
+  public focusDay(dayIndex: number): void {
+    if (dayIndex < 0 || dayIndex >= this.tourDays) return;
+    if (this.activeDayIndex === dayIndex) return;
+    this.activeDayIndex = dayIndex;
+    this.emitSnapshot();
+  }
+
+  public requestMapPickForDay(dayIndex: number): void {
+    if (dayIndex < 0 || dayIndex >= this.tourDays) return;
+    this.activeDayIndex = dayIndex;
+    this.emitSnapshot();
+    this.onRequestMapPickDay?.(dayIndex);
+  }
+
+  public setDayFromHub(dayIndex: number, hub: SriLankaHub): void {
+    if (dayIndex < 0 || dayIndex >= this.tourDays) return;
+    this.cancelDayAutocomplete(dayIndex);
+    this.daySessionTokens.delete(dayIndex);
+    this.activePresetId = null;
+    this.activeDayIndex = dayIndex;
+
+    const existing = this.days[dayIndex];
+    this.days[dayIndex] = makeHubDayStop(dayIndex + 1, existing.date, hub);
+    this.syncRouteAndEmit();
+  }
+
+  public setDayFromSameAsPrevious(dayIndex: number): boolean {
+    if (dayIndex < 1 || dayIndex >= this.tourDays) return false;
+    const prev = this.days[dayIndex - 1];
+    if (!prev || prev.lat === null || prev.lng === null) return false;
+
+    this.cancelDayAutocomplete(dayIndex);
+    this.daySessionTokens.delete(dayIndex);
+    this.activePresetId = null;
+    this.activeDayIndex = dayIndex;
+
+    const current = this.days[dayIndex];
+    this.days[dayIndex] = {
+      day: dayIndex + 1,
+      date: current.date,
+      name: prev.name,
+      shortLabel: prev.shortLabel,
+      placeId: prev.placeId,
+      lat: prev.lat,
+      lng: prev.lng,
+      source: "same-as-prev"
+    };
+    this.syncRouteAndEmit();
+    return true;
+  }
+
+  public setDayFromMapCoords(dayIndex: number, rawLat: number, rawLng: number): void {
+    if (dayIndex < 0 || dayIndex >= this.tourDays) return;
+    if (!Number.isFinite(rawLat) || !Number.isFinite(rawLng)) return;
+
+    this.cancelDayAutocomplete(dayIndex);
+    this.daySessionTokens.delete(dayIndex);
+    this.activePresetId = null;
+    this.activeDayIndex = dayIndex;
+
+    const { lat, lng } = clampToSriLankaPinBounds(rawLat, rawLng);
+    const resolved = formatPinDisplayName(lat, lng, 2.0);
+    const current = this.days[dayIndex];
+
+    this.days[dayIndex] = {
+      day: dayIndex + 1,
+      date: current.date,
+      name: resolved.name,
+      shortLabel: resolved.shortLabel,
+      lat,
+      lng,
+      source: "map-pin"
+    };
+    this.syncRouteAndEmit();
+  }
+
+  public clearDay(dayIndex: number): void {
+    if (dayIndex < 0 || dayIndex >= this.tourDays) return;
+    this.cancelDayAutocomplete(dayIndex);
+    this.daySessionTokens.delete(dayIndex);
+    this.activePresetId = null;
+    this.activeDayIndex = dayIndex;
+    this.days[dayIndex] = makeEmptyDayStop(dayIndex + 1, this.days[dayIndex].date);
+    this.syncRouteAndEmit();
+  }
+
+  public updateDayQueryText(dayIndex: number, rawValue: string): void {
+    if (dayIndex < 0 || dayIndex >= this.tourDays) return;
+    const current = this.days[dayIndex];
+    const trimmed = rawValue.trim();
+
+    if (current.lat !== null && current.lng !== null && trimmed === current.name.trim()) {
+      return;
+    }
+
+    this.activePresetId = null;
+    const hadCoords = current.lat !== null || current.lng !== null;
+    this.days[dayIndex] = {
+      day: dayIndex + 1,
+      date: current.date,
+      name: rawValue,
+      shortLabel: trimmed ? compactShortLabel(trimmed) : "",
+      lat: null,
+      lng: null,
+      source: "empty"
+    };
+
+    if (hadCoords) {
+      this.syncRouteAndEmit();
+    } else {
+      this.emitSnapshot();
+    }
+  }
+
+  public searchPlacesForDay(
+    dayIndex: number,
+    rawQuery: string,
+    onResults: (res: MultidayPlacesSearchResult) => void
+  ): void {
+    if (dayIndex < 0 || dayIndex >= this.tourDays) return;
+    this.cancelDayAutocomplete(dayIndex);
+
+    const q = rawQuery.trim();
+    const localHubs = matchCuratedMultidayHubs(q, q.length === 0 ? 8 : 5);
+
+    if (q.length < 3) {
+      onResults({ localHubs, predictions: [], loading: false });
+      return;
+    }
+
+    const cacheKey = q.toLowerCase();
+    const cachedPredictions = getBoundedMap(this.predictionsCache, cacheKey);
+    if (cachedPredictions !== undefined) {
+      this.apiCallStats.placesCacheHits += 1;
+      onResults({
+        localHubs,
+        predictions: cachedPredictions,
+        loading: false,
+        fromCache: true
+      });
+      return;
+    }
+
+    onResults({ localHubs, predictions: [], loading: true });
+
+    const seq = (this.daySearchSeq.get(dayIndex) ?? 0) + 1;
+    this.daySearchSeq.set(dayIndex, seq);
+
+    const timer = setTimeout(async () => {
+      this.dayDebounceTimers.delete(dayIndex);
+      if (this.daySearchSeq.get(dayIndex) !== seq) return;
+      if (this.days[dayIndex]?.name.trim() !== q) return;
+
+      const latestCached = getBoundedMap(this.predictionsCache, cacheKey);
+      if (latestCached !== undefined) {
+        this.apiCallStats.placesCacheHits += 1;
+        onResults({
+          localHubs,
+          predictions: latestCached,
+          loading: false,
+          fromCache: true
+        });
+        return;
+      }
+
+      const controller = new AbortController();
+      this.dayAbortControllers.set(dayIndex, controller);
+      const token = this.getOrCreateDaySessionToken(dayIndex);
+      this.apiCallStats.placesCalls += 1;
+
+      try {
+        const res = await this.fetcher(
+          `/api/places-autocomplete?q=${encodeURIComponent(q)}&isPickup=false&sessionToken=${encodeURIComponent(token)}`,
+          { signal: controller.signal }
+        );
+        if (controller.signal.aborted || this.daySearchSeq.get(dayIndex) !== seq) return;
+
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) {
+          onResults({
+            localHubs,
+            predictions: [],
+            loading: false,
+            error: data?.error || `HTTP ${res.status}`
+          });
+          return;
+        }
+
+        const predictions: PlacePrediction[] = Array.isArray(data?.suggestions)
+          ? data.suggestions.map((s: any) => ({
+              placeId: String(s?.placeId || ""),
+              mainText: String(s?.mainText || s?.fullText || q),
+              secondaryText: String(s?.secondaryText || ""),
+              fullText: String(s?.fullText || s?.mainText || q)
+            }))
+          : [];
+
+        setBoundedMap(this.predictionsCache, cacheKey, predictions, 60);
+        onResults({ localHubs, predictions, loading: false });
+      } catch (err: any) {
+        if (err?.name === "AbortError") return;
+        onResults({
+          localHubs,
+          predictions: [],
+          loading: false,
+          error: err?.message || "Network error"
+        });
+      } finally {
+        if (this.dayAbortControllers.get(dayIndex) === controller) {
+          this.dayAbortControllers.delete(dayIndex);
+        }
+      }
+    }, 420);
+
+    this.dayDebounceTimers.set(dayIndex, timer);
+  }
+
+  public async selectPredictionForDay(dayIndex: number, pred: PlacePrediction): Promise<boolean> {
+    if (dayIndex < 0 || dayIndex >= this.tourDays) return false;
+    this.cancelDayAutocomplete(dayIndex);
+
+    const placeId = String(pred.placeId || "").trim();
+    const displayLabel = pred.mainText || pred.fullText;
+
+    if (placeId) {
+      const cached = getBoundedMap(this.placeDetailsCache, placeId);
+      if (cached) {
+        this.apiCallStats.detailsCacheHits += 1;
+        this.daySessionTokens.delete(dayIndex);
+        this.commitResolvedPlace(dayIndex, displayLabel, cached.lat, cached.lng, placeId);
+        return true;
+      }
+
+      const sessionToken = this.daySessionTokens.get(dayIndex) || "";
+      this.daySessionTokens.delete(dayIndex);
+      this.apiCallStats.detailsCalls += 1;
+
+      try {
+        const tokenPart = sessionToken ? `&sessionToken=${encodeURIComponent(sessionToken)}` : "";
+        const res = await this.fetcher(
+          `/api/places-details?placeId=${encodeURIComponent(placeId)}${tokenPart}`
+        );
+        if (res.ok) {
+          const data = await res.json().catch(() => null);
+          if (
+            data &&
+            typeof data.lat === "number" &&
+            typeof data.lng === "number" &&
+            isWithinSriLankaBounds(data.lat, data.lng)
+          ) {
+            const detail: PlaceDetailsResult = {
+              lat: data.lat,
+              lng: data.lng,
+              name: String(data.name || displayLabel),
+              address: String(data.address || pred.fullText || displayLabel)
+            };
+            setBoundedMap(this.placeDetailsCache, placeId, detail, 80);
+            this.commitResolvedPlace(dayIndex, displayLabel, detail.lat, detail.lng, placeId);
+            return true;
+          }
+        }
+      } catch {
+        // Fallback to curated local hub match below
+      }
+    }
+
+    const fallbackHub = matchExactCuratedHub(pred.mainText) || matchExactCuratedHub(pred.fullText);
+    if (fallbackHub) {
+      this.setDayFromHub(dayIndex, fallbackHub);
+      return true;
+    }
+
+    return false;
+  }
+
+  public destroy(): void {
+    this.cancelAllDayAutocompletes();
+    this.cancelPendingRoute();
+  }
+
+  private commitResolvedPlace(
+    dayIndex: number,
+    name: string,
+    lat: number,
+    lng: number,
+    placeId?: string
+  ): void {
+    this.activePresetId = null;
+    this.activeDayIndex = dayIndex;
+    const current = this.days[dayIndex];
+    this.days[dayIndex] = {
+      day: dayIndex + 1,
+      date: current.date,
+      name,
+      shortLabel: compactShortLabel(name),
+      placeId,
+      lat,
+      lng,
+      source: "places"
+    };
+    this.syncRouteAndEmit();
+  }
+
+  private getOrCreateDaySessionToken(dayIndex: number): string {
+    const existing = this.daySessionTokens.get(dayIndex);
+    if (existing) return existing;
+    const next = createUuid();
+    this.daySessionTokens.set(dayIndex, next);
+    return next;
+  }
+
+  private cancelDayAutocomplete(dayIndex: number): void {
+    const timer = this.dayDebounceTimers.get(dayIndex);
+    if (timer !== undefined) {
+      clearTimeout(timer);
+      this.dayDebounceTimers.delete(dayIndex);
+    }
+    const controller = this.dayAbortControllers.get(dayIndex);
+    if (controller) {
+      controller.abort();
+      this.dayAbortControllers.delete(dayIndex);
+    }
+    this.daySearchSeq.set(dayIndex, (this.daySearchSeq.get(dayIndex) ?? 0) + 1);
+  }
+
+  private cancelAllDayAutocompletes(): void {
+    for (const dayIdx of Array.from(this.dayDebounceTimers.keys())) {
+      this.cancelDayAutocomplete(dayIdx);
+    }
+    for (const dayIdx of Array.from(this.dayAbortControllers.keys())) {
+      this.cancelDayAutocomplete(dayIdx);
+    }
+  }
+
+  private cancelPendingRoute(): void {
+    if (this.routeDebounceTimer !== null) {
+      clearTimeout(this.routeDebounceTimer);
+      this.routeDebounceTimer = null;
+    }
+    if (this.routeAbortController) {
+      this.routeAbortController.abort();
+      this.routeAbortController = null;
+    }
+  }
+
+  private getFilledDays(): Array<MultidayDayStop & { lat: number; lng: number }> {
+    return this.days.filter(
+      (d): d is MultidayDayStop & { lat: number; lng: number } =>
+        typeof d.lat === "number" &&
+        typeof d.lng === "number" &&
+        Number.isFinite(d.lat) &&
+        Number.isFinite(d.lng)
+    );
+  }
+
+  private buildFallbackMetrics(
+    filledDays: Array<MultidayDayStop & { lat: number; lng: number }>,
+    collapsed: Array<{ lat: number; lng: number }>
+  ): CachedRouteEntry {
+    const legs: Array<{ distanceKm: number; durationMins: number }> = [];
+    let totalKm = 0;
+    let totalMins = 0;
+
+    for (let i = 1; i < collapsed.length; i++) {
+      const km = haversineRoadKm(collapsed[i - 1], collapsed[i]);
+      const mins = km > 0 ? Math.max(20, Math.round((km / 48) * 60)) : 0;
+      legs.push({ distanceKm: km, durationMins: mins });
+      totalKm += km;
+      totalMins += mins;
+    }
+
+    return {
+      distanceKm: totalKm,
+      durationMins: totalMins,
+      provider: "haversine-preview",
+      coordinates: collapsed.map((p) => [p.lat, p.lng] as [number, number]),
+      legs,
+      collapsedStopCount: collapsed.length
+    };
+  }
+
+  private mapDayLegs(
+    filledDays: Array<MultidayDayStop & { lat: number; lng: number }>,
+    collapsedLegs: Array<{ distanceKm: number; durationMins: number }>
+  ): Array<MultidayLegMetric | null> {
+    const byDayIndex: Array<MultidayLegMetric | null> = Array.from({ length: this.tourDays }, () => null);
+    let collapsedLegCursor = 0;
+
+    for (let i = 1; i < filledDays.length; i++) {
+      const prev = filledDays[i - 1];
+      const curr = filledDays[i];
+      const targetIdx = curr.day - 1;
+      if (coordsEqualAtPrecision(prev, curr, 4)) {
+        byDayIndex[targetIdx] = {
+          distanceKm: 0,
+          durationMins: 0,
+          fromDay: prev.day,
+          toDay: curr.day,
+          sameBase: true
+        };
+      } else {
+        const leg = collapsedLegs[collapsedLegCursor];
+        collapsedLegCursor += 1;
+        if (leg) {
+          byDayIndex[targetIdx] = {
+            distanceKm: leg.distanceKm,
+            durationMins: leg.durationMins,
+            fromDay: prev.day,
+            toDay: curr.day,
+            sameBase: false
+          };
+        } else {
+          const km = haversineRoadKm(prev, curr);
+          const mins = km > 0 ? Math.max(20, Math.round((km / 48) * 60)) : 0;
+          byDayIndex[targetIdx] = {
+            distanceKm: km,
+            durationMins: mins,
+            fromDay: prev.day,
+            toDay: curr.day,
+            sameBase: false
+          };
+        }
+      }
+    }
+
+    return byDayIndex;
+  }
+
+  private applyRouteEntry(
+    routeKey: string,
+    entry: CachedRouteEntry,
+    filledDays: Array<MultidayDayStop & { lat: number; lng: number }>,
+    opts: { isEstimated?: boolean; cacheHit?: boolean } = {}
+  ): void {
+    this.currentRoute = {
+      routeKey,
+      distanceKm: entry.distanceKm,
+      durationMins: entry.durationMins,
+      provider: entry.provider,
+      coordinates: entry.coordinates,
+      legs: entry.legs,
+      dayLegs: this.mapDayLegs(filledDays, entry.legs),
+      collapsedStopCount: entry.collapsedStopCount,
+      apiCallsMade: this.apiCallStats.routesCalls,
+      isEstimated: opts.isEstimated,
+      cacheHit: opts.cacheHit
+    };
+  }
+
+  private syncRouteAndEmit(): void {
+    const filledDays = this.getFilledDays();
+    const collapsed = collapseConsecutiveStops(
+      filledDays.map((d) => ({ lat: d.lat, lng: d.lng })),
+      4
+    );
+
+    if (filledDays.length === 0) {
+      this.cancelPendingRoute();
+      this.activeRouteSignature = "";
+      this.currentRoute = null;
+      this.emitSnapshot();
+      return;
+    }
+
+    const signature = buildStopsSignature(collapsed, 4);
+
+    if (collapsed.length < 2) {
+      this.cancelPendingRoute();
+      this.activeRouteSignature = signature;
+      const single = collapsed[0];
+      const entry: CachedRouteEntry = {
+        distanceKm: 0,
+        durationMins: 0,
+        provider: filledDays.length >= 2 ? "same-base-local" : "single-stop",
+        coordinates: single ? [[single.lat, single.lng]] : [],
+        legs: [],
+        collapsedStopCount: collapsed.length
+      };
+      this.applyRouteEntry(signature, entry, filledDays, { isEstimated: false });
+      this.emitSnapshot();
+      return;
+    }
+
+    const cached = getBoundedMap(this.routeCache, signature);
+    if (cached) {
+      this.cancelPendingRoute();
+      if (this.activeRouteSignature !== signature) {
+        this.apiCallStats.routesCacheHits += 1;
+      }
+      this.activeRouteSignature = signature;
+      this.applyRouteEntry(signature, cached, filledDays, { isEstimated: false, cacheHit: true });
+      this.emitSnapshot();
+      return;
+    }
+
+    // Immediate Haversine preview while debounced server route fetch settles
+    this.activeRouteSignature = signature;
+    const previewEntry = this.buildFallbackMetrics(filledDays, collapsed);
+    this.applyRouteEntry(signature, previewEntry, filledDays, { isEstimated: true });
+    this.emitSnapshot();
+
+    if (!this.isActivated) {
+      return;
+    }
+
+    this.cancelPendingRoute();
+    const reqSeq = ++this.routeRequestSeq;
+
+    this.routeDebounceTimer = setTimeout(async () => {
+      this.routeDebounceTimer = null;
+      if (this.activeRouteSignature !== signature || reqSeq !== this.routeRequestSeq) return;
+
+      const recheckCached = getBoundedMap(this.routeCache, signature);
+      if (recheckCached) {
+        this.apiCallStats.routesCacheHits += 1;
+        this.applyRouteEntry(signature, recheckCached, this.getFilledDays(), {
+          isEstimated: false,
+          cacheHit: true
+        });
+        this.emitSnapshot();
+        return;
+      }
+
+      const controller = new AbortController();
+      this.routeAbortController = controller;
+      this.apiCallStats.routesCalls += 1;
+
+      try {
+        const res = await this.fetcher("/api/route-directions", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ stops: collapsed }),
+          signal: controller.signal
+        });
+        if (controller.signal.aborted || reqSeq !== this.routeRequestSeq) return;
+
+        const data = await res.json().catch(() => null);
+        if (
+          !res.ok ||
+          !data ||
+          typeof data.distanceKm !== "number" ||
+          !Array.isArray(data.coordinates)
+        ) {
+          return;
+        }
+
+        const resolvedEntry: CachedRouteEntry = {
+          distanceKm: Math.max(0, Math.round(data.distanceKm)),
+          durationMins: Math.max(0, Math.round(Number(data.durationMins) || 0)),
+          provider: String(data.provider || "google-routes-v2"),
+          coordinates:
+            data.coordinates.length >= 2
+              ? data.coordinates
+              : collapsed.map((p) => [p.lat, p.lng] as [number, number]),
+          legs: Array.isArray(data.legs)
+            ? data.legs.map((l: any) => ({
+                distanceKm: Math.max(0, Math.round(Number(l?.distanceKm) || 0)),
+                durationMins: Math.max(0, Math.round(Number(l?.durationMins) || 0))
+              }))
+            : previewEntry.legs,
+          collapsedStopCount: Number(data.collapsedStopCount) || collapsed.length
+        };
+
+        setBoundedMap(this.routeCache, signature, resolvedEntry, 40);
+
+        if (this.activeRouteSignature === signature) {
+          this.applyRouteEntry(signature, resolvedEntry, this.getFilledDays(), {
+            isEstimated: false,
+            cacheHit: String(data.cacheStatus || "").toUpperCase() === "HIT"
+          });
+          this.emitSnapshot();
+        }
+      } catch (err: any) {
+        if (err?.name === "AbortError") return;
+        // Keep Haversine preview cleanly on offline/network errors
+      } finally {
+        if (this.routeAbortController === controller) {
+          this.routeAbortController = null;
+        }
+      }
+    }, 450);
+  }
+
+  private emitSnapshot(): void {
+    this.onStateChange(this.getSnapshot());
+  }
+}
