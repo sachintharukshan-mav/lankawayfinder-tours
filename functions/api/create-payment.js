@@ -674,9 +674,20 @@ export async function onRequestPost(context) {
       40
     );
     const rawPickupDetail = String(body.pickupDetail || body.flightOrHotel || "").trim().slice(0, 120);
-    const isCmbAirportOrigin =
-      haversineKm(CMB_LAT, CMB_LNG, originCoords.lat, originCoords.lng) <= 5.0 ||
-      /bandaranaike|\bcmb\b|katunayake/i.test(verifiedOriginName);
+    const isCmbAirportOrigin = (() => {
+      const normalizedOrigin = String(verifiedOriginName || "").trim();
+      if (
+        /\b(hotel|hotels|resort|resorts|villa|villas|inn|guest|transit|hostel|lodge|apartments|bungalow|homestay|motel|suites|retreat|beach|negombo|seeduwa|minuwangoda)\b/i.test(
+          normalizedOrigin
+        )
+      ) {
+        return false;
+      }
+      if (/(?:bandaranaike|\bcmb\b|\bbia\b|colombo\s+(?:int'?l\s+|international\s+)?airport)/i.test(normalizedOrigin)) {
+        return true;
+      }
+      return haversineKm(CMB_LAT, CMB_LNG, originCoords.lat, originCoords.lng) <= 1.1;
+    })();
     const isGenericOriginEcho =
       !rawPickupDetail ||
       rawPickupDetail.toLowerCase() === verifiedOriginName.toLowerCase() ||

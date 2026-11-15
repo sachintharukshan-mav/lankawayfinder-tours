@@ -1305,11 +1305,28 @@ const { lang = defaultLang } = Astro.props;
       return isOriginSelected && straightLineKm(originCoords, CMB_AIRPORT_COORDS) <= 25.0;
     }
 
+    function isCmbAirportTerminalPlace(
+      placeName: string,
+      coords: { lat: number; lng: number } | null
+    ): boolean {
+      const normalized = String(placeName || "").trim();
+      if (
+        /\b(hotel|hotels|resort|resorts|villa|villas|inn|guest|transit|hostel|lodge|apartments|bungalow|homestay|motel|suites|retreat|beach|negombo|seeduwa|minuwangoda)\b/i.test(
+          normalized
+        )
+      ) {
+        return false;
+      }
+      if (/(?:bandaranaike|\bcmb\b|\bbia\b|colombo\s+(?:int'?l\s+|international\s+)?airport)/i.test(normalized)) {
+        return true;
+      }
+      return coords !== null && straightLineKm(coords, CMB_AIRPORT_COORDS) <= 1.1;
+    }
+
     function isCmbAirportTerminalOrigin(): boolean {
       return (
         isOriginSelected &&
-        (straightLineKm(originCoords, CMB_AIRPORT_COORDS) <= 5.0 ||
-          /bandaranaike|\bcmb\b|katunayake/i.test(fromInput.value || originPlaceName))
+        isCmbAirportTerminalPlace(`${fromInput.value} ${originPlaceName}`, originCoords)
       );
     }
 
@@ -1610,9 +1627,7 @@ const { lang = defaultLang } = Astro.props;
         if (coords) {
           originCoords = { lat: coords.lat, lng: coords.lng };
         }
-        const isCmbTerminal =
-          /bandaranaike|\bcmb\b/i.test(shortLabel) ||
-          (coords !== null && straightLineKm(coords, CMB_AIRPORT_COORDS) <= 3.5);
+        const isCmbTerminal = isCmbAirportTerminalPlace(displayLabel || shortLabel, coords);
         flightHotelInput.value = isCmbTerminal
           ? "CMB International Arrivals Canopy (Meet & Greet)"
           : shortLabel;
@@ -1664,10 +1679,10 @@ const { lang = defaultLang } = Astro.props;
 
       const swappedOrigIsCmb =
         prevDestSel &&
-        (/bandaranaike|\bcmb\b/i.test(prevToVal || prevDestName) ||
-          straightLineKm(originCoords, CMB_AIRPORT_COORDS) <= 3.5);
+        isCmbAirportTerminalPlace(prevDestName || prevToVal, originCoords);
       flightHotelInput.value =
-        swappedOrigIsCmb && (!prevDropoffHotel || /bandaranaike|\bcmb\b/i.test(prevDropoffHotel))
+        swappedOrigIsCmb &&
+        (!prevDropoffHotel || isCmbAirportTerminalPlace(prevDropoffHotel, originCoords))
           ? "CMB International Arrivals Canopy (Meet & Greet)"
           : prevDropoffHotel || prevToVal;
       dropoffHotelInput.value =
@@ -2784,10 +2799,7 @@ const { lang = defaultLang } = Astro.props;
       modalPickupDate.value = nativeDateInput.value;
       modalPickupTime.value = nativeTimeInput.value;
       if (isOriginSelected && !flightHotelInput.value) {
-        const originIsCmb =
-          straightLineKm(originCoords, CMB_AIRPORT_COORDS) <= 5.0 ||
-          /bandaranaike|\bcmb\b/i.test(currentState.originName);
-        flightHotelInput.value = originIsCmb
+        flightHotelInput.value = isCmbAirportTerminalOrigin()
           ? "CMB International Arrivals Canopy (Meet & Greet)"
           : currentState.originName;
       }
@@ -2822,10 +2834,7 @@ const { lang = defaultLang } = Astro.props;
       originPlaceName = opts.fromName;
       originCoords = { lat: opts.fromLat, lng: opts.fromLng };
       isOriginSelected = true;
-      const loadedIsCmb =
-        straightLineKm(originCoords, CMB_AIRPORT_COORDS) <= 5.0 ||
-        /bandaranaike|\bcmb\b/i.test(opts.fromName);
-      flightHotelInput.value = loadedIsCmb
+      flightHotelInput.value = isCmbAirportTerminalPlace(opts.fromName, originCoords)
         ? "CMB International Arrivals Canopy (Meet & Greet)"
         : opts.fromName;
 
@@ -3914,10 +3923,10 @@ const { lang = defaultLang } = Astro.props;
           : "Hotel Pickup (No Flight)"
       ).slice(0, 40);
       const rawPickupInput = flightHotelInput.value.trim();
-      const isAirportPickupOrigin =
-        currentState.originKey === "cmb-airport" ||
-        straightLineKm(originCoords, CMB_AIRPORT_COORDS) <= 5.0 ||
-        /bandaranaike|\bcmb\b|katunayake/i.test(currentState.originName);
+      const isAirportPickupOrigin = isCmbAirportTerminalPlace(
+        currentState.originName || originPlaceName,
+        originCoords
+      );
       const isGenericPickupEcho =
         !rawPickupInput ||
         rawPickupInput.toLowerCase() === currentState.originName.toLowerCase() ||
