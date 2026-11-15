@@ -52,10 +52,10 @@ export const itinerariesData: ItineraryData[] = [
     routeCorridor: "Colombo Airport (CMB) → Sigiriya → Kandy → Nuwara Eliya → Ella → Udawalawe Safari → Mirissa / Galle",
     image: "https://images.unsplash.com/photo-1586861635167-e5223aadc9fe?auto=format&fit=crop&w=1200&q=80",
     vehicleRates: {
-      compact: "$364 USD ($52/day)",
-      sedan: "$476 USD ($68/day)",
-      minivan: "$595 USD ($85/day)",
-      hiace: "$714 USD ($102/day)",
+      compact: "$420 USD ($60/day)",
+      sedan: "$560 USD ($80/day)",
+      minivan: "$805 USD ($115/day)",
+      hiace: "$910 USD ($130/day)",
     },
     highlights: [
       "Climb Sigiriya Lion Rock at sunrise and Pidurangala for epic panoramic vistas",
@@ -164,7 +164,7 @@ export const itinerariesData: ItineraryData[] = [
     faqs: [
       {
         q: "How much does a private car and driver cost for this 7-day itinerary?",
-        a: "A comfortable air-conditioned hybrid sedan (Toyota Axio / Prius) costs $476 USD for all 7 days ($68/day). For 4–6 passengers, an executive mini-van is $595 USD total ($85/day). Fuel, expressway tolls, and the driver's own meals and lodging are completely covered."
+        a: "A comfortable air-conditioned hybrid sedan (Toyota Axio / Prius) costs $560 USD for all 7 days ($80/day). For 4–6 passengers, an executive mini-van is $805 USD total ($115/day). Fuel, expressway tolls, and the driver's own meals and lodging are completely covered."
       },
       {
         q: "Can we customize this itinerary or add extra beach days?",
@@ -183,10 +183,10 @@ export const itinerariesData: ItineraryData[] = [
     routeCorridor: "Negombo → Anuradhapura → Sigiriya → Kandy → Nuwara Eliya → Horton Plains → Ella → Yala → Mirissa → Galle → Colombo",
     image: "https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&fit=crop&w=1200&q=80",
     vehicleRates: {
-      compact: "$520 USD ($52/day)",
-      sedan: "$680 USD ($68/day)",
-      minivan: "$850 USD ($85/day)",
-      hiace: "$1,020 USD ($102/day)",
+      compact: "$600 USD ($60/day)",
+      sedan: "$800 USD ($80/day)",
+      minivan: "$1,150 USD ($115/day)",
+      hiace: "$1,300 USD ($130/day)",
     },
     highlights: [
       "Sacred Bodhi Tree and towering white stupas of ancient Anuradhapura",
@@ -309,7 +309,7 @@ export const itinerariesData: ItineraryData[] = [
     faqs: [
       {
         q: "What is the total driver fare for this 10-day tour?",
-        a: "A comfortable Toyota hybrid sedan with driver is $680 USD ($68/day) for the entire 10 days. An executive KDH mini-van is $850 USD ($85/day) total. Includes all fuel, expressway tolls, and the driver's own expenses."
+        a: "A comfortable Toyota hybrid sedan with driver is $800 USD ($80/day) for the entire 10 days. An executive KDH mini-van is $1,150 USD ($115/day) total. Includes all fuel, expressway tolls, and the driver's own expenses."
       }
     ]
   },
@@ -324,10 +324,10 @@ export const itinerariesData: ItineraryData[] = [
     routeCorridor: "CMB Airport → Sigiriya → Kandy → Nuwara Eliya → Colombo Airport / South Coast",
     image: "https://images.unsplash.com/photo-1566296314736-6eaac1ca0cb9?auto=format&fit=crop&w=1200&q=80",
     vehicleRates: {
-      compact: "$260 USD ($52/day)",
-      sedan: "$340 USD ($68/day)",
-      minivan: "$425 USD ($85/day)",
-      hiace: "$510 USD ($102/day)",
+      compact: "$300 USD ($60/day)",
+      sedan: "$400 USD ($80/day)",
+      minivan: "$575 USD ($115/day)",
+      hiace: "$650 USD ($130/day)",
     },
     highlights: [
       "Sigiriya Lion Rock Fortress climb & Dambulla cave murals",
@@ -398,7 +398,7 @@ export const itinerariesData: ItineraryData[] = [
     faqs: [
       {
         q: "What is the cost for a 5-day car and driver?",
-        a: "A private hybrid sedan is $340 USD total ($68/day). An executive minivan is $425 USD total ($85/day). Includes all fuel, tolls, and driver lodging."
+        a: "A private hybrid sedan is $400 USD total ($80/day). An executive minivan is $575 USD total ($115/day). Includes all fuel, tolls, and driver lodging."
       }
     ]
   }
