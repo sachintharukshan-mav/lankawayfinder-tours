@@ -1060,15 +1060,32 @@ const { lang = defaultLang } = Astro.props;
     return hr * 60 + min;
   }
 
+  type CreateElOpts = {
+    className?: string;
+    id?: string;
+    text?: string;
+  } & Record<string, string | undefined>;
+
   function createEl<K extends keyof HTMLElementTagNameMap>(
     tag: K,
-    opts?: { className?: string; id?: string; text?: string },
+    opts?: CreateElOpts,
     children?: Array<Node | string> | string
   ): HTMLElementTagNameMap[K] {
     const el = document.createElement(tag);
-    if (opts?.className) el.className = opts.className;
-    if (opts?.id) el.id = opts.id;
-    if (opts?.text !== undefined) el.textContent = opts.text;
+    if (opts) {
+      for (const [key, val] of Object.entries(opts)) {
+        if (val === undefined || val === null) continue;
+        if (key === "className") {
+          el.className = val;
+        } else if (key === "id") {
+          el.id = val;
+        } else if (key === "text") {
+          el.textContent = val;
+        } else if (!/^on/i.test(key) && key !== "innerHTML" && key !== "outerHTML") {
+          el.setAttribute(key, String(val));
+        }
+      }
+    }
     if (typeof children === "string") {
       el.textContent = children;
     } else if (Array.isArray(children)) {
