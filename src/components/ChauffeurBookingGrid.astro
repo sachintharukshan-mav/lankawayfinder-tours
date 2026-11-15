@@ -18,7 +18,7 @@ const uiCopy: Record<
     policyText: string;
     approxRateLabel: string;
     multiDayLabel: string;
-    bookWhatsappCta: string;
+    planMultiDayCta: string;
     bookTransferCta: string;
     verifiedCharter: string;
     noHotelsBadge: string;
@@ -34,7 +34,7 @@ const uiCopy: Record<
       "We do NOT bundle or sell hotels. You book your own hotels, resorts, or Airbnbs with 100% freedom—we strictly provide the insured air-conditioned vehicle and licensed English-speaking driver.",
     approxRateLabel: "Approx. All-In Rate",
     multiDayLabel: "Multi-Day Approx.",
-    bookWhatsappCta: "Reserve Vehicle via WhatsApp",
+    planMultiDayCta: "Plan & Book",
     bookTransferCta: "Book Transfer",
     verifiedCharter: "Zero Spice-Garden Kickbacks",
     noHotelsBadge: "Vehicle + Driver Only"
@@ -49,7 +49,7 @@ const uiCopy: Record<
       "Wir verkaufen KEINE Hotelpakete. Sie buchen Ihre Hotels oder Villen völlig frei selbst – wir stellen ausschließlich das klimatisierte Fahrzeug und den lizenzierten englischsprachigen Fahrer.",
     approxRateLabel: "Ca. Komplettpreis",
     multiDayLabel: "Mehrtagesschätzung",
-    bookWhatsappCta: "Fahrzeug per WhatsApp anfragen",
+    planMultiDayCta: "Planen & Buchen",
     bookTransferCta: "Transfer buchen",
     verifiedCharter: "Ohne Verkaufsstopps",
     noHotelsBadge: "Nur Auto + Fahrer"
@@ -64,7 +64,7 @@ const uiCopy: Record<
       "Nous ne vendons PAS d'hôtels. Vous réservez vos propres hôtels ou villas en toute liberté — nous fournissons strictement le véhicule climatisé assuré et le chauffeur anglophone agréé.",
     approxRateLabel: "Tarif Approx. Tout Inclus",
     multiDayLabel: "Estimation Circuit",
-    bookWhatsappCta: "Réserver via WhatsApp",
+    planMultiDayCta: "Planifier & Réserver",
     bookTransferCta: "Réserver un transfert",
     verifiedCharter: "Zéro Arrêt Forcé",
     noHotelsBadge: "Véhicule + Chauffeur"
@@ -79,7 +79,7 @@ const uiCopy: Record<
       "Мы НЕ продаем отели. Вы бронируете любые отели или виллы самостоятельно — мы предоставляем исключительно застрахованный автомобиль с кондиционером и лицензированного водителя.",
     approxRateLabel: "Ориентировочная цена",
     multiDayLabel: "Оценка за тур",
-    bookWhatsappCta: "Забронировать в WhatsApp",
+    planMultiDayCta: "Маршрут и бронь",
     bookTransferCta: "Забронировать трансфер",
     verifiedCharter: "Без навязанных магазинов",
     noHotelsBadge: "Только Авто + Водитель"
@@ -94,7 +94,7 @@ const uiCopy: Record<
       "NON vendiamo pacchetti alberghieri. Prenoti i tuoi hotel o ville in totale libertà: noi forniamo esclusivamente il veicolo climatizzato assicurato e l'autista certificato.",
     approxRateLabel: "Tariffa Indicativa Tutto Incluso",
     multiDayLabel: "Stima Più Giorni",
-    bookWhatsappCta: "Prenota Veicolo su WhatsApp",
+    planMultiDayCta: "Pianifica e Prenota",
     bookTransferCta: "Prenota transfer",
     verifiedCharter: "Zero Soste Forzate",
     noHotelsBadge: "Solo Auto + Autista"
@@ -109,7 +109,7 @@ const uiCopy: Record<
       "NO vendemos hoteles. Tú reservas tus propios hoteles o villas con total libertad; nosotros proporcionamos estrictamente el vehículo climatizado asegurado y el conductor oficial.",
     approxRateLabel: "Precio Aprox. Todo Incluido",
     multiDayLabel: "Estimación Circuito",
-    bookWhatsappCta: "Reservar Vehículo por WhatsApp",
+    planMultiDayCta: "Planificar y Reservar",
     bookTransferCta: "Reservar traslado",
     verifiedCharter: "Sin Paradas Comerciales",
     noHotelsBadge: "Solo Coche + Chófer"
@@ -120,6 +120,7 @@ const copy = uiCopy[lang] || uiCopy.en;
 
 export interface VehicleCategoryCard {
   id: string;
+  tierKey?: "compact" | "sedan" | "minivan" | "hiace";
   categoryBadge: string;
   title: string;
   models: string;
@@ -140,12 +141,13 @@ export interface VehicleCategoryCard {
 const vehicleCards: VehicleCategoryCard[] = [
   {
     id: "vehicle-compact-economy",
+    tierKey: "compact",
     categoryBadge: "Category 1 • Budget Compact",
     title: "Economy Hatchback + Private Driver",
     models: "Suzuki WagonR / Perodua Axia / Alto",
     image: "/assets/vehicles/compact-hatchback.jpg",
-    approxDailyPrice: "$52 / day",
-    multiDayEstimate: "5 Days $260 • 7 Days $364",
+    approxDailyPrice: "$60 / day",
+    multiDayEstimate: "5 Days $300 • 7 Days $420",
     passengers: "1–2 Passengers",
     luggage: "2 Cabin / Medium Bags",
     ratingScore: 4.86,
@@ -157,16 +159,17 @@ const vehicleCards: VehicleCategoryCard[] = [
     redditFieldNote:
       "Ideal for solo travelers or backpacker couples with light bags covering coastal & cultural triangle routes on a budget.",
     trustBadges: [copy.noHotelsBadge, copy.verifiedCharter, "Evening Dinner Drops"],
-    href: "https://wa.me/94774052202?text=Hi%20LankaWayfinder%2C%20I%20would%20like%20to%20check%20availability%20for%20an%20Economy%20Compact%20Car%20with%20Driver%20(%2452%2Fday%2C%20Vehicle%20%2B%20Driver%20only)."
+    href: "#uber-map-booking"
   },
   {
     id: "vehicle-comfort-sedan",
+    tierKey: "sedan",
     categoryBadge: "Category 2 • Most Popular",
     title: "Comfort Hybrid Sedan + Private Chauffeur",
     models: "Toyota Prius / Toyota Axio / Honda Grace",
     image: "/assets/vehicles/comfort-hybrid-sedan.jpg",
-    approxDailyPrice: "$68 / day",
-    multiDayEstimate: "5 Days $340 • 7 Days $476",
+    approxDailyPrice: "$80 / day",
+    multiDayEstimate: "5 Days $400 • 7 Days $560",
     passengers: "1–3 Passengers",
     luggage: "2 Large Suitcases + 2 Daypacks",
     ratingScore: 4.96,
@@ -178,16 +181,17 @@ const vehicleCards: VehicleCategoryCard[] = [
     redditFieldNote:
       "Book a 5- or 7-day circuit ending at your South Coast beach hotel so you never pay idle beach rest-day fees.",
     trustBadges: [copy.noHotelsBadge, "Train Luggage Relay", copy.verifiedCharter],
-    href: "https://wa.me/94774052202?text=Hi%20LankaWayfinder%2C%20I%20would%20like%20to%20check%20availability%20for%20a%20Comfort%20Hybrid%20Sedan%20(Toyota%20Prius%2FAxio)%20with%20Driver%20(%2468%2Fday%2C%20Vehicle%20%2B%20Driver%20only)."
+    href: "#uber-map-booking"
   },
   {
     id: "vehicle-executive-minivan",
+    tierKey: "minivan",
     categoryBadge: "Category 3 • Family & Group Favorite",
     title: "Executive Passenger Mini-Van + Chauffeur",
     models: "Toyota KDH Flat-Roof / Toyota Noah",
     image: "/assets/vehicles/executive-kdh-minivan.jpg",
-    approxDailyPrice: "$85 / day",
-    multiDayEstimate: "5 Days $425 • 7 Days $595",
+    approxDailyPrice: "$115 / day",
+    multiDayEstimate: "5 Days $575 • 7 Days $805",
     passengers: "4–6 Passengers",
     luggage: "6 Large Suitcases + Stroller / Surfboards",
     ratingScore: 4.97,
@@ -199,16 +203,17 @@ const vehicleCards: VehicleCategoryCard[] = [
     redditFieldNote:
       "Solves the #1 Reddit family travel problem: ample trunk room for 6 suitcases plus optional pre-fitted child car seats.",
     trustBadges: [copy.noHotelsBadge, "Child Seat Available", "Train Luggage Relay"],
-    href: "https://wa.me/94774052202?text=Hi%20LankaWayfinder%2C%20I%20would%20like%20to%20check%20availability%20for%20an%20Executive%20Mini-Van%20(Toyota%20KDH%2C%204-6%20Pax)%20with%20Driver%20(%2485%2Fday%2C%20Vehicle%20%2B%20Driver%20only)."
+    href: "#uber-map-booking"
   },
   {
     id: "vehicle-grand-highroof-van",
+    tierKey: "hiace",
     categoryBadge: "Category 4 • Large Groups (6–9 Pax)",
     title: "Grand High-Roof Commuter Van + Chauffeur",
     models: "Toyota KDH High-Roof Commuter",
     image: "/assets/vehicles/grand-highroof-van.jpg",
-    approxDailyPrice: "$102 / day",
-    multiDayEstimate: "5 Days $510 • 7 Days $714",
+    approxDailyPrice: "$130 / day",
+    multiDayEstimate: "5 Days $650 • 7 Days $910",
     passengers: "6–9 Passengers",
     luggage: "8–10 Large Suitcases (Dedicated Hold)",
     ratingScore: 4.95,
@@ -218,9 +223,9 @@ const vehicleCards: VehicleCategoryCard[] = [
       "All fuel, expressway tolls & driver's own accommodation/meals included"
     ],
     redditFieldNote:
-      "Under ~$14/person per day when split across 7–8 travelers—cheaper and safer than booking multiple tuk-tuks or taxis.",
+      "Around ~$16/person per day when split across 8 travelers—cheaper and safer than booking multiple tuk-tuks or taxis.",
     trustBadges: [copy.noHotelsBadge, "8–10 Suitcase Hold", copy.verifiedCharter],
-    href: "https://wa.me/94774052202?text=Hi%20LankaWayfinder%2C%20I%20would%20like%20to%20check%20availability%20for%20a%20Grand%20High-Roof%20Toyota%20KDH%20Van%20(6-9%20Pax)%20with%20Driver%20(%24102%2Fday%2C%20Vehicle%20%2B%20Driver%20only)."
+    href: "#uber-map-booking"
   },
   {
     id: "point-to-point-airport-transfers",
@@ -345,9 +350,10 @@ const displayCards = compact ? vehicleCards.filter((card) => compactCardIds.has(
                 href={card.href}
                 target={card.href.startsWith("http") ? "_blank" : undefined}
                 rel={card.href.startsWith("http") ? "noopener noreferrer" : undefined}
+                data-load-multiday-tier={card.tierKey}
                 class="tour-card__link card-link"
                 aria-label={`${card.title} (${card.approxDailyPrice}) - ${
-                  card.isTransferEngineCard ? copy.bookTransferCta : copy.bookWhatsappCta
+                  card.isTransferEngineCard ? copy.bookTransferCta : copy.planMultiDayCta
                 }`}
               >
                 {card.title}
@@ -424,7 +430,7 @@ const displayCards = compact ? vehicleCards.filter((card) => compactCardIds.has(
                 class={`btn btn--sm ${card.isTransferEngineCard ? "btn--primary" : "btn--amber"} tour-card__cta`}
                 aria-hidden="true"
               >
-                <span>{card.isTransferEngineCard ? copy.bookTransferCta : "Book Vehicle"}</span>
+                <span>{card.isTransferEngineCard ? copy.bookTransferCta : copy.planMultiDayCta}</span>
                 <span>→</span>
               </span>
             </div>
@@ -434,3 +440,34 @@ const displayCards = compact ? vehicleCards.filter((card) => compactCardIds.has(
     </div>
   </div>
 </section>
+
+<script>
+  function initChauffeurGridFunnel() {
+    document
+      .querySelectorAll<HTMLAnchorElement>("a[data-load-multiday-tier]")
+      .forEach((link) => {
+        if (link.dataset.lwfTierBound === "1") return;
+        link.dataset.lwfTierBound = "1";
+        link.addEventListener("click", (e) => {
+          const tier = link.dataset.loadMultidayTier;
+          if (!tier) return;
+          e.preventDefault();
+          if (window.location.hash !== "#uber-map-booking") {
+            history.replaceState(null, "", "#uber-map-booking");
+          }
+          window.dispatchEvent(
+            new CustomEvent("lwf:open-multiday-tier", { detail: { tier } })
+          );
+          const bookingSection = document.getElementById("uber-map-booking");
+          bookingSection?.scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+      });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initChauffeurGridFunnel);
+  } else {
+    initChauffeurGridFunnel();
+  }
+  document.addEventListener("astro:page-load", initChauffeurGridFunnel);
+</script>

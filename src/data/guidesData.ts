@@ -882,7 +882,7 @@ For a net difference of just **$40 across the entire week**, you gain an experie
     calculator: "driver",
     affiliateCta: {
       title: "Check Fair Private Driver Rates (Strictly Vehicle + Driver Only)",
-      description: "Compare our 4 vehicle categories ($52–$102/day) with fuel and expressway tolls included. You book your own hotels with 100% freedom.",
+      description: "Compare our 4 vehicle categories ($60–$130/day) with fuel and expressway tolls included. You book your own hotels with 100% freedom.",
       buttonText: "Calculate Driver Fare & WhatsApp Availability",
       url: "/getting-around/#driver-calc",
       badge: "Zero Hidden Fees Guarantee"
