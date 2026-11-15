@@ -193,7 +193,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
               <strong id="inv-datetime" style="color:#B26A06;">—</strong>
             </div>
             <div class="invoice-kv" id="inv-return-row" hidden>
-              <span>Return Pickup:</span>
+              <span id="inv-return-label">Return Pickup:</span>
               <strong id="inv-return-datetime" style="color:#0E6A3B;">—</strong>
             </div>
           </div>
@@ -394,7 +394,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
       pickupDate: b.pickupDate || "—",
       pickupTime: b.pickupTime || "",
       isRoundTrip: Boolean(b.isRoundTrip),
-      returnDate: b.returnDate || "",
+      returnDate: b.returnDate || b.endDate || "",
       returnTime: b.returnTime || "12:00",
       flightNumber: b.flightNumber || b.flightOrHotel || "Standard Pickup",
       flightOrHotel: b.flightOrHotel || b.originName || "Standard Pickup",
@@ -653,9 +653,17 @@ import BaseLayout from "../layouts/BaseLayout.astro";
       setText("inv-dropoff-detail", state.dropoffDetail || state.destName);
       setText("inv-datetime", state.pickupTime ? `${state.pickupDate} at ${state.pickupTime}` : state.pickupDate);
       const returnRow = document.getElementById("inv-return-row");
+      const isMultidayEnd = state.tripMode === "multiday" && Boolean(state.returnDate);
       if (returnRow) {
-        returnRow.hidden = !returnInfo;
-        if (returnInfo) setText("inv-return-datetime", returnInfo);
+        if (isMultidayEnd) {
+          returnRow.hidden = false;
+          setText("inv-return-label", "Tour End Date:");
+          setText("inv-return-datetime", state.returnDate);
+        } else {
+          returnRow.hidden = !returnInfo;
+          setText("inv-return-label", "Return Pickup:");
+          if (returnInfo) setText("inv-return-datetime", returnInfo);
+        }
       }
 
       setText("inv-vehicle-tier-badge", vSpec?.badge || displayVehicleName.toUpperCase());
@@ -675,7 +683,12 @@ import BaseLayout from "../layouts/BaseLayout.astro";
           : "Point-to-Point Private Highway Transfer (Strictly Vehicle & Driver Only)"
       );
       setText("inv-route-desc", `${state.originName} → ${state.destName} (${state.distanceKm} km • ${state.durationText})`);
-      setText("inv-waypoint-desc", `Stopover / Addon: ${state.waypointLabel}`);
+      setText(
+        "inv-waypoint-desc",
+        state.tripMode === "multiday"
+          ? `Tour Circuit: ${state.waypointLabel}`
+          : `Stopover / Addon: ${state.waypointLabel}`
+      );
       setText("inv-line-usd", `$${state.totalUsd}.00 USD`);
       setText("inv-line-lkr", `LKR ${state.totalLkr.toLocaleString()}.00`);
       setText("inv-notes-text", state.specialNotes || "Standard Meet & Greet with Paging Board.");
@@ -764,7 +777,10 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 
     const flightNo = b.flightNumber || b.flightOrHotel || "Not specified";
     const returnInfo =
-      b.isRoundTrip && b.returnDate ? `${b.returnDate} at ${b.returnTime || "12:00"} (10% Round-Trip Applied)` : "";
+      b.tripMode !== "multiday" && b.isRoundTrip && b.returnDate
+        ? `${b.returnDate} at ${b.returnTime || "12:00"} (10% Round-Trip Applied)`
+        : "";
+    const multidayEndDate = b.tripMode === "multiday" ? (b.returnDate || b.endDate || "") : "";
 
     fetch("https://formsubmit.co/ajax/lankawayfinder@gmail.com", {
       method: "POST",
@@ -782,6 +798,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
         arrival_flight_number: flightNo,
         pickup_date_and_time: `${b.pickupDate} at ${b.pickupTime || ""}`.trim(),
         ...(returnInfo ? { return_pickup: returnInfo } : {}),
+        ...(multidayEndDate ? { tour_end_date: multidayEndDate } : {}),
         pickup_location: `${b.originName} (${b.flightOrHotel || "Standard Pickup"})`,
         dropoff_destination: `${b.destName} (${b.dropoffDetail || b.destName})`,
         stopover_addon: b.waypointLabel || "Direct Express Transfer",
@@ -1460,6 +1477,10 @@ import BaseLayout from "../layouts/BaseLayout.astro";
     padding: 0.75rem 1rem;
     font-size: 0.85rem;
     margin-bottom: 1.5rem;
+  }
+
+  #inv-notes-text {
+    white-space: pre-line;
   }
 
   .invoice-totals-grid {
