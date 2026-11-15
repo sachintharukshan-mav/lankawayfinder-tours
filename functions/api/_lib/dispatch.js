@@ -352,10 +352,12 @@ function buildAdminDispatchEmailHtml(b, siteOrigin, invoiceSig) {
   const flightNo = b.flightNumber || b.flightOrHotel || "Not specified";
   const pickupTerminalOrHotel = b.flightOrHotel || b.originName || "CMB Airport Arrivals";
   const dropoffHotelOrAddress = b.dropoffDetail || b.destName || "Standard Drop-off";
+  const isMultiDay = b.tripMode === "multiday";
   const returnInfo =
-    b.isRoundTrip && b.returnDate
+    !isMultiDay && b.isRoundTrip && b.returnDate
       ? `${b.returnDate} at ${b.returnTime || "12:00"} (10% Round-Trip Applied)`
       : "";
+  const tourEndDate = isMultiDay && b.returnDate ? b.returnDate : "";
 
   const waCustomerLink = `https://wa.me/${cleanPhoneDigits}?text=${encodeURIComponent(
     `Hi ${b.customerName}! Thank you for your confirmed booking (${b.bookingId}) with LankaWayfinder.\n\n` +
@@ -363,7 +365,7 @@ function buildAdminDispatchEmailHtml(b, siteOrigin, invoiceSig) {
       `📍 Pickup: ${b.originName} (${pickupTerminalOrHotel})\n` +
       `🏁 Drop-off: ${b.destName} (${dropoffHotelOrAddress})\n` +
       `📅 Date & Time: ${b.pickupDate} at ${b.pickupTime}\n` +
-      (returnInfo ? `🔁 Return Pickup: ${returnInfo}\n` : "") +
+      (returnInfo ? `🔁 Return Pickup: ${returnInfo}\n` : tourEndDate ? `🏁 Tour End Date: ${tourEndDate}\n` : "") +
       `🚘 Vehicle: ${b.vehicleLabel} (${b.passengersSummary})\n\n` +
       `Our licensed chauffeur will track your flight (${flightNo}) and meet you with a LankaWayfinder paging board bearing your name.`
   )}`;
@@ -439,13 +441,19 @@ function buildAdminDispatchEmailHtml(b, siteOrigin, invoiceSig) {
         <tr><td style="padding:5px 0;color:#5C6B73;">Pickup Terminal / Hotel:</td><td style="padding:5px 0;font-weight:700;">${escapeHtml(pickupTerminalOrHotel)}</td></tr>
         <tr><td style="padding:5px 0;color:#5C6B73;">Drop-off Location:</td><td style="padding:5px 0;font-weight:700;">${escapeHtml(b.destName)}</td></tr>
         <tr><td style="padding:5px 0;color:#5C6B73;">Drop-off Hotel / Villa:</td><td style="padding:5px 0;font-weight:700;">${escapeHtml(dropoffHotelOrAddress)}</td></tr>
-        <tr><td style="padding:5px 0;color:#5C6B73;">Stopover / Addon:</td><td style="padding:5px 0;">${escapeHtml(b.waypointLabel || "Direct Express Transfer")}</td></tr>
+        <tr><td style="padding:5px 0;color:#5C6B73;">${isMultiDay ? "Tour Circuit:" : "Stopover / Addon:"}</td><td style="padding:5px 0;">${escapeHtml(b.waypointLabel || (isMultiDay ? "Custom Multi-Day Circuit" : "Direct Express Transfer"))}</td></tr>
         <tr><td style="padding:5px 0;color:#5C6B73;">Pickup Date &amp; Time:</td><td style="padding:5px 0;font-weight:800;color:#B26A06;">${escapeHtml(b.pickupDate)} at ${escapeHtml(b.pickupTime)}</td></tr>
-        ${returnInfo ? `<tr><td style="padding:5px 0;color:#5C6B73;">Return Pickup:</td><td style="padding:5px 0;font-weight:700;color:#0E6A3B;">${escapeHtml(returnInfo)}</td></tr>` : ""}
+        ${
+          returnInfo
+            ? `<tr><td style="padding:5px 0;color:#5C6B73;">Return Pickup:</td><td style="padding:5px 0;font-weight:700;color:#0E6A3B;">${escapeHtml(returnInfo)}</td></tr>`
+            : tourEndDate
+            ? `<tr><td style="padding:5px 0;color:#5C6B73;">Tour End Date:</td><td style="padding:5px 0;font-weight:700;color:#0E6A3B;">${escapeHtml(tourEndDate)}</td></tr>`
+            : ""
+        }
         <tr><td style="padding:5px 0;color:#5C6B73;">Vehicle Category:</td><td style="padding:5px 0;font-weight:700;">${escapeHtml(b.vehicleLabel)}</td></tr>
         <tr><td style="padding:5px 0;color:#5C6B73;">Passengers &amp; Bags:</td><td style="padding:5px 0;">${escapeHtml(b.passengersSummary)}</td></tr>
         <tr><td style="padding:5px 0;color:#5C6B73;">Est. Distance:</td><td style="padding:5px 0;">${escapeHtml(b.distanceKm)} km (${escapeHtml(b.durationText)})</td></tr>
-        <tr><td style="padding:5px 0;color:#5C6B73;">Special Instructions:</td><td style="padding:5px 0;">${escapeHtml(b.specialNotes || "None")}</td></tr>
+        <tr><td style="padding:5px 0;color:#5C6B73;vertical-align:top;">Special Instructions:</td><td style="padding:5px 0;white-space:pre-line;">${escapeHtml(b.specialNotes || "None")}</td></tr>
       </table>
 
       <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:16px;">
@@ -469,8 +477,10 @@ function buildCustomerInvoiceEmailHtml(b, siteOrigin, invoiceSig, hasD1) {
   const flightNo = b.flightNumber || b.flightOrHotel || "Standard Pickup";
   const pickupTerminalOrHotel = b.flightOrHotel || b.originName || "CMB Airport Arrivals";
   const dropoffHotelOrAddress = b.dropoffDetail || b.destName || "Standard Drop-off";
+  const isMultiDay = b.tripMode === "multiday";
   const returnInfo =
-    b.isRoundTrip && b.returnDate ? `${b.returnDate} at ${b.returnTime || "12:00"} (10% Round-Trip Applied)` : "";
+    !isMultiDay && b.isRoundTrip && b.returnDate ? `${b.returnDate} at ${b.returnTime || "12:00"} (10% Round-Trip Applied)` : "";
+  const tourEndDate = isMultiDay && b.returnDate ? b.returnDate : "";
 
   const invoiceLink = buildCustomerInvoiceUrl(b, siteOrigin, invoiceSig, hasD1);
 
@@ -507,7 +517,21 @@ function buildCustomerInvoiceEmailHtml(b, siteOrigin, invoiceSig, hasD1) {
           <tr><td style="padding:5px 0;color:#5C6B73;">Pickup Location:</td><td style="padding:5px 0;font-weight:700;">${escapeHtml(b.originName)} (${escapeHtml(pickupTerminalOrHotel)})</td></tr>
           <tr><td style="padding:5px 0;color:#5C6B73;">Drop-off Destination:</td><td style="padding:5px 0;font-weight:700;">${escapeHtml(b.destName)} (${escapeHtml(dropoffHotelOrAddress)})</td></tr>
           <tr><td style="padding:5px 0;color:#5C6B73;">Pickup Date &amp; Time:</td><td style="padding:5px 0;font-weight:800;color:#B26A06;">${escapeHtml(b.pickupDate)} at ${escapeHtml(b.pickupTime)}</td></tr>
-          ${returnInfo ? `<tr><td style="padding:5px 0;color:#5C6B73;">Return Pickup:</td><td style="padding:5px 0;font-weight:700;color:#0E6A3B;">${escapeHtml(returnInfo)}</td></tr>` : ""}
+          ${
+            returnInfo
+              ? `<tr><td style="padding:5px 0;color:#5C6B73;">Return Pickup:</td><td style="padding:5px 0;font-weight:700;color:#0E6A3B;">${escapeHtml(returnInfo)}</td></tr>`
+              : tourEndDate
+              ? `<tr><td style="padding:5px 0;color:#5C6B73;">Tour End Date:</td><td style="padding:5px 0;font-weight:700;color:#0E6A3B;">${escapeHtml(tourEndDate)}</td></tr>`
+              : ""
+          }
+          ${
+            isMultiDay
+              ? `<tr><td style="padding:5px 0;color:#5C6B73;">Tour Circuit:</td><td style="padding:5px 0;font-weight:600;">${escapeHtml(b.waypointLabel || "Custom Multi-Day Circuit")}</td></tr>` +
+                (b.specialNotes
+                  ? `<tr><td style="padding:5px 0;color:#5C6B73;vertical-align:top;">Special Instructions:</td><td style="padding:5px 0;white-space:pre-line;">${escapeHtml(b.specialNotes)}</td></tr>`
+                  : "")
+              : ""
+          }
           <tr><td style="padding:5px 0;color:#5C6B73;">Vehicle Category:</td><td style="padding:5px 0;font-weight:700;">${escapeHtml(b.vehicleLabel)} (Strictly Vehicle + Driver Only)</td></tr>
           <tr><td style="padding:5px 0;color:#5C6B73;">All-In Inclusions:</td><td style="padding:5px 0;color:#0E6A3B;font-weight:600;">Fuel, Expressway Tolls, Commercial Insurance &amp; Driver Meals/Lodging Included</td></tr>
         </table>
@@ -566,7 +590,7 @@ function buildGenericPaymentAlertHtml(payload, genieTxId) {
   </div>`;
 }
 
-async function sendTelegramNotification(env, booking, flightNo, returnInfo) {
+async function sendTelegramNotification(env, booking, flightNo, returnInfo, tourEndDate = "") {
   if (!env?.TELEGRAM_BOT_TOKEN || !env?.TELEGRAM_CHAT_ID) return;
 
   try {
@@ -583,7 +607,14 @@ async function sendTelegramNotification(env, booking, flightNo, returnInfo) {
       `📍 Pickup: <b>${escapeHtml(booking.originName)}</b> (${escapeHtml(booking.flightOrHotel || "Terminal")})\n` +
       `🏁 Drop-off: <b>${escapeHtml(booking.destName)}</b> (${escapeHtml(booking.dropoffDetail || booking.destName)})\n` +
       `📅 Date &amp; Time: <b>${escapeHtml(booking.pickupDate)} at ${escapeHtml(booking.pickupTime)}</b>\n` +
-      (returnInfo ? `🔁 Return: <b>${escapeHtml(returnInfo)}</b>\n` : "") +
+      (returnInfo
+        ? `🔁 Return: <b>${escapeHtml(returnInfo)}</b>\n`
+        : tourEndDate
+        ? `🏁 Tour End Date: <b>${escapeHtml(tourEndDate)}</b>\n`
+        : "") +
+      (booking.tripMode === "multiday" && booking.waypointLabel
+        ? `🗺️ Tour Circuit: <b>${escapeHtml(booking.waypointLabel)}</b>\n`
+        : "") +
       `🚘 Vehicle: <b>${escapeHtml(booking.vehicleLabel)}</b> (${escapeHtml(booking.passengersSummary)})`;
 
     const tgRes = await fetch(`https://api.telegram.org/bot${env.TELEGRAM_BOT_TOKEN}/sendMessage`, {
@@ -635,10 +666,12 @@ export async function dispatchConfirmedBookingNotifications(
   const adminEmail = resolveAdminEmail(env);
   const senderEmail = (env && env.SENDER_EMAIL) || SENDER_EMAIL_DEFAULT;
   const flightNo = booking.flightNumber || booking.flightOrHotel || "Not specified";
+  const isMultiDay = booking.tripMode === "multiday";
   const returnInfo =
-    booking.isRoundTrip && booking.returnDate
+    !isMultiDay && booking.isRoundTrip && booking.returnDate
       ? `${booking.returnDate} at ${booking.returnTime || "12:00"} (10% Round-Trip Applied)`
       : "";
+  const tourEndDate = isMultiDay && booking.returnDate ? booking.returnDate : "";
 
   let lockAcquired = false;
   const lockTimestamp = new Date().toISOString();
@@ -750,10 +783,12 @@ export async function dispatchConfirmedBookingNotifications(
           ).toLocaleString()} (~$${booking.chargeUsd} USD)`,
           arrival_flight_number: flightNo,
           pickup_date_and_time: `${booking.pickupDate} at ${booking.pickupTime}`,
-          ...(returnInfo ? { return_pickup: returnInfo } : {}),
+          ...(returnInfo ? { return_pickup: returnInfo } : tourEndDate ? { tour_end_date: tourEndDate } : {}),
           pickup_location: `${booking.originName} (${booking.flightOrHotel || "Standard Pickup"})`,
           dropoff_destination: `${booking.destName} (${booking.dropoffDetail || booking.destName})`,
-          stopover_addon: booking.waypointLabel || "Direct Express Transfer",
+          ...(isMultiDay
+            ? { tour_circuit: booking.waypointLabel || "Custom Multi-Day Circuit" }
+            : { stopover_addon: booking.waypointLabel || "Direct Express Transfer" }),
           vehicle_selected: `${booking.vehicleLabel} (${booking.passengersSummary})`,
           customer_paging_name: booking.customerName,
           customer_whatsapp_phone: booking.customerPhone,
@@ -793,7 +828,7 @@ export async function dispatchConfirmedBookingNotifications(
   }
 
   // 4. Optional Telegram & Google Sheets notifications (never fail caller)
-  await sendTelegramNotification(env, booking, flightNo, returnInfo);
+  await sendTelegramNotification(env, booking, flightNo, returnInfo, tourEndDate);
   await syncGoogleSheet(env, booking);
 
   return {

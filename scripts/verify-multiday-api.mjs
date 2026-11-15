@@ -1,0 +1,888 @@
+#!/usr/bin/env node
+/**
+ * scripts/verify-multiday-api.mjs
+ * Contract & integration test suite for Multi-Day Private Chauffeur (3-14 days)
+ * backend APIs:
+ * - functions/api/_lib/google-maps.js (collapseConsecutiveStops, buildMultiStopRouteCacheKey)
+ * - functions/api/route-directions.js (multi-stop Essentials <= 10 intermediates batching, cache, OSRM fallback, GET compat)
+ * - functions/api/create-payment.js (multiday validation, $60/$80/$115/$130 pricing, D1 persistence, transfer non-regression)
+ * - functions/api/_lib/dispatch.js (Tour End Date, Tour Circuit, pre-line Special Instructions, round-trip non-regression)
+ */
+
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import path from "node:path";
+import process from "node:process";
+import { DatabaseSync } from "node:sqlite";
+
+import * as googleMapsLib from "../functions/api/_lib/google-maps.js";
+import * as routeDirectionsHandler from "../functions/api/route-directions.js";
+import * as createPaymentHandler from "../functions/api/create-payment.js";
+import * as bookingStatusHandler from "../functions/api/booking-status.js";
+
+const ROOT_DIR = process.cwd();
+const ORIGIN = "https://www.lankawayfinder.tours";
+const TEST_TOKEN_SECRET = "test_booking_hmac_secret_key_for_multiday_suite";
+
+let passed = 0;
+let failed = 0;
+
+async function test(name, fn) {
+  try {
+    await fn();
+    passed++;
+    console.log(`[PASS] ${name}`);
+  } catch (err) {
+    failed++;
+    console.error(`[FAIL] ${name}`);
+    console.error(`       ${err?.stack || err}`);
+  }
+}
+
+function normalizeSqlParam(value) {
+  if (value === undefined) return null;
+  if (typeof value === "boolean") return value ? 1 : 0;
+  return value;
+}
+
+function createInMemoryD1() {
+  const sqliteDb = new DatabaseSync(":memory:");
+  const schemaPath = path.join(ROOT_DIR, "schema.sql");
+  if (fs.existsSync(schemaPath)) {
+    sqliteDb.exec(fs.readFileSync(schemaPath, "utf8"));
+  }
+  return {
+    sqliteDb,
+    prepare(sql) {
+      let boundArgs = [];
+      const stmtApi = {
+        bind(...args) {
+          boundArgs = args.map(normalizeSqlParam);
+          return stmtApi;
+        },
+        async first(colName) {
+          const stmt = sqliteDb.prepare(sql);
+          const row = stmt.get(...boundArgs);
+          if (row === undefined) return null;
+          if (colName) return row[colName] ?? null;
+          return { ...row };
+        },
+        async all() {
+          const stmt = sqliteDb.prepare(sql);
+          const results = stmt.all(...boundArgs).map((r) => ({ ...r }));
+          return { success: true, results };
+        },
+        async run() {
+          const stmt = sqliteDb.prepare(sql);
+          const info = stmt.run(...boundArgs);
+          return {
+            success: true,
+            meta: {
+              changes: Number(info.changes || 0),
+              last_row_id: Number(info.lastInsertRowid || 0)
+            }
+          };
+        }
+      };
+      return stmtApi;
+    }
+  };
+}
+
+function encodePolyline(points) {
+  let prevLat = 0;
+  let prevLng = 0;
+  let out = "";
+  const encodeSigned = (num) => {
+    let v = num < 0 ? ~(num << 1) : num << 1;
+    let s = "";
+    while (v >= 0x20) {
+      s += String.fromCharCode((0x20 | (v & 0x1f)) + 63);
+      v >>= 5;
+    }
+    s += String.fromCharCode(v + 63);
+    return s;
+  };
+  for (const [lat, lng] of points) {
+    const iLat = Math.round(lat * 1e5);
+    const iLng = Math.round(lng * 1e5);
+    out += encodeSigned(iLat - prevLat);
+    out += encodeSigned(iLng - prevLng);
+    prevLat = iLat;
+    prevLng = iLng;
+  }
+  return out;
+}
+
+function getColomboDateOffset(daysOffset) {
+  const parts = new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Asia/Colombo",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit"
+  }).formatToParts(new Date());
+  const map = {};
+  for (const p of parts) map[p.type] = p.value;
+  const baseMs = Date.UTC(Number(map.year), Number(map.month) - 1, Number(map.day));
+  return new Date(baseMs + daysOffset * 86400000).toISOString().slice(0, 10);
+}
+
+function makeStops(count, { offset = 0 } = {}) {
+  const catalog = [
+    { name: "Bandaranaike Int'l Airport (CMB)", lat: 7.1808, lng: 79.8841 },
+    { name: "Negombo Lagoon", lat: 7.2008, lng: 79.8737 },
+    { name: "Dambulla Cave Temple", lat: 7.8567, lng: 80.6492 },
+    { name: "Sigiriya Lion Rock", lat: 7.9570, lng: 80.7603 },
+    { name: "Polonnaruwa Ancient City", lat: 7.9403, lng: 81.0188 },
+    { name: "Habarana Junction", lat: 8.0399, lng: 80.7555 },
+    { name: "Anuradhapura Sacred City", lat: 8.3114, lng: 80.4037 },
+    { name: "Kandy Tooth Relic", lat: 7.2906, lng: 80.6337 },
+    { name: "Nuwara Eliya Town", lat: 6.9497, lng: 80.7891 },
+    { name: "Ella Nine Arch Bridge", lat: 6.8667, lng: 81.0466 },
+    { name: "Yala National Park Gate", lat: 6.2792, lng: 81.2877 },
+    { name: "Tangalle Bay", lat: 6.0242, lng: 80.7941 },
+    { name: "Mirissa Whale Harbor", lat: 5.9483, lng: 80.4716 },
+    { name: "Galle Dutch Fort", lat: 6.0269, lng: 80.2170 }
+  ];
+  const out = [];
+  for (let i = 0; i < count; i++) {
+    const base = catalog[(i + offset) % catalog.length];
+    out.push({ ...base });
+  }
+  return out;
+}
+
+function buildMultidayPayload({
+  startOffset = 10,
+  tourDays = 5,
+  endOffset = startOffset + tourDays - 1,
+  vehicleTier = "sedan",
+  passengers = 2,
+  stops = null,
+  omitEndDate = false,
+  omitReturnDate = false,
+  specialNotes = "Child seat needed on Day 1."
+} = {}) {
+  const pickupDate = getColomboDateOffset(startOffset);
+  const endDate = getColomboDateOffset(endOffset);
+  const rawStops = stops || makeStops(tourDays);
+  const multidayStops = rawStops.map((s, idx) => ({
+    day: idx + 1,
+    date: getColomboDateOffset(startOffset + idx),
+    name: s.name,
+    lat: s.lat,
+    lng: s.lng
+  }));
+
+  const payload = {
+    tripMode: "multiday",
+    tourDays,
+    vehicleTier,
+    passengers,
+    pickupDate,
+    pickupTime: "09:00",
+    customerName: "Anura Perera",
+    customerEmail: "anura@example.com",
+    customerPhone: "+94771234567",
+    originName: multidayStops[0]?.name || "CMB Airport",
+    destName: multidayStops[multidayStops.length - 1]?.name || "Galle Fort",
+    multidayStops,
+    specialNotes
+  };
+  if (!omitEndDate) payload.endDate = endDate;
+  if (!omitReturnDate) payload.returnDate = endDate;
+  return payload;
+}
+
+function makeMapsPostRequest(pathname, body) {
+  return new Request(`${ORIGIN}${pathname}`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      Origin: ORIGIN,
+      Referer: `${ORIGIN}/getting-around/`
+    },
+    body: JSON.stringify(body)
+  });
+}
+
+function makeMapsGetRequest(pathnameAndQuery) {
+  return new Request(`${ORIGIN}${pathnameAndQuery}`, {
+    method: "GET",
+    headers: {
+      Origin: ORIGIN,
+      Referer: `${ORIGIN}/getting-around/`
+    }
+  });
+}
+
+async function runSuite() {
+  console.log("================================================================");
+  console.log("   LANKAWAYFINDER.TOURS — MULTI-DAY API CONTRACT SUITE          ");
+  console.log("================================================================\n");
+
+  const originalFetch = globalThis.fetch;
+
+  try {
+    await test("1.1 collapseConsecutiveStops deduplicates adjacent equal points and preserves returns", () => {
+      assert.equal(typeof googleMapsLib.collapseConsecutiveStops, "function", "collapseConsecutiveStops must be exported");
+
+      const collapsedSame = googleMapsLib.collapseConsecutiveStops(
+        [
+          { lat: 7.95701, lng: 80.76031 },
+          { lat: 7.95702, lng: 80.76032 }
+        ],
+        4
+      );
+      assert.equal(collapsedSame.length, 1);
+
+      const collapsedLoop = googleMapsLib.collapseConsecutiveStops(
+        [
+          { lat: 7.1808, lng: 79.8841 },
+          { lat: 7.95701, lng: 80.76031 },
+          { lat: 7.95703, lng: 80.76034 },
+          { lat: 7.2906, lng: 80.6337 },
+          { lat: 7.18082, lng: 79.88411 }
+        ],
+        4
+      );
+      assert.equal(collapsedLoop.length, 4);
+      assert.ok(Math.abs(collapsedLoop[0].lat - 7.1808) < 1e-4);
+      assert.ok(Math.abs(collapsedLoop[3].lat - 7.18082) < 1e-4);
+    });
+
+    await test("1.2 buildMultiStopRouteCacheKey returns deterministic routes:v2:<32-char sha256 hex>", async () => {
+      assert.equal(typeof googleMapsLib.buildMultiStopRouteCacheKey, "function", "buildMultiStopRouteCacheKey must be exported");
+
+      const keyA = await googleMapsLib.buildMultiStopRouteCacheKey([
+        { lat: 7.18081, lng: 79.88411 },
+        { lat: 7.95701, lng: 80.76031 }
+      ]);
+      const keyB = await googleMapsLib.buildMultiStopRouteCacheKey([
+        { lat: 7.18082, lng: 79.88412 },
+        { lat: 7.95702, lng: 80.76032 }
+      ]);
+      const keyReversed = await googleMapsLib.buildMultiStopRouteCacheKey([
+        { lat: 7.95701, lng: 80.76031 },
+        { lat: 7.18081, lng: 79.88411 }
+      ]);
+
+      assert.match(keyA, /^routes:v2:[0-9a-f]{32}$/);
+      assert.equal(keyA, keyB);
+      assert.notEqual(keyA, keyReversed);
+    });
+
+    await test("2.1 POST /api/route-directions rejects invalid stops arrays and out-of-bounds points with 400", async () => {
+      const env = { GOOGLE_MAPS_SERVER_KEY: "test-key" };
+      const badPayloads = [
+        { stops: [] },
+        { stops: [{ lat: 7.1808, lng: 79.8841 }] },
+        { stops: makeStops(15) },
+        { stops: "not-an-array" },
+        { stops: [{ lat: 7.1808, lng: 79.8841 }, { lat: 12.5, lng: 80.0 }] },
+        { stops: [{ lat: 7.1808, lng: 79.8841 }, { lat: "bad", lng: 80.0 }] }
+      ];
+
+      for (const body of badPayloads) {
+        const res = await routeDirectionsHandler.onRequest({
+          request: makeMapsPostRequest("/api/route-directions", body),
+          env
+        });
+        assert.equal(res.status, 400, `Expected 400 for payload ${JSON.stringify(body).slice(0, 80)}`);
+      }
+    });
+
+    await test("2.2 POST /api/route-directions returns instant same-base-local (0 upstream calls) when collapsed < 2", async () => {
+      let fetchCalls = 0;
+      globalThis.fetch = async () => {
+        fetchCalls++;
+        throw new Error("Should not make upstream API calls for same-base-local");
+      };
+
+      const res = await routeDirectionsHandler.onRequest({
+        request: makeMapsPostRequest("/api/route-directions", {
+          stops: [
+            { lat: 7.95701, lng: 80.76031 },
+            { lat: 7.95702, lng: 80.76032 },
+            { lat: 7.95703, lng: 80.76033 }
+          ]
+        }),
+        env: { GOOGLE_MAPS_SERVER_KEY: "test-key" }
+      });
+
+      assert.equal(res.status, 200);
+      const data = await res.json();
+      assert.equal(fetchCalls, 0);
+      assert.equal(data.ok, true);
+      assert.equal(data.provider, "same-base-local");
+      assert.equal(data.cacheStatus, "SKIP");
+      assert.equal(data.batches, 0);
+      assert.equal(data.collapsedStopCount, 1);
+      assert.equal(data.distanceKm, 0);
+      assert.equal(data.durationMins, 0);
+      assert.deepEqual(data.legs, []);
+      assert.equal(data.coordinates.length, 2);
+    });
+
+    await test("2.3 POST /api/route-directions batches 14 unique stops into <= 10 intermediates, stitches without seam dupes, and caches HIT", async () => {
+      const capturedGoogleRequests = [];
+      globalThis.fetch = async (url, init) => {
+        const u = String(url);
+        if (u.includes("routes.googleapis.com/directions/v2:computeRoutes")) {
+          const parsedBody = JSON.parse(init.body);
+          capturedGoogleRequests.push({
+            headers: init.headers,
+            body: parsedBody
+          });
+
+          const batchIdx = capturedGoogleRequests.length;
+          if (batchIdx === 1) {
+            const pts = [
+              [7.1808, 79.8841],
+              [7.8567, 80.6492],
+              [6.0242, 80.7941]
+            ];
+            return new Response(
+              JSON.stringify({
+                routes: [
+                  {
+                    distanceMeters: 620000,
+                    duration: "36000s",
+                    polyline: { encodedPolyline: encodePolyline(pts) },
+                    legs: Array.from({ length: 11 }, () => ({ distanceMeters: 56364, duration: "3273s" }))
+                  }
+                ]
+              }),
+              { status: 200, headers: { "Content-Type": "application/json" } }
+            );
+          }
+
+          const pts = [
+            [6.0242, 80.7941],
+            [5.9483, 80.4716],
+            [6.0269, 80.2170]
+          ];
+          return new Response(
+            JSON.stringify({
+              routes: [
+                {
+                  distanceMeters: 95000,
+                  duration: "5400s",
+                  polyline: { encodedPolyline: encodePolyline(pts) },
+                  legs: [
+                    { distanceMeters: 52000, duration: "3000s" },
+                    { distanceMeters: 43000, duration: "2400s" }
+                  ]
+                }
+              ]
+            }),
+            { status: 200, headers: { "Content-Type": "application/json" } }
+          );
+        }
+        throw new Error(`Unexpected fetch URL: ${u}`);
+      };
+
+      const fourteenStops = makeStops(14);
+      const res1 = await routeDirectionsHandler.onRequest({
+        request: makeMapsPostRequest("/api/route-directions", { stops: fourteenStops }),
+        env: { GOOGLE_MAPS_SERVER_KEY: "test-key" }
+      });
+
+      assert.equal(res1.status, 200);
+      const data1 = await res1.json();
+
+      assert.equal(capturedGoogleRequests.length, 2, "14 stops must split into exactly 2 Google batches");
+      assert.equal(capturedGoogleRequests[0].body.intermediates.length, 10, "Batch 1 must have exactly 10 intermediates");
+      assert.equal(capturedGoogleRequests[1].body.intermediates.length, 1, "Batch 2 must have exactly 1 intermediate");
+
+      for (const req of capturedGoogleRequests) {
+        assert.equal(req.body.travelMode, "DRIVE");
+        assert.equal(req.body.routingPreference, "TRAFFIC_UNAWARE");
+        assert.ok(req.body.intermediates.length <= 10, "intermediates.length must NEVER exceed 10");
+        assert.equal(
+          req.headers["X-Goog-FieldMask"],
+          "routes.duration,routes.distanceMeters,routes.polyline.encodedPolyline,routes.legs.distanceMeters,routes.legs.duration"
+        );
+      }
+
+      assert.equal(data1.ok, true);
+      assert.equal(data1.provider, "google-routes-v2");
+      assert.equal(data1.cacheStatus, "MISS");
+      assert.equal(data1.batches, 2);
+      assert.equal(data1.collapsedStopCount, 14);
+      assert.equal(data1.distanceKm, 715);
+      assert.equal(data1.durationMins, 690);
+      assert.equal(data1.legs.length, 13);
+      assert.equal(data1.coordinates.length, 5, "Seam coordinate [6.0242, 80.7941] must appear only once");
+
+      // Repeat exact 14 stops -> cache HIT with 0 additional upstream calls
+      const res2 = await routeDirectionsHandler.onRequest({
+        request: makeMapsPostRequest("/api/route-directions", { stops: fourteenStops }),
+        env: { GOOGLE_MAPS_SERVER_KEY: "test-key" }
+      });
+      assert.equal(res2.status, 200);
+      const data2 = await res2.json();
+      assert.equal(capturedGoogleRequests.length, 2, "Cache HIT must make 0 additional upstream requests");
+      assert.equal(data2.cacheStatus, "HIT");
+      assert.equal(data2.distanceKm, 715);
+
+      // 12 unique stops -> 1 batch (10 intermediates), then 14 stops with 2 consecutive dups collapsing to same 12 -> cache HIT
+      const countBefore12 = capturedGoogleRequests.length;
+      const twelveStops = makeStops(12);
+      const res12 = await routeDirectionsHandler.onRequest({
+        request: makeMapsPostRequest("/api/route-directions", { stops: twelveStops }),
+        env: { GOOGLE_MAPS_SERVER_KEY: "test-key" }
+      });
+      assert.equal(res12.status, 200);
+      const data12 = await res12.json();
+      assert.equal(capturedGoogleRequests.length, countBefore12 + 1, "12 unique stops must use exactly 1 batch");
+      assert.equal(capturedGoogleRequests[countBefore12].body.intermediates.length, 10);
+      assert.equal(data12.batches, 1);
+      assert.equal(data12.cacheStatus, "MISS");
+
+      const twelveWithDups = [twelveStops[0], { ...twelveStops[0] }, ...twelveStops.slice(1, 5), { ...twelveStops[4] }, ...twelveStops.slice(5)];
+      assert.equal(twelveWithDups.length, 14);
+      const res12Hit = await routeDirectionsHandler.onRequest({
+        request: makeMapsPostRequest("/api/route-directions", { stops: twelveWithDups }),
+        env: { GOOGLE_MAPS_SERVER_KEY: "test-key" }
+      });
+      assert.equal(res12Hit.status, 200);
+      const data12Hit = await res12Hit.json();
+      assert.equal(capturedGoogleRequests.length, countBefore12 + 1, "Collapsed duplicate stops must hit cache with 0 upstream calls");
+      assert.equal(data12Hit.cacheStatus, "HIT");
+      assert.equal(data12Hit.collapsedStopCount, 12);
+
+      // 13 unique stops -> 2 batches (batch 1 has 10 intermediates, batch 2 has 0 intermediates)
+      const countBefore13 = capturedGoogleRequests.length;
+      const thirteenStops = makeStops(13);
+      const res13 = await routeDirectionsHandler.onRequest({
+        request: makeMapsPostRequest("/api/route-directions", { stops: thirteenStops }),
+        env: { GOOGLE_MAPS_SERVER_KEY: "test-key" }
+      });
+      assert.equal(res13.status, 200);
+      const data13 = await res13.json();
+      assert.equal(capturedGoogleRequests.length, countBefore13 + 2);
+      assert.equal(capturedGoogleRequests[countBefore13].body.intermediates.length, 10);
+      assert.equal(capturedGoogleRequests[countBefore13 + 1].body.intermediates, undefined);
+      assert.equal(data13.batches, 2);
+      assert.equal(data13.collapsedStopCount, 13);
+    });
+
+    await test("2.4 POST /api/route-directions falls back to OSRM multi-waypoint when Google key is unset or upstream fails", async () => {
+      const osrmUrls = [];
+      globalThis.fetch = async (url) => {
+        const u = String(url);
+        if (u.includes("routes.googleapis.com")) {
+          return new Response(JSON.stringify({ error: { message: "quota" } }), { status: 429 });
+        }
+        if (u.includes("router.project-osrm.org/route/v1/driving/")) {
+          osrmUrls.push(u);
+          return new Response(
+            JSON.stringify({
+              routes: [
+                {
+                  distance: 148000,
+                  duration: 11700,
+                  geometry: {
+                    coordinates: [
+                      [79.8841, 7.1808],
+                      [80.6337, 7.2906],
+                      [80.7603, 7.9570]
+                    ]
+                  },
+                  legs: [
+                    { distance: 90000, duration: 7200 },
+                    { distance: 58000, duration: 4500 }
+                  ]
+                }
+              ]
+            }),
+            { status: 200, headers: { "Content-Type": "application/json" } }
+          );
+        }
+        throw new Error(`Unexpected fetch: ${u}`);
+      };
+
+      const threeStops = [
+        { lat: 7.1808, lng: 79.8841 },
+        { lat: 7.2916, lng: 80.6347 },
+        { lat: 7.9580, lng: 80.7613 }
+      ];
+
+      const resErr = await routeDirectionsHandler.onRequest({
+        request: makeMapsPostRequest("/api/route-directions", { stops: threeStops }),
+        env: { GOOGLE_MAPS_SERVER_KEY: "test-key" }
+      });
+      assert.equal(resErr.status, 200);
+      const dataErr = await resErr.json();
+      assert.equal(dataErr.ok, true);
+      assert.equal(dataErr.provider, "osrm-fallback");
+      assert.equal(dataErr.distanceKm, 148);
+      assert.equal(dataErr.durationMins, 195);
+      assert.equal(dataErr.legs.length, 2);
+      assert.equal(dataErr.coordinates.length, 3);
+      assert.equal(osrmUrls.length, 1);
+
+      const threeStopsNoKey = [
+        { lat: 7.1808, lng: 79.8841 },
+        { lat: 6.9497, lng: 80.7891 },
+        { lat: 6.0269, lng: 80.2170 }
+      ];
+      const resNoKey = await routeDirectionsHandler.onRequest({
+        request: makeMapsPostRequest("/api/route-directions", { stops: threeStopsNoKey }),
+        env: {}
+      });
+      assert.equal(resNoKey.status, 200);
+      const dataNoKey = await resNoKey.json();
+      assert.equal(dataNoKey.ok, true);
+      assert.equal(dataNoKey.provider, "osrm-fallback");
+      assert.equal(dataNoKey.distanceKm, 148);
+      assert.equal(osrmUrls.length, 2);
+    });
+
+    await test("2.5 GET /api/route-directions?originLat&originLng&destLat&destLng single-pair transfer contract stays intact", async () => {
+      let calledSinglePair = 0;
+      globalThis.fetch = async (url, init) => {
+        if (String(url).includes("routes.googleapis.com/directions/v2:computeRoutes")) {
+          calledSinglePair++;
+          const body = JSON.parse(init.body);
+          assert.equal(body.intermediates, undefined, "Single-pair route must not include intermediates");
+          return new Response(
+            JSON.stringify({
+              routes: [
+                {
+                  distanceMeters: 148000,
+                  duration: "11700s",
+                  polyline: { encodedPolyline: encodePolyline([[7.1808, 79.8841], [7.957, 80.7603]]) }
+                }
+              ]
+            }),
+            { status: 200 }
+          );
+        }
+        throw new Error(`Unexpected URL: ${url}`);
+      };
+
+      const res = await routeDirectionsHandler.onRequest({
+        request: makeMapsGetRequest(
+          "/api/route-directions?originLat=7.1808&originLng=79.8841&destLat=7.9570&destLng=80.7603"
+        ),
+        env: { GOOGLE_MAPS_SERVER_KEY: "test-key" }
+      });
+
+      assert.equal(res.status, 200);
+      const data = await res.json();
+      assert.equal(calledSinglePair, 1);
+      assert.equal(data.provider, "google_routes");
+      assert.equal(data.distanceKm, 148);
+      assert.equal(data.durationMins, 195);
+      assert.equal(data.coordinates.length, 2);
+    });
+
+    await test("3.1 POST /api/create-payment rejects invalid multiday tourDays, endDate, and multidayStops with 400", async () => {
+      const d1 = createInMemoryD1();
+      const env = {
+        DB: d1,
+        GENIE_ENV: "sandbox",
+        BOOKING_TOKEN_SECRET: TEST_TOKEN_SECRET,
+        FORMSUBMIT_ENDPOINT: "disabled"
+      };
+
+      const invalidPayloads = [
+        buildMultidayPayload({ tourDays: 2, endOffset: 11 }),
+        buildMultidayPayload({ tourDays: 15, endOffset: 24 }),
+        buildMultidayPayload({ startOffset: 10, tourDays: 5, endOffset: 8 }),
+        buildMultidayPayload({ startOffset: 10, tourDays: 5, endOffset: 15 }),
+        { ...buildMultidayPayload({ tourDays: 5 }), returnDate: getColomboDateOffset(16) },
+        buildMultidayPayload({ tourDays: 5, stops: makeStops(4) }),
+        buildMultidayPayload({
+          tourDays: 3,
+          stops: [
+            { name: "CMB", lat: 7.1808, lng: 79.8841 },
+            { name: "Kandy", lat: null, lng: null },
+            { name: "Galle", lat: 6.0269, lng: 80.217 }
+          ]
+        }),
+        buildMultidayPayload({
+          tourDays: 3,
+          stops: [
+            { name: "CMB", lat: 7.1808, lng: 79.8841 },
+            { name: "Outside", lat: 13.08, lng: 80.27 },
+            { name: "Galle", lat: 6.0269, lng: 80.217 }
+          ]
+        })
+      ];
+
+      for (const body of invalidPayloads) {
+        const res = await createPaymentHandler.onRequestPost({
+          request: makeMapsPostRequest("/api/create-payment", body),
+          env
+        });
+        assert.equal(res.status, 400, `Expected 400 for invalid multiday payload (tourDays=${body.tourDays}, endDate=${body.endDate})`);
+      }
+    });
+
+    await test("3.2 POST /api/create-payment enforces $60/$80/$115/$130 daily rates across 3..14 days & persists D1 cleanly", async () => {
+      const d1 = createInMemoryD1();
+      const env = {
+        DB: d1,
+        GENIE_ENV: "sandbox",
+        BOOKING_TOKEN_SECRET: TEST_TOKEN_SECRET,
+        FORMSUBMIT_ENDPOINT: "disabled"
+      };
+
+      const fiveDayStops = makeStops(5);
+      globalThis.fetch = async (url) => {
+        if (String(url).includes("routes.googleapis.com")) {
+          return new Response(
+            JSON.stringify({
+              routes: [
+                {
+                  distanceMeters: 412000,
+                  duration: "24000s",
+                  polyline: { encodedPolyline: encodePolyline(fiveDayStops.map((s) => [s.lat, s.lng])) },
+                  legs: Array.from({ length: 4 }, () => ({ distanceMeters: 103000, duration: "6000s" }))
+                }
+              ]
+            }),
+            { status: 200 }
+          );
+        }
+        throw new Error(`Unexpected fetch during route warm: ${url}`);
+      };
+
+      const routeRes = await routeDirectionsHandler.onRequest({
+        request: makeMapsPostRequest("/api/route-directions", {
+          stops: fiveDayStops.map((s) => ({ lat: s.lat, lng: s.lng }))
+        }),
+        env: { GOOGLE_MAPS_SERVER_KEY: "test-key" }
+      });
+      assert.equal(routeRes.status, 200);
+
+      globalThis.fetch = async (url) => {
+        throw new Error(`create-payment must not call external APIs during sandbox multiday checkout: ${url}`);
+      };
+
+      const rateMatrix = [
+        { tier: "compact", pax: 2, days: 5, expectedUsd: 300 },
+        { tier: "sedan", pax: 3, days: 5, expectedUsd: 400 },
+        { tier: "minivan", pax: 6, days: 3, expectedUsd: 345 },
+        { tier: "hiace", pax: 8, days: 14, expectedUsd: 1820 }
+      ];
+
+      for (const tc of rateMatrix) {
+        const body = buildMultidayPayload({
+          tourDays: tc.days,
+          vehicleTier: tc.tier,
+          passengers: tc.pax
+        });
+        const res = await createPaymentHandler.onRequestPost({
+          request: makeMapsPostRequest("/api/create-payment", body),
+          env
+        });
+        assert.equal(res.status, 200, `Expected 200 for tier=${tc.tier} days=${tc.days}`);
+        const json = await res.json();
+        assert.equal(json.ok, true);
+
+        const row = await d1.prepare("SELECT * FROM bookings WHERE booking_id = ?").bind(json.bookingId).first();
+        assert.ok(row, "Booking row must be persisted in D1");
+        assert.equal(row.trip_mode, "multiday");
+        assert.equal(row.tour_days, tc.days);
+        assert.equal(row.total_usd, tc.expectedUsd);
+        assert.equal(row.charge_usd, tc.expectedUsd);
+        assert.equal(row.is_round_trip, 0);
+        assert.equal(row.return_date, body.endDate);
+        assert.ok(row.waypoint_label.length <= 220, "waypoint_label must be <= 220 chars");
+        assert.ok(row.waypoint_label.includes(`${tc.days}-Day Circuit:`), "waypoint_label should include circuit chain");
+        assert.ok(row.special_notes.includes(`[Multi-Day Itinerary: ${body.pickupDate} to ${body.endDate} (${tc.days} Days)]`));
+        assert.ok(row.special_notes.includes("Day 1 ("));
+        assert.ok(row.special_notes.includes(`Day ${tc.days} (`));
+        assert.ok(row.special_notes.includes("Child seat needed on Day 1."));
+
+        if (tc.days === 5) {
+          assert.equal(row.distance_km, 412, "5-day circuit should record cached routes:v2 distanceKm");
+          assert.ok(row.duration_text.includes("5 Days / 4 Nights"));
+
+          // Verify GET /api/booking-status returns the exact multiday contract needed by booking-confirmation.astro
+          const statusRes = await bookingStatusHandler.onRequestGet({
+            request: makeMapsGetRequest(
+              `/api/booking-status?id=${encodeURIComponent(json.bookingId)}&sig=${encodeURIComponent(json.sig)}`
+            ),
+            env
+          });
+          assert.equal(statusRes.status, 200);
+          const statusJson = await statusRes.json();
+          assert.equal(statusJson.ok, true);
+          assert.equal(statusJson.booking.tripMode, "multiday");
+          assert.equal(statusJson.booking.returnDate, body.endDate);
+          assert.equal(statusJson.booking.isRoundTrip, false);
+          assert.equal(statusJson.booking.tourDays, 5);
+          assert.equal(statusJson.booking.distanceKm, 412);
+        }
+      }
+
+      // Edge cases: omitted endDate (derived from tourDays), same-base 4-day tour, long waypoint_label <= 220 & special_notes <= 2000
+      const omittedEndBody = buildMultidayPayload({ tourDays: 4, omitEndDate: true, omitReturnDate: true });
+      const omittedEndRes = await createPaymentHandler.onRequestPost({
+        request: makeMapsPostRequest("/api/create-payment", omittedEndBody),
+        env
+      });
+      assert.equal(omittedEndRes.status, 200);
+      const omittedEndJson = await omittedEndRes.json();
+      const omittedEndRow = await d1.prepare("SELECT * FROM bookings WHERE booking_id = ?").bind(omittedEndJson.bookingId).first();
+      assert.equal(omittedEndRow.return_date, getColomboDateOffset(13));
+
+      const sameBaseBody = buildMultidayPayload({
+        tourDays: 4,
+        vehicleTier: "compact",
+        stops: Array.from({ length: 4 }, () => ({ name: "Galle Dutch Fort", lat: 6.0269, lng: 80.2170 }))
+      });
+      const sameBaseRes = await createPaymentHandler.onRequestPost({
+        request: makeMapsPostRequest("/api/create-payment", sameBaseBody),
+        env
+      });
+      assert.equal(sameBaseRes.status, 200);
+      const sameBaseJson = await sameBaseRes.json();
+      const sameBaseRow = await d1.prepare("SELECT * FROM bookings WHERE booking_id = ?").bind(sameBaseJson.bookingId).first();
+      assert.equal(sameBaseRow.distance_km, 0);
+      assert.equal(sameBaseRow.total_usd, 240);
+      assert.equal(sameBaseRow.waypoint_label, "4-Day Circuit: Galle Dutch Fort");
+
+      const longStops = Array.from({ length: 14 }, (_, idx) => ({
+        name: `Long Sri Lanka Heritage Destination Stop Number ${idx + 1} Boutique Hotel & Villa`,
+        lat: 6.0 + idx * 0.15,
+        lng: 80.0 + idx * 0.05
+      }));
+      const longBody = buildMultidayPayload({
+        tourDays: 14,
+        vehicleTier: "sedan",
+        stops: longStops,
+        specialNotes: "N".repeat(2500)
+      });
+      const longRes = await createPaymentHandler.onRequestPost({
+        request: makeMapsPostRequest("/api/create-payment", longBody),
+        env
+      });
+      assert.equal(longRes.status, 200);
+      const longJson = await longRes.json();
+      const longRow = await d1.prepare("SELECT * FROM bookings WHERE booking_id = ?").bind(longJson.bookingId).first();
+      assert.ok(longRow.waypoint_label.length <= 220, "waypoint_label must be capped <= 220 chars");
+      assert.ok(longRow.special_notes.length <= 2000, "special_notes must be capped <= 2000 chars");
+    });
+
+    await test("3.3 POST /api/create-payment & dispatch.js preserve transfer non-regression & format multiday dispatch emails", async () => {
+      const d1 = createInMemoryD1();
+      const sentEmails = [];
+      globalThis.fetch = async (url, init) => {
+        const u = String(url);
+        if (u === "https://api.resend.com/emails") {
+          sentEmails.push(JSON.parse(init.body));
+          return new Response(JSON.stringify({ id: `email_${sentEmails.length}` }), { status: 200 });
+        }
+        throw new Error(`Unexpected fetch: ${u}`);
+      };
+
+      const env = {
+        DB: d1,
+        GENIE_ENV: "sandbox",
+        BOOKING_TOKEN_SECRET: TEST_TOKEN_SECRET,
+        RESEND_API_KEY: "re_test_key",
+        FORMSUBMIT_ENDPOINT: "disabled"
+      };
+
+      const nonCmbRes = await createPaymentHandler.onRequestPost({
+        request: makeMapsPostRequest("/api/create-payment", {
+          tripMode: "transfer",
+          vehicleTier: "sedan",
+          passengers: 2,
+          pickupDate: getColomboDateOffset(12),
+          pickupTime: "10:00",
+          originKey: "custom",
+          originName: "Kandy City",
+          pickupLat: 7.2906,
+          pickupLng: 80.6337,
+          destName: "Galle Fort",
+          destLat: 6.0269,
+          destLng: 80.2170,
+          distanceKm: 200,
+          customerName: "Jane Doe",
+          customerEmail: "jane@example.com",
+          customerPhone: "+94771112223"
+        }),
+        env
+      });
+      assert.equal(nonCmbRes.status, 400, "25 km CMB geoblock must reject Kandy -> Galle point-to-point transfer");
+
+      const transferRes = await createPaymentHandler.onRequestPost({
+        request: makeMapsPostRequest("/api/create-payment", {
+          tripMode: "transfer",
+          vehicleTier: "sedan",
+          passengers: 2,
+          pickupDate: getColomboDateOffset(12),
+          pickupTime: "10:00",
+          isRoundTrip: true,
+          returnDate: getColomboDateOffset(15),
+          returnTime: "14:00",
+          originKey: "cmb-airport",
+          originName: "Bandaranaike Int'l Airport (CMB)",
+          pickupLat: 7.1808,
+          pickupLng: 79.8841,
+          destName: "Sigiriya",
+          destLat: 7.9570,
+          destLng: 80.7603,
+          distanceKm: 148,
+          customerName: "John Transfer",
+          customerEmail: "john@example.com",
+          customerPhone: "+94771112223"
+        }),
+        env
+      });
+      assert.equal(transferRes.status, 200);
+      const transferJson = await transferRes.json();
+      const transferRow = await d1.prepare("SELECT * FROM bookings WHERE booking_id = ?").bind(transferJson.bookingId).first();
+      assert.equal(transferRow.total_usd, 133);
+      assert.equal(transferRow.is_round_trip, 1);
+      assert.equal(transferRow.waypoint_label, "Direct Express Transfer");
+
+      const transferAdminEmail = sentEmails.find((e) => e.subject.includes(transferJson.bookingId));
+      assert.ok(transferAdminEmail, "Transfer admin email should be dispatched");
+      assert.ok(transferAdminEmail.html.includes("Return Pickup:"), "Round-trip transfer email must show Return Pickup:");
+      assert.ok(transferAdminEmail.html.includes("Stopover / Addon:"), "Transfer email must keep Stopover / Addon:");
+      assert.ok(!transferAdminEmail.html.includes("Tour End Date:"), "Transfer email must not show Tour End Date:");
+
+      const multiBody = buildMultidayPayload({ tourDays: 5, vehicleTier: "minivan", passengers: 4 });
+      const multiRes = await createPaymentHandler.onRequestPost({
+        request: makeMapsPostRequest("/api/create-payment", multiBody),
+        env
+      });
+      assert.equal(multiRes.status, 200);
+      const multiJson = await multiRes.json();
+
+      const multiAdminEmail = sentEmails.find((e) => e.subject.includes(multiJson.bookingId));
+      const multiCustomerEmail = sentEmails.find(
+        (e) => e.to?.includes("anura@example.com") && e.subject.includes(multiJson.invoiceId)
+      );
+      assert.ok(multiAdminEmail, "Multi-Day admin email should be dispatched");
+      assert.ok(multiCustomerEmail, "Multi-Day customer email should be dispatched");
+      assert.ok(multiAdminEmail.html.includes("Tour End Date:"), "Multi-Day admin email must render Tour End Date:");
+      assert.ok(multiAdminEmail.html.includes("Tour Circuit:"), "Multi-Day admin email must render Tour Circuit:");
+      assert.ok(multiAdminEmail.html.includes("white-space:pre-line"), "Multi-Day admin email must style Special Instructions with white-space:pre-line");
+      assert.ok(!multiAdminEmail.html.includes("Return Pickup:"), "Multi-Day admin email must not render Return Pickup:");
+      assert.ok(!multiAdminEmail.html.includes("Stopover / Addon:"), "Multi-Day admin email must replace Stopover / Addon: with Tour Circuit:");
+      assert.ok(multiCustomerEmail.html.includes("Tour End Date:"), "Multi-Day customer email must render Tour End Date:");
+      assert.ok(multiCustomerEmail.html.includes(multiBody.endDate), "Multi-Day customer email must display endDate");
+    });
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
+
+  console.log(`\n================================================================`);
+  console.log(`    RESULTS: ${passed} PASSED, ${failed} FAILED`);
+  console.log(`================================================================`);
+  process.exit(failed > 0 ? 1 : 0);
+}
+
+runSuite().catch((err) => {
+  console.error("Unhandled suite error:", err);
+  process.exit(1);
+});

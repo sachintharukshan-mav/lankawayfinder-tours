@@ -607,3 +607,61 @@ export async function reverseGeocodeGoogleCoords(apiKey, lat, lng) {
     source: "coordinates"
   };
 }
+
+/**
+ * Collapses consecutive stops whose coordinates match at `precision` decimal places.
+ * Non-adjacent returns to an earlier base are preserved.
+ */
+export function collapseConsecutiveStops(stops, precision = 4) {
+  if (!Array.isArray(stops) || stops.length === 0) return [];
+  const decimals = Number.isInteger(precision) && precision >= 0 && precision <= 8 ? precision : 4;
+  const result = [];
+  let prevKey = "";
+
+  for (const stop of stops) {
+    if (!stop || typeof stop !== "object") continue;
+    const lat = Number(stop.lat);
+    const lng = Number(stop.lng);
+    if (!Number.isFinite(lat) || !Number.isFinite(lng)) continue;
+    const key = `${normalizeCoord(lat, decimals).toFixed(decimals)},${normalizeCoord(lng, decimals).toFixed(decimals)}`;
+    if (key === prevKey) continue;
+    prevKey = key;
+    result.push({ lat, lng });
+  }
+  return result;
+}
+
+/**
+ * Computes a deterministic route cache key (`routes:v2:<32-char sha256 hex>`)
+ * from stop coordinates normalized to 4 decimal places using Web Crypto.
+ */
+export async function buildMultiStopRouteCacheKey(stops) {
+  const canonical = (Array.isArray(stops) ? stops : [])
+    .filter((s) => s && Number.isFinite(Number(s.lat)) && Number.isFinite(Number(s.lng)))
+    .map((s) => `${normalizeCoord(s.lat, 4).toFixed(4)},${normalizeCoord(s.lng, 4).toFixed(4)}`)
+    .join("|");
+  const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(canonical));
+  const hex = Array.from(new Uint8Array(digest), (b) => b.toString(16).padStart(2, "0")).join("");
+  return `routes:v2:${hex.slice(0, 32)}`;
+}
+
+/**
+ * Partitions a stop sequence into overlapping segments of at most `maxStops` stops
+ * (so `intermediates.length <= maxStops - 2`, staying within Routes Essentials' 10-intermediate limit).
+ */
+export function partitionMultiStopSegments(stops, maxStops = 12) {
+  if (!Array.isArray(stops) || stops.length < 2) return [];
+  const cap = Math.max(2, Math.floor(maxStops));
+  if (stops.length <= cap) {
+    return [stops.slice()];
+  }
+  const segments = [];
+  let start = 0;
+  while (start < stops.length - 1) {
+    const end = Math.min(stops.length, start + cap);
+    segments.push(stops.slice(start, end));
+    if (end >= stops.length) break;
+    start = end - 1;
+  }
+  return segments;
+}
