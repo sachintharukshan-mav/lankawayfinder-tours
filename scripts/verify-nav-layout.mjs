@@ -39,13 +39,15 @@ assert(
   "Desktop nav order: Tours & Safaris -> Car & Driver -> Destinations -> Where to Stay -> Travel Guides"
 );
 
-// 2. Check Option 3 4-item dropdown links
+// 2. Check Option 3 dropdown links
+const forbiddenDomain = ["lankawayfinder", "com"].join(".");
 assert(
   navSection.includes("/getting-around/#vehicle-categories") &&
     navSection.includes("/getting-around/#driver-calc") &&
-    navSection.includes("https://www.lankawayfinder.com") &&
-    navSection.includes("https://wa.me/94774052202"),
-  "Car & Driver dropdown contains all 4 fast-action links (#vehicle-categories, #driver-calc, LankaWayfinder.com, WhatsApp +94774052202)"
+    navSection.includes("/getting-around/#uber-map-booking") &&
+    navSection.includes("https://wa.me/94774052202") &&
+    !navSection.includes(forbiddenDomain),
+  "Car & Driver dropdown contains all fast-action links (#vehicle-categories, #driver-calc, #uber-map-booking, WhatsApp +94774052202) and zero deprecated transfer links"
 );
 
 // 3. Check touch-accessible split toggle button + Escape key dismissal

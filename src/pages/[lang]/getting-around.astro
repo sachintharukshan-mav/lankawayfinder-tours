@@ -17,32 +17,32 @@ export function getStaticPaths() {
 const { lang } = Astro.params as { lang: SupportedLanguage };
 const t = useTranslations(lang);
 const langMeta = languages[lang] || languages.en;
-const { site, routePricing } = siteData;
+const { site } = siteData;
 
 const titles: Record<SupportedLanguage, { title: string; desc: string }> = {
   en: {
     title: "Hire Car or Van with Driver Sri Lanka (2026–27): Vehicle Categories & Rates",
-    desc: "2026–27 Sri Lanka car and van with driver rates ($52–$102/day across 4 categories, strictly vehicle + driver only) plus fixed airport transfers via LankaWayfinder.com."
+    desc: "2026–27 Sri Lanka car and van with driver rates ($52–$102/day across 4 categories, strictly vehicle + driver only) plus instant online point-to-point airport transfers."
   },
   de: {
     title: "Auto & Fahrer in Sri Lanka mieten (2026–27): Fahrzeugkategorien & Preise | LankaWayfinder",
-    desc: "Preise für private Autos und Vans mit Fahrer in Sri Lanka 2026–27 (52–102 $/Tag über 4 Kategorien, nur Fahrzeug + Fahrer) sowie feste Flughafentransfers auf LankaWayfinder.com."
+    desc: "Preise für private Autos und Vans mit Fahrer in Sri Lanka 2026–27 (52–102 $/Tag über 4 Kategorien, nur Fahrzeug + Fahrer) sowie direkte Festpreis-Flughafentransfers."
   },
   fr: {
     title: "Voiture & Chauffeur au Sri Lanka (2026–27) : Catégories de Véhicules & Tarifs | LankaWayfinder",
-    desc: "Tarifs des voitures et vans avec chauffeur privé au Sri Lanka 2026–27 (52–102 $/jour pour 4 catégories, strictement véhicule + chauffeur) et transferts aéroport sur LankaWayfinder.com."
+    desc: "Tarifs des voitures et vans avec chauffeur privé au Sri Lanka 2026–27 (52–102 $/jour pour 4 catégories, strictement véhicule + chauffeur) et transferts aéroport en ligne à tarif fixe."
   },
   ru: {
     title: "Авто с водителем на Шри-Ланке (2026–27): Категории авто и тарифы | LankaWayfinder",
-    desc: "Цены на аренду автомобиля или минивэна с водителем на Шри-Ланке 2026–27 ($52–$102/день в 4 категориях, только авто с водителем) и трансферы из аэропорта на LankaWayfinder.com."
+    desc: "Цены на аренду автомобиля или минивэна с водителем на Шри-Ланке 2026–27 ($52–$102/день в 4 категориях, только авто с водителем) и онлайн-трансферы из аэропорта по фиксированным тарифам."
   },
   it: {
     title: "Auto con Autista in Sri Lanka (2026–27): Categorie Veicoli e Tariffe | LankaWayfinder",
-    desc: "Tariffe per auto e van con autista privato in Sri Lanka 2026–27 (52–102 $/giorno in 4 categorie, solo veicolo + autista) e transfer fissi dall'aeroporto su LankaWayfinder.com."
+    desc: "Tariffe per auto e van con autista privato in Sri Lanka 2026–27 (52–102 $/giorno in 4 categorie, solo veicolo + autista) e transfer diretti dall'aeroporto a tariffa fissa."
   },
   es: {
     title: "Coche con Chófer en Sri Lanka (2026–27): Categorías de Vehículos y Tarifas | LankaWayfinder",
-    desc: "Tarifas de coche y furgoneta con chófer privado en Sri Lanka 2026–27 (52–102 $/día en 4 categorías, solo vehículo + chófer) y traslados desde el aeropuerto en LankaWayfinder.com."
+    desc: "Tarifas de coche y furgoneta con chófer privado en Sri Lanka 2026–27 (52–102 $/día en 4 categorías, solo vehículo + chófer) y traslados directos desde el aeropuerto con tarifa fija."
   }
 };
 
@@ -174,13 +174,13 @@ const fleets = [
     </div>
   </section>
 
-  <!-- 1. Vehicle Category Booking Cards + LankaWayfinder.com Transfer Card -->
+  <!-- 1. Vehicle Category Booking Cards + Direct Point-to-Point Transfer Card -->
   <ChauffeurBookingGrid lang={lang} />
 
   <!-- 2. Interactive Vehicle Category & Duration Fare Calculator -->
   <section class="section section--cream" style="padding-top:1rem;padding-bottom:2rem;">
     <div class="container">
-      <DriverFareCalculator />
+      <DriverFareCalculator lang={lang} />
     </div>
   </section>
 
@@ -241,56 +241,117 @@ const fleets = [
     </div>
   </section>
 
-  <!-- 5. Route Pricing Ledger -->
+  <!-- 5. Route Pricing Ledger (Airport-Connected Point-to-Point Transfers) -->
   <section class="section section--cream" id="pricing">
     <div class="container">
       <div class="section-header">
-        <span class="section-pill">Transparent Pricing</span>
-        <h2 class="section-title">Standard Route Pricing Ledger</h2>
+        <span class="section-pill">Point-to-Point Transfers</span>
+        <h2 class="section-title">Airport-Connected Point-to-Point Transfer Ledger (CMB ⇄ All Sri Lanka)</h2>
         <p class="section-subtitle">
-          All prices are flat estimates in USD, including expressway tolls, parking fees, and vehicle fuel.
+          Every point-to-point transfer starting or ending within 25 km of Bandaranaike International Airport (CMB / Katunayake / Negombo) is 100% all-inclusive (expressway tolls, airport parking, fuel &amp; licensed chauffeur). Click any route below to load it directly into the live booking engine above.
         </p>
       </div>
 
-      <div tabindex="0" role="region" aria-labelledby="highway-ledger-caption" class="pricing-table-container" style="max-width:960px;margin:0 auto 2.5rem auto;" data-ui>
+      <div tabindex="0" role="region" aria-labelledby="highway-ledger-caption" class="pricing-table-container" style="max-width:1040px;margin:0 auto 2.5rem auto;" data-ui>
         <table class="pricing-table">
-          <caption id="highway-ledger-caption" class="sr-only">2026 Sri Lanka fixed private chauffeur highway transfer rates in USD</caption>
+          <caption id="highway-ledger-caption" class="sr-only">2026 Sri Lanka fixed private chauffeur airport transfer rates in USD</caption>
           <thead>
             <tr>
-              <th>Departure Point</th>
-              <th>Destination</th>
-              <th>Typical Drive Time</th>
+              <th>Airport Corridor (Both Directions)</th>
+              <th>Distance &amp; Drive Time</th>
               <th>Primary Highway Corridor</th>
-              <th>Flat Vehicle Rate</th>
+              <th>Sedan Rate (100% Prepaid)</th>
+              <th>Quick Load into Booking Engine</th>
             </tr>
           </thead>
           <tbody>
-            {routePricing.map((r) => (
-              <tr>
-                <td style="font-weight:600;color:var(--ink-primary);">{r.from}</td>
-                <td style="font-weight:600;color:var(--ink-primary);">{r.to}</td>
-                <td>{r.duration}</td>
-                <td style="color:var(--ink-muted);font-size:0.875rem;">{r.via}</td>
-                <td style="font-weight:700;color:#B26A06;font-size:1.0625rem;">{r.price}</td>
-              </tr>
-            ))}
+            <tr>
+              <td style="font-weight:700;color:var(--ink-primary);">CMB Airport &harr; Sigiriya / Dambulla</td>
+              <td>148 km • ~3 hrs 15 mins</td>
+              <td style="color:var(--ink-muted);font-size:0.875rem;">E04 Central Expressway &amp; A6 Corridor</td>
+              <td style="font-weight:800;color:#B26A06;font-size:1.0625rem;">$70 USD <span style="font-size:0.75rem;color:var(--ink-muted);font-weight:600;">(LKR 21,000)</span></td>
+              <td>
+                <div style="display:flex;flex-wrap:wrap;gap:0.4rem;">
+                  <button type="button" class="lwf-quick-route-btn" data-load-transfer-route data-from-name="Bandaranaike International Airport (CMB)" data-from-lat="7.1808" data-from-lng="79.8841" data-to-name="Sigiriya, Sri Lanka" data-to-lat="7.9570" data-to-lng="80.7603">CMB &rarr; Sigiriya &uarr;</button>
+                  <button type="button" class="lwf-quick-route-btn lwf-quick-route-btn--alt" data-load-transfer-route data-from-name="Sigiriya, Sri Lanka" data-from-lat="7.9570" data-from-lng="80.7603" data-to-name="Bandaranaike International Airport (CMB)" data-to-lat="7.1808" data-to-lng="79.8841">Sigiriya &rarr; CMB &uarr;</button>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td style="font-weight:700;color:var(--ink-primary);">CMB Airport &harr; Kandy City</td>
+              <td>114 km • ~2 hrs 45 mins</td>
+              <td style="color:var(--ink-muted);font-size:0.875rem;">E04 Central Expressway &amp; Kadugannawa Pass</td>
+              <td style="font-weight:800;color:#B26A06;font-size:1.0625rem;">$59 USD <span style="font-size:0.75rem;color:var(--ink-muted);font-weight:600;">(LKR 17,700)</span></td>
+              <td>
+                <div style="display:flex;flex-wrap:wrap;gap:0.4rem;">
+                  <button type="button" class="lwf-quick-route-btn" data-load-transfer-route data-from-name="Bandaranaike International Airport (CMB)" data-from-lat="7.1808" data-from-lng="79.8841" data-to-name="Kandy, Sri Lanka" data-to-lat="7.2906" data-to-lng="80.6337">CMB &rarr; Kandy &uarr;</button>
+                  <button type="button" class="lwf-quick-route-btn lwf-quick-route-btn--alt" data-load-transfer-route data-from-name="Kandy, Sri Lanka" data-from-lat="7.2906" data-from-lng="80.6337" data-to-name="Bandaranaike International Airport (CMB)" data-to-lat="7.1808" data-to-lng="79.8841">Kandy &rarr; CMB &uarr;</button>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td style="font-weight:700;color:var(--ink-primary);">CMB Airport &harr; Galle Fort / Unawatuna</td>
+              <td>152 km • ~2 hrs 10 mins</td>
+              <td style="color:var(--ink-muted);font-size:0.875rem;">E03 Airport + E01 Southern Expressway</td>
+              <td style="font-weight:800;color:#B26A06;font-size:1.0625rem;">$71 USD <span style="font-size:0.75rem;color:var(--ink-muted);font-weight:600;">(LKR 21,300)</span></td>
+              <td>
+                <div style="display:flex;flex-wrap:wrap;gap:0.4rem;">
+                  <button type="button" class="lwf-quick-route-btn" data-load-transfer-route data-from-name="Bandaranaike International Airport (CMB)" data-from-lat="7.1808" data-from-lng="79.8841" data-to-name="Galle Fort, Sri Lanka" data-to-lat="6.0269" data-to-lng="80.2170">CMB &rarr; Galle &uarr;</button>
+                  <button type="button" class="lwf-quick-route-btn lwf-quick-route-btn--alt" data-load-transfer-route data-from-name="Galle Fort, Sri Lanka" data-from-lat="6.0269" data-from-lng="80.2170" data-to-name="Bandaranaike International Airport (CMB)" data-to-lat="7.1808" data-to-lng="79.8841">Galle &rarr; CMB &uarr;</button>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td style="font-weight:700;color:var(--ink-primary);">CMB Airport &harr; Mirissa / Weligama</td>
+              <td>178 km • ~2 hrs 30 mins</td>
+              <td style="color:var(--ink-muted);font-size:0.875rem;">E03 + E01 Southern Expressway Fast Track</td>
+              <td style="font-weight:800;color:#B26A06;font-size:1.0625rem;">$79 USD <span style="font-size:0.75rem;color:var(--ink-muted);font-weight:600;">(LKR 23,700)</span></td>
+              <td>
+                <div style="display:flex;flex-wrap:wrap;gap:0.4rem;">
+                  <button type="button" class="lwf-quick-route-btn" data-load-transfer-route data-from-name="Bandaranaike International Airport (CMB)" data-from-lat="7.1808" data-from-lng="79.8841" data-to-name="Mirissa, Sri Lanka" data-to-lat="5.9483" data-to-lng="80.4716">CMB &rarr; Mirissa &uarr;</button>
+                  <button type="button" class="lwf-quick-route-btn lwf-quick-route-btn--alt" data-load-transfer-route data-from-name="Mirissa, Sri Lanka" data-from-lat="5.9483" data-from-lng="80.4716" data-to-name="Bandaranaike International Airport (CMB)" data-to-lat="7.1808" data-to-lng="79.8841">Mirissa &rarr; CMB &uarr;</button>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td style="font-weight:700;color:var(--ink-primary);">CMB Airport &harr; Ella Highlands</td>
+              <td>208 km • ~5 hrs 15 mins</td>
+              <td style="color:var(--ink-muted);font-size:0.875rem;">E04 Central Exp &amp; Nuwara Eliya / A5 Pass</td>
+              <td style="font-weight:800;color:#B26A06;font-size:1.0625rem;">$88 USD <span style="font-size:0.75rem;color:var(--ink-muted);font-weight:600;">(LKR 26,400)</span></td>
+              <td>
+                <div style="display:flex;flex-wrap:wrap;gap:0.4rem;">
+                  <button type="button" class="lwf-quick-route-btn" data-load-transfer-route data-from-name="Bandaranaike International Airport (CMB)" data-from-lat="7.1808" data-from-lng="79.8841" data-to-name="Ella, Sri Lanka" data-to-lat="6.8667" data-to-lng="81.0466">CMB &rarr; Ella &uarr;</button>
+                  <button type="button" class="lwf-quick-route-btn lwf-quick-route-btn--alt" data-load-transfer-route data-from-name="Ella, Sri Lanka" data-from-lat="6.8667" data-from-lng="81.0466" data-to-name="Bandaranaike International Airport (CMB)" data-to-lat="7.1808" data-to-lng="79.8841">Ella &rarr; CMB &uarr;</button>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td style="font-weight:700;color:var(--ink-primary);">CMB Airport &harr; Bentota / Ahungalla</td>
+              <td>108 km • ~1 hr 35 mins</td>
+              <td style="color:var(--ink-muted);font-size:0.875rem;">E03 + E01 Welipenna Coastal Exit</td>
+              <td style="font-weight:800;color:#B26A06;font-size:1.0625rem;">$57 USD <span style="font-size:0.75rem;color:var(--ink-muted);font-weight:600;">(LKR 17,100)</span></td>
+              <td>
+                <div style="display:flex;flex-wrap:wrap;gap:0.4rem;">
+                  <button type="button" class="lwf-quick-route-btn" data-load-transfer-route data-from-name="Bandaranaike International Airport (CMB)" data-from-lat="7.1808" data-from-lng="79.8841" data-to-name="Bentota, Sri Lanka" data-to-lat="6.4213" data-to-lng="79.9951">CMB &rarr; Bentota &uarr;</button>
+                  <button type="button" class="lwf-quick-route-btn lwf-quick-route-btn--alt" data-load-transfer-route data-from-name="Bentota, Sri Lanka" data-from-lat="6.4213" data-from-lng="79.9951" data-to-name="Bandaranaike International Airport (CMB)" data-to-lat="7.1808" data-to-lng="79.8841">Bentota &rarr; CMB &uarr;</button>
+                </div>
+              </td>
+            </tr>
           </tbody>
         </table>
       </div>
 
       <div style="text-align:center;" data-ui>
         <p style="font-size:0.9375rem;color:var(--ink-muted);margin-bottom:1.5rem;">
-          Book single point-to-point airport &amp; hotel transfers online or message our chauffeur desk for multi-day vehicles:
+          Book any custom hotel, villa, or airport transfer directly in the live Google Maps engine above, or message our chauffeur desk on WhatsApp:
         </p>
         <div style="display:flex;flex-wrap:wrap;gap:1rem;justify-content:center;">
           <a
-            href="https://www.lankawayfinder.com"
-            target="_blank"
-            rel="noopener noreferrer"
+            href="#uber-map-booking"
             class="btn btn--amber"
           >
-            <span>Book Transfer on LankaWayfinder.com</span>
-            <span>↗</span>
+            <span>Open Live Point-to-Point Transfer Engine</span>
+            <span>&uarr;</span>
           </a>
           <a
             href="https://wa.me/94774052202?text=Hi%20LankaWayfinder%2C%20I%20would%20like%20to%20check%20vehicle%20%2B%20driver%20availability."

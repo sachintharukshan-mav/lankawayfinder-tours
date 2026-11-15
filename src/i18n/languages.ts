@@ -64,7 +64,8 @@ export const nonDefaultLanguages = allLanguages.filter(l => l !== defaultLang);
  * Returns clean canonical path without language prefix
  */
 export function getPathWithoutLang(pathname: string): string {
-  const segments = pathname.replace(/^\/+|\/+$/g, '').split('/');
+  const pathOnly = pathname.split('?')[0].split('#')[0];
+  const segments = pathOnly.replace(/^\/+|\/+$/g, '').split('/');
   if (allLanguages.includes(segments[0] as SupportedLanguage)) {
     segments.shift();
   }
@@ -76,9 +77,18 @@ export function getPathWithoutLang(pathname: string): string {
  * Returns localized URL for a given target language and current path
  */
 export function getLocalizedUrl(targetLang: SupportedLanguage, currentPathname: string): string {
-  const cleanPath = getPathWithoutLang(currentPathname);
-  if (targetLang === defaultLang) {
-    return cleanPath;
-  }
-  return cleanPath === '/' ? `/${targetLang}/` : `/${targetLang}${cleanPath}`;
+  const hashIndex = currentPathname.indexOf('#');
+  const hash = hashIndex !== -1 ? currentPathname.slice(hashIndex) : '';
+  const withoutHash = hashIndex !== -1 ? currentPathname.slice(0, hashIndex) : currentPathname;
+
+  const queryIndex = withoutHash.indexOf('?');
+  const query = queryIndex !== -1 ? withoutHash.slice(queryIndex) : '';
+  const pathnameOnly = queryIndex !== -1 ? withoutHash.slice(0, queryIndex) : withoutHash;
+
+  const cleanPath = getPathWithoutLang(pathnameOnly);
+  const localizedBase = targetLang === defaultLang
+    ? cleanPath
+    : (cleanPath === '/' ? `/${targetLang}/` : `/${targetLang}${cleanPath}`);
+
+  return `${localizedBase}${query}${hash}`;
 }

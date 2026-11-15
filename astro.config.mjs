@@ -1,6 +1,7 @@
 import { defineConfig } from 'astro/config';
 import tailwindcss from '@tailwindcss/vite';
 import sitemap from '@astrojs/sitemap';
+import { cloudflarePagesApiBridgePlugin } from './scripts/local-pages-api-middleware.mjs';
 
 // https://astro.build/config
 export default defineConfig({
@@ -32,7 +33,7 @@ export default defineConfig({
     }),
   ],
   vite: {
-    plugins: [tailwindcss()],
+    plugins: [tailwindcss(), cloudflarePagesApiBridgePlugin(process.cwd())],
     build: {
       assetsInlineLimit: 0,
     },

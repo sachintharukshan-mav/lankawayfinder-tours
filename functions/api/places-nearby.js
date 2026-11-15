@@ -1,18 +1,20 @@
 /**
  * Cloudflare Pages Function: /api/places-nearby
  * Reverse-resolves any clicked or dragged Sri Lanka map pin { lat, lng }
- * to the nearest Google Place (hotel, villa, street, landmark, or Plus Code)
- * using Google Maps Places API (New) Nearby Search with authorized Referer.
+ * to the nearest Google address/place using Geocoding API v4 (Essentials) with
+ * single Nearby Search fallback and 7-day edge+memory caching.
  */
 
 import {
-  fetchNearestGooglePlace,
   getGoogleMapsApiKey,
   guardMapsProxyRequest,
   isWithinSriLankaBounds,
   jsonResponse,
+  normalizeCoord,
   parseRequestParams,
-  parseStrictNumber
+  parseStrictNumber,
+  reverseGeocodeGoogleCoords,
+  withGoogleMapsCache
 } from "./_lib/google-maps.js";
 
 export async function onRequest(context) {
@@ -55,44 +57,28 @@ export async function onRequest(context) {
       );
     }
 
-    // 1. Check tight 500m radius first for exact villa/hotel/landmark
-    let nearest = await fetchNearestGooglePlace(apiKey, {
-      lat,
-      lng,
-      radiusMeters: 500.0,
-      maxResultCount: 3,
-      rankPreference: "DISTANCE",
-      includePlusCode: true
-    });
+    const nLat = normalizeCoord(lat);
+    const nLng = normalizeCoord(lng);
 
-    // 2. Widen to 2,000m for rural beach / hill-country tea estate drops
-    if (!nearest) {
-      nearest = await fetchNearestGooglePlace(apiKey, {
-        lat,
-        lng,
-        radiusMeters: 2000.0,
-        maxResultCount: 3,
-        rankPreference: "DISTANCE",
-        includePlusCode: true
-      });
-    }
+    const { data: resolved } = await withGoogleMapsCache(
+      `revgeo:v1:${nLat},${nLng}`,
+      604800, // 7 days (<= 30-day Google Maps ToS limit)
+      () => reverseGeocodeGoogleCoords(apiKey, nLat, nLng),
+      (val) => Boolean(val && val.source && val.source !== "coordinates")
+    );
 
     const coordFallbackName = `Map Pin (${lat.toFixed(4)}, ${lng.toFixed(4)})`;
-    const nearestName = nearest?.displayName?.text || "";
-    const resolvedName = nearestName || coordFallbackName;
-    const resolvedAddress =
-      nearest?.formattedAddress ||
-      (nearestName ? `${nearestName}, Sri Lanka` : `${lat.toFixed(5)}, ${lng.toFixed(5)}, Sri Lanka`);
+    const coordFallbackAddr = `${lat.toFixed(5)}, ${lng.toFixed(5)}, Sri Lanka`;
 
     return jsonResponse(
       {
         lat,
         lng,
-        placeId: nearest?.id || "",
-        name: resolvedName,
-        address: resolvedAddress,
-        plusCode: nearest?.plusCode?.compoundCode || nearest?.plusCode?.globalCode || "",
-        source: nearest ? "places-nearby" : "coordinates"
+        placeId: resolved?.placeId || "",
+        name: resolved?.name || coordFallbackName,
+        address: resolved?.address || coordFallbackAddr,
+        plusCode: "",
+        source: resolved?.source || "coordinates"
       },
       { allowedOrigin, cacheControl: "private, max-age=1800" }
     );

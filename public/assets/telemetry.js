@@ -81,9 +81,9 @@
         url: href.split("?")[0],
         page: window.location.pathname
       });
-    } else if (href.indexOf("lankawayfinder.com") !== -1) {
+    } else if (href.indexOf("#uber-map-booking") !== -1) {
       window.posthog.capture("lead_click", {
-        channel: "lankawayfinder_com_transfer",
+        channel: "uber_map_booking",
         url: href.split("?")[0],
         page: window.location.pathname
       });

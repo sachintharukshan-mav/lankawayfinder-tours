@@ -188,7 +188,7 @@ In Sri Lanka, the hospitality sector has an established driver quarters infrastr
     calculator: "driver",
     affiliateCta: {
       title: "Request a Zero-Commission Chauffeur Itinerary Quote",
-      description: "English-speaking drivers, pristine air-conditioned Toyota sedans and vans, fuel and expressway tolls included, with our strict no-shopping-detour code of ethics. (Need only a flat-rate CMB airport pickup? Pre-book directly on LankaWayfinder.com).",
+      description: "English-speaking drivers, pristine air-conditioned Toyota sedans and vans, fuel and expressway tolls included, with our strict no-shopping-detour code of ethics. (Need only a flat-rate CMB airport pickup? Pre-book directly via our instant transfer booking engine).",
       buttonText: "Request Custom Chauffeur Itinerary Quote",
       url: "/contact/?subject=chauffeur-hire",
       badge: "Zero-Commission Dispatch Desk"
@@ -338,10 +338,10 @@ In Sri Lanka, the hospitality sector has an established driver quarters infrastr
       }
     ],
     affiliateCta: {
-      title: "Pre-Book Your CMB Airport Transfer on LankaWayfinder.com",
-      description: "Flight-tracked arrival pickup, air-conditioned vehicle, highway expressway tolls included, with 24/7 meet-and-greet in the arrivals hall and guaranteed flat pricing direct on LankaWayfinder.com.",
-      buttonText: "Book Airport Transfer on LankaWayfinder.com",
-      url: "https://www.lankawayfinder.com",
+      title: "Pre-Book Your CMB Airport Transfer",
+      description: "Flight-tracked arrival pickup, air-conditioned vehicle, highway expressway tolls included, with 24/7 meet-and-greet in the arrivals hall and guaranteed flat pricing direct on LankaWayfinder.tours.",
+      buttonText: "Book Airport Transfer",
+      url: "/getting-around/#uber-map-booking",
       badge: "Official Airport Transfer Platform"
     },
     faqs: [
@@ -934,8 +934,8 @@ Total driving time is approximately **3.5 hours** under normal conditions.`
     affiliateCta: {
       title: "Pre-Book CMB Airport to Sigiriya Private Transfer",
       description: "Air-conditioned Toyota sedan or van with verified driver meeting you at Arrivals canopy. Fixed rate, all expressway tolls included.",
-      buttonText: "Book Transfer on LankaWayfinder.com",
-      url: "https://www.lankawayfinder.com",
+      buttonText: "Book Transfer Online",
+      url: "/getting-around/#uber-map-booking",
       badge: "Fixed Price Guarantee"
     },
     faqs: [

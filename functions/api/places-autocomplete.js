@@ -54,6 +54,11 @@ export async function onRequest(context) {
     }
     const sessionToken = tokenCheck.sessionToken;
 
+    const isPickupField = readStringField(params, ["isPickup"]);
+    const isPickup =
+      isPickupField.ok &&
+      ["true", "1", "yes"].includes(String(isPickupField.value || "").trim().toLowerCase());
+
     if (!query || query.length < MIN_QUERY_LENGTH) {
       return jsonResponse({ suggestions: [] }, { allowedOrigin });
     }
@@ -66,34 +71,37 @@ export async function onRequest(context) {
       );
     }
 
-    const isPickup = params.isPost
-      ? Boolean(params.get("isPickup"))
-      : params.get("isPickup") === "true" || params.get("type") === "from";
-
     const payload = {
       input: query,
       includedRegionCodes: ["lk"],
       languageCode: "en"
     };
 
-    if (sessionToken) {
-      payload.sessionToken = sessionToken;
-    }
-
     if (isPickup) {
+      payload.origin = {
+        latitude: CMB_AIRPORT_COORDS.lat,
+        longitude: CMB_AIRPORT_COORDS.lng
+      };
       payload.locationBias = {
         circle: {
-          center: { latitude: CMB_AIRPORT_COORDS.lat, longitude: CMB_AIRPORT_COORDS.lng },
-          radius: 25000.0 // Google Maps Places API (New) max radius is 50,000m
+          center: {
+            latitude: CMB_AIRPORT_COORDS.lat,
+            longitude: CMB_AIRPORT_COORDS.lng
+          },
+          radius: 25000.0
         }
       };
+    }
+
+    if (sessionToken) {
+      payload.sessionToken = sessionToken;
     }
 
     const gmpRes = await fetch("https://places.googleapis.com/v1/places:autocomplete", {
       method: "POST",
       headers: googleMapsHeaders(apiKey, { "Content-Type": "application/json" }),
       body: JSON.stringify(payload),
-      signal: AbortSignal.timeout(5000)
+      signal: AbortSignal.timeout(7500)
     });
 
     const data = await gmpRes.json().catch(() => ({}));
@@ -119,16 +127,37 @@ export async function onRequest(context) {
       const mainText = pred.structuredFormat?.mainText?.text || pred.text?.text || query;
       const secondaryText = pred.structuredFormat?.secondaryText?.text || "";
       const fullText = pred.text?.text || `${mainText}${secondaryText ? `, ${secondaryText}` : ""}`;
+      const distanceMeters = typeof pred.distanceMeters === "number" ? pred.distanceMeters : null;
       return {
         placeId,
         mainText,
         secondaryText,
-        fullText
+        fullText,
+        distanceMeters
       };
     });
 
+    if (isPickup) {
+      suggestions.sort((a, b) => {
+        const aCmb = /bandaranaike|\bcmb\b|katunayake|negombo|seeduwa|ja-ela|waikkal/i.test(a.fullText);
+        const bCmb = /bandaranaike|\bcmb\b|katunayake|negombo|seeduwa|ja-ela|waikkal/i.test(b.fullText);
+        if (aCmb !== bCmb) return aCmb ? -1 : 1;
+        if (typeof a.distanceMeters === "number" && typeof b.distanceMeters === "number") {
+          return a.distanceMeters - b.distanceMeters;
+        }
+        return 0;
+      });
+    }
+
     return jsonResponse(
-      { suggestions },
+      {
+        suggestions: suggestions.map(({ placeId, mainText, secondaryText, fullText }) => ({
+          placeId,
+          mainText,
+          secondaryText,
+          fullText
+        }))
+      },
       { allowedOrigin, cacheControl: "private, max-age=300" }
     );
   } catch (err) {

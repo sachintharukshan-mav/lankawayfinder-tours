@@ -145,16 +145,16 @@ const meta = titles[lang] || titles.en;
           </div>
           <h3>Vehicle &amp; Chauffeur WhatsApp</h3>
           <p>
-            Direct Sri Lanka WhatsApp dispatch for multi-day Car &amp; Driver bookings (Vehicle + Driver only) and <a href="https://www.lankawayfinder.com" target="_blank" rel="noopener noreferrer" style="color:var(--accent-amber);font-weight:700;text-decoration:underline;">LankaWayfinder.com</a> airport transfers.
+            Direct Sri Lanka WhatsApp dispatch for multi-day Car &amp; Driver bookings (Vehicle + Driver only) and <a href={getLocalizedUrl(lang, "/getting-around/#uber-map-booking")} style="color:var(--accent-amber);font-weight:700;text-decoration:underline;">instant point-to-point airport transfers</a>.
           </p>
           <div style="margin-top:auto;display:flex;flex-direction:column;gap:0.4rem;" data-ui>
             <a href="https://wa.me/94774052202?text=Hi%20LankaWayfinder%2C%20I%20would%20like%20to%20inquire%20about%20a%20private%20vehicle%20and%20driver%20or%20airport%20transfer." target="_blank" rel="noopener noreferrer" class="btn btn--sm btn--primary">
               <span>WhatsApp +94 77 405 2202</span>
               <span>↗</span>
             </a>
-            <a href="https://www.lankawayfinder.com" target="_blank" rel="noopener noreferrer" class="btn btn--sm btn--secondary">
-              <span>Transfers: LankaWayfinder.com</span>
-              <span>↗</span>
+            <a href={getLocalizedUrl(lang, "/getting-around/#uber-map-booking")} class="btn btn--sm btn--secondary">
+              <span>Instant Airport Transfers</span>
+              <span>&rarr;</span>
             </a>
           </div>
         </div>

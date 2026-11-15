@@ -221,9 +221,45 @@ export async function onRequestPost(context) {
     }
 
     const isPaid = isConfirmedPaymentState(state);
+    const isTerminalCancellationState = state === "REFUNDED" || state === "CANCELLED" || state === "VOIDED";
+    const isAlreadyCancelledOrRefunded =
+      bookingRow &&
+      (bookingRow.status === "CANCELLED" ||
+        bookingRow.status === "REFUNDED" ||
+        bookingRow.status === "CANCELLED_BY_CUSTOMER" ||
+        bookingRow.status === "VOIDED");
+    const isRowAlreadyConfirmed =
+      bookingRow &&
+      (isConfirmedPaymentState(bookingRow.status) ||
+        bookingRow.status === "CONFIRMED_VOUCHER");
+
+    if (isAlreadyCancelledOrRefunded) {
+      // Only allow a signed REFUNDED webhook to upgrade CANCELLED -> REFUNDED
+      if (!(sigCheck.valid && state === "REFUNDED" && bookingRow.status !== "REFUNDED")) {
+        return jsonResponse({
+          ok: true,
+          bookingId: bookingId || null,
+          status: bookingRow.status,
+          emailChannel: "skipped-cancelled",
+          note: "Booking was already cancelled/refunded; late webhook ignored."
+        });
+      }
+    }
 
     if (env?.DB && bookingId && bookingRow) {
-      const shouldUpdate = isPaid || (state && bookingRow.status !== "CONFIRMED");
+      const canUpgradeToRefunded =
+        isAlreadyCancelledOrRefunded &&
+        sigCheck.valid &&
+        state === "REFUNDED" &&
+        bookingRow.status !== "REFUNDED";
+      const shouldUpdate =
+        canUpgradeToRefunded ||
+        ((sigCheck.valid ||
+          (!isPaid && !isRowAlreadyConfirmed) ||
+          bookingRow.status === "PENDING_PAYMENT") &&
+          (isPaid ||
+            (sigCheck.valid && isTerminalCancellationState) ||
+            (state && !isRowAlreadyConfirmed && !isAlreadyCancelledOrRefunded)));
       if (shouldUpdate) {
         const nextStatus = isPaid ? "CONFIRMED" : state;
         await env.DB.prepare(

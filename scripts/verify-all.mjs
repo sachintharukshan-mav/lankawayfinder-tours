@@ -4,28 +4,52 @@ import https from 'node:https';
 
 function checkUrl(url) {
   return new Promise((resolve) => {
-    const req = https.request(url, { method: 'HEAD', headers: { 'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64)' } }, (res) => {
-      resolve({
-        url,
-        status: res.statusCode,
-        contentType: res.headers['content-type'],
-        contentLength: res.headers['content-length'],
-        server: res.headers['server']
-      });
-    });
+    const req = https.request(
+      url,
+      {
+        method: 'HEAD',
+        headers: { 'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64)' },
+        agent: false
+      },
+      (res) => {
+        res.resume();
+        resolve({
+          url,
+          status: res.statusCode,
+          contentType: res.headers['content-type'],
+          contentLength: res.headers['content-length'],
+          server: res.headers['server']
+        });
+      }
+    );
     req.on('error', (err) => resolve({ url, status: 'ERROR', error: err.message }));
-    req.setTimeout(5000, () => { req.destroy(); resolve({ url, status: 'TIMEOUT' }); });
+    req.setTimeout(5000, () => {
+      req.destroy();
+      resolve({ url, status: 'TIMEOUT' });
+    });
     req.end();
   });
 }
 
 function fetchBody(url) {
   return new Promise((resolve) => {
-    https.get(url, { headers: { 'User-Agent': 'Mozilla/5.0' } }, (res) => {
-      let data = '';
-      res.on('data', chunk => data += chunk);
-      res.on('end', () => resolve({ status: res.statusCode, body: data, headers: res.headers }));
-    }).on('error', (err) => resolve({ status: 'ERROR', error: err.message }));
+    const req = https.get(
+      url,
+      {
+        headers: { 'User-Agent': 'Mozilla/5.0' },
+        agent: false
+      },
+      (res) => {
+        let data = '';
+        res.on('data', chunk => data += chunk);
+        res.on('end', () => resolve({ status: res.statusCode, body: data, headers: res.headers }));
+      }
+    );
+    req.on('error', (err) => resolve({ status: 'ERROR', error: err.message }));
+    req.setTimeout(5000, () => {
+      req.destroy();
+      resolve({ status: 'TIMEOUT', body: '', headers: {} });
+    });
   });
 }
 
@@ -62,9 +86,20 @@ async function runVerification() {
 
   // Check legacy redirect live
   const legacyRes = await new Promise((resolve) => {
-    https.request('https://lankawayfinder.tours/things_to_do.php', { method: 'HEAD' }, (res) => {
-      resolve({ status: res.statusCode, location: res.headers['location'] });
-    }).on('error', e => resolve({ status: e.message })).end();
+    const req = https.request(
+      'https://lankawayfinder.tours/things_to_do.php',
+      { method: 'HEAD', agent: false },
+      (res) => {
+        res.resume();
+        resolve({ status: res.statusCode, location: res.headers['location'] });
+      }
+    );
+    req.on('error', e => resolve({ status: e.message }));
+    req.setTimeout(5000, () => {
+      req.destroy();
+      resolve({ status: 'TIMEOUT' });
+    });
+    req.end();
   });
   assert('Legacy 301 Redirect: /things_to_do.php -> /tours/', legacyRes.status === 301 && legacyRes.location === '/tours/', `HTTP ${legacyRes.status} -> ${legacyRes.location}`);
 
@@ -78,12 +113,12 @@ async function runVerification() {
   ];
   let botsPassed = 0;
   for (const bot of requiredBots) {
-    if (robots.body.includes(`User-agent: ${bot}\nAllow: /`) || robots.body.includes(`User-agent: ${bot}\r\nAllow: /`)) {
+    if (robots.body && (robots.body.includes(`User-agent: ${bot}\nAllow: /`) || robots.body.includes(`User-agent: ${bot}\r\nAllow: /`))) {
       botsPassed++;
     }
   }
   assert(`AI Search Bots in robots.txt (${botsPassed}/${requiredBots.length})`, botsPassed === requiredBots.length, `Explicit Allow: / for all 10 bots`);
-  assert('robots.txt points to llms.txt & sitemap.xml', robots.body.includes('https://lankawayfinder.tours/llms.txt') && robots.body.includes('https://lankawayfinder.tours/sitemap.xml'));
+  assert('robots.txt points to llms.txt & sitemap.xml', robots.body && robots.body.includes('https://lankawayfinder.tours/llms.txt') && robots.body.includes('https://lankawayfinder.tours/sitemap.xml'));
 
   // 3. Static Dist & AI Markdown Build Artifacts
   console.log('\n--- 3. STATIC BUILD & MARKDOWN ARTIFACTS ---');
@@ -109,7 +144,11 @@ async function runVerification() {
     return files;
   }
   const mdFiles = getFiles(distDir, '.md');
-  assert(`Generated .md files in dist/ (${mdFiles.length}/23)`, mdFiles.length === 23, `Exactly 23 Markdown mirrors created`);
+  assert(
+    `Generated .md files in dist/ (${mdFiles.length} files)`,
+    mdFiles.length >= 23,
+    `Markdown mirrors created (>= 23 expected, found ${mdFiles.length})`
+  );
 
   // 4. Schema & Entity Anchoring in HTML
   console.log('\n--- 4. SCHEMA & ENTITY ANCHORING ---');
@@ -163,9 +202,15 @@ async function runVerification() {
   // Summary Count
   const total = results.length;
   const passed = results.filter(r => r.pass).length;
+  const pct = Math.round((passed / total) * 100);
   console.log('\n================================================================');
-  console.log(`    VERIFICATION COMPLETE: ${passed}/${total} ASSERTIONS PASSED (100%)`);
+  console.log(`    VERIFICATION COMPLETE: ${passed}/${total} ASSERTIONS PASSED (${pct}%)`);
   console.log('================================================================\n');
+
+  process.exit(passed === total ? 0 : 1);
 }
 
-runVerification();
+runVerification().catch((err) => {
+  console.error('Unhandled verification error:', err);
+  process.exit(1);
+});

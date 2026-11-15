@@ -359,19 +359,251 @@ export async function fetchNearestGooglePlace(
     body.rankPreference = rankPreference;
   }
 
-  const res = await fetch("https://places.googleapis.com/v1/places:searchNearby", {
-    method: "POST",
-    headers: googleMapsHeaders(apiKey, {
-      "Content-Type": "application/json",
-      "X-Goog-FieldMask": fieldMask
-    }),
-    body: JSON.stringify(body),
-    signal: AbortSignal.timeout(5000)
-  });
+  try {
+    const res = await fetch("https://places.googleapis.com/v1/places:searchNearby", {
+      method: "POST",
+      headers: googleMapsHeaders(apiKey, {
+        "Content-Type": "application/json",
+        "X-Goog-FieldMask": fieldMask
+      }),
+      body: JSON.stringify(body),
+      signal: AbortSignal.timeout(4500)
+    });
 
-  if (!res.ok) {
+    if (!res.ok) {
+      return null;
+    }
+    const data = await res.json().catch(() => null);
+    return data?.places?.[0] || null;
+  } catch {
     return null;
   }
-  const data = await res.json().catch(() => null);
-  return data?.places?.[0] || null;
+}
+
+const MAX_TOS_CACHE_SECONDS = 30 * 24 * 60 * 60; // Cap <= 30 days per Google Maps Platform Terms
+const MEMORY_CACHE_MAX_ENTRIES = 250;
+const memoryMapsCache = new Map();
+
+export function normalizeCoord(value, decimals = 4) {
+  const num = Number(value);
+  if (!Number.isFinite(num)) return 0;
+  return Number(num.toFixed(decimals));
+}
+
+function clampCacheTtl(ttlSeconds) {
+  const numeric = Number(ttlSeconds);
+  if (!Number.isFinite(numeric) || numeric <= 0) return 0;
+  return Math.min(Math.floor(numeric), MAX_TOS_CACHE_SECONDS);
+}
+
+function getEdgeDefaultCache() {
+  try {
+    if (typeof caches !== "undefined" && caches && caches.default) {
+      return caches.default;
+    }
+  } catch {
+    // Non-Workers environments (e.g., local Node preview) fall back to memoryMapsCache.
+  }
+  return null;
+}
+
+/**
+ * Reads cached Google Maps JSON data from isolate memory first, then Cloudflare Cache API.
+ * Returns `{ hit: true, data, source }` or `{ hit: false }`.
+ */
+export async function readGoogleMapsCache(cacheKey, ttlSeconds = MAX_TOS_CACHE_SECONDS) {
+  const ttl = clampCacheTtl(ttlSeconds);
+  if (!ttl || !cacheKey) return { hit: false };
+
+  const now = Date.now();
+  const memHit = memoryMapsCache.get(cacheKey);
+  if (memHit && memHit.expiresAt > now) {
+    memoryMapsCache.delete(cacheKey);
+    memoryMapsCache.set(cacheKey, memHit);
+    return { hit: true, data: memHit.data, source: "HIT-MEM" };
+  }
+  if (memHit) {
+    memoryMapsCache.delete(cacheKey);
+  }
+
+  const edgeCache = getEdgeDefaultCache();
+  if (edgeCache) {
+    try {
+      const cacheRequest = new Request(`https://www.lankawayfinder.tours/__cache/maps/${encodeURIComponent(cacheKey)}`);
+      const matched = await edgeCache.match(cacheRequest);
+      if (matched) {
+        const cachedPayload = await matched.json().catch(() => null);
+        if (cachedPayload !== null) {
+          if (memoryMapsCache.size >= MEMORY_CACHE_MAX_ENTRIES) {
+            const oldestKey = memoryMapsCache.keys().next().value;
+            if (oldestKey !== undefined) memoryMapsCache.delete(oldestKey);
+          }
+          memoryMapsCache.set(cacheKey, { data: cachedPayload, expiresAt: now + ttl * 1000 });
+          return { hit: true, data: cachedPayload, source: "HIT-EDGE" };
+        }
+      }
+    } catch {
+      // Ignore edge cache read failures and fetch fresh.
+    }
+  }
+
+  return { hit: false };
+}
+
+/**
+ * Shared Cloudflare edge + isolate memory cache with strict <=30-day ToS TTL cap.
+ * Stores plain JSON payloads so dynamic CORS/Vary headers stay request-scoped.
+ */
+export async function withGoogleMapsCache(
+  cacheKey,
+  ttlSeconds,
+  fetcher,
+  shouldCache = (val) => Boolean(val)
+) {
+  const ttl = clampCacheTtl(ttlSeconds);
+  if (!ttl || !cacheKey) {
+    return { data: await fetcher(), cacheStatus: "BYPASS" };
+  }
+
+  const existing = await readGoogleMapsCache(cacheKey, ttl);
+  if (existing.hit) {
+    return { data: existing.data, cacheStatus: existing.source };
+  }
+
+  const fresh = await fetcher();
+  if (fresh !== null && fresh !== undefined && shouldCache(fresh)) {
+    const now = Date.now();
+    if (memoryMapsCache.size >= MEMORY_CACHE_MAX_ENTRIES) {
+      const oldestKey = memoryMapsCache.keys().next().value;
+      if (oldestKey !== undefined) memoryMapsCache.delete(oldestKey);
+    }
+    memoryMapsCache.set(cacheKey, { data: fresh, expiresAt: now + ttl * 1000 });
+
+    const edgeCache = getEdgeDefaultCache();
+    if (edgeCache) {
+      try {
+        const cacheRequest = new Request(`https://www.lankawayfinder.tours/__cache/maps/${encodeURIComponent(cacheKey)}`);
+        await edgeCache.put(
+          cacheRequest,
+          new Response(JSON.stringify(fresh), {
+            headers: {
+              "Content-Type": "application/json; charset=utf-8",
+              "Cache-Control": `public, max-age=${ttl}`
+            }
+          })
+        );
+      } catch {
+        // Ignore non-fatal cache write errors.
+      }
+    }
+  }
+
+  return { data: fresh, cacheStatus: "MISS" };
+}
+
+function pickCleanReverseGeocodeResult(results) {
+  if (!Array.isArray(results) || results.length === 0) return null;
+  const nonPlusNonCountry = results.find(
+    (item) =>
+      item?.formattedAddress &&
+      Array.isArray(item.types) &&
+      !item.types.includes("plus_code") &&
+      !(item.types.length === 1 && item.types[0] === "country") &&
+      !(item.types.includes("country") && item.types.includes("political") && item.types.length <= 2)
+  );
+  if (nonPlusNonCountry) return nonPlusNonCountry;
+
+  const nonPlus = results.find(
+    (item) =>
+      item?.formattedAddress &&
+      (!Array.isArray(item.types) || !item.types.includes("plus_code"))
+  );
+  return nonPlus || results[0] || null;
+}
+
+function deriveShortLocationName(result, lat, lng) {
+  const line0 = String(result?.postalAddress?.addressLines?.[0] || "").trim();
+  const locality = String(result?.postalAddress?.locality || "").trim();
+  const formatted = String(result?.formattedAddress || "").trim();
+
+  const plusCodePrefix = /^[23456789CFGHJMPQRVWX]{4,8}\+[23456789CFGHJMPQRVWX]{2,4},?\s*/i;
+  if (line0 && !plusCodePrefix.test(line0)) {
+    return line0;
+  }
+  if (formatted) {
+    const cleaned = formatted.replace(plusCodePrefix, "").trim();
+    const firstPart = cleaned.split(",")[0]?.trim() || "";
+    if (firstPart && firstPart.toLowerCase() !== "sri lanka") {
+      return firstPart;
+    }
+  }
+  if (locality) return locality;
+  return `Map Pin (${lat.toFixed(4)}, ${lng.toFixed(4)})`;
+}
+
+/**
+ * Reverse geocode coordinates using Google Geocoding API v4 (Essentials SKU),
+ * falling back to a single 1,500m Places Nearby Search only if v4 returns nothing useful.
+ */
+export async function reverseGeocodeGoogleCoords(apiKey, lat, lng) {
+  const coordFallbackName = `Map Pin (${lat.toFixed(4)}, ${lng.toFixed(4)})`;
+  const coordFallbackAddr = `${lat.toFixed(5)}, ${lng.toFixed(5)}, Sri Lanka`;
+
+  try {
+    const geoRes = await fetch(
+      `https://geocode.googleapis.com/v4/geocode/location/${lat},${lng}?languageCode=en`,
+      {
+        headers: googleMapsHeaders(apiKey, {
+          "X-Goog-FieldMask": "results.placeId,results.formattedAddress,results.postalAddress,results.types"
+        }),
+        signal: AbortSignal.timeout(4500)
+      }
+    );
+
+    if (geoRes.ok) {
+      const geoData = await geoRes.json().catch(() => null);
+      const picked = pickCleanReverseGeocodeResult(geoData?.results);
+      const pickedTypes = Array.isArray(picked?.types) ? picked.types : [];
+      const isOnlyPlusOrCountry =
+        pickedTypes.includes("plus_code") ||
+        (pickedTypes.includes("country") && pickedTypes.length <= 2);
+
+      if (picked && picked.formattedAddress && !isOnlyPlusOrCountry) {
+        return {
+          placeId: String(picked.placeId || ""),
+          name: deriveShortLocationName(picked, lat, lng),
+          address: String(picked.formattedAddress),
+          source: "google-geocode-v4"
+        };
+      }
+    }
+  } catch {
+    // Fall through to single Nearby Search fallback
+  }
+
+  const nearest = await fetchNearestGooglePlace(apiKey, {
+    lat,
+    lng,
+    radiusMeters: 1500.0,
+    maxResultCount: 1,
+    rankPreference: "DISTANCE",
+    includePlusCode: false
+  });
+
+  if (nearest) {
+    const nearestName = nearest.displayName?.text || "";
+    return {
+      placeId: nearest.id || "",
+      name: nearestName || coordFallbackName,
+      address: nearest.formattedAddress || (nearestName ? `${nearestName}, Sri Lanka` : coordFallbackAddr),
+      source: "places-nearby-fallback"
+    };
+  }
+
+  return {
+    placeId: "",
+    name: coordFallbackName,
+    address: coordFallbackAddr,
+    source: "coordinates"
+  };
 }

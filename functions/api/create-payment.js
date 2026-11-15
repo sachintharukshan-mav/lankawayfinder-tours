@@ -12,7 +12,13 @@ import {
   getGenieBaseHost,
   isValidEmail
 } from "./_lib/dispatch.js";
-import { buildCorsHeaders, evaluateRequestCors } from "./_lib/google-maps.js";
+import {
+  buildCorsHeaders,
+  evaluateRequestCors,
+  normalizeCoord,
+  readGoogleMapsCache,
+  withGoogleMapsCache
+} from "./_lib/google-maps.js";
 
 const USD_TO_LKR = 300;
 const CMB_LAT = 7.1808;
@@ -26,20 +32,10 @@ const SRI_LANKA_BOUNDS = {
 };
 
 const VEHICLE_RATES = {
-  compact: { label: "Economy Compact Car", baseTransferUsd: 20, perKmUsd: 0.25, dailyMultiDayUsd: 52 },
-  sedan: { label: "Comfort Hybrid Sedan", baseTransferUsd: 24, perKmUsd: 0.31, dailyMultiDayUsd: 68 },
-  minivan: { label: "Executive KDH Mini-Van", baseTransferUsd: 34, perKmUsd: 0.39, dailyMultiDayUsd: 85 },
-  hiace: { label: "Grand High-Roof KDH Van", baseTransferUsd: 40, perKmUsd: 0.45, dailyMultiDayUsd: 102 }
-};
-
-const WAYPOINT_SPECS = {
-  none: { label: "Direct Express Transfer", extraUsd: 0, extraMins: 0 },
-  pinnawala: { label: "Pinnawala Elephant Stopover", extraUsd: 15, extraMins: 120 },
-  dambulla: { label: "Dambulla Cave Temple Stopover", extraUsd: 15, extraMins: 120 },
-  "sigiriya-stop": { label: "Sigiriya Lion Rock Stopover", extraUsd: 22, extraMins: 210 },
-  "udawalawe-safari": { label: "Udawalawe 3.5h Safari Handover", extraUsd: 25, extraMins: 210 },
-  "galle-stop": { label: "Galle Fort Guided Walk Stopover", extraUsd: 15, extraMins: 120 },
-  "train-relay": { label: "Scenic Train Station Luggage Relay", extraUsd: 20, extraMins: 90 }
+  compact: { label: "Economy Compact Car", baseTransferUsd: 20, perKmUsd: 0.25, dailyMultiDayUsd: 52, maxPax: 2 },
+  sedan: { label: "Comfort Hybrid Sedan", baseTransferUsd: 24, perKmUsd: 0.31, dailyMultiDayUsd: 68, maxPax: 3 },
+  minivan: { label: "Executive KDH Mini-Van", baseTransferUsd: 34, perKmUsd: 0.39, dailyMultiDayUsd: 85, maxPax: 6 },
+  hiace: { label: "Grand High-Roof KDH Van", baseTransferUsd: 40, perKmUsd: 0.45, dailyMultiDayUsd: 102, maxPax: 9 }
 };
 
 const ALLOWED_AIRPORT_HUBS = {
@@ -49,6 +45,19 @@ const ALLOWED_AIRPORT_HUBS = {
   waikkal: { label: "Waikkal / Kochchikade Hotels (~18 km from CMB)", lat: 7.2845, lng: 79.8452 },
   "ja-ela": { label: "Ja-Ela / Seeduwa Highway Corridor (~10 km from CMB)", lat: 7.0793, lng: 79.8919 }
 };
+
+const CANONICAL_CMB_CORRIDORS = [
+  { key: "sigiriya", lat: 7.9570, lng: 80.7603, km: 148, mins: 195 },
+  { key: "kandy", lat: 7.2906, lng: 80.6337, km: 114, mins: 165 },
+  { key: "ella", lat: 6.8667, lng: 81.0466, km: 208, mins: 315 },
+  { key: "galle", lat: 6.0269, lng: 80.2170, km: 152, mins: 130 },
+  { key: "mirissa", lat: 5.9483, lng: 80.4716, km: 178, mins: 150 },
+  { key: "bentota", lat: 6.4213, lng: 79.9951, km: 108, mins: 95 },
+  { key: "yala", lat: 6.2792, lng: 81.2877, km: 288, mins: 245 },
+  { key: "udawalawe", lat: 6.4746, lng: 80.8987, km: 225, mins: 215 },
+  { key: "colombo-city", lat: 6.9271, lng: 79.8612, km: 34, mins: 40 },
+  { key: "negombo", lat: 7.2008, lng: 79.8737, km: 14, mins: 22 }
+];
 
 const REQUIRED_MIGRATION_COLUMNS = [
   { name: "is_round_trip", sql: "ALTER TABLE bookings ADD COLUMN is_round_trip INTEGER DEFAULT 0" },
@@ -104,6 +113,32 @@ function isValidIsoDate(dateStr) {
   return dt.getUTCFullYear() === y && dt.getUTCMonth() === m - 1 && dt.getUTCDate() === d;
 }
 
+function parseTimeMinutes(timeStr) {
+  const m = String(timeStr || "").trim().match(/^([01]\d|2[0-3]):([0-5]\d)$/);
+  if (!m) return null;
+  return Number(m[1]) * 60 + Number(m[2]);
+}
+
+function getColomboNow() {
+  const parts = new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Asia/Colombo",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+    hour: "2-digit",
+    minute: "2-digit",
+    hour12: false
+  }).formatToParts(new Date());
+  const map = {};
+  for (const p of parts) map[p.type] = p.value;
+  const hr = Number(map.hour === "24" ? "0" : map.hour || "0");
+  const min = Number(map.minute || "0");
+  return {
+    todayStr: `${map.year}-${map.month}-${map.day}`,
+    nowMinutes: hr * 60 + min
+  };
+}
+
 function isWithinSriLankaBounds(lat, lng) {
   return (
     Number.isFinite(lat) &&
@@ -123,6 +158,21 @@ function haversineKm(lat1, lng1, lat2, lng2) {
     Math.sin(dLat / 2) ** 2 +
     Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLng / 2) ** 2;
   return 6371 * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+}
+
+function matchCanonicalCmbCorridor(oLat, oLng, dLat, dLng) {
+  const aNearCmb = haversineKm(oLat, oLng, CMB_LAT, CMB_LNG) <= 3.5;
+  const bNearCmb = haversineKm(dLat, dLng, CMB_LAT, CMB_LNG) <= 3.5;
+  if (!aNearCmb && !bNearCmb) return null;
+  for (const c of CANONICAL_CMB_CORRIDORS) {
+    if (aNearCmb && haversineKm(dLat, dLng, c.lat, c.lng) <= 3.5) {
+      return c;
+    }
+    if (bNearCmb && haversineKm(oLat, oLng, c.lat, c.lng) <= 3.5) {
+      return c;
+    }
+  }
+  return null;
 }
 
 function clampDistanceKm(km) {
@@ -205,38 +255,71 @@ async function ensureD1Table(db) {
  * or OSRM, returning null if both external services fail or time out.
  */
 async function fetchServerRouteMetrics(oLat, oLng, dLat, dLng, env) {
+  const nOLat = normalizeCoord(oLat);
+  const nOLng = normalizeCoord(oLng);
+  const nDLat = normalizeCoord(dLat);
+  const nDLng = normalizeCoord(dLng);
+  const CACHE_TTL_SECONDS = 604800; // 7 days (<= 30-day Google Maps ToS limit)
+
+  // Reuse route metrics already computed & cached by /api/route-directions when available.
+  const cachedRoute = await readGoogleMapsCache(
+    `routes:v1:${nOLat},${nOLng}->${nDLat},${nDLng}`,
+    CACHE_TTL_SECONDS
+  );
+  if (cachedRoute.hit && Number(cachedRoute.data?.distanceKm) > 0) {
+    const distanceKm = clampDistanceKm(cachedRoute.data.distanceKm);
+    const rawMins = Number(cachedRoute.data.durationMins);
+    const durationMins =
+      Number.isFinite(rawMins) && rawMins > 0
+        ? rawMins
+        : Math.max(20, Math.round((distanceKm / 52) * 60));
+    return { distanceKm, durationMins };
+  }
+
   const mapsApiKey = String(env?.GOOGLE_MAPS_SERVER_KEY || env?.PUBLIC_GOOGLE_MAPS_API_KEY || "").trim();
 
   if (mapsApiKey) {
     try {
-      const gmpRes = await fetch("https://routes.googleapis.com/directions/v2:computeRoutes", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "X-Goog-Api-Key": mapsApiKey,
-          "X-Goog-FieldMask": "routes.distanceMeters,routes.duration",
-          Referer: "https://www.lankawayfinder.tours/"
-        },
-        body: JSON.stringify({
-          origin: { location: { latLng: { latitude: oLat, longitude: oLng } } },
-          destination: { location: { latLng: { latitude: dLat, longitude: dLng } } },
-          travelMode: "DRIVE",
-          routingPreference: "TRAFFIC_AWARE"
-        }),
-        signal: AbortSignal.timeout(5000)
-      });
+      const { data: gmpMetrics } = await withGoogleMapsCache(
+        `route-metrics:v1:${nOLat},${nOLng}->${nDLat},${nDLng}`,
+        CACHE_TTL_SECONDS,
+        async () => {
+          const gmpRes = await fetch("https://routes.googleapis.com/directions/v2:computeRoutes", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              "X-Goog-Api-Key": mapsApiKey,
+              "X-Goog-FieldMask": "routes.distanceMeters,routes.duration",
+              Referer: "https://www.lankawayfinder.tours/"
+            },
+            body: JSON.stringify({
+              origin: { location: { latLng: { latitude: oLat, longitude: oLng } } },
+              destination: { location: { latLng: { latitude: dLat, longitude: dLng } } },
+              travelMode: "DRIVE",
+              routingPreference: "TRAFFIC_UNAWARE"
+            }),
+            signal: AbortSignal.timeout(5000)
+          });
 
-      if (gmpRes.ok) {
-        const gmpData = await gmpRes.json().catch(() => null);
-        const route = gmpData?.routes?.[0];
-        const meters = Number(route?.distanceMeters);
-        if (Number.isFinite(meters) && meters > 0) {
-          const distanceKm = clampDistanceKm(meters / 1000);
-          const durationSec = parseInt(String(route?.duration || "0").replace("s", ""), 10) || 0;
-          const durationMins =
-            durationSec > 0 ? Math.max(15, Math.round(durationSec / 60)) : Math.max(20, Math.round((distanceKm / 52) * 60));
-          return { distanceKm, durationMins };
-        }
+          if (gmpRes.ok) {
+            const gmpData = await gmpRes.json().catch(() => null);
+            const route = gmpData?.routes?.[0];
+            const meters = Number(route?.distanceMeters);
+            if (Number.isFinite(meters) && meters > 0) {
+              const distanceKm = clampDistanceKm(meters / 1000);
+              const durationSec = parseInt(String(route?.duration || "0").replace("s", ""), 10) || 0;
+              const durationMins =
+                durationSec > 0 ? Math.max(15, Math.round(durationSec / 60)) : Math.max(20, Math.round((distanceKm / 52) * 60));
+              return { distanceKm, durationMins };
+            }
+          }
+          return null;
+        },
+        (val) => Boolean(val && Number(val.distanceKm) > 0)
+      );
+
+      if (gmpMetrics) {
+        return gmpMetrics;
       }
     } catch {}
   }
@@ -296,6 +379,14 @@ async function resolveTransferRouteMetrics(body, originCoords, env) {
   const minStraightKm = Math.max(5, Math.round(straightKm * 1.0));
   if (clientDistKm !== null && clientDistKm < minStraightKm) {
     return { error: "Supplied distanceKm is below the minimum straight-line distance for this route." };
+  }
+
+  const canonicalRoute = matchCanonicalCmbCorridor(originCoords.lat, originCoords.lng, dLat, dLng);
+  if (canonicalRoute) {
+    return {
+      distanceKm: canonicalRoute.km,
+      durationMins: canonicalRoute.mins
+    };
   }
 
   const serverMetrics = await fetchServerRouteMetrics(originCoords.lat, originCoords.lng, dLat, dLng, env);
@@ -361,11 +452,25 @@ export async function onRequestPost(context) {
 
     const tripMode = body.tripMode === "multiday" ? "multiday" : "transfer";
 
-    // Validate pickup coordinates / 25 km CMB airport zone geoblock
+    const { todayStr: colomboTodayStr, nowMinutes: colomboNowMinutes } = getColomboNow();
+    if (pickupDate < colomboTodayStr) {
+      return jsonError("Pickup date cannot be in the past (Sri Lanka time).", 400, allowedOrigin);
+    }
+    const pickupMins = parseTimeMinutes(pickupTime);
+    if (tripMode === "transfer") {
+      if (pickupMins === null) {
+        return jsonError("Invalid pickup time format (expected HH:MM).", 400, allowedOrigin);
+      }
+      if (pickupDate === colomboTodayStr && pickupMins < colomboNowMinutes - 30) {
+        return jsonError("Selected pickup time has already passed today in Sri Lanka time.", 400, allowedOrigin);
+      }
+    }
+
+    // Validate pickup & drop-off coordinates / Airport-Connected 25 km CMB zone geoblock
     const originKey = String(body.originKey || "cmb-airport").trim();
     const hubInfo = Object.hasOwn(ALLOWED_AIRPORT_HUBS, originKey) ? ALLOWED_AIRPORT_HUBS[originKey] : null;
     let originCoords = hubInfo ? { lat: hubInfo.lat, lng: hubInfo.lng } : { lat: CMB_LAT, lng: CMB_LNG };
-    let isWithin25kmAirportZone = Boolean(hubInfo);
+    let isPickupWithin25km = Boolean(hubInfo);
 
     const hasPickupLat = isPresent(body.pickupLat);
     const hasPickupLng = isPresent(body.pickupLng);
@@ -381,18 +486,33 @@ export async function onRequestPost(context) {
       }
       originCoords = { lat: pLat, lng: pLng };
       const distFromCmbKm = haversineKm(CMB_LAT, CMB_LNG, pLat, pLng);
-      isWithin25kmAirportZone = distFromCmbKm <= 25.0;
+      isPickupWithin25km = distFromCmbKm <= 25.0;
     }
 
-    if (tripMode === "transfer" && !isWithin25kmAirportZone) {
+    const destKey = String(body.destKey || "").trim();
+    const destHubInfo = Object.hasOwn(ALLOWED_AIRPORT_HUBS, destKey) ? ALLOWED_AIRPORT_HUBS[destKey] : null;
+    let isDestWithin25km = Boolean(destHubInfo);
+    if (isPresent(body.destLat) && isPresent(body.destLng)) {
+      const dLat = Number(body.destLat);
+      const dLng = Number(body.destLng);
+      if (isWithinSriLankaBounds(dLat, dLng)) {
+        const destDistFromCmbKm = haversineKm(CMB_LAT, CMB_LNG, dLat, dLng);
+        isDestWithin25km = destDistFromCmbKm <= 25.0;
+      }
+    }
+
+    const isAirportConnected = isPickupWithin25km || isDestWithin25km;
+
+    if (tripMode === "transfer" && !isAirportConnected) {
       return jsonError(
-        "Starting pickup for Point-to-Point transfers must be within 25 km of Bandaranaike International Airport (CMB / Katunayake / Negombo). For pickups outside this 25km zone, please choose Multi-Day Chauffeur Hire or contact dispatch on WhatsApp.",
+        "Point-to-Point transfers must start or end within 25 km of Bandaranaike International Airport (CMB / Katunayake / Negombo). For transfers outside this 25km airport zone, please choose Multi-Day Chauffeur Hire or contact dispatch on WhatsApp.",
         400,
         allowedOrigin
       );
     }
 
-    const verifiedOriginName = hubInfo?.label || String(body.originName || "Bandaranaike Int'l Airport (CMB)").trim();
+    const rawOriginName = String(body.originName || "").trim();
+    const verifiedOriginName = rawOriginName || hubInfo?.label || "Bandaranaike Int'l Airport (CMB)";
 
     // Validate vehicle tier using own-property check
     const requestedTier = String(body.vehicleTier || "sedan").toLowerCase().trim();
@@ -409,23 +529,31 @@ export async function onRequestPost(context) {
     const vehicleTier = requestedTier;
     const vSpec = VEHICLE_RATES[vehicleTier];
 
-    // Safe numeric parsing for tourDays
-    let tourDays = 7;
+    // Enforce server-side passenger capacity per vehicle tier (1–9 passengers)
+    const rawPax = isPresent(body.passengers) ? Number(body.passengers) : 2;
+    if (!Number.isFinite(rawPax) || !Number.isInteger(rawPax) || rawPax < 1 || rawPax > 9) {
+      return jsonError("Passenger count must be a whole number between 1 and 9.", 400, allowedOrigin);
+    }
+    if (rawPax > vSpec.maxPax) {
+      return jsonError(
+        `Selected vehicle (${vSpec.label}) supports at most ${vSpec.maxPax} passengers. Please select a larger vehicle tier.`,
+        400,
+        allowedOrigin
+      );
+    }
+    const passengers = rawPax;
+
+    // Safe numeric parsing for tourDays (transfer bookings always store 1 day; multi-day stores 1..21)
+    let tourDays = tripMode === "transfer" ? 1 : 7;
     if (isPresent(body.tourDays)) {
       const parsedDays = Number(body.tourDays);
       if (!Number.isFinite(parsedDays) || !Number.isInteger(parsedDays) || parsedDays < 1 || parsedDays > 21) {
         return jsonError("Invalid tourDays: must be a whole number between 1 and 21.", 400, allowedOrigin);
       }
-      tourDays = parsedDays;
+      tourDays = tripMode === "transfer" ? 1 : parsedDays;
     } else if (tripMode === "multiday" && (body.tourDays === null || body.tourDays === "")) {
       return jsonError("Invalid tourDays: must be a whole number between 1 and 21.", 400, allowedOrigin);
     }
-
-    // Resolve server-authoritative waypoint addon using own-property check
-    const rawWaypointKey = typeof body.waypointKey === "string" ? body.waypointKey.trim() : "none";
-    const waypointKey = Object.hasOwn(WAYPOINT_SPECS, rawWaypointKey) ? rawWaypointKey : "none";
-    const wpSpec = WAYPOINT_SPECS[waypointKey];
-    const waypointExtraUsd = wpSpec.extraUsd;
 
     // Safe numeric parsing + coordinate verification for distanceKm and server-computed duration
     let distanceKm = 0;
@@ -437,12 +565,8 @@ export async function onRequestPost(context) {
       }
       distanceKm = distResult.distanceKm;
       routeDurationMins = distResult.durationMins;
-    } else if (isPresent(body.distanceKm)) {
-      const parsedDist = Number(body.distanceKm);
-      if (!Number.isFinite(parsedDist) || parsedDist < 0 || parsedDist > 3500) {
-        return jsonError("Invalid distanceKm value.", 400, allowedOrigin);
-      }
-      distanceKm = Math.round(parsedDist);
+    } else {
+      distanceKm = tourDays * 150;
     }
 
     // Validate round-trip rules
@@ -454,6 +578,17 @@ export async function onRequestPost(context) {
       returnTime = String(body.returnTime || "12:00").trim() || "12:00";
       if (!returnDate || !isValidIsoDate(returnDate) || returnDate < pickupDate) {
         return jsonError("Round-trip transfers require a valid returnDate on or after pickupDate.", 400, allowedOrigin);
+      }
+      const returnMins = parseTimeMinutes(returnTime);
+      if (returnMins === null) {
+        return jsonError("Invalid return pickup time format (expected HH:MM).", 400, allowedOrigin);
+      }
+      if (returnDate === pickupDate && pickupMins !== null && returnMins < pickupMins + 60) {
+        return jsonError(
+          "For same-day round trips, return pickup time must be at least 1 hour after outbound pickup time.",
+          400,
+          allowedOrigin
+        );
       }
     }
 
@@ -483,16 +618,47 @@ export async function onRequestPost(context) {
     if (tripMode === "multiday") {
       totalUsd = Math.round(tourDays * vSpec.dailyMultiDayUsd);
     } else {
-      totalUsd = Math.round(vSpec.baseTransferUsd + distanceKm * vSpec.perKmUsd + waypointExtraUsd);
+      totalUsd = Math.round(vSpec.baseTransferUsd + distanceKm * vSpec.perKmUsd);
       if (isRoundTrip) {
         totalUsd = Math.round(totalUsd * 1.9);
       }
     }
 
     const totalLkr = totalUsd * USD_TO_LKR;
-    const paymentPlan = body.paymentPlan === "deposit25" ? "deposit25" : "full";
-    const chargeUsd = paymentPlan === "deposit25" ? Math.max(15, Math.round(totalUsd * 0.25)) : totalUsd;
-    const chargeLkr = chargeUsd * USD_TO_LKR;
+    if (body.paymentPlan === "deposit25" || parseBoolean(body.payDepositOnly)) {
+      return jsonError(
+        "Partial 25% deposits are not accepted. Full 100% online payment is required to confirm your reservation.",
+        400,
+        allowedOrigin
+      );
+    }
+
+    const clientRequestedUsd = Number(body.chargeUsd);
+    if (
+      tripMode === "transfer" &&
+      isPresent(body.chargeUsd) &&
+      Number.isFinite(clientRequestedUsd) &&
+      clientRequestedUsd > 0 &&
+      Math.abs(totalUsd - Math.round(clientRequestedUsd)) > 3
+    ) {
+      return jsonResponse(
+        {
+          ok: false,
+          code: "FARE_UPDATED",
+          error: `Route distance verified at ${distanceKm} km ($${totalUsd} USD). Please review the updated fare and click Pay again.`,
+          updatedUsd: totalUsd,
+          updatedLkr: totalLkr,
+          updatedDistanceKm: distanceKm,
+          updatedDurationMins: routeDurationMins
+        },
+        409,
+        allowedOrigin
+      );
+    }
+
+    const paymentPlan = "full";
+    const chargeUsd = totalUsd;
+    const chargeLkr = totalLkr;
 
     const year = new Date().getUTCFullYear();
     const randCode = generateSixDigitCode();
@@ -501,22 +667,38 @@ export async function onRequestPost(context) {
     const nowIso = new Date().toISOString();
 
     const rawFlight = String(body.flightNumber || body.flightNo || "").trim();
-    const flightNumber = (rawFlight || (tripMode === "transfer" ? "Hotel Pickup (No Flight)" : "Multi-Day Tour")).slice(
+    const defaultTransferFlightLabel =
+      !isPickupWithin25km && isDestWithin25km ? "Airport Drop-off (No Flight)" : "Hotel Pickup (No Flight)";
+    const flightNumber = (rawFlight || (tripMode === "transfer" ? defaultTransferFlightLabel : "Multi-Day Tour")).slice(
       0,
-      32
+      40
     );
-    const pickupDetail = String(body.pickupDetail || body.flightOrHotel || verifiedOriginName).trim();
+    const rawPickupDetail = String(body.pickupDetail || body.flightOrHotel || "").trim().slice(0, 120);
+    const isCmbAirportOrigin =
+      haversineKm(CMB_LAT, CMB_LNG, originCoords.lat, originCoords.lng) <= 5.0 ||
+      /bandaranaike|\bcmb\b|katunayake/i.test(verifiedOriginName);
+    const isGenericOriginEcho =
+      !rawPickupDetail ||
+      rawPickupDetail.toLowerCase() === verifiedOriginName.toLowerCase() ||
+      verifiedOriginName.toLowerCase().startsWith(rawPickupDetail.toLowerCase()) ||
+      (isCmbAirportOrigin && /^bandaranaike|^cmb\b|^colombo airport/i.test(rawPickupDetail));
+    const pickupDetail = isGenericOriginEcho
+      ? isCmbAirportOrigin
+        ? "CMB International Arrivals Canopy (Meet & Greet)"
+        : verifiedOriginName
+      : rawPickupDetail;
     const dropoffDetail = String(body.dropoffDetail || body.destName || "Sigiriya").trim();
     const passengersSummary = String(
-      body.passengersSummary || (body.passengers ? `${body.passengers} Passengers` : "2 Passengers")
+      body.passengersSummary || `${passengers} Passenger${passengers > 1 ? "s" : ""}`
     ).trim();
     const specialNotes = String(body.specialNotes || body.specialRequests || "").trim();
 
-    const serverWaypointLabel = wpSpec.label;
+    const serverWaypointLabel =
+      tripMode === "multiday" ? "Custom Multi-Day Circuit Stops Included" : "Direct Express Transfer";
     const serverDurationText =
       tripMode === "multiday"
         ? `${tourDays} Days / ${tourDays - 1} Nights`
-        : formatDuration(routeDurationMins + wpSpec.extraMins);
+        : formatDuration(routeDurationMins);
 
     const sandboxTxId = hasGenieKey ? null : `GENIE-READY-${randCode}`;
 

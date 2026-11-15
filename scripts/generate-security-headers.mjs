@@ -113,7 +113,7 @@ function buildContentSecurityPolicy(scriptHashTokens) {
     `script-src ${scriptSrcParts.join(" ")}`,
     "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
     "font-src 'self' https://fonts.gstatic.com",
-    "img-src 'self' data: https://images.unsplash.com https://*.getyourguide.com https://*.google.com https://*.basemaps.cartocdn.com",
+    "img-src 'self' data: https://images.unsplash.com https://*.getyourguide.com https://*.google.com https://*.basemaps.cartocdn.com https://hatscripts.github.io https://flagcdn.com",
     "media-src 'self'",
     "connect-src 'self' https://us.i.posthog.com https://us-assets.i.posthog.com https://*.getyourguide.com https://cloudflareinsights.com",
     "frame-src 'none'",

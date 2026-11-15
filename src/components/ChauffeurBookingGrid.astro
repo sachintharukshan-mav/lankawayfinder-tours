@@ -35,7 +35,7 @@ const uiCopy: Record<
     approxRateLabel: "Approx. All-In Rate",
     multiDayLabel: "Multi-Day Approx.",
     bookWhatsappCta: "Reserve Vehicle via WhatsApp",
-    bookTransferCta: "Book Transfer on LankaWayfinder.com",
+    bookTransferCta: "Book Transfer",
     verifiedCharter: "Zero Spice-Garden Kickbacks",
     noHotelsBadge: "Vehicle + Driver Only"
   },
@@ -50,7 +50,7 @@ const uiCopy: Record<
     approxRateLabel: "Ca. Komplettpreis",
     multiDayLabel: "Mehrtagesschätzung",
     bookWhatsappCta: "Fahrzeug per WhatsApp anfragen",
-    bookTransferCta: "Transfer auf LankaWayfinder.com buchen",
+    bookTransferCta: "Transfer buchen",
     verifiedCharter: "Ohne Verkaufsstopps",
     noHotelsBadge: "Nur Auto + Fahrer"
   },
@@ -65,7 +65,7 @@ const uiCopy: Record<
     approxRateLabel: "Tarif Approx. Tout Inclus",
     multiDayLabel: "Estimation Circuit",
     bookWhatsappCta: "Réserver via WhatsApp",
-    bookTransferCta: "Transfert sur LankaWayfinder.com",
+    bookTransferCta: "Réserver un transfert",
     verifiedCharter: "Zéro Arrêt Forcé",
     noHotelsBadge: "Véhicule + Chauffeur"
   },
@@ -80,7 +80,7 @@ const uiCopy: Record<
     approxRateLabel: "Ориентировочная цена",
     multiDayLabel: "Оценка за тур",
     bookWhatsappCta: "Забронировать в WhatsApp",
-    bookTransferCta: "Трансфер на LankaWayfinder.com",
+    bookTransferCta: "Забронировать трансфер",
     verifiedCharter: "Без навязанных магазинов",
     noHotelsBadge: "Только Авто + Водитель"
   },
@@ -95,7 +95,7 @@ const uiCopy: Record<
     approxRateLabel: "Tariffa Indicativa Tutto Incluso",
     multiDayLabel: "Stima Più Giorni",
     bookWhatsappCta: "Prenota Veicolo su WhatsApp",
-    bookTransferCta: "Transfer su LankaWayfinder.com",
+    bookTransferCta: "Prenota transfer",
     verifiedCharter: "Zero Soste Forzate",
     noHotelsBadge: "Solo Auto + Autista"
   },
@@ -110,7 +110,7 @@ const uiCopy: Record<
     approxRateLabel: "Precio Aprox. Todo Incluido",
     multiDayLabel: "Estimación Circuito",
     bookWhatsappCta: "Reservar Vehículo por WhatsApp",
-    bookTransferCta: "Transfer en LankaWayfinder.com",
+    bookTransferCta: "Reservar traslado",
     verifiedCharter: "Sin Paradas Comerciales",
     noHotelsBadge: "Solo Coche + Chófer"
   }
@@ -133,7 +133,7 @@ export interface VehicleCategoryCard {
   highlights: string[];
   redditFieldNote: string;
   trustBadges: string[];
-  isExternalTransfer?: boolean;
+  isTransferEngineCard?: boolean;
   href: string;
 }
 
@@ -223,7 +223,7 @@ const vehicleCards: VehicleCategoryCard[] = [
     href: "https://wa.me/94774052202?text=Hi%20LankaWayfinder%2C%20I%20would%20like%20to%20check%20availability%20for%20a%20Grand%20High-Roof%20Toyota%20KDH%20Van%20(6-9%20Pax)%20with%20Driver%20(%24102%2Fday%2C%20Vehicle%20%2B%20Driver%20only)."
   },
   {
-    id: "lankawayfinder-com-airport-transfers",
+    id: "point-to-point-airport-transfers",
     categoryBadge: "Point-to-Point & Airport Express",
     title: "Single Airport & City-to-City Transfers",
     models: "CMB Airport ↔ Galle, Mirissa, Sigiriya, Kandy, Ella",
@@ -236,13 +236,13 @@ const vehicleCards: VehicleCategoryCard[] = [
     reviewCount: 512,
     highlights: [
       "Skip PickMe/Uber airport cancellations & off-meter cash surcharges",
-      "Fixed all-inclusive highway fares on our dedicated transfer platform"
+      "Fixed all-inclusive highway fares calculated live on our booking engine"
     ],
     redditFieldNote:
-      "Only need a single A-to-B drop or your final beach-to-airport return ride? Book directly on LankaWayfinder.com.",
-    trustBadges: ["LankaWayfinder.com", "24/7 Flight Tracking", "Fixed Toll Fare"],
-    isExternalTransfer: true,
-    href: "https://www.lankawayfinder.com"
+      "Only need a single A-to-B drop or your final beach-to-airport return ride? Book directly via our instant map transfer engine.",
+    trustBadges: ["Instant Map Booking", "24/7 Flight Tracking", "Fixed Toll Fare"],
+    isTransferEngineCard: true,
+    href: "#uber-map-booking"
   }
 ];
 
@@ -250,7 +250,7 @@ const compactCardIds = new Set([
   "vehicle-comfort-sedan",
   "vehicle-executive-minivan",
   "vehicle-grand-highroof-van",
-  "lankawayfinder-com-airport-transfers"
+  "point-to-point-airport-transfers"
 ]);
 const displayCards = compact ? vehicleCards.filter((card) => compactCardIds.has(card.id)) : vehicleCards;
 ---
@@ -279,14 +279,12 @@ const displayCards = compact ? vehicleCards.filter((card) => compactCardIds.has(
         </p>
       </div>
       <a
-        href="https://www.lankawayfinder.com"
-        target="_blank"
-        rel="noopener noreferrer"
+        href="#uber-map-booking"
         class="btn btn--sm btn--primary"
         style="white-space:nowrap;"
       >
-        <span>Single Airport Transfers: LankaWayfinder.com</span>
-        <span>↗</span>
+        <span>Instant Airport Transfers: Book Transfer</span>
+        <span>↑</span>
       </a>
     </div>
 
@@ -297,7 +295,7 @@ const displayCards = compact ? vehicleCards.filter((card) => compactCardIds.has(
           class="tour-card"
           id={card.id}
           style={
-            card.isExternalTransfer
+            card.isTransferEngineCard
               ? "border:2px solid #DC8B19;background:linear-gradient(180deg, #FFFFFF 0%, #FDF9F2 100%);"
               : ""
           }
@@ -315,7 +313,7 @@ const displayCards = compact ? vehicleCards.filter((card) => compactCardIds.has(
             <!-- Category Pill -->
             <span
               class="tour-card__category"
-              style={card.isExternalTransfer ? "background:#DC8B19;color:#16252B;font-weight:800;" : ""}
+              style={card.isTransferEngineCard ? "background:#DC8B19;color:#16252B;font-weight:800;" : ""}
             >
               {card.categoryBadge}
             </span>
@@ -345,11 +343,11 @@ const displayCards = compact ? vehicleCards.filter((card) => compactCardIds.has(
             <h3 class="tour-card__title">
               <a
                 href={card.href}
-                target="_blank"
-                rel="noopener noreferrer"
+                target={card.href.startsWith("http") ? "_blank" : undefined}
+                rel={card.href.startsWith("http") ? "noopener noreferrer" : undefined}
                 class="tour-card__link card-link"
                 aria-label={`${card.title} (${card.approxDailyPrice}) - ${
-                  card.isExternalTransfer ? copy.bookTransferCta : copy.bookWhatsappCta
+                  card.isTransferEngineCard ? copy.bookTransferCta : copy.bookWhatsappCta
                 }`}
               >
                 {card.title}
@@ -390,7 +388,7 @@ const displayCards = compact ? vehicleCards.filter((card) => compactCardIds.has(
 
             <!-- Field Logistics Note -->
             <div class="tour-card__fieldnote">
-              <strong>{card.isExternalTransfer ? "Direct Transfer Platform" : "Chauffeur Dispatch Note"}</strong>
+              <strong>{card.isTransferEngineCard ? "Instant Point-to-Point Booking Engine" : "Chauffeur Dispatch Note"}</strong>
               <span>{card.redditFieldNote}</span>
             </div>
 
@@ -423,10 +421,10 @@ const displayCards = compact ? vehicleCards.filter((card) => compactCardIds.has(
               </div>
 
               <span
-                class={`btn btn--sm ${card.isExternalTransfer ? "btn--primary" : "btn--amber"} tour-card__cta`}
+                class={`btn btn--sm ${card.isTransferEngineCard ? "btn--primary" : "btn--amber"} tour-card__cta`}
                 aria-hidden="true"
               >
-                <span>{card.isExternalTransfer ? "LankaWayfinder.com" : "Book Vehicle"}</span>
+                <span>{card.isTransferEngineCard ? copy.bookTransferCta : "Book Vehicle"}</span>
                 <span>→</span>
               </span>
             </div>

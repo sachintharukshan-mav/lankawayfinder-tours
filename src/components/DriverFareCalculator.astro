@@ -1,5 +1,15 @@
 ---
 // Driver Fare Calculator - Vehicle Categories & Approx. Daily Rates (Strictly Vehicle & Driver Only)
+import { getLocalizedUrl, languages, type SupportedLanguage } from "../i18n/languages";
+
+interface Props {
+  lang?: SupportedLanguage;
+}
+
+const rawLang = Astro.props.lang || (Astro.params?.lang as string | undefined);
+const lang: SupportedLanguage =
+  rawLang && rawLang in languages ? (rawLang as SupportedLanguage) : "en";
+const transferBookingHref = getLocalizedUrl(lang, "/getting-around/#uber-map-booking");
 ---
 
 <div class="driver-calc" id="driver-calc" data-ui>
@@ -166,13 +176,11 @@
           <span id="driver-share-text">Copy Shareable Quote Link (Reddit / WhatsApp)</span>
         </button>
         <a
-          href="https://www.lankawayfinder.com"
-          target="_blank"
-          rel="noopener noreferrer"
+          href={transferBookingHref}
           class="btn btn--secondary"
           style="width:100%;justify-content:center;font-size:0.875rem;"
         >
-          <span>Need Only Airport / Single Transfer? Book on LankaWayfinder.com &rarr;</span>
+          <span>Need Only Airport / Single Transfer? Instant Map Booking &rarr;</span>
         </a>
       </div>
     </div>

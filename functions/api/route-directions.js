@@ -10,8 +10,10 @@ import {
   guardMapsProxyRequest,
   isWithinSriLankaBounds,
   jsonResponse,
+  normalizeCoord,
   parseRequestParams,
-  parseStrictNumber
+  parseStrictNumber,
+  withGoogleMapsCache
 } from "./_lib/google-maps.js";
 
 // Standard Google Encoded Polyline decoder
@@ -84,52 +86,59 @@ export async function onRequest(context) {
     }
 
     const apiKey = getGoogleMapsApiKey(env);
-    if (!apiKey) {
-      return jsonResponse(
-        { error: "Google Maps API key not configured" },
-        { status: 503, allowedOrigin }
-      );
-    }
+    const routeCacheKey = `routes:v1:${normalizeCoord(oLat)},${normalizeCoord(oLng)}->${normalizeCoord(dLat)},${normalizeCoord(dLng)}`;
+    const ROUTE_CACHE_TTL_SECONDS = 604800; // 7 days (<= 30-day Google Maps ToS limit)
 
-    // 1. Primary: Google Maps Routes API v2
-    try {
-      const gmpRes = await fetch("https://routes.googleapis.com/directions/v2:computeRoutes", {
-        method: "POST",
-        headers: googleMapsHeaders(apiKey, {
-          "Content-Type": "application/json",
-          "X-Goog-FieldMask": "routes.duration,routes.distanceMeters,routes.polyline.encodedPolyline"
-        }),
-        body: JSON.stringify({
-          origin: { location: { latLng: { latitude: oLat, longitude: oLng } } },
-          destination: { location: { latLng: { latitude: dLat, longitude: dLng } } },
-          travelMode: "DRIVE",
-          routingPreference: "TRAFFIC_AWARE"
-        }),
-        signal: AbortSignal.timeout(5000)
-      });
+    // 1. Primary: Cached / Google Maps Routes API v2 (Essentials: TRAFFIC_UNAWARE)
+    if (apiKey) {
+      try {
+        const { data: cachedOrLiveRoute } = await withGoogleMapsCache(
+          routeCacheKey,
+          ROUTE_CACHE_TTL_SECONDS,
+          async () => {
+            const gmpRes = await fetch("https://routes.googleapis.com/directions/v2:computeRoutes", {
+              method: "POST",
+              headers: googleMapsHeaders(apiKey, {
+                "Content-Type": "application/json",
+                "X-Goog-FieldMask": "routes.duration,routes.distanceMeters,routes.polyline.encodedPolyline"
+              }),
+              body: JSON.stringify({
+                origin: { location: { latLng: { latitude: oLat, longitude: oLng } } },
+                destination: { location: { latLng: { latitude: dLat, longitude: dLng } } },
+                travelMode: "DRIVE",
+                routingPreference: "TRAFFIC_UNAWARE"
+              }),
+              signal: AbortSignal.timeout(6500)
+            });
 
-      const gmpData = await gmpRes.json().catch(() => ({}));
-      const route = gmpData.routes?.[0];
+            const gmpData = await gmpRes.json().catch(() => ({}));
+            const route = gmpData.routes?.[0];
 
-      if (gmpRes.ok && route && typeof route.distanceMeters === "number" && route.distanceMeters >= 0) {
-        const distanceKm = Math.max(5, Math.round(route.distanceMeters / 1000));
-        const durationSec = parseInt(String(route.duration || "0").replace("s", ""), 10) || 0;
-        const durationMins = Math.max(15, Math.round(durationSec / 60));
-        const encoded = route.polyline?.encodedPolyline || "";
-        const coordinates = encoded ? decodePolyline(encoded) : [[oLat, oLng], [dLat, dLng]];
+            if (gmpRes.ok && route && typeof route.distanceMeters === "number" && route.distanceMeters >= 0) {
+              const distanceKm = Math.max(5, Math.round(route.distanceMeters / 1000));
+              const durationSec = parseInt(String(route.duration || "0").replace("s", ""), 10) || 0;
+              const durationMins = Math.max(15, Math.round(durationSec / 60));
+              const encoded = route.polyline?.encodedPolyline || "";
+              const coordinates = encoded ? decodePolyline(encoded) : [[oLat, oLng], [dLat, dLng]];
 
-        return jsonResponse(
-          {
-            provider: "google_routes",
-            distanceKm,
-            durationMins,
-            coordinates
+              return {
+                provider: "google_routes",
+                distanceKm,
+                durationMins,
+                coordinates
+              };
+            }
+            return null;
           },
-          { allowedOrigin, cacheControl: "private, max-age=1800" }
+          (val) => Boolean(val && val.provider === "google_routes" && Array.isArray(val.coordinates) && val.coordinates.length > 1)
         );
+
+        if (cachedOrLiveRoute) {
+          return jsonResponse(cachedOrLiveRoute, { allowedOrigin, cacheControl: "private, max-age=1800" });
+        }
+      } catch (gmpErr) {
+        console.warn("Google Routes v2 fallback to OSRM:", gmpErr?.message || gmpErr);
       }
-    } catch (gmpErr) {
-      console.warn("Google Routes v2 fallback to OSRM:", gmpErr?.message || gmpErr);
     }
 
     // 2. Fallback: OSRM public driving engine

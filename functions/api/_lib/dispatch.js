@@ -8,6 +8,14 @@ import { getBookingTokenSecret, signBookingToken } from "./booking-token.js";
 export const ADMIN_EMAIL_DEFAULT = "lankawayfinder@gmail.com";
 export const SENDER_EMAIL_DEFAULT = "LankaWayfinder Bookings <bookings@lankawayfinder.tours>";
 
+export function resolveAdminEmail(env) {
+  const raw = String((env && env.ADMIN_EMAIL) || ADMIN_EMAIL_DEFAULT)
+    .trim()
+    .toLowerCase()
+    .replace(/@gmailm\.com$/i, "@gmail.com");
+  return isValidEmail(raw) ? raw : ADMIN_EMAIL_DEFAULT;
+}
+
 const PAID_GENIE_STATES = new Set(["CONFIRMED", "COMPLETED", "PAID", "CAPTURED", "SETTLED"]);
 
 export function escapeHtml(str) {
@@ -137,10 +145,17 @@ export async function postResendEmail(apiKey, payload) {
  * falling back to `onboarding@resend.dev` and the sandbox account owner if unverified.
  */
 export async function sendAdminEmailWithResendFallback({ apiKey, senderEmail, adminEmail, replyTo, subject, html }) {
+  const targetAdmin = String(adminEmail || ADMIN_EMAIL_DEFAULT)
+    .trim()
+    .toLowerCase()
+    .replace(/@gmailm\.com$/i, "@gmail.com");
+  const recipients =
+    targetAdmin === ADMIN_EMAIL_DEFAULT ? [ADMIN_EMAIL_DEFAULT] : [targetAdmin, ADMIN_EMAIL_DEFAULT];
+
   try {
     const primary = await postResendEmail(apiKey, {
       from: senderEmail,
-      to: [adminEmail],
+      to: recipients,
       ...(replyTo ? { reply_to: replyTo } : {}),
       subject,
       html
@@ -149,7 +164,8 @@ export async function sendAdminEmailWithResendFallback({ apiKey, senderEmail, ad
       return {
         ok: true,
         channel: "resend",
-        deliveredTo: adminEmail,
+        deliveredTo: ADMIN_EMAIL_DEFAULT,
+        deliveredDirectlyToAdmin: true,
         domainVerified: true,
         id: primary.data?.id || ""
       };
@@ -158,7 +174,7 @@ export async function sendAdminEmailWithResendFallback({ apiKey, senderEmail, ad
     const onboardingSender = "LankaWayfinder Dispatch <onboarding@resend.dev>";
     const second = await postResendEmail(apiKey, {
       from: onboardingSender,
-      to: [adminEmail],
+      to: [ADMIN_EMAIL_DEFAULT],
       ...(replyTo ? { reply_to: replyTo } : {}),
       subject,
       html
@@ -167,7 +183,8 @@ export async function sendAdminEmailWithResendFallback({ apiKey, senderEmail, ad
       return {
         ok: true,
         channel: "resend-onboarding",
-        deliveredTo: adminEmail,
+        deliveredTo: ADMIN_EMAIL_DEFAULT,
+        deliveredDirectlyToAdmin: true,
         domainVerified: false,
         id: second.data?.id || ""
       };
@@ -175,7 +192,7 @@ export async function sendAdminEmailWithResendFallback({ apiKey, senderEmail, ad
 
     const msg = String(second.data?.message || "");
     const ownerMatch = msg.match(/\(([a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,})\)/);
-    if (ownerMatch && ownerMatch[1] && ownerMatch[1].toLowerCase() !== adminEmail.toLowerCase()) {
+    if (ownerMatch && ownerMatch[1] && ownerMatch[1].toLowerCase() !== ADMIN_EMAIL_DEFAULT.toLowerCase()) {
       const ownerEmail = ownerMatch[1];
       const third = await postResendEmail(apiKey, {
         from: onboardingSender,
@@ -185,14 +202,17 @@ export async function sendAdminEmailWithResendFallback({ apiKey, senderEmail, ad
         html
       });
       if (third.ok) {
-        console.warn("Resend domain unverified; delivered via Resend account owner sandbox fallback.");
+        console.warn(
+          `Resend domain unverified; delivered copy to Resend sandbox owner (${ownerEmail}). Direct admin alert to ${ADMIN_EMAIL_DEFAULT} will proceed via FormSubmit.`
+        );
         return {
           ok: true,
           channel: "resend-owner-fallback",
-          deliveredTo: "dispatch-fallback",
+          deliveredTo: ownerEmail,
+          deliveredDirectlyToAdmin: false,
           domainVerified: false,
           id: third.data?.id || "",
-          note: "Delivered via verified Resend fallback channel."
+          note: "Delivered copy via Resend sandbox fallback; triggering direct admin alert to lankawayfinder@gmail.com."
         };
       }
     }
@@ -201,6 +221,7 @@ export async function sendAdminEmailWithResendFallback({ apiKey, senderEmail, ad
     return {
       ok: false,
       channel: "none",
+      deliveredDirectlyToAdmin: false,
       error: `Resend HTTP ${second.status || primary.status}`
     };
   } catch (err) {
@@ -208,6 +229,7 @@ export async function sendAdminEmailWithResendFallback({ apiKey, senderEmail, ad
     return {
       ok: false,
       channel: "none",
+      deliveredDirectlyToAdmin: false,
       error: "Resend request failed"
     };
   }
@@ -224,26 +246,35 @@ export async function sendFormSubmitAjax({
   payload
 }) {
   try {
-    const fsTarget = formSubmitEndpoint || encodeURIComponent(adminEmail);
+    const cleanAdmin = String(adminEmail || ADMIN_EMAIL_DEFAULT)
+      .trim()
+      .toLowerCase()
+      .replace(/@gmailm\.com$/i, "@gmail.com");
+    const fsTarget = formSubmitEndpoint || encodeURIComponent(cleanAdmin);
+    const cleanOrigin = /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/i.test(String(siteOrigin || "").trim())
+      ? "https://lankawayfinder.tours"
+      : String(siteOrigin || "https://lankawayfinder.tours").replace(/\/+$/, "");
     const fsRes = await fetch(`https://formsubmit.co/ajax/${fsTarget}`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
         Accept: "application/json",
-        Origin: siteOrigin,
-        Referer: `${siteOrigin}${refererPath}`
+        Origin: cleanOrigin,
+        Referer: `${cleanOrigin}${refererPath}`,
+        "User-Agent":
+          "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/125.0.0.0 Safari/537.36"
       },
       body: JSON.stringify(payload),
-      signal: AbortSignal.timeout(8000)
+      signal: AbortSignal.timeout(15000)
     });
     const fsData = await fsRes.json().catch(() => null);
     if (fsRes.ok && (fsData?.success === "true" || fsData?.success === true)) {
-      return { ok: true, channel: "formsubmit-auto" };
+      return { ok: true, channel: "formsubmit-auto", deliveredTo: cleanAdmin };
     }
     return {
       ok: false,
       channel: "none",
-      error: `FormSubmit HTTP ${fsRes.status}`
+      error: fsData?.message ? `FormSubmit: ${fsData.message}` : `FormSubmit HTTP ${fsRes.status}`
     };
   } catch (err) {
     console.warn("FormSubmit fallback exception:", err?.message || err);
@@ -560,7 +591,7 @@ export async function dispatchConfirmedBookingNotifications(
   booking,
   { siteOrigin = "https://lankawayfinder.tours", forceResend = false } = {}
 ) {
-  const adminEmail = (env && env.ADMIN_EMAIL) || ADMIN_EMAIL_DEFAULT;
+  const adminEmail = resolveAdminEmail(env);
   const senderEmail = (env && env.SENDER_EMAIL) || SENDER_EMAIL_DEFAULT;
   const flightNo = booking.flightNumber || booking.flightOrHotel || "Not specified";
   const returnInfo =
@@ -607,6 +638,9 @@ export async function dispatchConfirmedBookingNotifications(
   const invoiceSig = await signBookingToken(booking.bookingId, booking.invoiceId, tokenSecret);
 
   let emailDispatchedVia = "none";
+  let deliveredDirectlyToAdmin = false;
+  let resendChannel = "none";
+  let resendOwnerDeliveredTo = "";
   let emailNote = "";
   let customerEmailSent = false;
   let customerEmailError = "";
@@ -626,21 +660,35 @@ export async function dispatchConfirmedBookingNotifications(
 
     if (adminSend.ok) {
       emailDispatchedVia = adminSend.channel;
+      resendChannel = adminSend.channel || "resend";
+      resendOwnerDeliveredTo = adminSend.deliveredTo || "";
+      deliveredDirectlyToAdmin = Boolean(adminSend.deliveredDirectlyToAdmin);
       if (adminSend.note) emailNote = adminSend.note;
     } else if (adminSend.error) {
       emailNote = adminSend.error;
     }
 
-    // Send customer invoice copy when custom domain is verified (do not CC admin to avoid duplicate admin emails)
-    if (adminSend.domainVerified && booking.customerEmail) {
+    // Send customer invoice copy via configured sender, falling back to Resend onboarding sender if domain unverified
+    if (booking.customerEmail) {
       try {
-        const custRes = await postResendEmail(env.RESEND_API_KEY, {
+        const custHtml = buildCustomerInvoiceEmailHtml(booking, siteOrigin, invoiceSig, Boolean(env?.DB));
+        const custSubject = `Your Official Invoice & Chauffeur Voucher (${booking.invoiceId} • Flight ${flightNo}) — LankaWayfinder.tours`;
+        let custRes = await postResendEmail(env.RESEND_API_KEY, {
           from: senderEmail,
           to: [booking.customerEmail],
           reply_to: adminEmail,
-          subject: `Your Official Invoice & Chauffeur Voucher (${booking.invoiceId} • Flight ${flightNo}) — LankaWayfinder.tours`,
-          html: buildCustomerInvoiceEmailHtml(booking, siteOrigin, invoiceSig, Boolean(env?.DB))
+          subject: custSubject,
+          html: custHtml
         });
+        if (!custRes.ok) {
+          custRes = await postResendEmail(env.RESEND_API_KEY, {
+            from: "LankaWayfinder Bookings <onboarding@resend.dev>",
+            to: [booking.customerEmail],
+            reply_to: adminEmail,
+            subject: custSubject,
+            html: custHtml
+          });
+        }
         customerEmailSent = Boolean(custRes.ok);
         if (!custRes.ok) {
           customerEmailError = `Customer email delivery HTTP ${custRes.status}`;
@@ -653,41 +701,51 @@ export async function dispatchConfirmedBookingNotifications(
     }
   }
 
-  // 2. Secondary fallback: FormSubmit AJAX
-  if (emailDispatchedVia === "none") {
-    const fsResult = await sendFormSubmitAjax({
-      adminEmail,
-      formSubmitEndpoint: env?.FORMSUBMIT_ENDPOINT,
-      siteOrigin,
-      refererPath: "/booking-confirmation/",
-      payload: {
-        _subject: `✅ CONFIRMED BOOKING ${booking.bookingId} [Flight: ${flightNo}] — ${booking.originName} to ${booking.destName}`,
-        _replyto: booking.customerEmail,
-        _template: "table",
-        booking_reference: booking.bookingId,
-        invoice_number: booking.invoiceId,
-        payment_status: `${booking.paymentPlan === "deposit25" ? "25% Deposit Paid" : "100% Paid in Full"} — LKR ${Number(
-          booking.chargeLkr
-        ).toLocaleString()} (~$${booking.chargeUsd} USD)`,
-        arrival_flight_number: flightNo,
-        pickup_date_and_time: `${booking.pickupDate} at ${booking.pickupTime}`,
-        ...(returnInfo ? { return_pickup: returnInfo } : {}),
-        pickup_location: `${booking.originName} (${booking.flightOrHotel || "Standard Pickup"})`,
-        dropoff_destination: `${booking.destName} (${booking.dropoffDetail || booking.destName})`,
-        stopover_addon: booking.waypointLabel || "Direct Express Transfer",
-        vehicle_selected: `${booking.vehicleLabel} (${booking.passengersSummary})`,
-        customer_paging_name: booking.customerName,
-        customer_whatsapp_phone: booking.customerPhone,
-        customer_email: booking.customerEmail,
-        special_instructions: booking.specialNotes || "None",
-        invoice_url: buildCompactSignedInvoiceUrl(booking, siteOrigin, invoiceSig, flightNo)
+  // 2. Direct admin dispatch guarantee to lankawayfinder@gmail.com via FormSubmit AJAX
+  // Runs whenever Resend is unconfigured, failed, or fell back to a sandbox account owner other than lankawayfinder@gmail.com.
+  if (!deliveredDirectlyToAdmin) {
+    if (String(env?.FORMSUBMIT_ENDPOINT || "").trim().toLowerCase() === "disabled") {
+      if (emailDispatchedVia === "none") {
+        emailDispatchedVia = "local-sandbox";
+        emailNote = "External email dispatch skipped in local sandbox mode.";
       }
-    });
+    } else {
+      const fsResult = await sendFormSubmitAjax({
+        adminEmail: ADMIN_EMAIL_DEFAULT,
+        formSubmitEndpoint: env?.FORMSUBMIT_ENDPOINT,
+        siteOrigin,
+        refererPath: "/booking-confirmation/",
+        payload: {
+          _subject: `✅ CONFIRMED BOOKING ${booking.bookingId} [Flight: ${flightNo}] — ${booking.originName} to ${booking.destName}`,
+          _replyto: booking.customerEmail,
+          _template: "table",
+          booking_reference: booking.bookingId,
+          invoice_number: booking.invoiceId,
+          payment_status: `${booking.paymentPlan === "deposit25" ? "25% Deposit Paid" : "100% Paid in Full"} — LKR ${Number(
+            booking.chargeLkr
+          ).toLocaleString()} (~$${booking.chargeUsd} USD)`,
+          arrival_flight_number: flightNo,
+          pickup_date_and_time: `${booking.pickupDate} at ${booking.pickupTime}`,
+          ...(returnInfo ? { return_pickup: returnInfo } : {}),
+          pickup_location: `${booking.originName} (${booking.flightOrHotel || "Standard Pickup"})`,
+          dropoff_destination: `${booking.destName} (${booking.dropoffDetail || booking.destName})`,
+          stopover_addon: booking.waypointLabel || "Direct Express Transfer",
+          vehicle_selected: `${booking.vehicleLabel} (${booking.passengersSummary})`,
+          customer_paging_name: booking.customerName,
+          customer_whatsapp_phone: booking.customerPhone,
+          customer_email: booking.customerEmail,
+          special_instructions: booking.specialNotes || "None",
+          invoice_url: buildCompactSignedInvoiceUrl(booking, siteOrigin, invoiceSig, flightNo)
+        }
+      });
 
-    if (fsResult.ok) {
-      emailDispatchedVia = fsResult.channel;
-    } else if (fsResult.error) {
-      emailNote = fsResult.error;
+      if (fsResult.ok) {
+        emailDispatchedVia =
+          emailDispatchedVia === "none" ? fsResult.channel : `${emailDispatchedVia}+${fsResult.channel}`;
+        deliveredDirectlyToAdmin = true;
+      } else if (fsResult.error) {
+        emailNote = emailNote ? `${emailNote} (${fsResult.error})` : fsResult.error;
+      }
     }
   }
 
@@ -720,6 +778,10 @@ export async function dispatchConfirmedBookingNotifications(
     invoiceId: booking.invoiceId,
     flightNumber: flightNo,
     emailChannel: emailDispatchedVia,
+    resendChannel,
+    resendOwnerDeliveredTo,
+    deliveredToAdmin: deliveredDirectlyToAdmin,
+    adminRecipient: ADMIN_EMAIL_DEFAULT,
     customerEmailSent,
     ...(customerEmailError ? { customerEmailError } : {}),
     ...(emailNote ? { emailNote } : {})
@@ -730,9 +792,15 @@ export async function dispatchConfirmedBookingNotifications(
  * Dispatches an admin alert for an ad-hoc Dialog Genie payment without a local booking row.
  */
 export async function dispatchGenericGenieAlert(env, payload, genieTxId) {
-  const adminEmail = (env && env.ADMIN_EMAIL) || ADMIN_EMAIL_DEFAULT;
+  const adminEmail = resolveAdminEmail(env);
   const senderEmail = (env && env.SENDER_EMAIL) || SENDER_EMAIL_DEFAULT;
-  let genericResult = { ok: false, channel: "none", deliveredTo: adminEmail, note: "" };
+  let genericResult = {
+    ok: false,
+    channel: "none",
+    deliveredTo: adminEmail,
+    deliveredDirectlyToAdmin: false,
+    note: ""
+  };
 
   if (env?.RESEND_API_KEY) {
     genericResult = await sendAdminEmailWithResendFallback({
@@ -744,5 +812,263 @@ export async function dispatchGenericGenieAlert(env, payload, genieTxId) {
     });
   }
 
+  if (
+    !genericResult.deliveredDirectlyToAdmin &&
+    String(env?.FORMSUBMIT_ENDPOINT || "").trim().toLowerCase() !== "disabled"
+  ) {
+    const fsResult = await sendFormSubmitAjax({
+      adminEmail: ADMIN_EMAIL_DEFAULT,
+      formSubmitEndpoint: env?.FORMSUBMIT_ENDPOINT,
+      siteOrigin: "https://lankawayfinder.tours",
+      refererPath: "/booking-confirmation/",
+      payload: {
+        _subject: `✅ Dialog Genie Payment Received (${payload.amountFormatted || genieTxId})`,
+        _template: "table",
+        gateway_transaction_id: genieTxId,
+        payment_amount: payload.amountFormatted || String(payload.amount || ""),
+        payment_state: payload.state || "CONFIRMED",
+        local_booking_id: payload.localId || "Ad-hoc Payment"
+      }
+    });
+    if (fsResult.ok) {
+      genericResult = {
+        ok: true,
+        channel:
+          genericResult.channel === "none"
+            ? fsResult.channel
+            : `${genericResult.channel}+${fsResult.channel}`,
+        deliveredTo: ADMIN_EMAIL_DEFAULT,
+        deliveredDirectlyToAdmin: true,
+        note: genericResult.note || ""
+      };
+    }
+  }
+
   return genericResult;
+}
+
+function buildAdminCancellationEmailHtml(b, reason, siteOrigin, invoiceSig) {
+  const flightNo = b.flightNumber || b.flightOrHotel || "Not specified";
+  const invoiceLink = buildCompactSignedInvoiceUrl(b, siteOrigin, invoiceSig, flightNo);
+  return `
+  <div style="font-family:system-ui,-apple-system,sans-serif;max-width:640px;margin:0 auto;border:2px solid #C2410C;border-radius:12px;overflow:hidden;background:#FFFFFF;color:#16252B;">
+    <div style="background:#7C2D12;color:#FFFFFF;padding:20px 24px;">
+      <div style="font-size:12px;font-weight:800;color:#FED7AA;text-transform:uppercase;letter-spacing:0.06em;">
+        LankaWayfinder Chauffeur Dispatch Desk • Automatic Cancellation &amp; 100% Refund Alert
+      </div>
+      <h2 style="margin:6px 0 0 0;font-size:22px;color:#FFFFFF;">
+        Booking Cancelled: ${escapeHtml(b.bookingId)}
+      </h2>
+      <p style="margin:4px 0 0 0;font-size:14px;color:#FFEDD5;">
+        Invoice: <strong>${escapeHtml(b.invoiceId)}</strong> • Refund Eligible: <strong>LKR ${Number(b.chargeLkr).toLocaleString()} (~$${escapeHtml(b.chargeUsd)} USD)</strong>
+      </p>
+    </div>
+    <div style="padding:24px;font-size:14px;">
+      <div style="background:#FFF7ED;border:1px solid #EA580C;border-radius:8px;padding:14px 16px;margin-bottom:18px;">
+        <div style="font-size:13px;font-weight:800;color:#C2410C;text-transform:uppercase;">
+          Customer Cancelled Online (&ge; 24 Hours Before Pickup)
+        </div>
+        <div style="margin-top:6px;color:#364952;">
+          <strong>Cancellation Reason:</strong> ${escapeHtml(reason || "Customer self-service cancellation")}
+        </div>
+      </div>
+      <table style="width:100%;font-size:14px;border-collapse:collapse;margin-bottom:18px;">
+        <tr><td style="padding:5px 0;color:#5C6B73;width:165px;">Customer Name:</td><td style="padding:5px 0;font-weight:700;">${escapeHtml(b.customerName)}</td></tr>
+        <tr><td style="padding:5px 0;color:#5C6B73;">Customer Email:</td><td style="padding:5px 0;">${escapeHtml(b.customerEmail)}</td></tr>
+        <tr><td style="padding:5px 0;color:#5C6B73;">WhatsApp / Phone:</td><td style="padding:5px 0;font-weight:700;">${escapeHtml(b.customerPhone)}</td></tr>
+        <tr><td style="padding:5px 0;color:#5C6B73;">Vehicle Ordered:</td><td style="padding:5px 0;font-weight:700;">${escapeHtml(b.vehicleLabel)} (${escapeHtml(b.passengersSummary)})</td></tr>
+        <tr><td style="padding:5px 0;color:#5C6B73;">Route:</td><td style="padding:5px 0;">${escapeHtml(b.originName)} &rarr; ${escapeHtml(b.destName)}</td></tr>
+        <tr><td style="padding:5px 0;color:#5C6B73;">Scheduled Pickup:</td><td style="padding:5px 0;font-weight:700;">${escapeHtml(b.pickupDate)} at ${escapeHtml(b.pickupTime)}</td></tr>
+        <tr><td style="padding:5px 0;color:#5C6B73;">Flight Number:</td><td style="padding:5px 0;">${escapeHtml(flightNo)}</td></tr>
+        <tr><td style="padding:5px 0;color:#5C6B73;">Gateway Ref:</td><td style="padding:5px 0;">${escapeHtml(b.genieTransactionId || "CONFIRMED")}</td></tr>
+      </table>
+      <a href="${escapeHtml(invoiceLink)}" style="display:inline-block;background:#16252B;color:#FFFFFF;text-decoration:none;padding:10px 16px;border-radius:8px;font-weight:700;font-size:14px;">
+        View Cancelled Invoice Record
+      </a>
+    </div>
+  </div>`;
+}
+
+function buildCustomerCancellationEmailHtml(b, reason, siteOrigin, invoiceSig) {
+  const flightNo = b.flightNumber || b.flightOrHotel || "Standard Pickup";
+  const invoiceLink = buildCompactSignedInvoiceUrl(b, siteOrigin, invoiceSig, flightNo);
+  return `
+  <div style="font-family:system-ui,-apple-system,sans-serif;max-width:640px;margin:0 auto;border:1px solid #DCD8D0;border-radius:12px;overflow:hidden;background:#FFFFFF;color:#16252B;">
+    <div style="background:#16252B;color:#FFFFFF;padding:24px;">
+      <span style="font-size:12px;font-weight:800;color:#F3B755;text-transform:uppercase;letter-spacing:0.06em;">
+        LankaWayfinder.tours • Booking Cancellation &amp; 100% Refund Notice
+      </span>
+      <h2 style="margin:6px 0 0 0;font-size:22px;color:#FFFFFF;">
+        Reservation Cancelled: ${escapeHtml(b.bookingId)}
+      </h2>
+    </div>
+    <div style="padding:24px;">
+      <p style="margin:0 0 16px 0;font-size:15px;line-height:1.55;color:#364952;">
+        Dear <strong>${escapeHtml(b.customerName)}</strong>,<br/>
+        Your booking (${escapeHtml(b.bookingId)}) for <strong>${escapeHtml(b.vehicleLabel)}</strong> has been cancelled at least 24 hours before your scheduled pickup and qualifies for a <strong>100% full refund</strong> of <strong>LKR ${Number(b.chargeLkr).toLocaleString()} (~$${escapeHtml(b.chargeUsd)} USD)</strong> back to your original payment method.
+      </p>
+      <div style="background:#FFF7ED;border:1px solid #EA580C;border-radius:10px;padding:16px;margin-bottom:18px;font-size:14px;">
+        <div><strong>Route:</strong> ${escapeHtml(b.originName)} &rarr; ${escapeHtml(b.destName)}</div>
+        <div style="margin-top:4px;"><strong>Scheduled Pickup:</strong> ${escapeHtml(b.pickupDate)} at ${escapeHtml(b.pickupTime)}</div>
+        ${reason ? `<div style="margin-top:4px;"><strong>Reason:</strong> ${escapeHtml(reason)}</div>` : ""}
+        <div style="margin-top:6px;color:#C2410C;font-weight:700;">Refunds are processed within 3–5 business days via Dialog Genie IPG.</div>
+      </div>
+      <a href="${escapeHtml(invoiceLink)}" style="display:inline-block;background:#DC8B19;color:#16252B;text-decoration:none;padding:12px 18px;border-radius:8px;font-weight:800;font-size:14px;">
+        View Updated Cancellation Record &rarr;
+      </a>
+    </div>
+  </div>`;
+}
+
+async function sendTelegramCancellationNotification(env, booking, reason) {
+  if (!env?.TELEGRAM_BOT_TOKEN || !env?.TELEGRAM_CHAT_ID) return;
+  try {
+    const tgText =
+      `↺ <b>BOOKING CANCELLED (100% REFUND ELIGIBLE) ${escapeHtml(booking.bookingId)}</b>\n` +
+      `🧾 Invoice: <code>${escapeHtml(booking.invoiceId)}</code>\n` +
+      `💳 Refund Amount: <b>LKR ${Number(booking.chargeLkr).toLocaleString()} (~$${escapeHtml(booking.chargeUsd)} USD)</b>\n` +
+      `👤 Customer: <b>${escapeHtml(booking.customerName)}</b> (${escapeHtml(booking.customerPhone)})\n` +
+      `🚘 Vehicle: <b>${escapeHtml(booking.vehicleLabel)}</b>\n` +
+      `📍 Route: <b>${escapeHtml(booking.originName)}</b> → <b>${escapeHtml(booking.destName)}</b>\n` +
+      `📅 Pickup: <b>${escapeHtml(booking.pickupDate)} at ${escapeHtml(booking.pickupTime)}</b>` +
+      (reason ? `\n📝 Reason: ${escapeHtml(reason)}` : "");
+
+    const tgRes = await fetch(`https://api.telegram.org/bot${env.TELEGRAM_BOT_TOKEN}/sendMessage`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        chat_id: env.TELEGRAM_CHAT_ID,
+        text: tgText,
+        parse_mode: "HTML"
+      }),
+      signal: AbortSignal.timeout(8000)
+    });
+    if (!tgRes.ok) {
+      const errBody = await tgRes.text().catch(() => "");
+      console.warn(`Telegram cancellation notification HTTP ${tgRes.status}:`, errBody);
+    }
+  } catch (tgErr) {
+    console.warn("Telegram cancellation notification error:", tgErr?.message || tgErr);
+  }
+}
+
+/**
+ * Automatically notifies admin dispatch and customer when a booking is cancelled online.
+ */
+export async function dispatchCancelledBookingNotifications(
+  env,
+  booking,
+  { reason = "", siteOrigin = "https://lankawayfinder.tours" } = {}
+) {
+  const adminEmail = resolveAdminEmail(env);
+  const senderEmail = (env && env.SENDER_EMAIL) || SENDER_EMAIL_DEFAULT;
+  const flightNo = booking.flightNumber || booking.flightOrHotel || "Not specified";
+  const tokenSecret = getBookingTokenSecret(env);
+  const invoiceSig = tokenSecret ? await signBookingToken(booking.bookingId, booking.invoiceId, tokenSecret) : "";
+
+  let emailDispatchedVia = "none";
+  let deliveredDirectlyToAdmin = false;
+  let emailNote = "";
+  let customerEmailSent = false;
+  let customerEmailError = "";
+
+  try {
+    if (env?.RESEND_API_KEY) {
+      const adminSend = await sendAdminEmailWithResendFallback({
+        apiKey: env.RESEND_API_KEY,
+        senderEmail,
+        adminEmail,
+        replyTo: booking.customerEmail,
+        subject: `↺ BOOKING CANCELLED (100% REFUND) ${booking.bookingId} [${booking.vehicleLabel}]: ${booking.originName} -> ${booking.destName}`,
+        html: buildAdminCancellationEmailHtml(booking, reason, siteOrigin, invoiceSig)
+      });
+
+      if (adminSend.ok) {
+        emailDispatchedVia = adminSend.channel;
+        deliveredDirectlyToAdmin = Boolean(adminSend.deliveredDirectlyToAdmin);
+        if (adminSend.note) emailNote = adminSend.note;
+      } else if (adminSend.error) {
+        emailNote = adminSend.error;
+      }
+
+      if (adminSend.domainVerified && booking.customerEmail) {
+        try {
+          const custRes = await postResendEmail(env.RESEND_API_KEY, {
+            from: senderEmail,
+            to: [booking.customerEmail],
+            reply_to: adminEmail,
+            subject: `Booking Cancelled & 100% Refund Initiated (${booking.bookingId}) — LankaWayfinder.tours`,
+            html: buildCustomerCancellationEmailHtml(booking, reason, siteOrigin, invoiceSig)
+          });
+          customerEmailSent = Boolean(custRes.ok);
+          if (!custRes.ok) {
+            customerEmailError = `Customer cancellation email HTTP ${custRes.status}`;
+            console.warn("Customer cancellation email failed:", custRes.status, custRes.data?.message);
+          }
+        } catch (custErr) {
+          customerEmailError = "Customer cancellation email request failed";
+          console.warn("Customer cancellation email exception:", custErr?.message || custErr);
+        }
+      }
+    }
+
+    if (!deliveredDirectlyToAdmin) {
+      if (String(env?.FORMSUBMIT_ENDPOINT || "").trim().toLowerCase() === "disabled") {
+        if (emailDispatchedVia === "none") {
+          emailDispatchedVia = "local-sandbox";
+          emailNote = "External cancellation email dispatch skipped in local sandbox mode.";
+        }
+      } else {
+        const fsResult = await sendFormSubmitAjax({
+          adminEmail: ADMIN_EMAIL_DEFAULT,
+          formSubmitEndpoint: env?.FORMSUBMIT_ENDPOINT,
+          siteOrigin,
+          refererPath: "/booking-confirmation/",
+          payload: {
+            _subject: `↺ BOOKING CANCELLED (100% REFUND) ${booking.bookingId} — ${booking.vehicleLabel}`,
+            _replyto: booking.customerEmail,
+            _template: "table",
+            booking_reference: booking.bookingId,
+            invoice_number: booking.invoiceId,
+            cancellation_status: `CANCELLED BY CUSTOMER — 100% Refund Eligible (LKR ${Number(
+              booking.chargeLkr
+            ).toLocaleString()} / ~$${booking.chargeUsd} USD)`,
+            cancellation_reason: reason || "Customer self-service cancellation",
+            vehicle_selected: `${booking.vehicleLabel} (${booking.passengersSummary})`,
+            pickup_date_and_time: `${booking.pickupDate} at ${booking.pickupTime}`,
+            pickup_location: booking.originName,
+            dropoff_destination: booking.destName,
+            arrival_flight_number: flightNo,
+            customer_paging_name: booking.customerName,
+            customer_whatsapp_phone: booking.customerPhone,
+            customer_email: booking.customerEmail
+          }
+        });
+        if (fsResult.ok) {
+          emailDispatchedVia =
+            emailDispatchedVia === "none" ? fsResult.channel : `${emailDispatchedVia}+${fsResult.channel}`;
+          deliveredDirectlyToAdmin = true;
+        } else if (fsResult.error) {
+          emailNote = emailNote ? `${emailNote} (${fsResult.error})` : fsResult.error;
+        }
+      }
+    }
+
+    await sendTelegramCancellationNotification(env, booking, reason);
+    await syncGoogleSheet(env, booking);
+  } catch (err) {
+    console.warn("Cancellation dispatch error:", err?.message || err);
+  }
+
+  return {
+    ok: true,
+    bookingId: booking.bookingId,
+    invoiceId: booking.invoiceId || "",
+    emailChannel: emailDispatchedVia,
+    deliveredToAdmin: deliveredDirectlyToAdmin,
+    adminRecipient: ADMIN_EMAIL_DEFAULT,
+    customerEmailSent,
+    ...(customerEmailError ? { customerEmailError } : {}),
+    ...(emailNote ? { emailNote } : {})
+  };
 }

@@ -7,11 +7,13 @@ import {
   getGoogleMapsApiKey,
   googleMapsHeaders,
   guardMapsProxyRequest,
+  isWithinSriLankaBounds,
   jsonResponse,
   parseRequestParams,
   readStringField,
   validatePlaceId,
-  validateSessionToken
+  validateSessionToken,
+  withGoogleMapsCache
 } from "./_lib/google-maps.js";
 
 export async function onRequest(context) {
@@ -58,42 +60,78 @@ export async function onRequest(context) {
       );
     }
 
-    let targetUrl = `https://places.googleapis.com/v1/places/${encodeURIComponent(cleanId)}`;
-    if (sessionToken) {
-      targetUrl += `?sessionToken=${encodeURIComponent(sessionToken)}`;
-    }
-
-    const gmpRes = await fetch(targetUrl, {
-      headers: googleMapsHeaders(apiKey, {
-        "X-Goog-FieldMask": "id,displayName,formattedAddress,location"
-      }),
-      signal: AbortSignal.timeout(5000)
-    });
-
-    const data = await gmpRes.json().catch(() => ({}));
-
-    if (
-      !gmpRes.ok ||
-      !data.location ||
-      !Number.isFinite(data.location.latitude) ||
-      !Number.isFinite(data.location.longitude)
-    ) {
-      if (!gmpRes.ok) {
-        console.error("Google Place details failed:", gmpRes.status, data.error?.message);
+    const fetchLivePlaceDetails = async () => {
+      let targetUrl = `https://places.googleapis.com/v1/places/${encodeURIComponent(cleanId)}`;
+      if (sessionToken) {
+        targetUrl += `?sessionToken=${encodeURIComponent(sessionToken)}`;
       }
+
+      // Essentials field mask (id,formattedAddress,location) avoids Place Details Pro SKU billing
+      const gmpRes = await fetch(targetUrl, {
+        headers: googleMapsHeaders(apiKey, {
+          "X-Goog-FieldMask": "id,formattedAddress,location"
+        }),
+        signal: AbortSignal.timeout(5000)
+      });
+
+      const data = await gmpRes.json().catch(() => ({}));
+
+      if (
+        !gmpRes.ok ||
+        !data.location ||
+        !Number.isFinite(data.location.latitude) ||
+        !Number.isFinite(data.location.longitude)
+      ) {
+        if (!gmpRes.ok) {
+          console.error("Google Place details failed:", gmpRes.status, data.error?.message);
+        }
+        return {
+          ok: false,
+          status: gmpRes.ok ? 404 : (gmpRes.status >= 400 && gmpRes.status < 500 ? 400 : 502),
+          error: "Could not resolve place location"
+        };
+      }
+
+      if (!isWithinSriLankaBounds(data.location.latitude, data.location.longitude)) {
+        return {
+          ok: false,
+          status: 400,
+          error: "Selected place is outside Sri Lanka service bounds"
+        };
+      }
+
+      return {
+        ok: true,
+        payload: {
+          lat: data.location.latitude,
+          lng: data.location.longitude,
+          name: "",
+          address: data.formattedAddress || ""
+        }
+      };
+    };
+
+    // Only reuse/store cache when no Autocomplete sessionToken is attached so billed sessions close cleanly.
+    const result = sessionToken
+      ? await fetchLivePlaceDetails()
+      : (
+          await withGoogleMapsCache(
+            `placedetails:v1:${cleanId}`,
+            604800, // 7 days (<= 30-day Google Maps ToS limit)
+            fetchLivePlaceDetails,
+            (val) => Boolean(val && val.ok && val.payload)
+          )
+        ).data;
+
+    if (!result?.ok) {
       return jsonResponse(
-        { error: "Could not resolve place location" },
-        { status: gmpRes.ok ? 404 : (gmpRes.status >= 400 && gmpRes.status < 500 ? 400 : 502), allowedOrigin }
+        { error: result?.error || "Could not resolve place location" },
+        { status: result?.status || 502, allowedOrigin }
       );
     }
 
     return jsonResponse(
-      {
-        lat: data.location.latitude,
-        lng: data.location.longitude,
-        name: data.displayName?.text || "",
-        address: data.formattedAddress || ""
-      },
+      result.payload,
       { allowedOrigin, cacheControl: "private, max-age=86400" }
     );
   } catch (err) {

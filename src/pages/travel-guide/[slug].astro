@@ -258,15 +258,16 @@ function formatGuideContent(raw: string): string {
           <p>
             Connect directly with LankaWayfinder's transport coordinators for zero-commission private drivers, airport meet-and-greets, and safari connections.
           </p>
-          {guide.slug === "colombo-airport-transfers-scam-free" ? (
+          {guide.slug === "colombo-airport-transfers-scam-free" ||
+          guide.slug === "colombo-airport-to-sigiriya-transfer-cost" ||
+          guide.slug === "ella-to-mirissa-transfer-with-udawalawe-safari" ||
+          guide.slug === "airport-to-sigiriya-transfer" ? (
             <a
-              href="https://www.lankawayfinder.com"
-              target="_blank"
-              rel="noopener noreferrer"
+              href="/getting-around/#uber-map-booking"
               class="btn btn--secondary"
               style="width:100%;justify-content:center;"
             >
-              <span>Book on LankaWayfinder.com &rarr;</span>
+              <span>Book Airport Transfer &rarr;</span>
             </a>
           ) : (
             <a href="/contact/" class="btn btn--secondary" style="width:100%;justify-content:center;">

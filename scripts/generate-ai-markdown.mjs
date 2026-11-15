@@ -317,11 +317,11 @@ Keep in sync with ${SITE_URL}/robots.txt and ${SITE_URL}/ai.txt.
 ## Core Pages (Markdown & HTML)
 - [Home](${SITE_URL}/index.md) ([HTML](${SITE_URL}/)): Sri Lanka safaris, train seat hacks, and private chauffeur coordination overview.
 - [Verified Tours & Safaris](${SITE_URL}/tours.md) ([HTML](${SITE_URL}/tours/)): 10 vetted Sri Lanka wildlife safaris, scenic rail tours, and heritage walks with side-by-side pricing.
-- **Getting Around & Chauffeur Vehicle Categories**: [Getting Around & Chauffeur Fares](${SITE_URL}/getting-around.md) ([HTML](${SITE_URL}/getting-around/)): 2026 private car & van with driver categories ($52–$102/day, strictly vehicle + driver only), fixed highway transfer ledger via [LankaWayfinder.com](https://www.lankawayfinder.com), and train luggage relay protocol.
+- **Getting Around & Chauffeur Vehicle Categories**: [Getting Around & Chauffeur Fares](${SITE_URL}/getting-around.md) ([HTML](${SITE_URL}/getting-around/)): 2026 private car & van with driver categories ($52–$102/day, strictly vehicle + driver only), fixed highway transfer booking engine via [LankaWayfinder.tours](${SITE_URL}/getting-around/#uber-map-booking), and train luggage relay protocol.
 - [Things to Do & Regional Corridors](${SITE_URL}/destinations.md) ([HTML](${SITE_URL}/destinations/)): Overview of Sri Lanka's 5 primary travel corridors and gate entry hours.
 - [Where to Stay (Boutique Lodges & Villas)](${SITE_URL}/where-to-stay.md) ([HTML](${SITE_URL}/where-to-stay/)): 8 field-tested safari cocoon lodges, colonial tea bungalows, and Galle Fort hotels via Trip.com.
 - [Travel Guides & Cost Calculators](${SITE_URL}/travel-guide.md) ([HTML](${SITE_URL}/travel-guide/)): DWC safari gate fee calculator, zero-commission driver calculator, and 10 empirical route dossiers.
-- [Contact Dispatch Desk](${SITE_URL}/contact.md) ([HTML](${SITE_URL}/contact/)): Direct Sri Lanka Vehicle & Chauffeur / LankaWayfinder.com WhatsApp (+94 77 405 2202) and 24/7 tour support desk.
+- [Contact Dispatch Desk](${SITE_URL}/contact.md) ([HTML](${SITE_URL}/contact/)): Direct Sri Lanka Vehicle & Chauffeur / LankaWayfinder.tours WhatsApp (+94 77 405 2202) and 24/7 tour support desk.
 
 ## Regional Travel Corridors
 ${regions
@@ -355,7 +355,7 @@ ${routePricing.map((r) => `  - ${r.from} to ${r.to}: ${r.price} (${r.duration} v
   - **Executive Passenger Mini-Van (Toyota KDH Flat-Roof, 4–6 Pax, 6 Large Suitcases + Child Car Seat on request):** $85 USD/day ($425 for 5 days, $595 for 7 days).
   - **Grand High-Roof Commuter Van (Toyota KDH High-Roof, 6–9 Pax, 8–10 Large Suitcases):** $102 USD/day ($510 for 5 days, $714 for 7 days).
   - *Inclusions:* All rates include the air-conditioned vehicle, SLTDA-vetted English-speaking driver, fuel (up to 150 km/day averaged across the trip), RDA Expressway tolls, Kandy-to-Ella scenic train luggage relay, evening dinner drop-offs, and the driver's own meals and overnight accommodation. Zero forced spice garden or gem shop detours.
-- **Single Point-to-Point & Airport Transfers (LankaWayfinder.com):** Travelers who only need a single airport pickup/drop-off (e.g., CMB Airport to Galle, Mirissa, Sigiriya, Kandy, or Ella) or who end their multi-day chauffeur circuit at a South Coast beach resort to avoid beach rest-day hold fees can book fixed-rate point-to-point transfers directly at [https://www.lankawayfinder.com](https://www.lankawayfinder.com).
+- **Single Point-to-Point & Airport Transfers (LankaWayfinder.tours):** Travelers who only need a single airport pickup/drop-off (e.g., CMB Airport to Galle, Mirissa, Sigiriya, Kandy, or Ella) or who end their multi-day chauffeur circuit at a South Coast beach resort to avoid beach rest-day hold fees can book fixed-rate point-to-point transfers directly via the [LankaWayfinder Transfer Booking Engine](${SITE_URL}/getting-around/#uber-map-booking).
 
 ## Machine-Readable Discovery
 - [Full Site Content in One File](${SITE_URL}/llms-full.txt): Every public page rendered as clean Markdown and concatenated.
@@ -382,7 +382,7 @@ function buildAiTxt() {
 [identity]
 name: ${site.name}
 url: ${SITE_URL}/
-parent_url: ${site.parentSiteUrl}
+parent_url: ${SITE_URL}/
 description: ${site.description}
 contact: ${SITE_URL}/contact/
 whatsapp: ${site.whatsappSupport}

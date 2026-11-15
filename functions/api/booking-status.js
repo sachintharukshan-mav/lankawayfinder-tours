@@ -38,6 +38,7 @@ export async function onRequestGet(context) {
   const siteOrigin = url.origin || "https://lankawayfinder.tours";
   const bookingId = (url.searchParams.get("id") || "").trim();
   const sig = (url.searchParams.get("sig") || "").trim();
+  const forceEmail = url.searchParams.get("force_email") === "1";
 
   if (!bookingId) {
     return jsonResponse({ ok: false, error: "Missing booking id" }, 400);
@@ -63,6 +64,8 @@ export async function onRequestGet(context) {
       return jsonResponse({ ok: false, error: "Invalid or missing booking access signature" }, 403);
     }
 
+    let emailDispatch = null;
+
     // Live Dialog Genie verification if redirect beat the asynchronous webhook
     if (row.status === "PENDING_PAYMENT" && row.genie_transaction_id && env.GENIE_API_KEY) {
       try {
@@ -85,14 +88,18 @@ export async function onRequestGet(context) {
           if (isConfirmedPaymentState(liveState)) {
             const check = verifyGenieTransactionForBooking(txData, bookingId, row, env, { strict: false });
             if (check.verified) {
-              await env.DB.prepare(`UPDATE bookings SET status = 'CONFIRMED', updated_at = ? WHERE booking_id = ?`)
+              await env.DB.prepare(
+                `UPDATE bookings SET status = 'CONFIRMED', updated_at = ? WHERE booking_id = ? AND status = 'PENDING_PAYMENT'`
+              )
                 .bind(new Date().toISOString(), bookingId)
                 .run();
               row = (await env.DB.prepare(`SELECT * FROM bookings WHERE booking_id = ?`).bind(bookingId).first()) || row;
 
               if (!row.email_sent_at) {
                 try {
-                  await dispatchConfirmedBookingNotifications(env, mapD1RowToBooking(row), { siteOrigin });
+                  emailDispatch = await dispatchConfirmedBookingNotifications(env, mapD1RowToBooking(row), {
+                    siteOrigin
+                  });
                   row =
                     (await env.DB.prepare(`SELECT * FROM bookings WHERE booking_id = ?`).bind(bookingId).first()) || row;
                 } catch (dispatchErr) {
@@ -101,7 +108,9 @@ export async function onRequestGet(context) {
               }
             }
           } else if (liveState === "CANCELLED" || liveState === "FAILED" || liveState === "VOIDED") {
-            await env.DB.prepare(`UPDATE bookings SET status = ?, updated_at = ? WHERE booking_id = ?`)
+            await env.DB.prepare(
+              `UPDATE bookings SET status = ?, updated_at = ? WHERE booking_id = ? AND status = 'PENDING_PAYMENT'`
+            )
               .bind(liveState, new Date().toISOString(), bookingId)
               .run();
             row = (await env.DB.prepare(`SELECT * FROM bookings WHERE booking_id = ?`).bind(bookingId).first()) || row;
@@ -112,9 +121,23 @@ export async function onRequestGet(context) {
       }
     }
 
+    // Fallback automatic background dispatch (or explicit signed force_email) for a confirmed booking
+    if (isConfirmedPaymentState(row.status) && (!row.email_sent_at || forceEmail)) {
+      try {
+        emailDispatch = await dispatchConfirmedBookingNotifications(env, mapD1RowToBooking(row), {
+          siteOrigin,
+          forceResend: forceEmail
+        });
+        row = (await env.DB.prepare(`SELECT * FROM bookings WHERE booking_id = ?`).bind(bookingId).first()) || row;
+      } catch (dispatchErr) {
+        console.warn("Automatic confirmation dispatch retry skipped:", dispatchErr);
+      }
+    }
+
     return jsonResponse({
       ok: true,
-      booking: mapD1RowToBooking(row)
+      booking: mapD1RowToBooking(row),
+      ...(emailDispatch ? { emailDispatch } : {})
     });
   } catch (err) {
     console.error("Booking status lookup failed:", err);
