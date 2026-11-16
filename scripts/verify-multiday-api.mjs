@@ -277,7 +277,7 @@ async function runSuite() {
       const badPayloads = [
         { stops: [] },
         { stops: [{ lat: 7.1808, lng: 79.8841 }] },
-        { stops: makeStops(15) },
+        { stops: makeStops(16) },
         { stops: "not-an-array" },
         { stops: [{ lat: 7.1808, lng: 79.8841 }, { lat: 12.5, lng: 80.0 }] },
         { stops: [{ lat: 7.1808, lng: 79.8841 }, { lat: "bad", lng: 80.0 }] }
@@ -398,6 +398,7 @@ async function runSuite() {
       for (const req of capturedGoogleRequests) {
         assert.equal(req.body.travelMode, "DRIVE");
         assert.equal(req.body.routingPreference, "TRAFFIC_UNAWARE");
+        assert.equal(req.body.polylineQuality, "HIGH_QUALITY");
         assert.ok(req.body.intermediates.length <= 10, "intermediates.length must NEVER exceed 10");
         assert.equal(
           req.headers["X-Goog-FieldMask"],
@@ -653,7 +654,7 @@ async function runSuite() {
 
       const routeRes = await routeDirectionsHandler.onRequest({
         request: makeMapsPostRequest("/api/route-directions", {
-          stops: fiveDayStops.map((s) => ({ lat: s.lat, lng: s.lng }))
+          stops: [...fiveDayStops, fiveDayStops[0]].map((s) => ({ lat: s.lat, lng: s.lng }))
         }),
         env: { GOOGLE_MAPS_SERVER_KEY: "test-key" }
       });
@@ -693,7 +694,10 @@ async function runSuite() {
         assert.equal(row.is_round_trip, 0);
         assert.equal(row.return_date, body.endDate);
         assert.ok(row.waypoint_label.length <= 220, "waypoint_label must be <= 220 chars");
-        assert.ok(row.waypoint_label.includes(`${tc.days}-Day Circuit:`), "waypoint_label should include circuit chain");
+        assert.ok(
+          row.waypoint_label.startsWith(`${tc.days}-Day Circuit`),
+          "waypoint_label should include circuit prefix"
+        );
         assert.ok(row.special_notes.includes(`[Multi-Day Itinerary: ${body.pickupDate} to ${body.endDate} (${tc.days} Days)]`));
         assert.ok(row.special_notes.includes("Day 1 ("));
         assert.ok(row.special_notes.includes(`Day ${tc.days} (`));
@@ -871,6 +875,130 @@ async function runSuite() {
       assert.ok(!multiAdminEmail.html.includes("Stopover / Addon:"), "Multi-Day admin email must replace Stopover / Addon: with Tour Circuit:");
       assert.ok(multiCustomerEmail.html.includes("Tour End Date:"), "Multi-Day customer email must render Tour End Date:");
       assert.ok(multiCustomerEmail.html.includes(multiBody.endDate), "Multi-Day customer email must display endDate");
+    });
+
+    await test("4.1 cloudflarePagesApiBridgePlugin prepends /api/* before Astro trailingSlash dev middleware", async () => {
+      const { cloudflarePagesApiBridgePlugin } = await import("./local-pages-api-middleware.mjs");
+      const plugin = cloudflarePagesApiBridgePlugin(process.cwd());
+      assert.equal(plugin.enforce, "post", "Plugin should use post order so its return hook runs after Astro trailingSlash unshift");
+
+      const trailingSlashTrap = (_req, res) => {
+        res.statusCode = 404;
+        res.setHeader("Content-Type", "text/html");
+        res.end("Your site is configured with trailingSlash set to 'always'.");
+      };
+      const fakeServer = {
+        middlewares: {
+          stack: [],
+          use(fn) {
+            this.stack.push({ route: "", handle: fn });
+          }
+        }
+      };
+      // Simulate Astro's post-hook unshifting trailingSlash before Vite calls plugin post-hooks
+      const astroPostHook = () => {
+        fakeServer.middlewares.stack.unshift({ route: "", handle: trailingSlashTrap });
+      };
+      const pluginPostHook = plugin.configureServer(fakeServer);
+      astroPostHook();
+      pluginPostHook();
+      await Promise.resolve();
+      assert.notEqual(
+        fakeServer.middlewares.stack[0].handle,
+        trailingSlashTrap,
+        "API bridge middleware must sit at stack[0] ahead of Astro trailingSlash handler"
+      );
+
+      async function dispatchThroughStack(headers) {
+        const statusHolder = { statusCode: 200, body: "" };
+        const mockReq = {
+          url: "/api/places-autocomplete?q=K&isPickup=false",
+          method: "GET",
+          headers
+        };
+        const mockRes = {
+          statusCode: 200,
+          headersSent: false,
+          _headers: {},
+          setHeader(k, v) {
+            this._headers[k.toLowerCase()] = v;
+          },
+          end(buf) {
+            this.headersSent = true;
+            statusHolder.statusCode = this.statusCode;
+            statusHolder.body = buf ? Buffer.from(buf).toString("utf8") : "";
+          }
+        };
+        let idx = 0;
+        const step = async () => {
+          const entry = fakeServer.middlewares.stack[idx++];
+          if (!entry) return;
+          await entry.handle(mockReq, mockRes, step);
+        };
+        await step();
+        return statusHolder;
+      }
+
+      const lanRes = await dispatchThroughStack({
+        host: "192.168.1.4:4321",
+        origin: "http://192.168.1.4:4321",
+        referer: "http://192.168.1.4:4321/getting-around/"
+      });
+      assert.equal(lanRes.statusCode, 200, "Dev middleware must handle /api/places-autocomplete without 404 or LAN 403");
+      assert.deepEqual(JSON.parse(lanRes.body).suggestions, []);
+
+      const evilRes = await dispatchThroughStack({
+        host: "192.168.1.4:4321",
+        origin: "https://evil.example",
+        referer: "https://evil.example/"
+      });
+      assert.equal(evilRes.statusCode, 403, "Cross-site origin must still receive 403 Forbidden");
+    });
+
+    await test("4.2 POST /api/route-directions supports 15-stop round-trip circuit (14 days + return to Day 1) within <= 10 intermediates", async () => {
+      const capturedBatches = [];
+      globalThis.fetch = async (url, init) => {
+        const u = String(url);
+        if (u.includes("routes.googleapis.com/directions/v2:computeRoutes")) {
+          const parsedBody = JSON.parse(init.body);
+          capturedBatches.push(parsedBody);
+          const legCount = (parsedBody.intermediates?.length || 0) + 1;
+          return new Response(
+            JSON.stringify({
+              routes: [
+                {
+                  distanceMeters: legCount * 45000,
+                  duration: `${legCount * 3600}s`,
+                  polyline: {
+                    encodedPolyline: encodePolyline([
+                      [7.1808, 79.8841],
+                      [7.55, 80.35],
+                      [7.957, 80.7603]
+                    ])
+                  },
+                  legs: Array.from({ length: legCount }, () => ({ distanceMeters: 45000, duration: "3600s" }))
+                }
+              ]
+            }),
+            { status: 200, headers: { "Content-Type": "application/json" } }
+          );
+        }
+        throw new Error(`Unexpected fetch URL: ${u}`);
+      };
+
+      const fourteen = makeStops(14);
+      const fifteenRoundTrip = [...fourteen, { lat: fourteen[0].lat, lng: fourteen[0].lng }];
+      const res = await routeDirectionsHandler.onRequest({
+        request: makeMapsPostRequest("/api/route-directions", { stops: fifteenRoundTrip }),
+        env: { GOOGLE_MAPS_SERVER_KEY: "test-key" }
+      });
+      assert.equal(res.status, 200);
+      const data = await res.json();
+      assert.equal(capturedBatches.length, 2);
+      assert.equal(capturedBatches[0].intermediates.length, 10);
+      assert.equal(capturedBatches[1].intermediates.length, 2);
+      assert.equal(data.collapsedStopCount, 15);
+      assert.equal(data.legs.length, 14);
     });
   } finally {
     globalThis.fetch = originalFetch;

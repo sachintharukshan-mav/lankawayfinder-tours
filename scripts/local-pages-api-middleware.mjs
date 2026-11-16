@@ -139,6 +139,51 @@ function buildWebHeaders(nodeHeaders) {
   return headers;
 }
 
+function isPrivateLanHostname(hostname) {
+  const h = String(hostname || "").trim().toLowerCase();
+  if (/^192\.168\.\d{1,3}\.\d{1,3}$/.test(h)) return true;
+  if (/^10\.\d{1,3}\.\d{1,3}\.\d{1,3}$/.test(h)) return true;
+  const m = h.match(/^172\.(\d{1,3})\.\d{1,3}\.\d{1,3}$/);
+  return Boolean(m && Number(m[1]) >= 16 && Number(m[1]) <= 31);
+}
+
+function buildLanLocalhostRewrite(parsedUrl, rawHeaders) {
+  if (!isPrivateLanHostname(parsedUrl.hostname)) return null;
+  const lanOrigin = parsedUrl.origin;
+  const originHeader = rawHeaders.get("Origin");
+  const refererHeader = rawHeaders.get("Referer");
+
+  let matchesSameLanOrigin = false;
+  if (originHeader !== null) {
+    if (originHeader.trim() !== lanOrigin) return null;
+    matchesSameLanOrigin = true;
+  }
+  if (refererHeader !== null) {
+    try {
+      if (new URL(refererHeader).origin !== lanOrigin) return null;
+      matchesSameLanOrigin = true;
+    } catch {
+      return null;
+    }
+  }
+  if (!matchesSameLanOrigin) return null;
+
+  const portPart = parsedUrl.port ? `:${parsedUrl.port}` : "";
+  const localhostOrigin = `http://localhost${portPart}`;
+  return { lanOrigin, localhostOrigin };
+}
+
+function prependMiddleware(server, middleware) {
+  const stack = server?.middlewares?.stack;
+  if (Array.isArray(stack)) {
+    const rest = stack.filter((entry) => entry && entry.handle !== middleware);
+    stack.length = 0;
+    stack.push({ route: "", handle: middleware }, ...rest);
+    return;
+  }
+  server?.middlewares?.use?.(middleware);
+}
+
 function createApiMiddleware(rootDir) {
   const apiDir = path.resolve(rootDir, "functions", "api");
   const localDb = createLocalD1Database(rootDir);
@@ -183,9 +228,27 @@ function createApiMiddleware(rootDir) {
 
       const hasBody = method !== "GET" && method !== "HEAD" && method !== "OPTIONS";
       const bodyBuffer = hasBody ? await readNodeRequestBody(req) : null;
-      const webReq = new Request(parsedUrl.toString(), {
+      const reqHeaders = buildWebHeaders(req.headers);
+      const lanRewrite = buildLanLocalhostRewrite(parsedUrl, reqHeaders);
+      let reqUrlStr = parsedUrl.toString();
+
+      if (lanRewrite) {
+        const rewrittenUrl = new URL(reqUrlStr);
+        rewrittenUrl.hostname = "localhost";
+        reqUrlStr = rewrittenUrl.toString();
+        if (reqHeaders.has("Origin")) {
+          reqHeaders.set("Origin", lanRewrite.localhostOrigin);
+        }
+        if (reqHeaders.has("Referer")) {
+          const refUrl = new URL(reqHeaders.get("Referer"));
+          refUrl.hostname = "localhost";
+          reqHeaders.set("Referer", refUrl.toString());
+        }
+      }
+
+      const webReq = new Request(reqUrlStr, {
         method,
-        headers: buildWebHeaders(req.headers),
+        headers: reqHeaders,
         ...(bodyBuffer && bodyBuffer.length > 0 ? { body: bodyBuffer } : {})
       });
 
@@ -199,7 +262,15 @@ function createApiMiddleware(rootDir) {
 
       res.statusCode = webRes.status;
       webRes.headers.forEach((value, key) => {
-        res.setHeader(key, value);
+        if (
+          lanRewrite &&
+          key.toLowerCase() === "access-control-allow-origin" &&
+          value === lanRewrite.localhostOrigin
+        ) {
+          res.setHeader(key, lanRewrite.lanOrigin);
+        } else {
+          res.setHeader(key, value);
+        }
       });
       const buf = Buffer.from(await webRes.arrayBuffer());
       res.end(buf);
@@ -218,11 +289,17 @@ export function cloudflarePagesApiBridgePlugin(rootDir = process.cwd()) {
   const middleware = createApiMiddleware(rootDir);
   return {
     name: "lankawayfinder-local-pages-api",
+    enforce: "post",
     configureServer(server) {
-      server.middlewares.use(middleware);
+      prependMiddleware(server, middleware);
+      server?.httpServer?.once?.("listening", () => prependMiddleware(server, middleware));
+      return () => {
+        prependMiddleware(server, middleware);
+        queueMicrotask(() => prependMiddleware(server, middleware));
+      };
     },
     configurePreviewServer(server) {
-      server.middlewares.use(middleware);
+      prependMiddleware(server, middleware);
     }
   };
 }

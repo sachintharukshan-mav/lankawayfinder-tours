@@ -91,8 +91,8 @@ function validateMultiStopInput(rawStops) {
     }
   }
 
-  if (!Array.isArray(stopsList) || stopsList.length < 2 || stopsList.length > 14) {
-    return { ok: false, error: "stops must be an array of 2 to 14 waypoints" };
+  if (!Array.isArray(stopsList) || stopsList.length < 2 || stopsList.length > 15) {
+    return { ok: false, error: "stops must be an array of 2 to 15 waypoints" };
   }
 
   const validated = [];
@@ -120,7 +120,8 @@ async function fetchGoogleMultiStopBatch(apiKey, segment) {
     origin: { location: { latLng: { latitude: originStop.lat, longitude: originStop.lng } } },
     destination: { location: { latLng: { latitude: destStop.lat, longitude: destStop.lng } } },
     travelMode: "DRIVE",
-    routingPreference: "TRAFFIC_UNAWARE"
+    routingPreference: "TRAFFIC_UNAWARE",
+    polylineQuality: "HIGH_QUALITY"
   };
 
   if (intermediateStops.length > 0) {
@@ -146,7 +147,13 @@ async function fetchGoogleMultiStopBatch(apiKey, segment) {
   }
 
   const encoded = route.polyline?.encodedPolyline || "";
-  const coordinates = encoded ? decodePolyline(encoded) : segment.map((s) => [s.lat, s.lng]);
+  if (!encoded) {
+    return null;
+  }
+  const coordinates = decodePolyline(encoded);
+  if (!Array.isArray(coordinates) || coordinates.length < 2) {
+    return null;
+  }
   const legs =
     Array.isArray(route.legs) && route.legs.length > 0
       ? route.legs.map((leg) => ({
@@ -219,7 +226,10 @@ async function computeOsrmMultiStopRoute(collapsed) {
   } else if (Array.isArray(osrmRoute.geometry?.coordinates)) {
     coordinates = osrmRoute.geometry.coordinates.map(([lng, lat]) => [lat, lng]);
   } else {
-    coordinates = collapsed.map((s) => [s.lat, s.lng]);
+    return null;
+  }
+  if (!Array.isArray(coordinates) || coordinates.length < 2) {
+    return null;
   }
 
   const legs =

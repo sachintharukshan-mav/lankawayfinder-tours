@@ -126,7 +126,7 @@ function diffIsoDaysInclusive(startIso, endIso) {
   return Math.round((Date.UTC(ey, em - 1, ed) - Date.UTC(sy, sm - 1, sd)) / 86400000) + 1;
 }
 
-function formatMultidayWaypointLabel(tourDays, stops) {
+function formatMultidayWaypointLabel(tourDays, stops, includeRoundTripReturn = false) {
   if (!Array.isArray(stops) || stops.length === 0) {
     return "Custom Multi-Day Circuit Stops Included";
   }
@@ -142,18 +142,37 @@ function formatMultidayWaypointLabel(tourDays, stops) {
   if (chain.length === 0) {
     return "Custom Multi-Day Circuit Stops Included";
   }
-  const formatted = `${tourDays}-Day Circuit: ${chain.join(" -> ")}`;
+  let suffix = "";
+  if (includeRoundTripReturn && chain.length >= 2) {
+    const first = chain[0];
+    const last = chain[chain.length - 1];
+    if (first.toLowerCase() !== last.toLowerCase()) {
+      chain.push(first);
+    }
+    suffix = " (Round Trip)";
+  }
+  const formatted = `${tourDays}-Day Circuit${suffix}: ${chain.join(" -> ")}`;
   if (formatted.length <= 220) return formatted;
   return `${formatted.slice(0, 217).trimEnd()}...`;
 }
 
-function formatMultidaySpecialNotes(pickupDate, endDate, tourDays, stops, rawUserNotes) {
+function formatMultidaySpecialNotes(pickupDate, endDate, tourDays, stops, rawUserNotes, includeRoundTripReturn = false) {
   const cleanNotes = String(rawUserNotes || "").trim();
   if (!Array.isArray(stops) || stops.length === 0) {
     return cleanNotes.slice(0, 2000);
   }
   const header = `[Multi-Day Itinerary: ${pickupDate} to ${endDate} (${tourDays} Days)]`;
   const dayLines = stops.map((s) => `Day ${s.day} (${s.date}): ${s.name}`);
+  if (includeRoundTripReturn && stops.length >= 2) {
+    const first = stops[0];
+    const last = stops[stops.length - 1];
+    const sameEnd =
+      Math.abs(Number(first.lat) - Number(last.lat)) < 1e-4 &&
+      Math.abs(Number(first.lng) - Number(last.lng)) < 1e-4;
+    if (!sameEnd) {
+      dayLines.push(`Return (${endDate} End of Tour): Back to Day 1 Base (${first.name}) [Round Trip]`);
+    }
+  }
   const blocks = [header, ...dayLines];
   if (cleanNotes && !cleanNotes.startsWith("[Multi-Day Itinerary")) {
     blocks.push(`Passenger Notes: ${cleanNotes}`);
@@ -602,6 +621,9 @@ export async function onRequestPost(context) {
     let returnTime = "";
     let isRoundTrip = false;
     let validatedMultidayStops = [];
+    const multidayRoundTripReturn =
+      tripMode === "multiday" &&
+      (body.roundTripReturnToStart === undefined || parseBoolean(body.roundTripReturnToStart));
 
     if (tripMode === "transfer") {
       if (isPresent(body.tourDays)) {
@@ -742,7 +764,18 @@ export async function onRequestPost(context) {
     } else {
       distanceKm = tourDays * 150;
       if (validatedMultidayStops.length >= 2) {
-        const collapsedStops = collapseConsecutiveStops(validatedMultidayStops, 4);
+        const routeSequence = [...validatedMultidayStops];
+        if (multidayRoundTripReturn) {
+          const firstStop = routeSequence[0];
+          const lastStop = routeSequence[routeSequence.length - 1];
+          const sameReturnAnchor =
+            normalizeCoord(firstStop.lat, 4) === normalizeCoord(lastStop.lat, 4) &&
+            normalizeCoord(firstStop.lng, 4) === normalizeCoord(lastStop.lng, 4);
+          if (!sameReturnAnchor) {
+            routeSequence.push({ lat: firstStop.lat, lng: firstStop.lng });
+          }
+        }
+        const collapsedStops = collapseConsecutiveStops(routeSequence, 4);
         if (collapsedStops.length < 2) {
           distanceKm = 0;
         } else {
@@ -892,12 +925,19 @@ export async function onRequestPost(context) {
     const rawUserNotes = String(body.specialNotes || body.specialRequests || "").trim();
     const specialNotes =
       tripMode === "multiday"
-        ? formatMultidaySpecialNotes(pickupDate, returnDate, tourDays, validatedMultidayStops, rawUserNotes)
+        ? formatMultidaySpecialNotes(
+            pickupDate,
+            returnDate,
+            tourDays,
+            validatedMultidayStops,
+            rawUserNotes,
+            multidayRoundTripReturn
+          )
         : rawUserNotes;
 
     const serverWaypointLabel =
       tripMode === "multiday"
-        ? formatMultidayWaypointLabel(tourDays, validatedMultidayStops)
+        ? formatMultidayWaypointLabel(tourDays, validatedMultidayStops, multidayRoundTripReturn)
         : "Direct Express Transfer";
     const serverDurationText =
       tripMode === "multiday"

@@ -64,10 +64,14 @@ export interface MultidayRouteTelemetry {
   coordinates: [number, number][];
   legs: Array<{ distanceKm: number; durationMins: number }>;
   dayLegs: Array<MultidayLegMetric | null>;
+  returnLeg: MultidayLegMetric | null;
+  roundTripClosed: boolean;
+  isRoadPolyline: boolean;
   collapsedStopCount: number;
   apiCallsMade: number;
   isEstimated?: boolean;
   cacheHit?: boolean;
+  routeError?: string;
 }
 
 export interface MultidayApiCallStats {
@@ -118,6 +122,7 @@ export interface MultidayStateSnapshot {
   days: MultidayDayStop[];
   activeDayIndex: number;
   activePresetId: string | null;
+  includeRoundTripReturn: boolean;
   route: MultidayRouteTelemetry | null;
   isComplete: boolean;
   incompleteDayNumber: number | null;
@@ -132,6 +137,7 @@ export interface MultidayControllerOptions {
   todayColombo?: string;
   initialStartDate?: string;
   initialDaysCount?: number;
+  includeRoundTripReturn?: boolean;
   fetcher?: typeof fetch;
   onStateChange: (snapshot: MultidayStateSnapshot) => void;
   onRequestMapPickDay?: (dayIndex: number) => void;
@@ -749,6 +755,7 @@ interface CachedRouteEntry {
   coordinates: [number, number][];
   legs: Array<{ distanceKm: number; durationMins: number }>;
   collapsedStopCount: number;
+  isRoadPolyline: boolean;
 }
 
 export class MultidayItineraryController {
@@ -767,6 +774,7 @@ export class MultidayItineraryController {
   private days: MultidayDayStop[] = [];
   private activeDayIndex = 0;
   private activePresetId: string | null = null;
+  private includeRoundTripReturn: boolean;
   private activeRouteSignature = "";
   private currentRoute: MultidayRouteTelemetry | null = null;
   private isActivated = false;
@@ -804,6 +812,7 @@ export class MultidayItineraryController {
         ? options.todayColombo
         : getColomboTodayStr(0);
     this.fetcher = options.fetcher ?? ((...args) => fetch(...args));
+    this.includeRoundTripReturn = options.includeRoundTripReturn ?? true;
     this.onStateChange = options.onStateChange;
     this.onRequestMapPickDay = options.onRequestMapPickDay;
 
@@ -837,11 +846,32 @@ export class MultidayItineraryController {
     return { ...this.apiCallStats };
   }
 
+  public setRoundTripReturn(enabled: boolean): void {
+    const next = Boolean(enabled);
+    if (this.includeRoundTripReturn === next) return;
+    this.includeRoundTripReturn = next;
+    this.syncRouteAndEmit();
+  }
+
+  public retryRouteFetch(): void {
+    if (!this.isActivated) {
+      this.isActivated = true;
+    }
+    this.activeRouteSignature = "";
+    this.syncRouteAndEmit();
+  }
+
   public getSnapshot(): MultidayStateSnapshot {
     const filledDays = this.getFilledDays();
-    const collapsed = collapseConsecutiveStops(
-      filledDays.map((d) => ({ lat: d.lat as number, lng: d.lng as number, day: d.day }))
-    );
+    const rawStops = filledDays.map((d) => ({ lat: d.lat as number, lng: d.lng as number }));
+    if (
+      this.includeRoundTripReturn &&
+      filledDays.length >= 2 &&
+      !coordsEqualAtPrecision(rawStops[0], rawStops[rawStops.length - 1], 4)
+    ) {
+      rawStops.push({ lat: rawStops[0].lat, lng: rawStops[0].lng });
+    }
+    const collapsed = collapseConsecutiveStops(rawStops, 4);
     const firstEmptyIdx = this.days.findIndex((d) => d.lat === null || d.lng === null);
     return {
       startDate: this.startDate,
@@ -852,12 +882,14 @@ export class MultidayItineraryController {
       days: this.days.map((d) => ({ ...d })),
       activeDayIndex: this.activeDayIndex,
       activePresetId: this.activePresetId,
+      includeRoundTripReturn: this.includeRoundTripReturn,
       route: this.currentRoute
         ? {
             ...this.currentRoute,
             coordinates: this.currentRoute.coordinates.map((pt) => [pt[0], pt[1]]),
             legs: this.currentRoute.legs.map((leg) => ({ ...leg })),
-            dayLegs: this.currentRoute.dayLegs.map((leg) => (leg ? { ...leg } : null))
+            dayLegs: this.currentRoute.dayLegs.map((leg) => (leg ? { ...leg } : null)),
+            returnLeg: this.currentRoute.returnLeg ? { ...this.currentRoute.returnLeg } : null
           }
         : null,
       isComplete: firstEmptyIdx === -1 && this.days.length >= this.minDays,
@@ -1312,20 +1344,25 @@ export class MultidayItineraryController {
       totalMins += mins;
     }
 
+    // Never emit fake straight-line map polylines — keep coordinates empty until real roads load
     return {
       distanceKm: totalKm,
       durationMins: totalMins,
       provider: "haversine-preview",
-      coordinates: collapsed.map((p) => [p.lat, p.lng] as [number, number]),
+      coordinates: [],
       legs,
-      collapsedStopCount: collapsed.length
+      collapsedStopCount: collapsed.length,
+      isRoadPolyline: false
     };
   }
 
   private mapDayLegs(
     filledDays: Array<MultidayDayStop & { lat: number; lng: number }>,
     collapsedLegs: Array<{ distanceKm: number; durationMins: number }>
-  ): Array<MultidayLegMetric | null> {
+  ): {
+    dayLegs: Array<MultidayLegMetric | null>;
+    nextLegCursor: number;
+  } {
     const byDayIndex: Array<MultidayLegMetric | null> = Array.from({ length: this.tourDays }, () => null);
     let collapsedLegCursor = 0;
 
@@ -1366,15 +1403,47 @@ export class MultidayItineraryController {
       }
     }
 
-    return byDayIndex;
+    return { dayLegs: byDayIndex, nextLegCursor: collapsedLegCursor };
   }
 
   private applyRouteEntry(
     routeKey: string,
     entry: CachedRouteEntry,
     filledDays: Array<MultidayDayStop & { lat: number; lng: number }>,
-    opts: { isEstimated?: boolean; cacheHit?: boolean } = {}
+    opts: {
+      isEstimated?: boolean;
+      cacheHit?: boolean;
+      appendedReturn?: boolean;
+      roundTripClosed?: boolean;
+      routeError?: string;
+    } = {}
   ): void {
+    const { dayLegs, nextLegCursor } = this.mapDayLegs(filledDays, entry.legs);
+    let returnLeg: MultidayLegMetric | null = null;
+    if (opts.appendedReturn && filledDays.length >= 2) {
+      const first = filledDays[0];
+      const last = filledDays[filledDays.length - 1];
+      const rawReturn = entry.legs[nextLegCursor];
+      if (rawReturn) {
+        returnLeg = {
+          distanceKm: rawReturn.distanceKm,
+          durationMins: rawReturn.durationMins,
+          fromDay: last.day,
+          toDay: 1,
+          sameBase: false
+        };
+      } else {
+        const km = haversineRoadKm(last, first);
+        returnLeg = {
+          distanceKm: km,
+          durationMins: km > 0 ? Math.max(20, Math.round((km / 48) * 60)) : 0,
+          fromDay: last.day,
+          toDay: 1,
+          sameBase: false
+        };
+      }
+    }
+
     this.currentRoute = {
       routeKey,
       distanceKm: entry.distanceKm,
@@ -1382,20 +1451,36 @@ export class MultidayItineraryController {
       provider: entry.provider,
       coordinates: entry.coordinates,
       legs: entry.legs,
-      dayLegs: this.mapDayLegs(filledDays, entry.legs),
+      dayLegs,
+      returnLeg,
+      roundTripClosed: Boolean(opts.roundTripClosed),
+      isRoadPolyline: entry.isRoadPolyline,
       collapsedStopCount: entry.collapsedStopCount,
       apiCallsMade: this.apiCallStats.routesCalls,
       isEstimated: opts.isEstimated,
-      cacheHit: opts.cacheHit
+      cacheHit: opts.cacheHit,
+      routeError: opts.routeError
     };
   }
 
   private syncRouteAndEmit(): void {
     const filledDays = this.getFilledDays();
-    const collapsed = collapseConsecutiveStops(
-      filledDays.map((d) => ({ lat: d.lat, lng: d.lng })),
-      4
-    );
+    const first = filledDays[0];
+    const last = filledDays[filledDays.length - 1];
+    const alreadyReturnsToStart = filledDays.length >= 2 && coordsEqualAtPrecision(first, last, 4);
+    const appendedReturn =
+      this.includeRoundTripReturn && filledDays.length >= 2 && !alreadyReturnsToStart;
+    const roundTripClosed = filledDays.length >= 2 && (alreadyReturnsToStart || appendedReturn);
+
+    const routeStops: Array<{ lat: number; lng: number }> = filledDays.map((d) => ({
+      lat: d.lat,
+      lng: d.lng
+    }));
+    if (appendedReturn) {
+      routeStops.push({ lat: first.lat, lng: first.lng });
+    }
+
+    const collapsed = collapseConsecutiveStops(routeStops, 4);
 
     if (filledDays.length === 0) {
       this.cancelPendingRoute();
@@ -1410,16 +1495,20 @@ export class MultidayItineraryController {
     if (collapsed.length < 2) {
       this.cancelPendingRoute();
       this.activeRouteSignature = signature;
-      const single = collapsed[0];
       const entry: CachedRouteEntry = {
         distanceKm: 0,
         durationMins: 0,
         provider: filledDays.length >= 2 ? "same-base-local" : "single-stop",
-        coordinates: single ? [[single.lat, single.lng]] : [],
+        coordinates: [],
         legs: [],
-        collapsedStopCount: collapsed.length
+        collapsedStopCount: collapsed.length,
+        isRoadPolyline: false
       };
-      this.applyRouteEntry(signature, entry, filledDays, { isEstimated: false });
+      this.applyRouteEntry(signature, entry, filledDays, {
+        isEstimated: false,
+        appendedReturn: false,
+        roundTripClosed: filledDays.length >= 2
+      });
       this.emitSnapshot();
       return;
     }
@@ -1431,15 +1520,24 @@ export class MultidayItineraryController {
         this.apiCallStats.routesCacheHits += 1;
       }
       this.activeRouteSignature = signature;
-      this.applyRouteEntry(signature, cached, filledDays, { isEstimated: false, cacheHit: true });
+      this.applyRouteEntry(signature, cached, filledDays, {
+        isEstimated: false,
+        cacheHit: true,
+        appendedReturn,
+        roundTripClosed
+      });
       this.emitSnapshot();
       return;
     }
 
-    // Immediate Haversine preview while debounced server route fetch settles
+    // Immediate numeric estimate while debounced Google/OSRM road geometry loads (no straight-line map polyline)
     this.activeRouteSignature = signature;
     const previewEntry = this.buildFallbackMetrics(filledDays, collapsed);
-    this.applyRouteEntry(signature, previewEntry, filledDays, { isEstimated: true });
+    this.applyRouteEntry(signature, previewEntry, filledDays, {
+      isEstimated: true,
+      appendedReturn,
+      roundTripClosed
+    });
     this.emitSnapshot();
 
     if (!this.isActivated) {
@@ -1458,7 +1556,9 @@ export class MultidayItineraryController {
         this.apiCallStats.routesCacheHits += 1;
         this.applyRouteEntry(signature, recheckCached, this.getFilledDays(), {
           isEstimated: false,
-          cacheHit: true
+          cacheHit: true,
+          appendedReturn,
+          roundTripClosed
         });
         this.emitSnapshot();
         return;
@@ -1482,8 +1582,16 @@ export class MultidayItineraryController {
           !res.ok ||
           !data ||
           typeof data.distanceKm !== "number" ||
-          !Array.isArray(data.coordinates)
+          !Array.isArray(data.coordinates) ||
+          data.coordinates.length < 2
         ) {
+          this.applyRouteEntry(signature, previewEntry, this.getFilledDays(), {
+            isEstimated: true,
+            appendedReturn,
+            roundTripClosed,
+            routeError: data?.error || `Road route unavailable (HTTP ${res.status})`
+          });
+          this.emitSnapshot();
           return;
         }
 
@@ -1491,17 +1599,15 @@ export class MultidayItineraryController {
           distanceKm: Math.max(0, Math.round(data.distanceKm)),
           durationMins: Math.max(0, Math.round(Number(data.durationMins) || 0)),
           provider: String(data.provider || "google-routes-v2"),
-          coordinates:
-            data.coordinates.length >= 2
-              ? data.coordinates
-              : collapsed.map((p) => [p.lat, p.lng] as [number, number]),
+          coordinates: data.coordinates,
           legs: Array.isArray(data.legs)
             ? data.legs.map((l: any) => ({
                 distanceKm: Math.max(0, Math.round(Number(l?.distanceKm) || 0)),
                 durationMins: Math.max(0, Math.round(Number(l?.durationMins) || 0))
               }))
             : previewEntry.legs,
-          collapsedStopCount: Number(data.collapsedStopCount) || collapsed.length
+          collapsedStopCount: Number(data.collapsedStopCount) || collapsed.length,
+          isRoadPolyline: true
         };
 
         setBoundedMap(this.routeCache, signature, resolvedEntry, 40);
@@ -1509,19 +1615,27 @@ export class MultidayItineraryController {
         if (this.activeRouteSignature === signature) {
           this.applyRouteEntry(signature, resolvedEntry, this.getFilledDays(), {
             isEstimated: false,
-            cacheHit: String(data.cacheStatus || "").toUpperCase() === "HIT"
+            cacheHit: String(data.cacheStatus || "").toUpperCase() === "HIT",
+            appendedReturn,
+            roundTripClosed
           });
           this.emitSnapshot();
         }
       } catch (err: any) {
         if (err?.name === "AbortError") return;
-        // Keep Haversine preview cleanly on offline/network errors
+        this.applyRouteEntry(signature, previewEntry, this.getFilledDays(), {
+          isEstimated: true,
+          appendedReturn,
+          roundTripClosed,
+          routeError: err?.message || "Could not load road route"
+        });
+        this.emitSnapshot();
       } finally {
         if (this.routeAbortController === controller) {
           this.routeAbortController = null;
         }
       }
-    }, 450);
+    }, 500);
   }
 
   private emitSnapshot(): void {
