@@ -212,7 +212,7 @@ const { lang = defaultLang } = Astro.props;
             </svg>
           </div>
           <div class="bar-content-wrap">
-            <span class="bar-label">Pickup date &amp; time</span>
+            <span class="bar-label" id="bar-date-label">Pickup date &amp; time</span>
             <span id="bar-date-display" class="sr-only">Thu, Nov 12 • 10:00 AM</span>
             <div class="bar-date-display-wrap">
               <div class="bar-datetime-pill" id="bar-date-trigger" title="Choose pickup date">
@@ -310,12 +310,12 @@ const { lang = defaultLang } = Astro.props;
         <div class="uber-multiday-header">
           <div class="uber-multiday-info">
             <strong>Multi-Day Private Chauffeur Touring Planner (3–14 Days)</strong>
-            <span>Plan your daily Sri Lanka route &amp; overnight stops. Your price updates live for your route and includes fuel, driver's food &amp; accommodation, tolls, and vehicle parking charges.</span>
+            <span>Day 1 is the date your chauffeur picks you up (CMB Airport or a Sri Lanka hotel). Enter where you stay each night below. Your price includes fuel, driver's food &amp; accommodation, tolls, and vehicle parking charges.</span>
           </div>
           <div class="uber-multiday-date-controls">
             <div class="uber-md-date-field">
-              <label for="uber-multiday-start-date" class="bar-label uber-md-label">Tour Start Date</label>
-              <input type="date" id="uber-multiday-start-date" class="uber-md-date-input" aria-label="Tour Start Date" />
+              <label for="uber-multiday-start-date" class="bar-label uber-md-label">Start Date (Day 1)</label>
+              <input type="date" id="uber-multiday-start-date" class="uber-md-date-input" aria-label="Tour Start Date (Day 1 Pickup)" />
             </div>
             <div class="uber-md-date-field">
               <label for="uber-multiday-end-date" class="bar-label uber-md-label">Tour End Date</label>
@@ -324,7 +324,7 @@ const { lang = defaultLang } = Astro.props;
             <div class="uber-md-badge-wrap">
               <span id="uber-multiday-days-badge" class="uber-md-days-badge" aria-live="polite">7 Days / 6 Nights • 875 km Included</span>
             </div>
-            <button type="button" id="uber-multiday-reset-btn" class="uber-md-reset-btn" aria-disabled="false">
+            <button type="button" id="uber-multiday-reset-btn" class="uber-md-reset-btn" aria-disabled="true">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true">
                 <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
                 <path d="M3 3v5h5" />
@@ -340,16 +340,69 @@ const { lang = defaultLang } = Astro.props;
           <button type="button" class="uber-md-preset-btn" data-multiday-preset="5-day-hills-heritage">5-Day Hills &amp; Heritage</button>
           <button type="button" class="uber-md-preset-btn" data-multiday-preset="7-day-classic-loop">7-Day Classic Loop</button>
           <button type="button" class="uber-md-preset-btn" data-multiday-preset="10-day-island-explorer">10-Day Island Explorer</button>
-          <label class="uber-md-roundtrip-toggle" title="Complete the multi-day route back to your Day 1 Start Base on the final tour date">
+          <label class="uber-md-roundtrip-toggle" title="Complete the multi-day route back to your Day 1 Pickup Point on the final tour date">
             <input type="checkbox" id="uber-multiday-roundtrip" checked />
-            <span>Round-trip return to Day 1 Base</span>
+            <span>Round-trip return to Day 1 Pickup</span>
           </label>
           <span id="uber-multiday-api-status" class="uber-md-api-status" aria-live="polite"></span>
         </div>
 
         <div id="uber-multiday-validation-msg" class="uber-md-validation-msg" hidden role="alert"></div>
 
-        <div id="uber-multiday-days-list" class="uber-md-days-list" role="list" aria-label="Day-by-Day Multi-Day Route Stops"></div>
+        <div class="uber-md-pickup-section" id="uber-md-pickup-section">
+          <div class="uber-md-pickup-top-note">
+            <label for="uber-md-pickup-input" class="uber-md-pickup-section-title">Day 1 Pickup Point</label>
+            <span id="uber-md-pickup-hint" class="uber-md-pickup-top-hint">
+              Where your driver meets you on <strong id="uber-md-pickup-date-inline">Day 1</strong> — defaults to CMB Airport; change to a Colombo/Negombo hotel if already in Sri Lanka.
+            </span>
+          </div>
+          <div id="uber-md-pickup-row" class="uber-md-day-row uber-md-pickup-row" data-day-index="-1">
+            <div class="uber-md-day-meta">
+              <div class="uber-md-day-badge-row">
+                <span id="uber-md-pickup-num" class="uber-md-day-num uber-md-day-num--pickup">Pickup</span>
+                <span id="uber-md-pickup-date" class="uber-md-day-date"></span>
+              </div>
+              <span id="uber-md-pickup-role" class="uber-md-day-role">Driver Meet</span>
+            </div>
+            <div class="uber-md-input-col">
+              <div class="uber-md-input-wrap">
+                <input
+                  type="text"
+                  id="uber-md-pickup-input"
+                  class="uber-md-day-input"
+                  placeholder="Day 1 Pickup (CMB Airport, Colombo Hotel, Negombo...)"
+                  autocomplete="off"
+                  spellcheck="false"
+                  aria-describedby="uber-md-pickup-hint"
+                  aria-expanded="false"
+                />
+                <button
+                  type="button"
+                  id="uber-md-pickup-clear-btn"
+                  class="uber-md-clear-btn"
+                  aria-label="Clear Day 1 Pickup Point"
+                  title="Clear Day 1 Pickup Point"
+                  hidden
+                >✕</button>
+                <div id="uber-md-pickup-dropdown" class="uber-md-dropdown" hidden>
+                  <div id="uber-md-pickup-drop-list" class="uber-md-drop-list" role="listbox" aria-label="Day 1 Pickup suggestions"></div>
+                </div>
+              </div>
+              <div id="uber-md-pickup-leg-hint" class="uber-md-leg-hint">Meet &amp; Greet at CMB Arrivals Canopy • Leg to Day 1 calculated from here</div>
+            </div>
+            <div class="uber-md-actions">
+              <button
+                type="button"
+                id="uber-md-pickup-map-btn"
+                class="uber-md-action-btn uber-md-map-btn"
+                aria-label="Pick Day 1 Pickup Point on Map"
+                title="Click map to place Day 1 Pickup pin (0 API calls)"
+              >📍 Map</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="uber-multiday-days-list" class="uber-md-days-list" role="list" aria-label="Daily Tour Stops and Overnight Bases"></div>
 
         <div id="uber-multiday-return-row" class="uber-md-return-row" hidden aria-live="polite"></div>
 
@@ -846,6 +899,7 @@ const { lang = defaultLang } = Astro.props;
   import {
     MultidayItineraryController,
     MULTIDAY_STARTER_PRESETS,
+    PICKUP_SLOT_INDEX,
     formatCompactDayDate,
     formatShortIsoDate,
     coordsEqualAtPrecision,
@@ -1233,6 +1287,8 @@ const { lang = defaultLang } = Astro.props;
     const multidayBanner = document.getElementById("uber-multiday-banner")!;
     const barFromLabel = document.getElementById("bar-from-label");
     const barToLabel = document.getElementById("bar-to-label")!;
+    const barDateLabel = document.getElementById("bar-date-label");
+    const multidayPickupDateInline = document.getElementById("uber-md-pickup-date-inline");
     const tourDaysSelect = document.getElementById("uber-tour-days") as HTMLSelectElement;
     const multidayStartDateInput = document.getElementById("uber-multiday-start-date") as HTMLInputElement | null;
     const multidayEndDateInput = document.getElementById("uber-multiday-end-date") as HTMLInputElement | null;
@@ -1338,13 +1394,29 @@ const { lang = defaultLang } = Astro.props;
     const flightHotelInput = document.getElementById("flight-hotel") as HTMLInputElement;
     const dropoffHotelInput = document.getElementById("dropoff-hotel") as HTMLInputElement;
 
+    function getMultidayFlightOriginState(): { isDepartureDropoff: boolean; isCmbTerminal: boolean } {
+      if (currentTripMode === "multiday") {
+        const mdPickup = latestMultidaySnapshot?.pickupStop;
+        const isCmbTerminal = Boolean(
+          mdPickup &&
+            mdPickup.lat !== null &&
+            mdPickup.lng !== null &&
+            isCmbAirportTerminalPlace(mdPickup.name, { lat: mdPickup.lat, lng: mdPickup.lng })
+        );
+        return { isDepartureDropoff: false, isCmbTerminal };
+      }
+      return {
+        isDepartureDropoff: !isOriginWithin25km() && isDestWithin25km(),
+        isCmbTerminal: isCmbAirportTerminalOrigin()
+      };
+    }
+
     noFlightHotelBtn?.addEventListener("click", () => {
       if (flightNumberInput) {
-        const isDepartureDropoff =
-          currentTripMode === "transfer" && !isOriginWithin25km() && isDestWithin25km();
+        const { isDepartureDropoff, isCmbTerminal } = getMultidayFlightOriginState();
         flightNumberInput.value = isDepartureDropoff
           ? "Airport Drop-off (No Flight)"
-          : isCmbAirportTerminalOrigin()
+          : isCmbTerminal
           ? "Flight TBA (Meet at Arrivals)"
           : "Hotel Pickup (No Flight)";
         flightNumberInput.classList.remove("user-invalid-fallback");
@@ -2655,7 +2727,7 @@ const { lang = defaultLang } = Astro.props;
             clearMultidayValidationBanner();
             closeAllDayDropdowns();
             refs.inputEl.value = pred.mainText;
-            await multidayController.selectPredictionForDay(dayIndex, pred);
+            await multidayController.selectPredictionForSlot(dayIndex, pred);
           });
           list.appendChild(btn);
         });
@@ -2691,7 +2763,7 @@ const { lang = defaultLang } = Astro.props;
             clearMultidayValidationBanner();
             closeAllDayDropdowns();
             refs.inputEl.value = hub.label;
-            multidayController.setDayFromHub(dayIndex, hub);
+            multidayController.setSlotFromHub(dayIndex, hub);
           });
           list.appendChild(btn);
         });
@@ -2712,6 +2784,108 @@ const { lang = defaultLang } = Astro.props;
       refs.inputEl.setAttribute("aria-expanded", "true");
     }
 
+    function getSlotSnapshotStop(slotIdx: number): MultidayDayStop | undefined {
+      return slotIdx === PICKUP_SLOT_INDEX
+        ? latestMultidaySnapshot?.pickupStop
+        : latestMultidaySnapshot?.days?.[slotIdx];
+    }
+
+    function wireSlotRowInteractions(idx: number, refs: DayRowDomRefs): DayRowDomRefs {
+      refs.mapBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        closeAllDayDropdowns();
+        multidayController.requestMapPickForSlot(idx);
+      });
+
+      refs.inputEl.addEventListener("focus", () => {
+        if (currentTripMode !== "multiday") return;
+        dayRowRefs.forEach((otherRefs, otherIdx) => {
+          if (otherIdx !== idx) {
+            otherRefs.rowEl.classList.remove("uber-md-day-row--dropdown-open");
+            otherRefs.dropdownEl.hidden = true;
+            otherRefs.inputEl.setAttribute("aria-expanded", "false");
+          }
+        });
+        multidayController.focusSlot(idx);
+        const snapStop = getSlotSnapshotStop(idx);
+        const matchesCommitted =
+          snapStop &&
+          snapStop.lat !== null &&
+          snapStop.lng !== null &&
+          refs.inputEl.value.trim() === snapStop.name.trim();
+        const queryForDropdown = matchesCommitted ? "" : refs.inputEl.value;
+        multidayController.searchPlacesForSlot(idx, queryForDropdown, (res) => renderDayDropdown(idx, res));
+      });
+
+      refs.inputEl.addEventListener("input", () => {
+        if (currentTripMode !== "multiday") return;
+        clearMultidayValidationBanner();
+        multidayController.updateSlotQueryText(idx, refs.inputEl.value);
+        multidayController.searchPlacesForSlot(idx, refs.inputEl.value, (res) => renderDayDropdown(idx, res));
+      });
+
+      refs.inputEl.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          refs.rowEl.classList.remove("uber-md-day-row--dropdown-open");
+          refs.dropdownEl.hidden = true;
+          refs.inputEl.setAttribute("aria-expanded", "false");
+          if (activeOpenDayDropdown === idx) activeOpenDayDropdown = null;
+          return;
+        }
+        if (e.key === "Enter") {
+          const firstBtn = refs.dropListEl.querySelector<HTMLButtonElement>(".uber-md-drop-item");
+          const snapStop = getSlotSnapshotStop(idx);
+          if (firstBtn && (!snapStop || snapStop.lat === null || refs.inputEl.value.trim() !== snapStop.name.trim())) {
+            e.preventDefault();
+            firstBtn.click();
+          }
+        }
+      });
+
+      refs.clearBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        clearMultidayValidationBanner();
+        closeAllDayDropdowns();
+        refs.inputEl.value = "";
+        multidayController.clearSlot(idx);
+        refs.inputEl.focus();
+      });
+
+      return refs;
+    }
+
+    function initPickupRowDom() {
+      const rowEl = document.getElementById("uber-md-pickup-row");
+      const numEl = document.getElementById("uber-md-pickup-num");
+      const dateEl = document.getElementById("uber-md-pickup-date");
+      const roleEl = document.getElementById("uber-md-pickup-role");
+      const inputEl = document.getElementById("uber-md-pickup-input") as HTMLInputElement | null;
+      const clearBtn = document.getElementById("uber-md-pickup-clear-btn") as HTMLButtonElement | null;
+      const dropdownEl = document.getElementById("uber-md-pickup-dropdown");
+      const dropListEl = document.getElementById("uber-md-pickup-drop-list");
+      const hintEl = document.getElementById("uber-md-pickup-leg-hint");
+      const mapBtn = document.getElementById("uber-md-pickup-map-btn") as HTMLButtonElement | null;
+      if (!rowEl || !numEl || !dateEl || !roleEl || !inputEl || !clearBtn || !dropdownEl || !dropListEl || !hintEl || !mapBtn) {
+        return;
+      }
+      dayRowRefs.set(
+        PICKUP_SLOT_INDEX,
+        wireSlotRowInteractions(PICKUP_SLOT_INDEX, {
+          rowEl,
+          numEl,
+          dateEl,
+          roleEl,
+          inputEl,
+          clearBtn,
+          dropdownEl,
+          dropListEl,
+          hintEl,
+          sameBtn: null,
+          mapBtn
+        })
+      );
+    }
+
     function createDayRowDom(idx: number): DayRowDomRefs {
       const rowEl = createEl("div", {
         className: "uber-md-day-row",
@@ -2725,7 +2899,7 @@ const { lang = defaultLang } = Astro.props;
       const dateEl = createEl("span", { className: "uber-md-day-date" }, "");
       badgeTop.appendChild(numEl);
       badgeTop.appendChild(dateEl);
-      const roleEl = createEl("span", { className: "uber-md-day-role" }, idx === 0 ? "Start Base" : "Overnight Stop");
+      const roleEl = createEl("span", { className: "uber-md-day-role" }, idx === 0 ? "Night 1 Base" : "Overnight Base");
       metaCol.appendChild(badgeTop);
       metaCol.appendChild(roleEl);
 
@@ -2735,10 +2909,13 @@ const { lang = defaultLang } = Astro.props;
         type: "text",
         id: `uber-md-day-input-${idx}`,
         className: "uber-md-day-input",
-        placeholder: idx === 0 ? "Start base (CMB Airport, Colombo, Negombo...)" : "Overnight base or stopover city/hotel...",
+        placeholder:
+          idx === 0
+            ? "Day 1 destination / Night 1 base (Colombo, Negombo, Sigiriya...)"
+            : "Overnight base or stopover city/hotel...",
         autocomplete: "off",
         spellcheck: "false",
-        "aria-label": `Day ${idx + 1} Sri Lanka stop`,
+        "aria-label": `Day ${idx + 1} destination or overnight base`,
         "aria-expanded": "false"
       }) as HTMLInputElement;
       const clearBtn = createEl("button", {
@@ -2792,69 +2969,13 @@ const { lang = defaultLang } = Astro.props;
         },
         "📍 Map"
       ) as HTMLButtonElement;
-      mapBtn.addEventListener("click", (e) => {
-        e.stopPropagation();
-        closeAllDayDropdowns();
-        multidayController.requestMapPickForDay(idx);
-      });
       actionsCol.appendChild(mapBtn);
-
-      inputEl.addEventListener("focus", () => {
-        if (currentTripMode !== "multiday") return;
-        dayRowRefs.forEach((otherRefs, otherIdx) => {
-          if (otherIdx !== idx) {
-            otherRefs.rowEl.classList.remove("uber-md-day-row--dropdown-open");
-            otherRefs.dropdownEl.hidden = true;
-            otherRefs.inputEl.setAttribute("aria-expanded", "false");
-          }
-        });
-        multidayController.focusDay(idx);
-        const snapDay = latestMultidaySnapshot?.days?.[idx];
-        const matchesCommitted =
-          snapDay && snapDay.lat !== null && snapDay.lng !== null && inputEl.value.trim() === snapDay.name.trim();
-        const queryForDropdown = matchesCommitted ? "" : inputEl.value;
-        multidayController.searchPlacesForDay(idx, queryForDropdown, (res) => renderDayDropdown(idx, res));
-      });
-
-      inputEl.addEventListener("input", () => {
-        if (currentTripMode !== "multiday") return;
-        clearMultidayValidationBanner();
-        multidayController.updateDayQueryText(idx, inputEl.value);
-        multidayController.searchPlacesForDay(idx, inputEl.value, (res) => renderDayDropdown(idx, res));
-      });
-
-      inputEl.addEventListener("keydown", (e) => {
-        if (e.key === "Escape") {
-          rowEl.classList.remove("uber-md-day-row--dropdown-open");
-          dropdownEl.hidden = true;
-          inputEl.setAttribute("aria-expanded", "false");
-          if (activeOpenDayDropdown === idx) activeOpenDayDropdown = null;
-          return;
-        }
-        if (e.key === "Enter") {
-          const firstBtn = dropListEl.querySelector<HTMLButtonElement>(".uber-md-drop-item");
-          const snapDay = latestMultidaySnapshot?.days?.[idx];
-          if (firstBtn && (!snapDay || snapDay.lat === null || inputEl.value.trim() !== snapDay.name.trim())) {
-            e.preventDefault();
-            firstBtn.click();
-          }
-        }
-      });
-
-      clearBtn.addEventListener("click", (e) => {
-        e.stopPropagation();
-        clearMultidayValidationBanner();
-        closeAllDayDropdowns();
-        inputEl.value = "";
-        multidayController.clearDay(idx);
-        inputEl.focus();
-      });
 
       rowEl.appendChild(metaCol);
       rowEl.appendChild(inputCol);
       rowEl.appendChild(actionsCol);
 
-      return {
+      return wireSlotRowInteractions(idx, {
         rowEl,
         numEl,
         dateEl,
@@ -2866,19 +2987,21 @@ const { lang = defaultLang } = Astro.props;
         hintEl,
         sameBtn,
         mapBtn
-      };
+      });
     }
 
     function reconcileMultidayDaysDom(snap: MultidayStateSnapshot) {
       if (!multidayDaysList) return;
 
       for (const [existingIdx, existingRefs] of Array.from(dayRowRefs.entries())) {
-        if (existingIdx >= snap.tourDays) {
+        if (existingIdx >= 0 && existingIdx >= snap.tourDays) {
           existingRefs.rowEl.remove();
           dayRowRefs.delete(existingIdx);
           if (activeOpenDayDropdown === existingIdx) activeOpenDayDropdown = null;
         }
       }
+
+      const pickupShort = snap.pickupStop?.shortLabel || "Pickup";
 
       for (let i = 0; i < snap.tourDays; i++) {
         const day = snap.days[i];
@@ -2893,12 +3016,12 @@ const { lang = defaultLang } = Astro.props;
         refs.dateEl.textContent = formatCompactDayDate(day.date);
         refs.roleEl.textContent =
           i === 0
-            ? "Start Base"
+            ? "Night 1 Base"
             : i === snap.tourDays - 1
-            ? "Tour End"
+            ? "Final Day Stop"
             : day.source === "same-as-prev"
-            ? "2nd Night / Same"
-            : "Overnight Stop";
+            ? "Extra Night / Same"
+            : "Overnight Base";
 
         refs.rowEl.classList.toggle("uber-md-day-row--active", i === snap.activeDayIndex);
         refs.rowEl.classList.toggle("uber-md-day-row--filled", day.lat !== null && day.lng !== null);
@@ -2918,20 +3041,24 @@ const { lang = defaultLang } = Astro.props;
 
         const leg = snap.route?.dayLegs?.[i] ?? null;
         if (leg) {
+          const fromLabel = leg.fromDay === 0 ? `Pickup (${pickupShort})` : `Day ${leg.fromDay}`;
           refs.hintEl.textContent = leg.sameBase
-            ? `Same base as Day ${leg.fromDay} (0 km transfer leg)`
-            : `Leg from Day ${leg.fromDay}: ~${leg.distanceKm.toLocaleString()} km (${formatDuration(leg.durationMins)})`;
+            ? `Same location as ${fromLabel} (0 km transfer leg)`
+            : `Leg from ${fromLabel}: ~${leg.distanceKm.toLocaleString()} km (${formatDuration(leg.durationMins)})`;
         } else if (day.lat !== null && day.lng !== null) {
           refs.hintEl.textContent =
             i === 0
-              ? "Tour origin & Day 1 pickup base"
+              ? `Night 1 stay on ${formatCompactDayDate(day.date)}`
               : day.source === "map-pin"
               ? `Map Pin (${day.lat.toFixed(4)}, ${day.lng.toFixed(4)})`
               : "Stop pinned on map";
         } else if (day.name.trim().length > 0) {
           refs.hintEl.textContent = "Select a suggestion above or click 📍 Map to place stop";
         } else {
-          refs.hintEl.textContent = i === 0 ? "Choose Day 1 start city/airport" : "Select overnight hub, place, or Same as Day " + i;
+          refs.hintEl.textContent =
+            i === 0
+              ? `Where you sleep or tour on Day 1 (${formatCompactDayDate(day.date)})`
+              : `Select overnight hub, place, or Same as Day ${i}`;
         }
       }
     }
@@ -2978,13 +3105,56 @@ const { lang = defaultLang } = Astro.props;
         multidayApiStatusEl.textContent = `${snap.filledCount}/${snap.tourDays} days set`;
       }
 
+      if (multidayPickupDateInline) {
+        multidayPickupDateInline.textContent = formatShortIsoDate(snap.startDate);
+      }
+
+      const pickupRefs = dayRowRefs.get(PICKUP_SLOT_INDEX);
+      if (pickupRefs) {
+        const p = snap.pickupStop;
+        pickupRefs.dateEl.textContent = formatCompactDayDate(snap.startDate);
+        pickupRefs.roleEl.textContent = "Driver Meet";
+        pickupRefs.rowEl.classList.toggle("uber-md-day-row--active", snap.activeDayIndex === PICKUP_SLOT_INDEX);
+        pickupRefs.rowEl.classList.toggle("uber-md-day-row--filled", snap.hasPickup);
+        pickupRefs.mapBtn.classList.toggle(
+          "uber-md-action-btn--picking",
+          multidayMapPickDayIndex === PICKUP_SLOT_INDEX
+        );
+        if (document.activeElement !== pickupRefs.inputEl || p.lat !== null) {
+          if (pickupRefs.inputEl.value !== p.name) {
+            pickupRefs.inputEl.value = p.name;
+          }
+        }
+        pickupRefs.clearBtn.hidden = p.name.trim().length === 0;
+        if (p.lat !== null && p.lng !== null) {
+          if (p.source === "map-pin") {
+            pickupRefs.hintEl.textContent = `Map Pin (${p.lat.toFixed(4)}, ${p.lng.toFixed(4)}) • Leg to Day 1 calculated from here`;
+          } else if (isCmbAirportTerminalPlace(p.name, { lat: p.lat, lng: p.lng })) {
+            pickupRefs.hintEl.textContent = "Meet & Greet at CMB Arrivals Canopy • Leg to Day 1 calculated from here";
+          } else {
+            pickupRefs.hintEl.textContent = "Hotel / city pickup on Day 1 morning • Leg to Day 1 calculated from here";
+          }
+        } else if (p.name.trim().length > 0) {
+          pickupRefs.hintEl.textContent = "Select a suggestion above or click 📍 Map to place pickup";
+        } else {
+          pickupRefs.hintEl.textContent = "Choose CMB Airport or a Sri Lanka hotel for Day 1 Pickup";
+        }
+      }
+
       if (multidayResetBtn) {
         const defaults = multidayController.getDefaults();
         const allDaysBlank = snap.days.every(
           (d) => !d.name.trim() && d.lat === null && d.lng === null
         );
+        const isPickupDefault =
+          snap.pickupStop.lat !== null &&
+          snap.pickupStop.lng !== null &&
+          Math.abs(snap.pickupStop.lat - defaults.pickupLat) < 1e-4 &&
+          Math.abs(snap.pickupStop.lng - defaults.pickupLng) < 1e-4 &&
+          snap.pickupStop.name === defaults.pickupName;
         const isCleanDefault =
           allDaysBlank &&
+          isPickupDefault &&
           snap.startDate === defaults.startDate &&
           snap.tourDays === defaults.tourDays &&
           snap.includeRoundTripReturn === defaults.includeRoundTripReturn &&
@@ -2995,8 +3165,9 @@ const { lang = defaultLang } = Astro.props;
       reconcileMultidayDaysDom(snap);
 
       if (multidayReturnRow) {
-        const day1Stop = snap.days[0];
-        const day1Short = day1Stop?.shortLabel || "Day 1 Start Base";
+        const returnAnchor = snap.hasPickup ? snap.pickupStop : snap.days[0];
+        const returnShort = returnAnchor?.shortLabel || "Day 1 Pickup";
+        const returnPrefix = snap.hasPickup ? "Pickup" : "Day 1";
         if (snap.filledCount >= 2 && snap.includeRoundTripReturn) {
           multidayReturnRow.hidden = false;
           if (snap.route?.returnLeg) {
@@ -3005,20 +3176,20 @@ const { lang = defaultLang } = Astro.props;
               ? `~${rl.distanceKm.toLocaleString()} km • ${formatDuration(rl.durationMins)} by road (Total Round Trip: ~${snap.route.distanceKm.toLocaleString()} km)`
               : snap.route.routeError
               ? `${snap.route.routeError}`
-              : `Fetching actual road return leg to ${day1Short}...`;
+              : `Fetching actual road return leg to ${returnShort}...`;
             multidayReturnRow.replaceChildren(
               createEl("span", { className: "uber-md-return-badge" }, "🔁 Round-Trip Return"),
               createEl(
                 "strong",
                 { className: "uber-md-return-text" },
-                `End of Tour (${formatCompactDayDate(snap.endDate)}): Day ${rl.fromDay} → Day 1 (${day1Short})`
+                `End of Tour (${formatCompactDayDate(snap.endDate)}): Day ${rl.fromDay} → ${returnPrefix} (${returnShort})`
               ),
               createEl("span", { className: "uber-md-return-meta" }, statusText)
             );
           } else if (snap.route?.roundTripClosed) {
             const totalText = snap.route.isRoadPolyline && snap.route.distanceKm > 0
-              ? `Complete loop back to ${day1Short} (${snap.route.distanceKm.toLocaleString()} km total road loop)`
-              : `Complete loop back to ${day1Short}`;
+              ? `Complete loop back to ${returnShort} (${snap.route.distanceKm.toLocaleString()} km total road loop)`
+              : `Complete loop back to ${returnShort}`;
             multidayReturnRow.replaceChildren(
               createEl("span", { className: "uber-md-return-badge" }, "🔁 Round-Trip Loop"),
               createEl(
@@ -3038,28 +3209,28 @@ const { lang = defaultLang } = Astro.props;
       }
 
       if (currentTripMode === "multiday") {
-        const day1 = snap.days[0];
+        const leadStop = snap.hasPickup ? snap.pickupStop : snap.days[0];
         const filledStops = snap.days.filter((d) => d.lat !== null && d.lng !== null);
         const lastFilled = filledStops.length > 0 ? filledStops[filledStops.length - 1] : null;
         if (nativeDateInput && nativeDateInput.value !== snap.startDate) {
           nativeDateInput.value = snap.startDate;
           syncDateDisplay();
         }
-        fromInput.value = day1?.name?.trim() || "";
-        toInput.value =
-          lastFilled && lastFilled.day > 1
-            ? `${lastFilled.shortLabel} (${snap.tourDays}-Day Circuit)`
-            : `${snap.tourDays}-Day Custom Island Circuit`;
+        fromInput.value = leadStop?.name?.trim() || "";
+        toInput.value = lastFilled
+          ? `${lastFilled.shortLabel} (${snap.tourDays}-Day Circuit)`
+          : `${snap.tourDays}-Day Custom Island Circuit`;
         if (dropoffHotelInput) {
-          dropoffHotelInput.value =
-            lastFilled && lastFilled.day > 1
-              ? lastFilled.name
-              : `${snap.tourDays}-Day Multi-Stop Island Circuit`;
+          dropoffHotelInput.value = lastFilled
+            ? lastFilled.name
+            : `${snap.tourDays}-Day Multi-Stop Island Circuit`;
         }
         updateBookingState(true);
         (window as any).__lwfUpdateMultidayMap?.(snap);
       }
     }
+
+    initPickupRowDom();
 
     const multidayController = new MultidayItineraryController({
       minDays: 3,
@@ -3081,7 +3252,7 @@ const { lang = defaultLang } = Astro.props;
     (window as any).__lwfSetMultidayDayCoords = (dayIndex: number, lat: number, lng: number) => {
       multidayMapPickDayIndex = null;
       clearMultidayValidationBanner();
-      multidayController.setDayFromMapCoords(dayIndex, lat, lng);
+      multidayController.setSlotFromMapCoords(dayIndex, lat, lng);
     };
     (window as any).__lwfNotifyMultidayPickState = (dayIndex: number | null) => {
       multidayMapPickDayIndex = dayIndex;
@@ -3090,7 +3261,7 @@ const { lang = defaultLang } = Astro.props;
       });
     };
     (window as any).__lwfFocusMultidayDayRow = (dayIndex: number) => {
-      multidayController.focusDay(dayIndex);
+      multidayController.focusSlot(dayIndex);
       const refs = dayRowRefs.get(dayIndex);
       if (refs) {
         refs.rowEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
@@ -3145,7 +3316,7 @@ const { lang = defaultLang } = Astro.props;
 
     document.addEventListener("click", (e) => {
       const target = e.target as HTMLElement | null;
-      if (!target || !target.closest("#uber-multiday-days-list")) {
+      if (!target || (!target.closest("#uber-multiday-days-list") && !target.closest("#uber-md-pickup-row"))) {
         closeAllDayDropdowns();
       }
     });
@@ -3183,9 +3354,10 @@ const { lang = defaultLang } = Astro.props;
         });
 
         multidayBanner.hidden = false;
-        if (barFromLabel) barFromLabel.textContent = "Start Base (Day 1)";
+        if (barFromLabel) barFromLabel.textContent = "Day 1 Pickup Point";
         barToLabel.textContent = "Tour End / Circuit";
-        fromInput.placeholder = "Choose Day 1 Base below...";
+        if (barDateLabel) barDateLabel.textContent = "Tour Start (Day 1) & Time";
+        fromInput.placeholder = "Choose Day 1 Pickup below...";
         fromInput.readOnly = true;
         toInput.readOnly = true;
         fromDropdown.hidden = true;
@@ -3230,6 +3402,7 @@ const { lang = defaultLang } = Astro.props;
         multidayBanner.hidden = true;
         if (barFromLabel) barFromLabel.textContent = "From";
         barToLabel.textContent = "To";
+        if (barDateLabel) barDateLabel.textContent = "Pickup date & time";
         fromInput.placeholder = "Address, airport, hotel, ...";
         fromInput.readOnly = false;
         toInput.readOnly = false;
@@ -3610,10 +3783,33 @@ const { lang = defaultLang } = Astro.props;
         modalReturnTime.value = returnTimeInput.value || "12:00";
       }
 
-      // Context-aware Flight Number requirement (mandatory only for CMB terminal arrivals; optional for hotel pickups)
+      // Context-aware Flight Number requirement (mandatory only for CMB terminal transfers; adaptive for multi-day pickup)
       if (tripMode === "multiday") {
         if (flightNumberInput) flightNumberInput.required = false;
         if (flightReqStar) flightReqStar.hidden = true;
+        flightNumberInput?.classList.remove("user-invalid-fallback");
+        const { isCmbTerminal } = getMultidayFlightOriginState();
+        if (isCmbTerminal) {
+          if (flightLabelText) {
+            flightLabelText.textContent = "✈️ Day 1 Arrival Flight Number (Optional — for CMB Airport Meet & Greet)";
+          }
+          if (flightHint) {
+            flightHint.textContent = "Arriving on Tour Day 1 at CMB Airport? Share your flight for flight tracking & complimentary waiting at Arrivals.";
+          }
+          if (noFlightHotelBtn) {
+            noFlightHotelBtn.textContent = "Flight TBA (Meet at Arrivals)";
+          }
+        } else {
+          if (flightLabelText) {
+            flightLabelText.textContent = "🏨 Day 1 Pickup Hotel or Flight Info (Optional)";
+          }
+          if (flightHint) {
+            flightHint.textContent = "Already in Sri Lanka? Leave blank or click Hotel Pickup — your driver meets you at your Day 1 pickup hotel.";
+          }
+          if (noFlightHotelBtn) {
+            noFlightHotelBtn.textContent = "Hotel Pickup (No Flight)";
+          }
+        }
       } else {
         const isCmbTerminalOrigin = isCmbAirportTerminalOrigin();
         const isFlightMandatory = !isOriginSelected || isCmbTerminalOrigin;
@@ -3688,19 +3884,20 @@ const { lang = defaultLang } = Astro.props;
         const filledStops = mdSnap.days.filter((d) => d.lat !== null && d.lng !== null);
         const lastDay = mdSnap.days[mdSnap.days.length - 1];
         const lastFilled = filledStops.length > 0 ? filledStops[filledStops.length - 1] : null;
-        const originStop = day1 && day1.lat !== null ? day1 : null;
-        const destStop = (lastDay && lastDay.lat !== null ? lastDay : lastFilled) || originStop;
+        const originStop = mdSnap.hasPickup ? mdSnap.pickupStop : day1 && day1.lat !== null ? day1 : null;
+        const destStop = (lastDay && lastDay.lat !== null ? lastDay : lastFilled) || null;
 
-        safeOriginName = originStop?.name || day1?.name || "Bandaranaike Int'l Airport (CMB)";
+        safeOriginName = originStop?.name || mdSnap.pickupStop?.name || "Bandaranaike Int'l Airport (CMB)";
         effectivePickupLat = originStop?.lat ?? CMB_AIRPORT_COORDS.lat;
         effectivePickupLng = originStop?.lng ?? CMB_AIRPORT_COORDS.lng;
-        safeDestName =
-          destStop && destStop.day > 1
-            ? destStop.name
-            : `${tourDays}-Day Custom Island Circuit`;
+        safeDestName = destStop ? destStop.name : `${tourDays}-Day Custom Island Circuit`;
 
         const collapsedNames: string[] = [];
-        filledStops.forEach((st) => {
+        const allChainStops = [
+          ...(mdSnap.hasPickup ? [mdSnap.pickupStop] : []),
+          ...filledStops
+        ];
+        allChainStops.forEach((st) => {
           const lbl = st.shortLabel || compactShortLabel(st.name);
           if (collapsedNames.length === 0 || collapsedNames[collapsedNames.length - 1] !== lbl) {
             collapsedNames.push(lbl);
@@ -3708,6 +3905,7 @@ const { lang = defaultLang } = Astro.props;
         });
         if (
           mdSnap.includeRoundTripReturn &&
+          filledStops.length >= 2 &&
           collapsedNames.length >= 2 &&
           collapsedNames[collapsedNames.length - 1].toLowerCase() !== collapsedNames[0].toLowerCase()
         ) {
@@ -3951,11 +4149,28 @@ const { lang = defaultLang } = Astro.props;
       } else {
         const mdSnap = multidayController.getSnapshot();
         if (!mdSnap.isComplete) {
+          if (mdSnap.isPickupMissing) {
+            if (multidayValidationMsg) {
+              multidayValidationMsg.textContent = `Please select a Day 1 Pickup Point (${formatCompactDayDate(mdSnap.startDate)} — Airport or Sri Lanka hotel) or drop a map pin before continuing to checkout.`;
+              multidayValidationMsg.hidden = false;
+            }
+            const pickupRefs = dayRowRefs.get(PICKUP_SLOT_INDEX);
+            dayRowRefs.forEach((r, idx) =>
+              r.rowEl.classList.toggle("uber-md-day-row--invalid", idx === PICKUP_SLOT_INDEX)
+            );
+            if (pickupRefs) {
+              pickupRefs.rowEl.scrollIntoView({ behavior: "smooth", block: "center" });
+              setTimeout(() => pickupRefs.inputEl.focus(), 220);
+            } else {
+              multidayBanner.scrollIntoView({ behavior: "smooth", block: "center" });
+            }
+            return;
+          }
           const badIdx = mdSnap.days.findIndex((d) => d.lat === null || d.lng === null);
           const targetIdx = badIdx >= 0 ? badIdx : 0;
           const targetDay = mdSnap.days[targetIdx];
           if (multidayValidationMsg) {
-            multidayValidationMsg.textContent = `Please select a Sri Lanka location or drop a map pin for Day ${targetDay.day} (${formatCompactDayDate(targetDay.date)}) before continuing to checkout.`;
+            multidayValidationMsg.textContent = `Please select a Sri Lanka destination or overnight base for Day ${targetDay.day} (${formatCompactDayDate(targetDay.date)}) before continuing to checkout.`;
             multidayValidationMsg.hidden = false;
           }
           const refs = dayRowRefs.get(targetIdx);
@@ -3971,12 +4186,15 @@ const { lang = defaultLang } = Astro.props;
           return;
         }
         clearMultidayValidationBanner();
-        const originDay = mdSnap.days[0];
+        const originPickup = mdSnap.hasPickup ? mdSnap.pickupStop : mdSnap.days[0];
         const endDay = mdSnap.days[mdSnap.days.length - 1];
         if (flightHotelInput) {
           const curFlightHotel = flightHotelInput.value.trim();
-          if (!curFlightHotel || curFlightHotel === "CMB International Arrivals Canopy (Meet & Greet)") {
-            flightHotelInput.value = originDay.name;
+          const isLegacyAutoFill =
+            curFlightHotel === "CMB International Arrivals Canopy (Meet & Greet)" ||
+            /^Bandaranaike Int'l Airport/i.test(curFlightHotel);
+          if (!curFlightHotel || isLegacyAutoFill || mdSnap.hasPickup) {
+            flightHotelInput.value = originPickup.name;
           }
         }
         if (dropoffHotelInput) {
@@ -4991,29 +5209,34 @@ const { lang = defaultLang } = Astro.props;
           ? "Airport Drop-off (No Flight)"
           : "Hotel Pickup (No Flight)"
       ).slice(0, 40);
+      const mdSubmitSnap = currentState.tripMode === "multiday" ? multidayController.getSnapshot() : null;
+      const mdOriginStop = mdSubmitSnap?.hasPickup ? mdSubmitSnap.pickupStop : mdSubmitSnap?.days[0];
+      const mdDestStop = mdSubmitSnap?.days[mdSubmitSnap.days.length - 1];
+      const effectiveSubmitOriginName = mdOriginStop?.name || currentState.originName || originPlaceName;
+      const effectiveSubmitOriginCoords =
+        mdOriginStop && mdOriginStop.lat !== null && mdOriginStop.lng !== null
+          ? { lat: mdOriginStop.lat, lng: mdOriginStop.lng }
+          : originCoords;
+
       const rawPickupInput = flightHotelInput.value.trim();
       const isAirportPickupOrigin = isCmbAirportTerminalPlace(
-        currentState.originName || originPlaceName,
-        originCoords
+        effectiveSubmitOriginName,
+        effectiveSubmitOriginCoords
       );
       const isGenericPickupEcho =
         !rawPickupInput ||
-        rawPickupInput.toLowerCase() === currentState.originName.toLowerCase() ||
+        rawPickupInput.toLowerCase() === effectiveSubmitOriginName.toLowerCase() ||
         rawPickupInput.toLowerCase() === committedFromLabel.toLowerCase() ||
-        currentState.originName.toLowerCase().startsWith(rawPickupInput.toLowerCase()) ||
+        effectiveSubmitOriginName.toLowerCase().startsWith(rawPickupInput.toLowerCase()) ||
         (isAirportPickupOrigin && /^bandaranaike|^cmb\b|^colombo airport/i.test(rawPickupInput));
       const cleanPickupDetail = isGenericPickupEcho
         ? isAirportPickupOrigin
           ? "CMB International Arrivals Canopy (Meet & Greet)"
-          : currentState.originName
+          : effectiveSubmitOriginName
         : rawPickupInput;
       const cleanDropoffDetail = dropoffHotelInput.value.trim() || currentState.destName;
       const cleanSpecialNotes = (document.getElementById("special-requests") as HTMLTextAreaElement)?.value.trim() || "";
       const paxSummary = `${passengerCount} Passenger${passengerCount > 1 ? "s" : ""}`;
-
-      const mdSubmitSnap = currentState.tripMode === "multiday" ? multidayController.getSnapshot() : null;
-      const mdOriginStop = mdSubmitSnap?.days[0];
-      const mdDestStop = mdSubmitSnap?.days[mdSubmitSnap.days.length - 1];
 
       const effectivePickupDateForSubmit =
         currentState.tripMode === "multiday" && mdSubmitSnap
@@ -5028,11 +5251,11 @@ const { lang = defaultLang } = Astro.props;
         tripMode: currentState.tripMode,
         tourDays: currentState.tripMode === "transfer" ? 1 : currentState.tourDays,
         originKey: currentState.originKey,
-        originName: mdOriginStop?.name || currentState.originName,
+        originName: effectiveSubmitOriginName,
         destKey: currentState.destKey,
         destName: mdDestStop?.name || currentState.destName,
-        pickupLat: mdOriginStop?.lat ?? originCoords.lat,
-        pickupLng: mdOriginStop?.lng ?? originCoords.lng,
+        pickupLat: effectiveSubmitOriginCoords.lat,
+        pickupLng: effectiveSubmitOriginCoords.lng,
         destLat: mdDestStop?.lat ?? destCoords.lat,
         destLng: mdDestStop?.lng ?? destCoords.lng,
         waypointKey: currentState.waypointKey,
@@ -5068,6 +5291,18 @@ const { lang = defaultLang } = Astro.props;
           ? {
               endDate: mdSubmitSnap.endDate,
               roundTripReturnToStart: mdSubmitSnap.includeRoundTripReturn,
+              ...(mdSubmitSnap.hasPickup
+                ? {
+                    multidayPickup: {
+                      name: mdSubmitSnap.pickupStop.name,
+                      shortLabel: mdSubmitSnap.pickupStop.shortLabel,
+                      lat: mdSubmitSnap.pickupStop.lat,
+                      lng: mdSubmitSnap.pickupStop.lng,
+                      placeId: mdSubmitSnap.pickupStop.placeId,
+                      source: mdSubmitSnap.pickupStop.source
+                    }
+                  }
+                : {}),
               multidayStops: mdSubmitSnap.days.map((d) => ({
                 day: d.day,
                 date: d.date,
@@ -5332,7 +5567,10 @@ const { lang = defaultLang } = Astro.props;
         if (!pickHint) return;
         if (activeMultidayPickDayIndex !== null) {
           pickHint.hidden = false;
-          pickHint.textContent = `Click Sri Lanka map to place Day ${activeMultidayPickDayIndex + 1} pin (Esc cancels)`;
+          pickHint.textContent =
+            activeMultidayPickDayIndex === PICKUP_SLOT_INDEX
+              ? "Click Sri Lanka map to place Day 1 Pickup pin (Esc cancels)"
+              : `Click Sri Lanka map to place Day ${activeMultidayPickDayIndex + 1} pin (Esc cancels)`;
         } else if (activeMapPickMode === "from") {
           pickHint.hidden = false;
           pickHint.textContent = "Click map to drop green Pickup pin (Esc cancels)";
@@ -5394,7 +5632,7 @@ const { lang = defaultLang } = Astro.props;
           setMultidayMapPickDay(null);
         } else {
           const snap = (window as any).__lwfGetMultidaySnapshot?.() as MultidayStateSnapshot | undefined;
-          const nextIdx = snap ? Math.max(0, snap.activeDayIndex) : 0;
+          const nextIdx = snap ? snap.activeDayIndex : 0;
           setMultidayMapPickDay(nextIdx);
         }
       });
@@ -5502,6 +5740,11 @@ const { lang = defaultLang } = Astro.props;
           snap || ((window as any).__lwfGetMultidaySnapshot?.() as MultidayStateSnapshot | undefined);
         if (!effectiveSnap) return;
 
+        const hasPickupStop = Boolean(
+          effectiveSnap.hasPickup &&
+            effectiveSnap.pickupStop.lat !== null &&
+            effectiveSnap.pickupStop.lng !== null
+        );
         const filledStops = effectiveSnap.days.filter(
           (d): d is MultidayDayStop & { lat: number; lng: number } => d.lat !== null && d.lng !== null
         );
@@ -5511,24 +5754,42 @@ const { lang = defaultLang } = Astro.props;
           {
             lat: number;
             lng: number;
-            dayIndices: number[];
+            slotIndices: number[];
+            hasPickup: boolean;
             dayNums: number[];
             shortLabel: string;
             fullName: string;
           }
         >();
 
+        if (hasPickupStop) {
+          const p = effectiveSnap.pickupStop;
+          const pLat = p.lat as number;
+          const pLng = p.lng as number;
+          const coordKey = `${pLat.toFixed(4)},${pLng.toFixed(4)}`;
+          groupsByCoord.set(coordKey, {
+            lat: pLat,
+            lng: pLng,
+            slotIndices: [PICKUP_SLOT_INDEX],
+            hasPickup: true,
+            dayNums: [],
+            shortLabel: p.shortLabel || compactShortLabel(p.name),
+            fullName: p.name
+          });
+        }
+
         filledStops.forEach((d) => {
           const coordKey = `${d.lat.toFixed(4)},${d.lng.toFixed(4)}`;
           const existing = groupsByCoord.get(coordKey);
           if (existing) {
-            existing.dayIndices.push(d.day - 1);
+            existing.slotIndices.push(d.day - 1);
             existing.dayNums.push(d.day);
           } else {
             groupsByCoord.set(coordKey, {
               lat: d.lat,
               lng: d.lng,
-              dayIndices: [d.day - 1],
+              slotIndices: [d.day - 1],
+              hasPickup: false,
               dayNums: [d.day],
               shortLabel: d.shortLabel || compactShortLabel(d.name),
               fullName: d.name
@@ -5537,10 +5798,16 @@ const { lang = defaultLang } = Astro.props;
         });
 
         groupsByCoord.forEach((grp) => {
-          const badgeLabel = formatDayGroupBadge(grp.dayNums);
-          const isActiveGroup = grp.dayIndices.includes(effectiveSnap.activeDayIndex);
-          const targetDayIndex = isActiveGroup ? effectiveSnap.activeDayIndex : grp.dayIndices[0];
-          const isStartGroup = grp.dayNums.includes(1);
+          const dayBadge = grp.dayNums.length > 0 ? formatDayGroupBadge(grp.dayNums) : "";
+          const badgeLabel = grp.hasPickup
+            ? dayBadge
+              ? `Start, ${dayBadge}`
+              : "Start"
+            : dayBadge;
+          const tooltipTitle = grp.hasPickup && grp.dayNums.length === 0 ? "Day 1 Pickup" : badgeLabel;
+          const isActiveGroup = grp.slotIndices.includes(effectiveSnap.activeDayIndex);
+          const targetSlotIndex = isActiveGroup ? effectiveSnap.activeDayIndex : grp.slotIndices[0];
+          const isStartGroup = grp.hasPickup || grp.dayNums.includes(1);
           const isEndGroup = grp.dayNums.includes(effectiveSnap.tourDays);
 
           const pinEl = createEl(
@@ -5558,7 +5825,7 @@ const { lang = defaultLang } = Astro.props;
             badgeLabel
           );
 
-          const estWidth = Math.max(30, Math.min(84, badgeLabel.length * 8 + 14));
+          const estWidth = Math.max(30, Math.min(96, badgeLabel.length * 8 + 16));
           const dayIcon = L.divIcon({
             className: "lwf-md-pin-wrap",
             html: pinEl as unknown as string,
@@ -5573,7 +5840,7 @@ const { lang = defaultLang } = Astro.props;
           });
 
           marker.bindTooltip(
-            createEl("span", {}, `${badgeLabel}: ${formatPinLabel(grp.shortLabel, grp.fullName)}`),
+            createEl("span", {}, `${tooltipTitle}: ${formatPinLabel(grp.shortLabel, grp.fullName)}`),
             {
               direction: "top",
               offset: [0, -14],
@@ -5582,12 +5849,12 @@ const { lang = defaultLang } = Astro.props;
           );
 
           marker.on("click", () => {
-            (window as any).__lwfFocusMultidayDayRow?.(targetDayIndex);
+            (window as any).__lwfFocusMultidayDayRow?.(targetSlotIndex);
           });
 
           marker.on("dragend", () => {
             const pos = marker.getLatLng();
-            (window as any).__lwfSetMultidayDayCoords?.(targetDayIndex, pos.lat, pos.lng);
+            (window as any).__lwfSetMultidayDayCoords?.(targetSlotIndex, pos.lat, pos.lng);
           });
 
           multidayLayerGroup.addLayer(marker);
@@ -5611,8 +5878,15 @@ const { lang = defaultLang } = Astro.props;
           routeLine.setLatLngs([]);
         }
 
-        const firstStop = filledStops[0];
-        const lastStop = filledStops.length > 0 ? filledStops[filledStops.length - 1] : null;
+        const firstStop = hasPickupStop
+          ? { lat: effectiveSnap.pickupStop.lat as number, lng: effectiveSnap.pickupStop.lng as number }
+          : filledStops[0] || null;
+        const lastStop =
+          filledStops.length > 0
+            ? filledStops[filledStops.length - 1]
+            : hasPickupStop
+            ? { lat: effectiveSnap.pickupStop.lat as number, lng: effectiveSnap.pickupStop.lng as number }
+            : null;
         if (mapStage) {
           mapStage.setAttribute("data-origin-lat", firstStop ? String(firstStop.lat) : "");
           mapStage.setAttribute("data-origin-lng", firstStop ? String(firstStop.lng) : "");
@@ -5620,7 +5894,14 @@ const { lang = defaultLang } = Astro.props;
           mapStage.setAttribute("data-dest-lng", lastStop ? String(lastStop.lng) : "");
         }
 
+        const allBoundsCoords: Array<[number, number]> = [
+          ...(hasPickupStop ? [[effectiveSnap.pickupStop.lat as number, effectiveSnap.pickupStop.lng as number] as [number, number]] : []),
+          ...filledStops.map((s) => [s.lat, s.lng] as [number, number])
+        ];
         const stopsCamKey =
+          (hasPickupStop
+            ? `P:${(effectiveSnap.pickupStop.lat as number).toFixed(4)},${(effectiveSnap.pickupStop.lng as number).toFixed(4)}|`
+            : "") +
           filledStops.map((s) => `${s.day}:${s.lat.toFixed(4)},${s.lng.toFixed(4)}`).join("|") +
           `:poly${polyCoords.length}:rt${effectiveSnap.includeRoundTripReturn ? 1 : 0}`;
         if (stopsCamKey !== lastMultidayCameraKey) {
@@ -5631,9 +5912,9 @@ const { lang = defaultLang } = Astro.props;
               paddingBottomRight: [76, 58],
               maxZoom: 10
             });
-          } else if (filledStops.length >= 2) {
+          } else if (allBoundsCoords.length >= 2) {
             map.fitBounds(
-              L.latLngBounds(filledStops.map((s) => [s.lat, s.lng] as [number, number])),
+              L.latLngBounds(allBoundsCoords),
               {
                 paddingTopLeft: [76, 125],
                 paddingBottomRight: [76, 58],
@@ -7190,6 +7471,45 @@ const { lang = defaultLang } = Astro.props;
     font-weight: 700;
   }
 
+  .uber-md-pickup-section {
+    position: relative;
+    z-index: 5;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+
+  .uber-md-pickup-section:focus-within,
+  .uber-md-pickup-section:has(.uber-md-day-row--dropdown-open) {
+    z-index: 95;
+  }
+
+  .uber-md-pickup-top-note {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.25rem 0.55rem;
+  }
+
+  .uber-md-pickup-section-title {
+    font-size: 0.72rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #FDE68A;
+  }
+
+  .uber-md-pickup-top-hint {
+    font-size: 0.74rem;
+    color: #CBD5E1;
+    line-height: 1.35;
+  }
+
+  .uber-md-pickup-top-hint strong {
+    color: #FFFFFF;
+    font-weight: 800;
+  }
+
   .uber-md-days-list {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
@@ -7197,7 +7517,7 @@ const { lang = defaultLang } = Astro.props;
     overflow: visible;
   }
 
-  .uber-md-days-list :global(.uber-md-day-row) {
+  .uber-multiday-inner :global(.uber-md-day-row) {
     position: relative;
     z-index: 1;
     display: grid;
@@ -7211,36 +7531,41 @@ const { lang = defaultLang } = Astro.props;
     transition: border-color 0.15s ease, background-color 0.15s ease;
   }
 
-  .uber-md-days-list :global(.uber-md-day-row:focus-within),
-  .uber-md-days-list :global(.uber-md-day-row--dropdown-open) {
+  .uber-multiday-inner :global(.uber-md-pickup-row) {
+    background: rgba(16, 185, 129, 0.11);
+    border-color: rgba(16, 185, 129, 0.42);
+  }
+
+  .uber-multiday-inner :global(.uber-md-day-row:focus-within),
+  .uber-multiday-inner :global(.uber-md-day-row--dropdown-open) {
     z-index: 90;
   }
 
-  .uber-md-days-list :global(.uber-md-day-row--active) {
+  .uber-multiday-inner :global(.uber-md-day-row--active) {
     border-color: #F3B755;
     background: rgba(220, 139, 25, 0.13);
   }
 
-  .uber-md-days-list :global(.uber-md-day-row--invalid) {
+  .uber-multiday-inner :global(.uber-md-day-row--invalid) {
     border-color: #F87171;
     background: rgba(220, 38, 38, 0.18);
     box-shadow: 0 0 0 2px rgba(248, 113, 113, 0.3);
   }
 
-  .uber-md-days-list :global(.uber-md-day-meta) {
+  .uber-multiday-inner :global(.uber-md-day-meta) {
     display: flex;
     flex-direction: column;
     gap: 0.15rem;
     min-width: 78px;
   }
 
-  .uber-md-days-list :global(.uber-md-day-badge-row) {
+  .uber-multiday-inner :global(.uber-md-day-badge-row) {
     display: flex;
     align-items: center;
     gap: 0.3rem;
   }
 
-  .uber-md-days-list :global(.uber-md-day-num) {
+  .uber-multiday-inner :global(.uber-md-day-num) {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -7252,54 +7577,55 @@ const { lang = defaultLang } = Astro.props;
     border-radius: 6px;
   }
 
-  .uber-md-days-list :global(.uber-md-day-row--filled .uber-md-day-num) {
+  .uber-multiday-inner :global(.uber-md-day-num--pickup),
+  .uber-multiday-inner :global(.uber-md-day-row--filled .uber-md-day-num) {
     background: #10B981;
     color: #052E16;
   }
 
-  .uber-md-days-list :global(.uber-md-day-date) {
+  .uber-multiday-inner :global(.uber-md-day-date) {
     font-size: 0.7rem;
     font-weight: 700;
     color: #E2E8F0;
     white-space: nowrap;
   }
 
-  .uber-md-days-list :global(.uber-md-day-role) {
+  .uber-multiday-inner :global(.uber-md-day-role) {
     font-size: 0.65rem;
     color: #94A3B8;
   }
 
-  .uber-md-days-list :global(.uber-md-input-col) {
+  .uber-multiday-inner :global(.uber-md-input-col) {
     min-width: 0;
     display: flex;
     flex-direction: column;
     gap: 0.22rem;
   }
 
-  .uber-md-days-list :global(.uber-md-input-wrap) {
+  .uber-multiday-inner :global(.uber-md-input-wrap) {
     position: relative;
     display: flex;
     align-items: center;
   }
 
-  .uber-md-days-list :global(.uber-md-day-input) {
+  .uber-multiday-inner :global(.uber-md-day-input) {
     width: 100%;
     background: #FFFFFF;
     color: #0F172A;
     border: 1px solid #CBD5E1;
     border-radius: 8px;
-    padding: 0.38rem 1.75rem 0.38rem 0.58rem;
-    font-size: 0.8rem;
+    padding: 0.38rem 2.1rem 0.38rem 0.58rem;
+    font-size: 0.82rem;
     font-weight: 600;
-    min-height: 33px;
+    min-height: 36px;
   }
 
-  .uber-md-days-list :global(.uber-md-day-input:focus) {
-    outline: 2px solid #F3B755;
+  .uber-multiday-inner :global(.uber-md-day-input:focus-visible) {
+    outline: 3px solid #F3B755;
     outline-offset: 1px;
   }
 
-  .uber-md-days-list :global(.uber-md-clear-btn) {
+  .uber-multiday-inner :global(.uber-md-clear-btn) {
     position: absolute;
     right: 6px;
     top: 50%;
@@ -7309,9 +7635,9 @@ const { lang = defaultLang } = Astro.props;
     color: #334155;
     border: none;
     border-radius: 999px;
-    width: 18px;
-    height: 18px;
-    font-size: 0.68rem;
+    width: 24px;
+    height: 24px;
+    font-size: 0.72rem;
     font-weight: 800;
     line-height: 1;
     cursor: pointer;
@@ -7320,12 +7646,12 @@ const { lang = defaultLang } = Astro.props;
     justify-content: center;
   }
 
-  .uber-md-days-list :global(.uber-md-clear-btn:hover) {
+  .uber-multiday-inner :global(.uber-md-clear-btn:hover) {
     background: #CBD5E1;
     color: #0F172A;
   }
 
-  .uber-md-days-list :global(.uber-md-dropdown) {
+  .uber-multiday-inner :global(.uber-md-dropdown) {
     position: absolute;
     top: calc(100% + 4px);
     left: 0;
@@ -7341,7 +7667,7 @@ const { lang = defaultLang } = Astro.props;
     padding: 0.3rem;
   }
 
-  .uber-md-days-list :global(.uber-md-drop-group-label) {
+  .uber-multiday-inner :global(.uber-md-drop-group-label) {
     padding: 0.28rem 0.5rem 0.18rem;
     font-size: 0.64rem;
     font-weight: 800;
@@ -7350,7 +7676,7 @@ const { lang = defaultLang } = Astro.props;
     color: #0E6A3B;
   }
 
-  .uber-md-days-list :global(.uber-md-drop-item) {
+  .uber-multiday-inner :global(.uber-md-drop-item) {
     width: 100%;
     appearance: none;
     border: none;
@@ -7364,66 +7690,84 @@ const { lang = defaultLang } = Astro.props;
     gap: 0.08rem;
   }
 
-  .uber-md-days-list :global(.uber-md-drop-item:hover) {
+  .uber-multiday-inner :global(.uber-md-drop-item:hover) {
     background: #F1F5F9;
   }
 
-  .uber-md-days-list :global(.uber-md-drop-main) {
+  .uber-multiday-inner :global(.uber-md-drop-main) {
     font-size: 0.78rem;
     font-weight: 700;
     color: #0F172A;
   }
 
-  .uber-md-days-list :global(.uber-md-drop-sub) {
+  .uber-multiday-inner :global(.uber-md-drop-sub) {
     font-size: 0.68rem;
     color: #64748B;
   }
 
-  .uber-md-days-list :global(.uber-md-drop-status) {
+  .uber-multiday-inner :global(.uber-md-drop-status) {
     padding: 0.45rem 0.55rem;
     font-size: 0.74rem;
     color: #64748B;
   }
 
-  .uber-md-days-list :global(.uber-md-leg-hint) {
+  .uber-multiday-inner :global(.uber-md-leg-hint) {
     font-size: 0.68rem;
     color: #CBD5E1;
     line-height: 1.3;
   }
 
-  .uber-md-days-list :global(.uber-md-actions) {
+  .uber-multiday-inner :global(.uber-md-actions) {
     display: flex;
     flex-direction: column;
     gap: 0.25rem;
     flex-shrink: 0;
   }
 
-  .uber-md-days-list :global(.uber-md-action-btn) {
+  .uber-multiday-inner :global(.uber-md-action-btn) {
     appearance: none;
     background: rgba(255, 255, 255, 0.1);
     color: #F8FAFC;
     border: 1px solid rgba(255, 255, 255, 0.2);
     border-radius: 7px;
-    padding: 0.24rem 0.48rem;
+    padding: 0.28rem 0.52rem;
+    min-height: 26px;
     font-size: 0.68rem;
     font-weight: 700;
     cursor: pointer;
     white-space: nowrap;
   }
 
-  .uber-md-days-list :global(.uber-md-action-btn:hover:not(:disabled)) {
+  .uber-multiday-inner :global(.uber-md-action-btn:hover:not(:disabled)) {
     background: rgba(255, 255, 255, 0.2);
   }
 
-  .uber-md-days-list :global(.uber-md-action-btn:disabled) {
+  .uber-multiday-inner :global(.uber-md-action-btn:disabled) {
     opacity: 0.4;
     cursor: not-allowed;
   }
 
-  .uber-md-days-list :global(.uber-md-action-btn--picking) {
+  .uber-multiday-inner :global(.uber-md-action-btn--picking) {
     background: #DC8B19;
     border-color: #F3B755;
     color: #0F172A;
+  }
+
+  @media (pointer: coarse) {
+    .uber-multiday-inner :global(.uber-md-day-input) {
+      min-height: 44px;
+      font-size: max(1rem, 1em);
+      padding-right: 2.3rem;
+    }
+
+    .uber-multiday-inner :global(.uber-md-clear-btn) {
+      width: 28px;
+      height: 28px;
+    }
+
+    .uber-multiday-inner :global(.uber-md-action-btn) {
+      min-height: 36px;
+    }
   }
 
   :global(.lwf-md-pin-wrap) {
@@ -7469,11 +7813,11 @@ const { lang = defaultLang } = Astro.props;
       grid-template-columns: 1fr;
     }
 
-    .uber-md-days-list :global(.uber-md-day-row) {
+    .uber-multiday-inner :global(.uber-md-day-row) {
       grid-template-columns: 1fr;
     }
 
-    .uber-md-days-list :global(.uber-md-actions) {
+    .uber-multiday-inner :global(.uber-md-actions) {
       flex-direction: row;
     }
   }
@@ -8743,8 +9087,8 @@ const { lang = defaultLang } = Astro.props;
   .uber-multiday-banner[hidden],
   .uber-md-validation-msg[hidden],
   .uber-md-return-row[hidden],
-  .uber-md-days-list :global(.uber-md-dropdown[hidden]),
-  .uber-md-days-list :global(.uber-md-clear-btn[hidden]),
+  .uber-multiday-inner :global(.uber-md-dropdown[hidden]),
+  .uber-multiday-inner :global(.uber-md-clear-btn[hidden]),
   .uber-capacity-notice[hidden],
   .lwf-checkout-alert[hidden],
   .lwf-country-popover[hidden],

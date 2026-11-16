@@ -127,12 +127,16 @@ function diffIsoDaysInclusive(startIso, endIso) {
   return Math.round((Date.UTC(ey, em - 1, ed) - Date.UTC(sy, sm - 1, sd)) / 86400000) + 1;
 }
 
-function formatMultidayWaypointLabel(tourDays, stops, includeRoundTripReturn = false) {
-  if (!Array.isArray(stops) || stops.length === 0) {
+function formatMultidayWaypointLabel(tourDays, stops, includeRoundTripReturn = false, pickupStop = null) {
+  const waypoints = [
+    ...(pickupStop && typeof pickupStop === "object" ? [pickupStop] : []),
+    ...(Array.isArray(stops) ? stops : [])
+  ];
+  if (waypoints.length === 0) {
     return "Custom Multi-Day Circuit Stops Included";
   }
   const chain = [];
-  for (const stop of stops) {
+  for (const stop of waypoints) {
     const label = String(stop.shortLabel || stop.name || "").replace(/\s+/g, " ").trim();
     if (!label) continue;
     const prev = chain[chain.length - 1];
@@ -164,22 +168,30 @@ function formatMultidaySpecialNotes(
   stops,
   rawUserNotes,
   includeRoundTripReturn = false,
-  mileageSummary = null
+  mileageSummary = null,
+  pickupStop = null
 ) {
   const cleanNotes = String(rawUserNotes || "").trim();
   if (!Array.isArray(stops) || stops.length === 0) {
     return cleanNotes.slice(0, 2000);
   }
   const header = `[Multi-Day Itinerary: ${pickupDate} to ${endDate} (${tourDays} Days)]`;
-  const dayLines = stops.map((s) => `Day ${s.day} (${s.date}): ${s.name}`);
-  if (includeRoundTripReturn && stops.length >= 2) {
-    const first = stops[0];
+  const dayLines = [];
+  if (pickupStop && typeof pickupStop === "object" && pickupStop.name) {
+    dayLines.push(`Day 1 Pickup (${pickupDate}): ${pickupStop.name}`);
+  }
+  for (const s of stops) {
+    dayLines.push(`Day ${s.day} (${s.date}): ${s.name}`);
+  }
+  const returnAnchor = pickupStop && typeof pickupStop === "object" && pickupStop.name ? pickupStop : stops[0];
+  if (includeRoundTripReturn && stops.length >= 2 && returnAnchor) {
     const last = stops[stops.length - 1];
     const sameEnd =
-      Math.abs(Number(first.lat) - Number(last.lat)) < 1e-4 &&
-      Math.abs(Number(first.lng) - Number(last.lng)) < 1e-4;
+      Math.abs(Number(returnAnchor.lat) - Number(last.lat)) < 1e-4 &&
+      Math.abs(Number(returnAnchor.lng) - Number(last.lng)) < 1e-4;
     if (!sameEnd) {
-      dayLines.push(`Return (${endDate} End of Tour): Back to Day 1 Base (${first.name}) [Round Trip]`);
+      const returnLabel = pickupStop ? "Day 1 Pickup" : "Day 1 Base";
+      dayLines.push(`Return (${endDate} End of Tour): Back to ${returnLabel} (${returnAnchor.name}) [Round Trip]`);
     }
   }
   const blocks = [header, ...dayLines];
@@ -638,6 +650,7 @@ export async function onRequestPost(context) {
     let returnDate = "";
     let returnTime = "";
     let isRoundTrip = false;
+    let validatedMultidayPickup = null;
     let validatedMultidayStops = [];
     const multidayRoundTripReturn =
       tripMode === "multiday" &&
@@ -717,6 +730,36 @@ export async function onRequestPost(context) {
         returnDate = addIsoDays(pickupDate, tourDays - 1);
       }
 
+      if (body.multidayPickup !== undefined && body.multidayPickup !== null) {
+        const rawPickup = body.multidayPickup;
+        if (!rawPickup || typeof rawPickup !== "object" || Array.isArray(rawPickup)) {
+          return jsonError("Invalid Day 1 Pickup Point entry.", 400, allowedOrigin);
+        }
+        const pickupName = String(rawPickup.name || "").replace(/\s+/g, " ").trim();
+        if (!pickupName) {
+          return jsonError("Please select a valid Sri Lanka Day 1 Pickup Point.", 400, allowedOrigin);
+        }
+        if (!isPresent(rawPickup.lat) || !isPresent(rawPickup.lng)) {
+          return jsonError(`Missing coordinates for Day 1 Pickup Point (${pickupName}).`, 400, allowedOrigin);
+        }
+        const pLat = Number(rawPickup.lat);
+        const pLng = Number(rawPickup.lng);
+        if (!isWithinSriLankaBounds(pLat, pLng)) {
+          return jsonError(
+            `Day 1 Pickup coordinates (${pickupName}) must be within Sri Lanka service bounds.`,
+            400,
+            allowedOrigin
+          );
+        }
+        const shortLabel = String(rawPickup.shortLabel || pickupName).replace(/\s+/g, " ").trim().slice(0, 48);
+        validatedMultidayPickup = {
+          name: pickupName.slice(0, 140),
+          shortLabel,
+          lat: pLat,
+          lng: pLng
+        };
+      }
+
       if (body.multidayStops !== undefined) {
         if (!Array.isArray(body.multidayStops) || body.multidayStops.length !== tourDays) {
           return jsonError(
@@ -783,8 +826,11 @@ export async function onRequestPost(context) {
       routeDurationMins = distResult.durationMins;
     } else {
       distanceKm = multidayIncludedKm;
-      if (validatedMultidayStops.length >= 2) {
-        const routeSequence = [...validatedMultidayStops];
+      const routeSequence = [
+        ...(validatedMultidayPickup ? [validatedMultidayPickup] : []),
+        ...validatedMultidayStops
+      ];
+      if (routeSequence.length >= 2) {
         if (multidayRoundTripReturn) {
           const firstStop = routeSequence[0];
           const lastStop = routeSequence[routeSequence.length - 1];
@@ -908,13 +954,14 @@ export async function onRequestPost(context) {
       0,
       40
     );
+    const multidayLeadStop = validatedMultidayPickup || validatedMultidayStops[0] || null;
     const effectiveOriginCoords =
-      tripMode === "multiday" && validatedMultidayStops.length > 0
-        ? { lat: validatedMultidayStops[0].lat, lng: validatedMultidayStops[0].lng }
+      tripMode === "multiday" && multidayLeadStop
+        ? { lat: multidayLeadStop.lat, lng: multidayLeadStop.lng }
         : originCoords;
     const effectiveOriginName =
-      tripMode === "multiday" && validatedMultidayStops.length > 0
-        ? validatedMultidayStops[0].name
+      tripMode === "multiday" && multidayLeadStop
+        ? multidayLeadStop.name
         : verifiedOriginName;
     const effectiveDestName =
       tripMode === "multiday" && validatedMultidayStops.length > 0
@@ -968,13 +1015,14 @@ export async function onRequestPost(context) {
               plannedKm: distanceKm,
               excessKm: multidayExcessKm,
               extraKmFeeUsd: multidayExtraKmFeeUsd
-            }
+            },
+            validatedMultidayPickup
           )
         : rawUserNotes;
 
     const serverWaypointLabel =
       tripMode === "multiday"
-        ? formatMultidayWaypointLabel(tourDays, validatedMultidayStops, multidayRoundTripReturn)
+        ? formatMultidayWaypointLabel(tourDays, validatedMultidayStops, multidayRoundTripReturn, validatedMultidayPickup)
         : "Direct Express Transfer";
     const serverDurationText =
       tripMode === "multiday"

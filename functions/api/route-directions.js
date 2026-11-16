@@ -91,8 +91,9 @@ function validateMultiStopInput(rawStops) {
     }
   }
 
-  if (!Array.isArray(stopsList) || stopsList.length < 2 || stopsList.length > 15) {
-    return { ok: false, error: "stops must be an array of 2 to 15 waypoints" };
+  // Supports Day 1 Pickup + up to 14 daily overnight bases + optional Round-Trip return = 16 waypoints.
+  if (!Array.isArray(stopsList) || stopsList.length < 2 || stopsList.length > 16) {
+    return { ok: false, error: "stops must be an array of 2 to 16 waypoints" };
   }
 
   const validated = [];

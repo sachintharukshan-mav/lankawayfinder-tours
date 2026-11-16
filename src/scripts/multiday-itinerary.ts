@@ -24,6 +24,8 @@ export const SRI_LANKA_PIN_BOUNDS = {
   maxLng: 81.95
 } as const;
 
+export const PICKUP_SLOT_INDEX = -1;
+
 export interface SriLankaHub {
   key: string;
   label: string;
@@ -88,6 +90,7 @@ export interface MultidayPreset {
   label: string;
   badge: string;
   description: string;
+  pickupHubKey?: string;
   hubKeys: string[];
 }
 
@@ -119,12 +122,15 @@ export interface MultidayStateSnapshot {
   minEndDate: string;
   maxEndDate: string;
   tourDays: number;
+  pickupStop: MultidayDayStop;
+  hasPickup: boolean;
   days: MultidayDayStop[];
   activeDayIndex: number;
   activePresetId: string | null;
   includeRoundTripReturn: boolean;
   route: MultidayRouteTelemetry | null;
   isComplete: boolean;
+  isPickupMissing: boolean;
   incompleteDayNumber: number | null;
   filledCount: number;
   collapsedStopCount: number;
@@ -428,23 +434,26 @@ export const MULTIDAY_STARTER_PRESETS: MultidayPreset[] = [
     id: "5-day-hills-heritage",
     label: "5-Day Hills & Heritage",
     badge: "5 Days",
-    description: "CMB → Sigiriya → Kandy → Ella → Galle Fort",
-    hubKeys: ["cmb-airport", "sigiriya", "kandy", "ella", "galle-fort"]
+    description: "Pickup CMB → Sigiriya → Kandy → Tea Country → Ella → Galle Fort",
+    pickupHubKey: "cmb-airport",
+    hubKeys: ["sigiriya", "kandy", "nuwara-eliya", "ella", "galle-fort"]
   },
   {
     id: "7-day-classic-loop",
     label: "7-Day Classic Loop",
     badge: "7 Days",
-    description: "CMB → 2N Sigiriya → Kandy → Nuwara Eliya → Ella → Galle Fort",
-    hubKeys: ["cmb-airport", "sigiriya", "sigiriya", "kandy", "nuwara-eliya", "ella", "galle-fort"]
+    description: "Pickup CMB → 2N Sigiriya → Kandy → Nuwara Eliya → Ella → Yala → Galle Fort",
+    pickupHubKey: "cmb-airport",
+    hubKeys: ["sigiriya", "sigiriya", "kandy", "nuwara-eliya", "ella", "yala", "galle-fort"]
   },
   {
     id: "10-day-island-explorer",
     label: "10-Day Island Explorer",
     badge: "10 Days",
-    description: "CMB → Sigiriya → Polonnaruwa → Kandy → Tea Country → Ella → Yala → Mirissa → Galle → CMB",
+    description: "Pickup CMB → Negombo → Sigiriya → Polonnaruwa → Kandy → Ella → Yala → Mirissa → Galle → Bentota",
+    pickupHubKey: "cmb-airport",
     hubKeys: [
-      "cmb-airport",
+      "negombo",
       "sigiriya",
       "polonnaruwa",
       "kandy",
@@ -453,7 +462,7 @@ export const MULTIDAY_STARTER_PRESETS: MultidayPreset[] = [
       "yala",
       "mirissa",
       "galle-fort",
-      "cmb-airport"
+      "bentota"
     ]
   }
 ];
@@ -765,6 +774,7 @@ export class MultidayItineraryController {
   private readonly defaultStartDate: string;
   private readonly defaultDaysCount: number;
   private readonly defaultIncludeRoundTrip: boolean;
+  private readonly defaultPickupHub: SriLankaHub;
   private readonly fetcher: typeof fetch;
   private readonly onStateChange: (snapshot: MultidayStateSnapshot) => void;
   private readonly onRequestMapPickDay?: (dayIndex: number) => void;
@@ -774,6 +784,7 @@ export class MultidayItineraryController {
   private minEndDate: string;
   private maxEndDate: string;
   private tourDays: number;
+  private pickupStop: MultidayDayStop;
   private days: MultidayDayStop[] = [];
   private activeDayIndex = 0;
   private activePresetId: string | null = null;
@@ -838,9 +849,11 @@ export class MultidayItineraryController {
     this.defaultIncludeRoundTrip = this.includeRoundTripReturn;
 
     const cmbHub = HUB_BY_KEY.get("cmb-airport") || SRI_LANKA_MULTIDAY_HUBS[0];
+    this.defaultPickupHub = cmbHub;
+    this.pickupStop = makeHubDayStop(0, this.startDate, cmbHub);
     this.days = Array.from({ length: this.tourDays }, (_, idx) => {
       const dayDate = addIsoDays(this.startDate, idx);
-      return idx === 0 && cmbHub ? makeHubDayStop(1, dayDate, cmbHub) : makeEmptyDayStop(idx + 1, dayDate);
+      return makeEmptyDayStop(idx + 1, dayDate);
     });
   }
 
@@ -868,11 +881,21 @@ export class MultidayItineraryController {
     this.syncRouteAndEmit();
   }
 
-  public getDefaults(): { startDate: string; tourDays: number; includeRoundTripReturn: boolean } {
+  public getDefaults(): {
+    startDate: string;
+    tourDays: number;
+    includeRoundTripReturn: boolean;
+    pickupLat: number;
+    pickupLng: number;
+    pickupName: string;
+  } {
     return {
       startDate: this.defaultStartDate,
       tourDays: this.defaultDaysCount,
-      includeRoundTripReturn: this.defaultIncludeRoundTrip
+      includeRoundTripReturn: this.defaultIncludeRoundTrip,
+      pickupLat: this.defaultPickupHub.lat,
+      pickupLng: this.defaultPickupHub.lng,
+      pickupName: this.defaultPickupHub.label
     };
   }
 
@@ -900,6 +923,7 @@ export class MultidayItineraryController {
     this.maxEndDate = clamped.maxEndDate;
     this.tourDays = clamped.tourDays;
 
+    this.pickupStop = makeHubDayStop(0, this.startDate, this.defaultPickupHub);
     this.days = Array.from({ length: this.tourDays }, (_, idx) => {
       const dayDate = addIsoDays(this.startDate, idx);
       return makeEmptyDayStop(idx + 1, dayDate);
@@ -909,11 +933,14 @@ export class MultidayItineraryController {
   }
 
   public getSnapshot(): MultidayStateSnapshot {
+    const filledPickup = this.getFilledPickup();
     const filledDays = this.getFilledDays();
-    const rawStops = filledDays.map((d) => ({ lat: d.lat as number, lng: d.lng as number }));
+    const routeWaypoints = this.getRouteWaypoints();
+    const rawStops = routeWaypoints.map((d) => ({ lat: d.lat, lng: d.lng }));
     if (
       this.includeRoundTripReturn &&
       filledDays.length >= 2 &&
+      routeWaypoints.length >= 2 &&
       !coordsEqualAtPrecision(rawStops[0], rawStops[rawStops.length - 1], 4)
     ) {
       rawStops.push({ lat: rawStops[0].lat, lng: rawStops[0].lng });
@@ -926,6 +953,8 @@ export class MultidayItineraryController {
       minEndDate: this.minEndDate,
       maxEndDate: this.maxEndDate,
       tourDays: this.tourDays,
+      pickupStop: { ...this.pickupStop },
+      hasPickup: Boolean(filledPickup),
       days: this.days.map((d) => ({ ...d })),
       activeDayIndex: this.activeDayIndex,
       activePresetId: this.activePresetId,
@@ -939,7 +968,8 @@ export class MultidayItineraryController {
             returnLeg: this.currentRoute.returnLeg ? { ...this.currentRoute.returnLeg } : null
           }
         : null,
-      isComplete: firstEmptyIdx === -1 && this.days.length >= this.minDays,
+      isComplete: Boolean(filledPickup) && firstEmptyIdx === -1 && this.days.length >= this.minDays,
+      isPickupMissing: !filledPickup,
       incompleteDayNumber: firstEmptyIdx === -1 ? null : firstEmptyIdx + 1,
       filledCount: filledDays.length,
       collapsedStopCount: collapsed.length,
@@ -958,6 +988,7 @@ export class MultidayItineraryController {
     this.minEndDate = clamped.minEndDate;
     this.maxEndDate = clamped.maxEndDate;
     this.tourDays = clamped.tourDays;
+    this.pickupStop = { ...this.pickupStop, day: 0, date: this.startDate };
 
     const resized: MultidayDayStop[] = [];
     for (let i = 0; i < this.tourDays; i++) {
@@ -1011,6 +1042,8 @@ export class MultidayItineraryController {
     this.tourDays = clamped.tourDays;
     this.activePresetId = preset.id;
 
+    const pickupHub = HUB_BY_KEY.get(preset.pickupHubKey || "cmb-airport") || this.defaultPickupHub;
+    this.pickupStop = makeHubDayStop(0, this.startDate, pickupHub);
     this.days = preset.hubKeys.slice(0, this.tourDays).map((hubKey, idx) => {
       const date = addIsoDays(this.startDate, idx);
       const hub = HUB_BY_KEY.get(hubKey);
@@ -1020,30 +1053,75 @@ export class MultidayItineraryController {
     this.syncRouteAndEmit();
   }
 
-  public focusDay(dayIndex: number): void {
-    if (dayIndex < 0 || dayIndex >= this.tourDays) return;
-    if (this.activeDayIndex === dayIndex) return;
-    this.activeDayIndex = dayIndex;
+  private isValidSlot(slotIndex: number): boolean {
+    return slotIndex === PICKUP_SLOT_INDEX || (slotIndex >= 0 && slotIndex < this.tourDays);
+  }
+
+  private getSlotStop(slotIndex: number): MultidayDayStop | null {
+    if (slotIndex === PICKUP_SLOT_INDEX) return this.pickupStop;
+    if (slotIndex >= 0 && slotIndex < this.days.length) return this.days[slotIndex];
+    return null;
+  }
+
+  private setSlotStop(slotIndex: number, nextStop: MultidayDayStop): void {
+    if (slotIndex === PICKUP_SLOT_INDEX) {
+      this.pickupStop = { ...nextStop, day: 0, date: this.startDate };
+      return;
+    }
+    if (slotIndex >= 0 && slotIndex < this.days.length) {
+      this.days[slotIndex] = { ...nextStop, day: slotIndex + 1, date: this.days[slotIndex].date };
+    }
+  }
+
+  public focusSlot(slotIndex: number): void {
+    if (!this.isValidSlot(slotIndex)) return;
+    if (this.activeDayIndex === slotIndex) return;
+    this.activeDayIndex = slotIndex;
     this.emitSnapshot();
+  }
+
+  public focusDay(dayIndex: number): void {
+    this.focusSlot(dayIndex);
+  }
+
+  public focusPickup(): void {
+    this.focusSlot(PICKUP_SLOT_INDEX);
+  }
+
+  public requestMapPickForSlot(slotIndex: number): void {
+    if (!this.isValidSlot(slotIndex)) return;
+    this.activeDayIndex = slotIndex;
+    this.emitSnapshot();
+    this.onRequestMapPickDay?.(slotIndex);
   }
 
   public requestMapPickForDay(dayIndex: number): void {
-    if (dayIndex < 0 || dayIndex >= this.tourDays) return;
-    this.activeDayIndex = dayIndex;
-    this.emitSnapshot();
-    this.onRequestMapPickDay?.(dayIndex);
+    this.requestMapPickForSlot(dayIndex);
+  }
+
+  public requestMapPickForPickup(): void {
+    this.requestMapPickForSlot(PICKUP_SLOT_INDEX);
+  }
+
+  public setSlotFromHub(slotIndex: number, hub: SriLankaHub): void {
+    if (!this.isValidSlot(slotIndex)) return;
+    this.cancelDayAutocomplete(slotIndex);
+    this.daySessionTokens.delete(slotIndex);
+    this.activePresetId = null;
+    this.activeDayIndex = slotIndex;
+
+    const existing = this.getSlotStop(slotIndex);
+    const dayNum = slotIndex === PICKUP_SLOT_INDEX ? 0 : slotIndex + 1;
+    this.setSlotStop(slotIndex, makeHubDayStop(dayNum, existing?.date || this.startDate, hub));
+    this.syncRouteAndEmit();
   }
 
   public setDayFromHub(dayIndex: number, hub: SriLankaHub): void {
-    if (dayIndex < 0 || dayIndex >= this.tourDays) return;
-    this.cancelDayAutocomplete(dayIndex);
-    this.daySessionTokens.delete(dayIndex);
-    this.activePresetId = null;
-    this.activeDayIndex = dayIndex;
+    this.setSlotFromHub(dayIndex, hub);
+  }
 
-    const existing = this.days[dayIndex];
-    this.days[dayIndex] = makeHubDayStop(dayIndex + 1, existing.date, hub);
-    this.syncRouteAndEmit();
+  public setPickupFromHub(hub: SriLankaHub): void {
+    this.setSlotFromHub(PICKUP_SLOT_INDEX, hub);
   }
 
   public setDayFromSameAsPrevious(dayIndex: number): boolean {
@@ -1071,44 +1149,65 @@ export class MultidayItineraryController {
     return true;
   }
 
-  public setDayFromMapCoords(dayIndex: number, rawLat: number, rawLng: number): void {
-    if (dayIndex < 0 || dayIndex >= this.tourDays) return;
+  public setSlotFromMapCoords(slotIndex: number, rawLat: number, rawLng: number): void {
+    if (!this.isValidSlot(slotIndex)) return;
     if (!Number.isFinite(rawLat) || !Number.isFinite(rawLng)) return;
 
-    this.cancelDayAutocomplete(dayIndex);
-    this.daySessionTokens.delete(dayIndex);
+    this.cancelDayAutocomplete(slotIndex);
+    this.daySessionTokens.delete(slotIndex);
     this.activePresetId = null;
-    this.activeDayIndex = dayIndex;
+    this.activeDayIndex = slotIndex;
 
     const { lat, lng } = clampToSriLankaPinBounds(rawLat, rawLng);
     const resolved = formatPinDisplayName(lat, lng, 2.0);
-    const current = this.days[dayIndex];
+    const current = this.getSlotStop(slotIndex);
 
-    this.days[dayIndex] = {
-      day: dayIndex + 1,
-      date: current.date,
+    this.setSlotStop(slotIndex, {
+      day: slotIndex === PICKUP_SLOT_INDEX ? 0 : slotIndex + 1,
+      date: current?.date || this.startDate,
       name: resolved.name,
       shortLabel: resolved.shortLabel,
       lat,
       lng,
       source: "map-pin"
-    };
+    });
+    this.syncRouteAndEmit();
+  }
+
+  public setDayFromMapCoords(dayIndex: number, rawLat: number, rawLng: number): void {
+    this.setSlotFromMapCoords(dayIndex, rawLat, rawLng);
+  }
+
+  public setPickupFromMapCoords(rawLat: number, rawLng: number): void {
+    this.setSlotFromMapCoords(PICKUP_SLOT_INDEX, rawLat, rawLng);
+  }
+
+  public clearSlot(slotIndex: number): void {
+    if (!this.isValidSlot(slotIndex)) return;
+    this.cancelDayAutocomplete(slotIndex);
+    this.daySessionTokens.delete(slotIndex);
+    this.activePresetId = null;
+    this.activeDayIndex = slotIndex;
+    const current = this.getSlotStop(slotIndex);
+    this.setSlotStop(
+      slotIndex,
+      makeEmptyDayStop(slotIndex === PICKUP_SLOT_INDEX ? 0 : slotIndex + 1, current?.date || this.startDate)
+    );
     this.syncRouteAndEmit();
   }
 
   public clearDay(dayIndex: number): void {
-    if (dayIndex < 0 || dayIndex >= this.tourDays) return;
-    this.cancelDayAutocomplete(dayIndex);
-    this.daySessionTokens.delete(dayIndex);
-    this.activePresetId = null;
-    this.activeDayIndex = dayIndex;
-    this.days[dayIndex] = makeEmptyDayStop(dayIndex + 1, this.days[dayIndex].date);
-    this.syncRouteAndEmit();
+    this.clearSlot(dayIndex);
   }
 
-  public updateDayQueryText(dayIndex: number, rawValue: string): void {
-    if (dayIndex < 0 || dayIndex >= this.tourDays) return;
-    const current = this.days[dayIndex];
+  public clearPickup(): void {
+    this.clearSlot(PICKUP_SLOT_INDEX);
+  }
+
+  public updateSlotQueryText(slotIndex: number, rawValue: string): void {
+    if (!this.isValidSlot(slotIndex)) return;
+    const current = this.getSlotStop(slotIndex);
+    if (!current) return;
     const trimmed = rawValue.trim();
 
     if (current.lat !== null && current.lng !== null && trimmed === current.name.trim()) {
@@ -1117,15 +1216,15 @@ export class MultidayItineraryController {
 
     this.activePresetId = null;
     const hadCoords = current.lat !== null || current.lng !== null;
-    this.days[dayIndex] = {
-      day: dayIndex + 1,
+    this.setSlotStop(slotIndex, {
+      day: slotIndex === PICKUP_SLOT_INDEX ? 0 : slotIndex + 1,
       date: current.date,
       name: rawValue,
       shortLabel: trimmed ? compactShortLabel(trimmed) : "",
       lat: null,
       lng: null,
       source: "empty"
-    };
+    });
 
     if (hadCoords) {
       this.syncRouteAndEmit();
@@ -1134,13 +1233,21 @@ export class MultidayItineraryController {
     }
   }
 
-  public searchPlacesForDay(
-    dayIndex: number,
+  public updateDayQueryText(dayIndex: number, rawValue: string): void {
+    this.updateSlotQueryText(dayIndex, rawValue);
+  }
+
+  public updatePickupQueryText(rawValue: string): void {
+    this.updateSlotQueryText(PICKUP_SLOT_INDEX, rawValue);
+  }
+
+  public searchPlacesForSlot(
+    slotIndex: number,
     rawQuery: string,
     onResults: (res: MultidayPlacesSearchResult) => void
   ): void {
-    if (dayIndex < 0 || dayIndex >= this.tourDays) return;
-    this.cancelDayAutocomplete(dayIndex);
+    if (!this.isValidSlot(slotIndex)) return;
+    this.cancelDayAutocomplete(slotIndex);
 
     const q = rawQuery.trim();
     const localHubs = matchCuratedMultidayHubs(q, q.length === 0 ? 8 : 5);
@@ -1165,13 +1272,13 @@ export class MultidayItineraryController {
 
     onResults({ localHubs, predictions: [], loading: true });
 
-    const seq = (this.daySearchSeq.get(dayIndex) ?? 0) + 1;
-    this.daySearchSeq.set(dayIndex, seq);
+    const seq = (this.daySearchSeq.get(slotIndex) ?? 0) + 1;
+    this.daySearchSeq.set(slotIndex, seq);
 
     const timer = setTimeout(async () => {
-      this.dayDebounceTimers.delete(dayIndex);
-      if (this.daySearchSeq.get(dayIndex) !== seq) return;
-      if (this.days[dayIndex]?.name.trim() !== q) return;
+      this.dayDebounceTimers.delete(slotIndex);
+      if (this.daySearchSeq.get(slotIndex) !== seq) return;
+      if (this.getSlotStop(slotIndex)?.name.trim() !== q) return;
 
       const latestCached = getBoundedMap(this.predictionsCache, cacheKey);
       if (latestCached !== undefined) {
@@ -1186,16 +1293,17 @@ export class MultidayItineraryController {
       }
 
       const controller = new AbortController();
-      this.dayAbortControllers.set(dayIndex, controller);
-      const token = this.getOrCreateDaySessionToken(dayIndex);
+      this.dayAbortControllers.set(slotIndex, controller);
+      const token = this.getOrCreateDaySessionToken(slotIndex);
       this.apiCallStats.placesCalls += 1;
 
       try {
+        const isPickupFlag = slotIndex === PICKUP_SLOT_INDEX ? "true" : "false";
         const res = await this.fetcher(
-          `/api/places-autocomplete?q=${encodeURIComponent(q)}&isPickup=false&sessionToken=${encodeURIComponent(token)}`,
+          `/api/places-autocomplete?q=${encodeURIComponent(q)}&isPickup=${isPickupFlag}&sessionToken=${encodeURIComponent(token)}`,
           { signal: controller.signal }
         );
-        if (controller.signal.aborted || this.daySearchSeq.get(dayIndex) !== seq) return;
+        if (controller.signal.aborted || this.daySearchSeq.get(slotIndex) !== seq) return;
 
         const data = await res.json().catch(() => ({}));
         if (!res.ok) {
@@ -1228,18 +1336,33 @@ export class MultidayItineraryController {
           error: err?.message || "Network error"
         });
       } finally {
-        if (this.dayAbortControllers.get(dayIndex) === controller) {
-          this.dayAbortControllers.delete(dayIndex);
+        if (this.dayAbortControllers.get(slotIndex) === controller) {
+          this.dayAbortControllers.delete(slotIndex);
         }
       }
     }, 420);
 
-    this.dayDebounceTimers.set(dayIndex, timer);
+    this.dayDebounceTimers.set(slotIndex, timer);
   }
 
-  public async selectPredictionForDay(dayIndex: number, pred: PlacePrediction): Promise<boolean> {
-    if (dayIndex < 0 || dayIndex >= this.tourDays) return false;
-    this.cancelDayAutocomplete(dayIndex);
+  public searchPlacesForDay(
+    dayIndex: number,
+    rawQuery: string,
+    onResults: (res: MultidayPlacesSearchResult) => void
+  ): void {
+    this.searchPlacesForSlot(dayIndex, rawQuery, onResults);
+  }
+
+  public searchPlacesForPickup(
+    rawQuery: string,
+    onResults: (res: MultidayPlacesSearchResult) => void
+  ): void {
+    this.searchPlacesForSlot(PICKUP_SLOT_INDEX, rawQuery, onResults);
+  }
+
+  public async selectPredictionForSlot(slotIndex: number, pred: PlacePrediction): Promise<boolean> {
+    if (!this.isValidSlot(slotIndex)) return false;
+    this.cancelDayAutocomplete(slotIndex);
 
     const placeId = String(pred.placeId || "").trim();
     const displayLabel = pred.mainText || pred.fullText;
@@ -1248,13 +1371,13 @@ export class MultidayItineraryController {
       const cached = getBoundedMap(this.placeDetailsCache, placeId);
       if (cached) {
         this.apiCallStats.detailsCacheHits += 1;
-        this.daySessionTokens.delete(dayIndex);
-        this.commitResolvedPlace(dayIndex, displayLabel, cached.lat, cached.lng, placeId);
+        this.daySessionTokens.delete(slotIndex);
+        this.commitResolvedPlace(slotIndex, displayLabel, cached.lat, cached.lng, placeId);
         return true;
       }
 
-      const sessionToken = this.daySessionTokens.get(dayIndex) || "";
-      this.daySessionTokens.delete(dayIndex);
+      const sessionToken = this.daySessionTokens.get(slotIndex) || "";
+      this.daySessionTokens.delete(slotIndex);
       this.apiCallStats.detailsCalls += 1;
 
       try {
@@ -1277,7 +1400,7 @@ export class MultidayItineraryController {
               address: String(data.address || pred.fullText || displayLabel)
             };
             setBoundedMap(this.placeDetailsCache, placeId, detail, 80);
-            this.commitResolvedPlace(dayIndex, displayLabel, detail.lat, detail.lng, placeId);
+            this.commitResolvedPlace(slotIndex, displayLabel, detail.lat, detail.lng, placeId);
             return true;
           }
         }
@@ -1288,11 +1411,19 @@ export class MultidayItineraryController {
 
     const fallbackHub = matchExactCuratedHub(pred.mainText) || matchExactCuratedHub(pred.fullText);
     if (fallbackHub) {
-      this.setDayFromHub(dayIndex, fallbackHub);
+      this.setSlotFromHub(slotIndex, fallbackHub);
       return true;
     }
 
     return false;
+  }
+
+  public selectPredictionForDay(dayIndex: number, pred: PlacePrediction): Promise<boolean> {
+    return this.selectPredictionForSlot(dayIndex, pred);
+  }
+
+  public selectPredictionForPickup(pred: PlacePrediction): Promise<boolean> {
+    return this.selectPredictionForSlot(PICKUP_SLOT_INDEX, pred);
   }
 
   public destroy(): void {
@@ -1301,25 +1432,25 @@ export class MultidayItineraryController {
   }
 
   private commitResolvedPlace(
-    dayIndex: number,
+    slotIndex: number,
     name: string,
     lat: number,
     lng: number,
     placeId?: string
   ): void {
     this.activePresetId = null;
-    this.activeDayIndex = dayIndex;
-    const current = this.days[dayIndex];
-    this.days[dayIndex] = {
-      day: dayIndex + 1,
-      date: current.date,
+    this.activeDayIndex = slotIndex;
+    const current = this.getSlotStop(slotIndex);
+    this.setSlotStop(slotIndex, {
+      day: slotIndex === PICKUP_SLOT_INDEX ? 0 : slotIndex + 1,
+      date: current?.date || this.startDate,
       name,
       shortLabel: compactShortLabel(name),
       placeId,
       lat,
       lng,
       source: "places"
-    };
+    });
     this.syncRouteAndEmit();
   }
 
@@ -1375,8 +1506,32 @@ export class MultidayItineraryController {
     );
   }
 
+  private getFilledPickup(): (MultidayDayStop & { lat: number; lng: number }) | null {
+    if (
+      typeof this.pickupStop.lat === "number" &&
+      typeof this.pickupStop.lng === "number" &&
+      Number.isFinite(this.pickupStop.lat) &&
+      Number.isFinite(this.pickupStop.lng)
+    ) {
+      return {
+        ...this.pickupStop,
+        day: 0,
+        date: this.startDate,
+        lat: this.pickupStop.lat,
+        lng: this.pickupStop.lng
+      };
+    }
+    return null;
+  }
+
+  private getRouteWaypoints(): Array<MultidayDayStop & { lat: number; lng: number }> {
+    const filledPickup = this.getFilledPickup();
+    const filledDays = this.getFilledDays();
+    return filledPickup ? [filledPickup, ...filledDays] : filledDays;
+  }
+
   private buildFallbackMetrics(
-    filledDays: Array<MultidayDayStop & { lat: number; lng: number }>,
+    _routeWaypoints: Array<MultidayDayStop & { lat: number; lng: number }>,
     collapsed: Array<{ lat: number; lng: number }>
   ): CachedRouteEntry {
     const legs: Array<{ distanceKm: number; durationMins: number }> = [];
@@ -1404,7 +1559,7 @@ export class MultidayItineraryController {
   }
 
   private mapDayLegs(
-    filledDays: Array<MultidayDayStop & { lat: number; lng: number }>,
+    routeWaypoints: Array<MultidayDayStop & { lat: number; lng: number }>,
     collapsedLegs: Array<{ distanceKm: number; durationMins: number }>
   ): {
     dayLegs: Array<MultidayLegMetric | null>;
@@ -1413,9 +1568,10 @@ export class MultidayItineraryController {
     const byDayIndex: Array<MultidayLegMetric | null> = Array.from({ length: this.tourDays }, () => null);
     let collapsedLegCursor = 0;
 
-    for (let i = 1; i < filledDays.length; i++) {
-      const prev = filledDays[i - 1];
-      const curr = filledDays[i];
+    for (let i = 1; i < routeWaypoints.length; i++) {
+      const prev = routeWaypoints[i - 1];
+      const curr = routeWaypoints[i];
+      if (curr.day < 1) continue;
       const targetIdx = curr.day - 1;
       if (coordsEqualAtPrecision(prev, curr, 4)) {
         byDayIndex[targetIdx] = {
@@ -1456,7 +1612,7 @@ export class MultidayItineraryController {
   private applyRouteEntry(
     routeKey: string,
     entry: CachedRouteEntry,
-    filledDays: Array<MultidayDayStop & { lat: number; lng: number }>,
+    routeWaypoints: Array<MultidayDayStop & { lat: number; lng: number }>,
     opts: {
       isEstimated?: boolean;
       cacheHit?: boolean;
@@ -1465,18 +1621,18 @@ export class MultidayItineraryController {
       routeError?: string;
     } = {}
   ): void {
-    const { dayLegs, nextLegCursor } = this.mapDayLegs(filledDays, entry.legs);
+    const { dayLegs, nextLegCursor } = this.mapDayLegs(routeWaypoints, entry.legs);
     let returnLeg: MultidayLegMetric | null = null;
-    if (opts.appendedReturn && filledDays.length >= 2) {
-      const first = filledDays[0];
-      const last = filledDays[filledDays.length - 1];
+    if (opts.appendedReturn && routeWaypoints.length >= 2) {
+      const first = routeWaypoints[0];
+      const last = routeWaypoints[routeWaypoints.length - 1];
       const rawReturn = entry.legs[nextLegCursor];
       if (rawReturn) {
         returnLeg = {
           distanceKm: rawReturn.distanceKm,
           durationMins: rawReturn.durationMins,
           fromDay: last.day,
-          toDay: 1,
+          toDay: first.day,
           sameBase: false
         };
       } else {
@@ -1485,7 +1641,7 @@ export class MultidayItineraryController {
           distanceKm: km,
           durationMins: km > 0 ? Math.max(20, Math.round((km / 48) * 60)) : 0,
           fromDay: last.day,
-          toDay: 1,
+          toDay: first.day,
           sameBase: false
         };
       }
@@ -1512,14 +1668,15 @@ export class MultidayItineraryController {
 
   private syncRouteAndEmit(): void {
     const filledDays = this.getFilledDays();
-    const first = filledDays[0];
-    const last = filledDays[filledDays.length - 1];
-    const alreadyReturnsToStart = filledDays.length >= 2 && coordsEqualAtPrecision(first, last, 4);
-    const appendedReturn =
-      this.includeRoundTripReturn && filledDays.length >= 2 && !alreadyReturnsToStart;
-    const roundTripClosed = filledDays.length >= 2 && (alreadyReturnsToStart || appendedReturn);
+    const routeWaypoints = this.getRouteWaypoints();
+    const first = routeWaypoints[0];
+    const last = routeWaypoints[routeWaypoints.length - 1];
+    const canCloseLoop = filledDays.length >= 2 && routeWaypoints.length >= 2;
+    const alreadyReturnsToStart = canCloseLoop && coordsEqualAtPrecision(first, last, 4);
+    const appendedReturn = this.includeRoundTripReturn && canCloseLoop && !alreadyReturnsToStart;
+    const roundTripClosed = canCloseLoop && (alreadyReturnsToStart || appendedReturn);
 
-    const routeStops: Array<{ lat: number; lng: number }> = filledDays.map((d) => ({
+    const routeStops: Array<{ lat: number; lng: number }> = routeWaypoints.map((d) => ({
       lat: d.lat,
       lng: d.lng
     }));
@@ -1529,7 +1686,7 @@ export class MultidayItineraryController {
 
     const collapsed = collapseConsecutiveStops(routeStops, 4);
 
-    if (filledDays.length === 0) {
+    if (routeWaypoints.length === 0) {
       this.cancelPendingRoute();
       this.activeRouteSignature = "";
       this.currentRoute = null;
@@ -1551,7 +1708,7 @@ export class MultidayItineraryController {
         collapsedStopCount: collapsed.length,
         isRoadPolyline: false
       };
-      this.applyRouteEntry(signature, entry, filledDays, {
+      this.applyRouteEntry(signature, entry, routeWaypoints, {
         isEstimated: false,
         appendedReturn: false,
         roundTripClosed: filledDays.length >= 2
@@ -1567,7 +1724,7 @@ export class MultidayItineraryController {
         this.apiCallStats.routesCacheHits += 1;
       }
       this.activeRouteSignature = signature;
-      this.applyRouteEntry(signature, cached, filledDays, {
+      this.applyRouteEntry(signature, cached, routeWaypoints, {
         isEstimated: false,
         cacheHit: true,
         appendedReturn,
@@ -1579,8 +1736,8 @@ export class MultidayItineraryController {
 
     // Immediate numeric estimate while debounced Google/OSRM road geometry loads (no straight-line map polyline)
     this.activeRouteSignature = signature;
-    const previewEntry = this.buildFallbackMetrics(filledDays, collapsed);
-    this.applyRouteEntry(signature, previewEntry, filledDays, {
+    const previewEntry = this.buildFallbackMetrics(routeWaypoints, collapsed);
+    this.applyRouteEntry(signature, previewEntry, routeWaypoints, {
       isEstimated: true,
       appendedReturn,
       roundTripClosed
@@ -1601,7 +1758,7 @@ export class MultidayItineraryController {
       const recheckCached = getBoundedMap(this.routeCache, signature);
       if (recheckCached) {
         this.apiCallStats.routesCacheHits += 1;
-        this.applyRouteEntry(signature, recheckCached, this.getFilledDays(), {
+        this.applyRouteEntry(signature, recheckCached, this.getRouteWaypoints(), {
           isEstimated: false,
           cacheHit: true,
           appendedReturn,
@@ -1632,7 +1789,7 @@ export class MultidayItineraryController {
           !Array.isArray(data.coordinates) ||
           data.coordinates.length < 2
         ) {
-          this.applyRouteEntry(signature, previewEntry, this.getFilledDays(), {
+          this.applyRouteEntry(signature, previewEntry, this.getRouteWaypoints(), {
             isEstimated: true,
             appendedReturn,
             roundTripClosed,
@@ -1660,7 +1817,7 @@ export class MultidayItineraryController {
         setBoundedMap(this.routeCache, signature, resolvedEntry, 40);
 
         if (this.activeRouteSignature === signature) {
-          this.applyRouteEntry(signature, resolvedEntry, this.getFilledDays(), {
+          this.applyRouteEntry(signature, resolvedEntry, this.getRouteWaypoints(), {
             isEstimated: false,
             cacheHit: String(data.cacheStatus || "").toUpperCase() === "HIT",
             appendedReturn,
@@ -1670,7 +1827,7 @@ export class MultidayItineraryController {
         }
       } catch (err: any) {
         if (err?.name === "AbortError") return;
-        this.applyRouteEntry(signature, previewEntry, this.getFilledDays(), {
+        this.applyRouteEntry(signature, previewEntry, this.getRouteWaypoints(), {
           isEstimated: true,
           appendedReturn,
           roundTripClosed,

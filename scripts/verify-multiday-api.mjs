@@ -277,7 +277,7 @@ async function runSuite() {
       const badPayloads = [
         { stops: [] },
         { stops: [{ lat: 7.1808, lng: 79.8841 }] },
-        { stops: makeStops(16) },
+        { stops: [...makeStops(14), { lat: 6.4258, lng: 79.9999 }, { lat: 6.3, lng: 80.1 }, { lat: 7.1808, lng: 79.8841 }] },
         { stops: "not-an-array" },
         { stops: [{ lat: 7.1808, lng: 79.8841 }, { lat: 12.5, lng: 80.0 }] },
         { stops: [{ lat: 7.1808, lng: 79.8841 }, { lat: "bad", lng: 80.0 }] }
@@ -1080,6 +1080,151 @@ async function runSuite() {
       assert.equal(row.distance_km, 723);
       assert.ok(row.special_notes.includes("Verified Route: ~723 km across 5 days (Fixed total prepaid online)."));
       assert.ok(row.special_notes.includes("vehicle parking charges"));
+    });
+
+    await test("4.4 POST /api/route-directions supports 16-stop circuit (Pickup + 14 Days + Return) within <= 10 intermediates", async () => {
+      const capturedBatches = [];
+      globalThis.fetch = async (url, init) => {
+        const u = String(url);
+        if (u.includes("routes.googleapis.com/directions/v2:computeRoutes")) {
+          const parsedBody = JSON.parse(init.body);
+          capturedBatches.push(parsedBody);
+          const legCount = (parsedBody.intermediates?.length || 0) + 1;
+          return new Response(
+            JSON.stringify({
+              routes: [
+                {
+                  distanceMeters: legCount * 42000,
+                  duration: `${legCount * 3200}s`,
+                  polyline: {
+                    encodedPolyline: encodePolyline([
+                      [7.1808, 79.8841],
+                      [7.55, 80.35],
+                      [7.957, 80.7603]
+                    ])
+                  },
+                  legs: Array.from({ length: legCount }, () => ({ distanceMeters: 42000, duration: "3200s" }))
+                }
+              ]
+            }),
+            { status: 200, headers: { "Content-Type": "application/json" } }
+          );
+        }
+        throw new Error(`Unexpected fetch URL: ${u}`);
+      };
+
+      const fourteen = makeStops(14);
+      const sixteenCircuit = [
+        ...fourteen,
+        { name: "Bentota Coastal", lat: 6.4258, lng: 79.9999 },
+        { lat: fourteen[0].lat, lng: fourteen[0].lng }
+      ];
+      const res = await routeDirectionsHandler.onRequest({
+        request: makeMapsPostRequest("/api/route-directions", { stops: sixteenCircuit }),
+        env: { GOOGLE_MAPS_SERVER_KEY: "test-key" }
+      });
+      assert.equal(res.status, 200);
+      const data = await res.json();
+      assert.equal(capturedBatches.length, 2);
+      assert.equal(capturedBatches[0].intermediates.length, 10);
+      assert.equal(capturedBatches[1].intermediates.length, 3);
+      assert.equal(data.collapsedStopCount, 16);
+      assert.equal(data.legs.length, 15);
+    });
+
+    await test("4.5 POST /api/create-payment validates multidayPickup + Day 1 Overnight Base on same arrival date", async () => {
+      const d1 = createInMemoryD1();
+      const env = {
+        DB: d1,
+        GENIE_ENV: "sandbox",
+        BOOKING_TOKEN_SECRET: TEST_TOKEN_SECRET,
+        FORMSUBMIT_ENDPOINT: "disabled"
+      };
+
+      const invalidPickupPayload = {
+        ...buildMultidayPayload({
+          tourDays: 3,
+          stops: [
+            { name: "Colombo City", lat: 6.9271, lng: 79.8612 },
+            { name: "Sigiriya Lion Rock", lat: 7.9570, lng: 80.7603 },
+            { name: "Kandy Tooth Relic", lat: 7.2906, lng: 80.6337 }
+          ]
+        }),
+        multidayPickup: { name: "Outside Bounds", lat: 13.08, lng: 80.27 }
+      };
+      const badRes = await createPaymentHandler.onRequestPost({
+        request: makeMapsPostRequest("/api/create-payment", invalidPickupPayload),
+        env
+      });
+      assert.equal(badRes.status, 400, "Out-of-bounds multidayPickup must return 400");
+
+      const pickupStop = {
+        name: "Bandaranaike Int'l Airport (CMB)",
+        shortLabel: "CMB Airport",
+        lat: 7.1808,
+        lng: 79.8841
+      };
+      const overnightStops = [
+        { name: "Colombo City", shortLabel: "Colombo", lat: 6.9271, lng: 79.8612 },
+        { name: "Sigiriya Lion Rock", shortLabel: "Sigiriya", lat: 7.9570, lng: 80.7603 },
+        { name: "Kandy Tooth Relic", shortLabel: "Kandy", lat: 7.2906, lng: 80.6337 }
+      ];
+
+      globalThis.fetch = async (url) => {
+        if (String(url).includes("routes.googleapis.com")) {
+          return new Response(
+            JSON.stringify({
+              routes: [
+                {
+                  distanceMeters: 415000,
+                  duration: "28800s",
+                  polyline: { encodedPolyline: encodePolyline([pickupStop, ...overnightStops, pickupStop].map((s) => [s.lat, s.lng])) },
+                  legs: Array.from({ length: 4 }, () => ({ distanceMeters: 103750, duration: "7200s" }))
+                }
+              ]
+            }),
+            { status: 200 }
+          );
+        }
+        throw new Error(`Unexpected fetch during pickup+overnight route warm: ${url}`);
+      };
+
+      const routeRes = await routeDirectionsHandler.onRequest({
+        request: makeMapsPostRequest("/api/route-directions", {
+          stops: [pickupStop, ...overnightStops, pickupStop].map((s) => ({ lat: s.lat, lng: s.lng }))
+        }),
+        env: { GOOGLE_MAPS_SERVER_KEY: "test-key" }
+      });
+      assert.equal(routeRes.status, 200);
+
+      globalThis.fetch = async (url) => {
+        throw new Error(`create-payment must not hit upstream APIs during pickup+overnight test: ${url}`);
+      };
+
+      const validPayload = {
+        ...buildMultidayPayload({ tourDays: 3, vehicleTier: "sedan", passengers: 2, stops: overnightStops }),
+        roundTripReturnToStart: true,
+        multidayPickup: pickupStop,
+        chargeUsd: 256
+      };
+      const validRes = await createPaymentHandler.onRequestPost({
+        request: makeMapsPostRequest("/api/create-payment", validPayload),
+        env
+      });
+      assert.equal(validRes.status, 200);
+      const validJson = await validRes.json();
+      const row = await d1.prepare("SELECT * FROM bookings WHERE booking_id = ?").bind(validJson.bookingId).first();
+      assert.equal(row.origin_name, "Bandaranaike Int'l Airport (CMB)");
+      assert.equal(row.dest_name, "Kandy Tooth Relic");
+      assert.equal(row.distance_km, 415);
+      assert.equal(row.total_usd, 256, "3 days * $80 + round((415 - 375) * 0.40) = $256");
+      assert.equal(
+        row.waypoint_label,
+        "3-Day Circuit (Round Trip): CMB Airport -> Colombo City -> Sigiriya Lion Rock -> Kandy Tooth Relic -> CMB Airport"
+      );
+      assert.ok(row.special_notes.includes(`Day 1 Pickup (${validPayload.pickupDate}): Bandaranaike Int'l Airport (CMB)`));
+      assert.ok(row.special_notes.includes(`Day 1 (${validPayload.pickupDate}): Colombo City`));
+      assert.ok(row.special_notes.includes("Back to Day 1 Pickup (Bandaranaike Int'l Airport (CMB)) [Round Trip]"));
     });
   } finally {
     globalThis.fetch = originalFetch;
