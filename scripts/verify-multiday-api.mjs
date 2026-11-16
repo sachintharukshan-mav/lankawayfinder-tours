@@ -1078,7 +1078,7 @@ async function runSuite() {
       const row = await d1.prepare("SELECT * FROM bookings WHERE booking_id = ?").bind(validJson.bookingId).first();
       assert.equal(row.total_usd, 334, "5 days * $60 + round((723 - 625) * 0.35) = $334");
       assert.equal(row.distance_km, 723);
-      assert.ok(row.special_notes.includes("Extended route (+98 km = +$34 USD) prepaid online"));
+      assert.ok(row.special_notes.includes("Verified Route: ~723 km across 5 days (Fixed total prepaid online)."));
       assert.ok(row.special_notes.includes("vehicle parking charges"));
     });
   } finally {

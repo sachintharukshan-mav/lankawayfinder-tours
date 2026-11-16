@@ -184,11 +184,11 @@ function formatMultidaySpecialNotes(
   }
   const blocks = [header, ...dayLines];
   if (mileageSummary) {
-    const { includedKm, plannedKm, excessKm, extraKmFeeUsd } = mileageSummary;
+    const { includedKm, plannedKm, excessKm } = mileageSummary;
     blocks.push(
       excessKm > 0
-        ? `Mileage Plan: ~${plannedKm} km route vs ${includedKm} km included (${tourDays} x ${MULTIDAY_INCLUDED_KM_PER_DAY} km/day). Extended route (+${excessKm} km = +$${extraKmFeeUsd} USD) prepaid online.`
-        : `Mileage Plan: ${includedKm} km included (${tourDays} x ${MULTIDAY_INCLUDED_KM_PER_DAY} km/day).`
+        ? `Verified Route: ~${plannedKm} km across ${tourDays} days (Fixed total prepaid online).`
+        : `Verified Route: ~${plannedKm} km within ${includedKm} km included (${tourDays} x ${MULTIDAY_INCLUDED_KM_PER_DAY} km/day).`
     );
   }
   blocks.push("Included: Fuel, driver's food & accommodation, tolls, and vehicle parking charges. Anything else is not included.");
@@ -880,10 +880,7 @@ export async function onRequestPost(context) {
         {
           ok: false,
           code: "FARE_UPDATED",
-          error:
-            tripMode === "multiday" && multidayExcessKm > 0
-              ? `Extended route verified at ${distanceKm} km (+${multidayExcessKm} km above ${multidayIncludedKm} km included = $${totalUsd} USD). Please review and click Pay again.`
-              : `Route distance verified at ${distanceKm} km ($${totalUsd} USD). Please review the updated fare and click Pay again.`,
+          error: `Route distance verified at ${distanceKm} km ($${totalUsd} USD). Please review the updated fare and click Pay again.`,
           updatedUsd: totalUsd,
           updatedLkr: totalLkr,
           updatedDistanceKm: distanceKm,
