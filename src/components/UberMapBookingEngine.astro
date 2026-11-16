@@ -324,6 +324,13 @@ const { lang = defaultLang } = Astro.props;
             <div class="uber-md-badge-wrap">
               <span id="uber-multiday-days-badge" class="uber-md-days-badge" aria-live="polite">7 Days / 6 Nights • 1,050 km Included</span>
             </div>
+            <button type="button" id="uber-multiday-reset-btn" class="uber-md-reset-btn" aria-disabled="false">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true">
+                <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+                <path d="M3 3v5h5" />
+              </svg>
+              <span>Reset Tour</span>
+            </button>
           </div>
         </div>
 
@@ -1213,6 +1220,7 @@ const { lang = defaultLang } = Astro.props;
     const multidayEndDateInput = document.getElementById("uber-multiday-end-date") as HTMLInputElement | null;
     const multidayDaysBadge = document.getElementById("uber-multiday-days-badge");
     const multidayPresetBtns = document.querySelectorAll<HTMLButtonElement>("[data-multiday-preset]");
+    const multidayResetBtn = document.getElementById("uber-multiday-reset-btn") as HTMLButtonElement | null;
     const multidayRoundTripCheckbox = document.getElementById("uber-multiday-roundtrip") as HTMLInputElement | null;
     const multidayValidationMsg = document.getElementById("uber-multiday-validation-msg");
     const multidayDaysList = document.getElementById("uber-multiday-days-list");
@@ -2950,6 +2958,20 @@ const { lang = defaultLang } = Astro.props;
         multidayApiStatusEl.textContent = `${snap.filledCount}/${snap.tourDays} days set`;
       }
 
+      if (multidayResetBtn) {
+        const defaults = multidayController.getDefaults();
+        const allDaysBlank = snap.days.every(
+          (d) => !d.name.trim() && d.lat === null && d.lng === null
+        );
+        const isCleanDefault =
+          allDaysBlank &&
+          snap.startDate === defaults.startDate &&
+          snap.tourDays === defaults.tourDays &&
+          snap.includeRoundTripReturn === defaults.includeRoundTripReturn &&
+          !snap.activePresetId;
+        multidayResetBtn.setAttribute("aria-disabled", String(isCleanDefault));
+      }
+
       reconcileMultidayDaysDom(snap);
 
       if (multidayReturnRow) {
@@ -3003,7 +3025,7 @@ const { lang = defaultLang } = Astro.props;
           nativeDateInput.value = snap.startDate;
           syncDateDisplay();
         }
-        fromInput.value = day1?.name || "Bandaranaike Int'l Airport (CMB)";
+        fromInput.value = day1?.name?.trim() || "";
         toInput.value =
           lastFilled && lastFilled.day > 1
             ? `${lastFilled.shortLabel} (${snap.tourDays}-Day Circuit)`
@@ -3088,6 +3110,19 @@ const { lang = defaultLang } = Astro.props;
       multidayController.setRoundTripReturn(multidayRoundTripCheckbox.checked);
     });
 
+    multidayResetBtn?.addEventListener("click", (e) => {
+      e.stopPropagation();
+      if (multidayResetBtn.getAttribute("aria-disabled") === "true") return;
+      (window as any).__lwfCancelMapPickMode?.();
+      closeAllDayDropdowns();
+      clearMultidayValidationBanner();
+      multidayController.reset();
+      const day1Input = dayRowRefs.get(0)?.inputEl;
+      if (day1Input) {
+        day1Input.focus({ preventScroll: true });
+      }
+    });
+
     document.addEventListener("click", (e) => {
       const target = e.target as HTMLElement | null;
       if (!target || !target.closest("#uber-multiday-days-list")) {
@@ -3130,6 +3165,7 @@ const { lang = defaultLang } = Astro.props;
         multidayBanner.hidden = false;
         if (barFromLabel) barFromLabel.textContent = "Start Base (Day 1)";
         barToLabel.textContent = "Tour End / Circuit";
+        fromInput.placeholder = "Choose Day 1 Base below...";
         fromInput.readOnly = true;
         toInput.readOnly = true;
         fromDropdown.hidden = true;
@@ -3175,6 +3211,7 @@ const { lang = defaultLang } = Astro.props;
         if (multidayMileageNote) multidayMileageNote.hidden = true;
         if (barFromLabel) barFromLabel.textContent = "From";
         barToLabel.textContent = "To";
+        fromInput.placeholder = "Address, airport, hotel, ...";
         fromInput.readOnly = false;
         toInput.readOnly = false;
 
@@ -6957,6 +6994,48 @@ const { lang = defaultLang } = Astro.props;
     padding: 0.46rem 0.75rem;
     border-radius: 999px;
     white-space: nowrap;
+  }
+
+  .uber-md-reset-btn {
+    appearance: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    min-height: 36px;
+    padding: 0.44rem 0.85rem;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    background: rgba(255, 255, 255, 0.1);
+    color: #F8FAFC;
+    font-size: 0.78rem;
+    font-weight: 800;
+    line-height: 1.2;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, opacity 0.15s ease;
+  }
+
+  .uber-md-reset-btn[aria-disabled="false"]:hover {
+    background: rgba(220, 139, 25, 0.24);
+    border-color: #F3B755;
+    color: #FDE68A;
+  }
+
+  .uber-md-reset-btn:focus-visible {
+    outline: 3px solid #F3B755;
+    outline-offset: 2px;
+  }
+
+  .uber-md-reset-btn[aria-disabled="true"] {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
+  @media (pointer: coarse) {
+    .uber-md-reset-btn {
+      min-height: 44px;
+    }
   }
 
   .uber-multiday-presets-row {

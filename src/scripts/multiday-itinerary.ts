@@ -762,6 +762,9 @@ export class MultidayItineraryController {
   private readonly minDays: number;
   private readonly maxDays: number;
   private readonly todayColombo: string;
+  private readonly defaultStartDate: string;
+  private readonly defaultDaysCount: number;
+  private readonly defaultIncludeRoundTrip: boolean;
   private readonly fetcher: typeof fetch;
   private readonly onStateChange: (snapshot: MultidayStateSnapshot) => void;
   private readonly onRequestMapPickDay?: (dayIndex: number) => void;
@@ -830,6 +833,10 @@ export class MultidayItineraryController {
     this.maxEndDate = clamped.maxEndDate;
     this.tourDays = clamped.tourDays;
 
+    this.defaultStartDate = clamped.startDate;
+    this.defaultDaysCount = clamped.tourDays;
+    this.defaultIncludeRoundTrip = this.includeRoundTripReturn;
+
     const cmbHub = HUB_BY_KEY.get("cmb-airport") || SRI_LANKA_MULTIDAY_HUBS[0];
     this.days = Array.from({ length: this.tourDays }, (_, idx) => {
       const dayDate = addIsoDays(this.startDate, idx);
@@ -858,6 +865,46 @@ export class MultidayItineraryController {
       this.isActivated = true;
     }
     this.activeRouteSignature = "";
+    this.syncRouteAndEmit();
+  }
+
+  public getDefaults(): { startDate: string; tourDays: number; includeRoundTripReturn: boolean } {
+    return {
+      startDate: this.defaultStartDate,
+      tourDays: this.defaultDaysCount,
+      includeRoundTripReturn: this.defaultIncludeRoundTrip
+    };
+  }
+
+  public reset(): void {
+    this.cancelAllDayAutocompletes();
+    this.cancelPendingRoute();
+    this.daySessionTokens.clear();
+    this.activeRouteSignature = "";
+    this.currentRoute = null;
+    this.activePresetId = null;
+    this.activeDayIndex = 0;
+    this.includeRoundTripReturn = this.defaultIncludeRoundTrip;
+
+    const defaultEnd = addIsoDays(this.defaultStartDate, this.defaultDaysCount - 1);
+    const clamped = clampMultidayDates(
+      this.defaultStartDate,
+      defaultEnd,
+      this.todayColombo,
+      this.minDays,
+      this.maxDays
+    );
+    this.startDate = clamped.startDate;
+    this.endDate = clamped.endDate;
+    this.minEndDate = clamped.minEndDate;
+    this.maxEndDate = clamped.maxEndDate;
+    this.tourDays = clamped.tourDays;
+
+    this.days = Array.from({ length: this.tourDays }, (_, idx) => {
+      const dayDate = addIsoDays(this.startDate, idx);
+      return makeEmptyDayStop(idx + 1, dayDate);
+    });
+
     this.syncRouteAndEmit();
   }
 
