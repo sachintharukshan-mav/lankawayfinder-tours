@@ -343,7 +343,7 @@ Set Drop-off to CMB Airport → Switch to Multi-Day → **Multi-Day Private Chau
 Where your driver meets you on **Day 1** — defaults to CMB Airport; change to a Colombo/Negombo hotel if already in Sri Lanka.
 Pickup Driver Meet ✕ Meet & Greet at CMB Arrivals Canopy • Leg to Day 1 calculated from here 📍 Map 3 4 5 6 7 8 9 10 11 12 13 14 Pickup → Drop-off **CMB Airport → Sigiriya** Highway Route **Google Maps Highway Directions** Est. Distance **148 km** Typical Drive Time **3 hrs 15 mins**
 ### Select Your Private Vehicle
-Includes fuel, driver's food & accommodation, tolls & vehicle parking charges **Economy Compact** 👤 1–2 • 🧳 2 Suzuki WagonR / Axia • AC + Expressway Tolls **$57** LKR 17,100 **Comfort Hybrid Sedan** Most Popular 👤 1–3 • 🧳 3 Toyota Prius / Axio • Smooth Highway Ride **$70** LKR 21,000 **Executive KDH Van** Family Pick 👤 4–6 • 🧳 6 Toyota KDH Flat-Roof • Dual AC + Generous Boot **$92** LKR 27,600 **Grand High-Roof Van** 👤 6–9 • 🧳 10 Toyota High-Roof Commuter • Large Group Hold **$107** LKR 32,100 **Included in the price**
+Includes fuel, driver's food & accommodation, tolls & vehicle parking charges **Economy Compact** 👤 1–2 • 🧳 2 Suzuki WagonR / Axia • AC + Expressway Tolls **$57** LKR 18,958 **Comfort Hybrid Sedan** Most Popular 👤 1–3 • 🧳 3 Toyota Prius / Axio • Smooth Highway Ride **$70** LKR 23,282 **Executive KDH Van** Family Pick 👤 4–6 • 🧳 6 Toyota KDH Flat-Roof • Dual AC + Generous Boot **$92** LKR 30,599 **Grand High-Roof Van** 👤 6–9 • 🧳 10 Toyota High-Roof Commuter • Large Group Hold **$107** LKR 35,588 **Included in the price**
 
 - **Fuel** ( for your full trip route )
 - **Driver's food & accommodation**
@@ -351,7 +351,7 @@ Includes fuel, driver's food & accommodation, tolls & vehicle parking charges **
 - **Vehicle parking charges**
 **Not included**
 Anything other than the items listed on the left is **not included** (such as your own hotels, meals, sightseeing tickets, safari jeeps, train tickets, or tips).
-Selected: Comfort Hybrid Sedan (One-Way Transfer) **$70 USD** (LKR 21,000 • 100% All-Inclusive) Book & Pay 100% Online ($70 / LKR 21,000) → 🔒 256-Bit SSL Encrypted • 💳 Dialog Genie IPG • ⚡ 100% Refund Guarantee Pickup: CMB Airport Drop-off: Sigiriya
+Selected: Comfort Hybrid Sedan (One-Way Transfer) **$70 USD** (LKR 23,282 • 100% All-Inclusive) Book & Pay 100% Online ($70 / LKR 23,282) → 🔒 256-Bit SSL Encrypted • 💳 Dialog Genie IPG • ⚡ 100% Refund Guarantee Pickup: CMB Airport Drop-off: Sigiriya
 ✓ Live Google Routes • ✓ CMB Connected • ✓ Highway Tolls Included
 Click anywhere on Sri Lanka to drop your pin (Esc to cancel)
 📍 Pick From
@@ -361,7 +361,7 @@ Road Map Satellite **All-Inclusive Fixed Fare:** No hidden airport parking fees,
 ### Confirm Passenger Details & Pay Full Fare Online
 **CMB Airport → Sigiriya (Comfort Hybrid Sedan)** 148 km • ~3 hrs 15 mins • 2 Passengers • 100% Prepaid
 ✎ Edit Route / Date / Time
-**$70 USD** LKR 21,000 • 100% Full Fare
+**$70 USD** LKR 23,282 • 100% Full Fare
 ## Hire a Private Car or Van with Driver in Sri Lanka
 
 Compare vehicle categories and approximate daily rates. Every multi-day hire includes fuel (125 km/day avg; custom routes fixed automatically), driver's food & accommodation, expressway tolls, and vehicle parking charges. Anything else is not included.
@@ -476,12 +476,12 @@ Every point-to-point transfer starting or ending within 25 km of Bandaranaike In
 
 | Airport Corridor (Both Directions) | Distance & Drive Time | Primary Highway Corridor | Sedan Rate (100% Prepaid) | Quick Load into Booking Engine |
 | --- | --- | --- | --- | --- |
-| CMB Airport ↔ Sigiriya / Dambulla | 148 km • ~3 hrs 15 mins | E04 Central Expressway & A6 Corridor | $70 USD (LKR 21,000) | CMB → Sigiriya &uarr; Sigiriya → CMB &uarr; |
-| CMB Airport ↔ Kandy City | 114 km • ~2 hrs 45 mins | E04 Central Expressway & Kadugannawa Pass | $59 USD (LKR 17,700) | CMB → Kandy &uarr; Kandy → CMB &uarr; |
-| CMB Airport ↔ Galle Fort / Unawatuna | 152 km • ~2 hrs 10 mins | E03 Airport + E01 Southern Expressway | $71 USD (LKR 21,300) | CMB → Galle &uarr; Galle → CMB &uarr; |
-| CMB Airport ↔ Mirissa / Weligama | 178 km • ~2 hrs 30 mins | E03 + E01 Southern Expressway Fast Track | $79 USD (LKR 23,700) | CMB → Mirissa &uarr; Mirissa → CMB &uarr; |
-| CMB Airport ↔ Ella Highlands | 208 km • ~5 hrs 15 mins | E04 Central Exp & Nuwara Eliya / A5 Pass | $88 USD (LKR 26,400) | CMB → Ella &uarr; Ella → CMB &uarr; |
-| CMB Airport ↔ Bentota / Ahungalla | 108 km • ~1 hr 35 mins | E03 + E01 Welipenna Coastal Exit | $57 USD (LKR 17,100) | CMB → Bentota &uarr; Bentota → CMB &uarr; |
+| CMB Airport ↔ Sigiriya / Dambulla | 148 km • ~3 hrs 15 mins | E04 Central Expressway & A6 Corridor | $70 USD (LKR 23,282) | CMB → Sigiriya &uarr; Sigiriya → CMB &uarr; |
+| CMB Airport ↔ Kandy City | 114 km • ~2 hrs 45 mins | E04 Central Expressway & Kadugannawa Pass | $59 USD (LKR 19,623) | CMB → Kandy &uarr; Kandy → CMB &uarr; |
+| CMB Airport ↔ Galle Fort / Unawatuna | 152 km • ~2 hrs 10 mins | E03 Airport + E01 Southern Expressway | $71 USD (LKR 23,615) | CMB → Galle &uarr; Galle → CMB &uarr; |
+| CMB Airport ↔ Mirissa / Weligama | 178 km • ~2 hrs 30 mins | E03 + E01 Southern Expressway Fast Track | $79 USD (LKR 26,275) | CMB → Mirissa &uarr; Mirissa → CMB &uarr; |
+| CMB Airport ↔ Ella Highlands | 208 km • ~5 hrs 15 mins | E04 Central Exp & Nuwara Eliya / A5 Pass | $88 USD (LKR 29,269) | CMB → Ella &uarr; Ella → CMB &uarr; |
+| CMB Airport ↔ Bentota / Ahungalla | 108 km • ~1 hr 35 mins | E03 + E01 Welipenna Coastal Exit | $57 USD (LKR 18,958) | CMB → Bentota &uarr; Bentota → CMB &uarr; |
 
 Book any custom hotel, villa, or airport transfer directly in the live Google Maps engine above, or message our chauffeur desk on WhatsApp:
 [Open Live Point-to-Point Transfer Engine &uarr;](https://lankawayfinder.tours/getting-around/#uber-map-booking) [WhatsApp Chauffeur Desk (+94 77 405 2202)](https://wa.me/94774052202?text=Hi%20LankaWayfinder%2C%20I%20would%20like%20to%20check%20vehicle%20%2B%20driver%20availability.)
@@ -761,7 +761,7 @@ Real-World Cost Engine
 
 Calculate the exact Department of Wildlife Conservation (DWC) foreign entry permits, 15% VAT, and private 4x4 jeep hire fees before you arrive at the gate.
 #### Itemized Gate Fee Breakdown
-Foreign Adult Permits ( 2 × $35 USD) **$70.00** Foreign Child Permits ( 0 × $18 USD) **$0.00** Park Vehicle Entry & DWC Service Surcharge **$5.50** Government VAT (15% on official permit fees) **$11.33** Private Modified 4x4 Jeep & Driver Hire **$45.00** Recommended Wildlife Tracker Tip (Cash at Gate) **$10.00** **Total Estimated Self-Booking Cost:** Approx. 42,500 LKR (cash needed at counter) $141.83 USD Best Practical Value
+Foreign Adult Permits ( 2 × $35 USD) **$70.00** Foreign Child Permits ( 0 × $18 USD) **$0.00** Park Vehicle Entry & DWC Service Surcharge **$5.50** Government VAT (15% on official permit fees) **$11.33** Private Modified 4x4 Jeep & Driver Hire **$45.00** Recommended Wildlife Tracker Tip (Cash at Gate) **$10.00** **Total Estimated Self-Booking Cost:** Approx. 47,173 LKR (cash needed at counter) $141.83 USD Best Practical Value
 #### Why Pre-Clearing on GetYourGuide Saves Money & Time
 At Palatupana (Yala) and Udawalawe gates, self-booking travelers queue 30–45 minutes at 05:45 AM while ticket terminals struggle with card signal. The curated GetYourGuide All-Inclusive package pre-purchases official permits, includes the private 4x4, licensed driver-tracker, hotel pickup, and provides **100% free cancellation up to 24 hours prior**.
 [View Pre-Cleared All-Inclusive Safari on GetYourGuide](https://www.getyourguide.com/tissamaharama-l147871/yala-safari-morningevening-7hours-12-hours-incl-meals-t776345/?partner_id=QOSQVIQ&utm_medium=online_publisher&cmp=lwf_dispatch_calc_yala_en)
@@ -769,10 +769,10 @@ At Palatupana (Yala) and Udawalawe gates, self-booking travelers queue 30–45 m
 
 | National Park | Foreign Adult / Child Permit | Tax & Vehicle Entry | Half-Day / Full-Day 4x4 Jeep | 2-Adult Half-Day Total (Self-Booked) |
 | --- | --- | --- | --- | --- |
-| Yala National Park (Block 1 & 2) | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $45 / $85 USD | $141.83 USD (~42,500 LKR) |
-| Udawalawe National Park | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $40 / $75 USD | $136.83 USD (~41,050 LKR) |
-| Minneriya / Kaudulla | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $45 / $85 USD | $141.83 USD (~42,500 LKR) |
-| Wilpattu National Park | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $55 / $95 USD | $151.83 USD (~45,550 LKR) |
+| Yala National Park (Block 1 & 2) | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $45 / $85 USD | $141.83 USD (~47,173 LKR) |
+| Udawalawe National Park | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $40 / $75 USD | $136.83 USD (~45,510 LKR) |
+| Minneriya / Kaudulla | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $45 / $85 USD | $141.83 USD (~47,173 LKR) |
+| Wilpattu National Park | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $55 / $95 USD | $151.83 USD (~50,499 LKR) |
 
 Strictly Vehicle & Driver Only
 You Book Your Own Hotels • Zero Agency Markups
@@ -1568,7 +1568,7 @@ Real-World Cost Engine
 
 Calculate the exact Department of Wildlife Conservation (DWC) foreign entry permits, 15% VAT, and private 4x4 jeep hire fees before you arrive at the gate.
 #### Itemized Gate Fee Breakdown
-Foreign Adult Permits ( 2 × $35 USD) **$70.00** Foreign Child Permits ( 0 × $18 USD) **$0.00** Park Vehicle Entry & DWC Service Surcharge **$5.50** Government VAT (15% on official permit fees) **$11.33** Private Modified 4x4 Jeep & Driver Hire **$45.00** Recommended Wildlife Tracker Tip (Cash at Gate) **$10.00** **Total Estimated Self-Booking Cost:** Approx. 42,500 LKR (cash needed at counter) $141.83 USD Best Practical Value
+Foreign Adult Permits ( 2 × $35 USD) **$70.00** Foreign Child Permits ( 0 × $18 USD) **$0.00** Park Vehicle Entry & DWC Service Surcharge **$5.50** Government VAT (15% on official permit fees) **$11.33** Private Modified 4x4 Jeep & Driver Hire **$45.00** Recommended Wildlife Tracker Tip (Cash at Gate) **$10.00** **Total Estimated Self-Booking Cost:** Approx. 47,173 LKR (cash needed at counter) $141.83 USD Best Practical Value
 #### Why Pre-Clearing on GetYourGuide Saves Money & Time
 At Palatupana (Yala) and Udawalawe gates, self-booking travelers queue 30–45 minutes at 05:45 AM while ticket terminals struggle with card signal. The curated GetYourGuide All-Inclusive package pre-purchases official permits, includes the private 4x4, licensed driver-tracker, hotel pickup, and provides **100% free cancellation up to 24 hours prior**.
 [View Pre-Cleared All-Inclusive Safari on GetYourGuide](https://www.getyourguide.com/tissamaharama-l147871/yala-safari-morningevening-7hours-12-hours-incl-meals-t776345/?partner_id=QOSQVIQ&utm_medium=online_publisher&cmp=lwf_dispatch_calc_yala_en)
@@ -1576,10 +1576,10 @@ At Palatupana (Yala) and Udawalawe gates, self-booking travelers queue 30–45 m
 
 | National Park | Foreign Adult / Child Permit | Tax & Vehicle Entry | Half-Day / Full-Day 4x4 Jeep | 2-Adult Half-Day Total (Self-Booked) |
 | --- | --- | --- | --- | --- |
-| Yala National Park (Block 1 & 2) | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $45 / $85 USD | $141.83 USD (~42,500 LKR) |
-| Udawalawe National Park | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $40 / $75 USD | $136.83 USD (~41,050 LKR) |
-| Minneriya / Kaudulla | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $45 / $85 USD | $141.83 USD (~42,500 LKR) |
-| Wilpattu National Park | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $55 / $95 USD | $151.83 USD (~45,550 LKR) |
+| Yala National Park (Block 1 & 2) | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $45 / $85 USD | $141.83 USD (~47,173 LKR) |
+| Udawalawe National Park | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $40 / $75 USD | $136.83 USD (~45,510 LKR) |
+| Minneriya / Kaudulla | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $45 / $85 USD | $141.83 USD (~47,173 LKR) |
+| Wilpattu National Park | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $55 / $95 USD | $151.83 USD (~50,499 LKR) |
 
 ## The Step-by-Step Transit Safari Blueprint
 Here is the exact schedule that maximizes wildlife sightings and reaches the beach before sunset:
@@ -1788,7 +1788,7 @@ Real-World Cost Engine
 
 Calculate the exact Department of Wildlife Conservation (DWC) foreign entry permits, 15% VAT, and private 4x4 jeep hire fees before you arrive at the gate.
 #### Itemized Gate Fee Breakdown
-Foreign Adult Permits ( 2 × $35 USD) **$70.00** Foreign Child Permits ( 0 × $18 USD) **$0.00** Park Vehicle Entry & DWC Service Surcharge **$5.50** Government VAT (15% on official permit fees) **$11.33** Private Modified 4x4 Jeep & Driver Hire **$45.00** Recommended Wildlife Tracker Tip (Cash at Gate) **$10.00** **Total Estimated Self-Booking Cost:** Approx. 42,500 LKR (cash needed at counter) $141.83 USD Best Practical Value
+Foreign Adult Permits ( 2 × $35 USD) **$70.00** Foreign Child Permits ( 0 × $18 USD) **$0.00** Park Vehicle Entry & DWC Service Surcharge **$5.50** Government VAT (15% on official permit fees) **$11.33** Private Modified 4x4 Jeep & Driver Hire **$45.00** Recommended Wildlife Tracker Tip (Cash at Gate) **$10.00** **Total Estimated Self-Booking Cost:** Approx. 47,173 LKR (cash needed at counter) $141.83 USD Best Practical Value
 #### Why Pre-Clearing on GetYourGuide Saves Money & Time
 At Palatupana (Yala) and Udawalawe gates, self-booking travelers queue 30–45 minutes at 05:45 AM while ticket terminals struggle with card signal. The curated GetYourGuide All-Inclusive package pre-purchases official permits, includes the private 4x4, licensed driver-tracker, hotel pickup, and provides **100% free cancellation up to 24 hours prior**.
 [View Pre-Cleared All-Inclusive Safari on GetYourGuide](https://www.getyourguide.com/tissamaharama-l147871/yala-safari-morningevening-7hours-12-hours-incl-meals-t776345/?partner_id=QOSQVIQ&utm_medium=online_publisher&cmp=lwf_dispatch_calc_yala_en)
@@ -1796,10 +1796,10 @@ At Palatupana (Yala) and Udawalawe gates, self-booking travelers queue 30–45 m
 
 | National Park | Foreign Adult / Child Permit | Tax & Vehicle Entry | Half-Day / Full-Day 4x4 Jeep | 2-Adult Half-Day Total (Self-Booked) |
 | --- | --- | --- | --- | --- |
-| Yala National Park (Block 1 & 2) | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $45 / $85 USD | $141.83 USD (~42,500 LKR) |
-| Udawalawe National Park | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $40 / $75 USD | $136.83 USD (~41,050 LKR) |
-| Minneriya / Kaudulla | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $45 / $85 USD | $141.83 USD (~42,500 LKR) |
-| Wilpattu National Park | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $55 / $95 USD | $151.83 USD (~45,550 LKR) |
+| Yala National Park (Block 1 & 2) | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $45 / $85 USD | $141.83 USD (~47,173 LKR) |
+| Udawalawe National Park | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $40 / $75 USD | $136.83 USD (~45,510 LKR) |
+| Minneriya / Kaudulla | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $45 / $85 USD | $141.83 USD (~47,173 LKR) |
+| Wilpattu National Park | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $55 / $95 USD | $151.83 USD (~50,499 LKR) |
 
 ## Why Elephants Migrate Between the Three Tanks
 The Great Elephant Gathering is not a static tourist attraction; it is an ancient survival migration driven by water and food.
@@ -2296,7 +2296,7 @@ Real-World Cost Engine
 
 Calculate the exact Department of Wildlife Conservation (DWC) foreign entry permits, 15% VAT, and private 4x4 jeep hire fees before you arrive at the gate.
 #### Itemized Gate Fee Breakdown
-Foreign Adult Permits ( 2 × $35 USD) **$70.00** Foreign Child Permits ( 0 × $18 USD) **$0.00** Park Vehicle Entry & DWC Service Surcharge **$5.50** Government VAT (15% on official permit fees) **$11.33** Private Modified 4x4 Jeep & Driver Hire **$45.00** Recommended Wildlife Tracker Tip (Cash at Gate) **$10.00** **Total Estimated Self-Booking Cost:** Approx. 42,500 LKR (cash needed at counter) $141.83 USD Best Practical Value
+Foreign Adult Permits ( 2 × $35 USD) **$70.00** Foreign Child Permits ( 0 × $18 USD) **$0.00** Park Vehicle Entry & DWC Service Surcharge **$5.50** Government VAT (15% on official permit fees) **$11.33** Private Modified 4x4 Jeep & Driver Hire **$45.00** Recommended Wildlife Tracker Tip (Cash at Gate) **$10.00** **Total Estimated Self-Booking Cost:** Approx. 47,173 LKR (cash needed at counter) $141.83 USD Best Practical Value
 #### Why Pre-Clearing on GetYourGuide Saves Money & Time
 At Palatupana (Yala) and Udawalawe gates, self-booking travelers queue 30–45 minutes at 05:45 AM while ticket terminals struggle with card signal. The curated GetYourGuide All-Inclusive package pre-purchases official permits, includes the private 4x4, licensed driver-tracker, hotel pickup, and provides **100% free cancellation up to 24 hours prior**.
 [View Pre-Cleared All-Inclusive Safari on GetYourGuide](https://www.getyourguide.com/tissamaharama-l147871/yala-safari-morningevening-7hours-12-hours-incl-meals-t776345/?partner_id=QOSQVIQ&utm_medium=online_publisher&cmp=lwf_dispatch_calc_yala_en)
@@ -2304,10 +2304,10 @@ At Palatupana (Yala) and Udawalawe gates, self-booking travelers queue 30–45 m
 
 | National Park | Foreign Adult / Child Permit | Tax & Vehicle Entry | Half-Day / Full-Day 4x4 Jeep | 2-Adult Half-Day Total (Self-Booked) |
 | --- | --- | --- | --- | --- |
-| Yala National Park (Block 1 & 2) | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $45 / $85 USD | $141.83 USD (~42,500 LKR) |
-| Udawalawe National Park | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $40 / $75 USD | $136.83 USD (~41,050 LKR) |
-| Minneriya / Kaudulla | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $45 / $85 USD | $141.83 USD (~42,500 LKR) |
-| Wilpattu National Park | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $55 / $95 USD | $151.83 USD (~45,550 LKR) |
+| Yala National Park (Block 1 & 2) | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $45 / $85 USD | $141.83 USD (~47,173 LKR) |
+| Udawalawe National Park | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $40 / $75 USD | $136.83 USD (~45,510 LKR) |
+| Minneriya / Kaudulla | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $45 / $85 USD | $141.83 USD (~47,173 LKR) |
+| Wilpattu National Park | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $55 / $95 USD | $151.83 USD (~50,499 LKR) |
 
 ## Sightings vs Wilderness Experience
 **Yala National Park (Block 1):** Known worldwide as having one of the highest densities of leopards on earth (*Panthera pardus kotiya*). The open coastal terrain and arid scrubland make cats visible perched on prominent rocky outcrops or strolling along sandy tracks.
@@ -2363,7 +2363,7 @@ Real-World Cost Engine
 
 Calculate the exact Department of Wildlife Conservation (DWC) foreign entry permits, 15% VAT, and private 4x4 jeep hire fees before you arrive at the gate.
 #### Itemized Gate Fee Breakdown
-Foreign Adult Permits ( 2 × $35 USD) **$70.00** Foreign Child Permits ( 0 × $18 USD) **$0.00** Park Vehicle Entry & DWC Service Surcharge **$5.50** Government VAT (15% on official permit fees) **$11.33** Private Modified 4x4 Jeep & Driver Hire **$45.00** Recommended Wildlife Tracker Tip (Cash at Gate) **$10.00** **Total Estimated Self-Booking Cost:** Approx. 42,500 LKR (cash needed at counter) $141.83 USD Best Practical Value
+Foreign Adult Permits ( 2 × $35 USD) **$70.00** Foreign Child Permits ( 0 × $18 USD) **$0.00** Park Vehicle Entry & DWC Service Surcharge **$5.50** Government VAT (15% on official permit fees) **$11.33** Private Modified 4x4 Jeep & Driver Hire **$45.00** Recommended Wildlife Tracker Tip (Cash at Gate) **$10.00** **Total Estimated Self-Booking Cost:** Approx. 47,173 LKR (cash needed at counter) $141.83 USD Best Practical Value
 #### Why Pre-Clearing on GetYourGuide Saves Money & Time
 At Palatupana (Yala) and Udawalawe gates, self-booking travelers queue 30–45 minutes at 05:45 AM while ticket terminals struggle with card signal. The curated GetYourGuide All-Inclusive package pre-purchases official permits, includes the private 4x4, licensed driver-tracker, hotel pickup, and provides **100% free cancellation up to 24 hours prior**.
 [View Pre-Cleared All-Inclusive Safari on GetYourGuide](https://www.getyourguide.com/tissamaharama-l147871/yala-safari-morningevening-7hours-12-hours-incl-meals-t776345/?partner_id=QOSQVIQ&utm_medium=online_publisher&cmp=lwf_dispatch_calc_yala_en)
@@ -2371,10 +2371,10 @@ At Palatupana (Yala) and Udawalawe gates, self-booking travelers queue 30–45 m
 
 | National Park | Foreign Adult / Child Permit | Tax & Vehicle Entry | Half-Day / Full-Day 4x4 Jeep | 2-Adult Half-Day Total (Self-Booked) |
 | --- | --- | --- | --- | --- |
-| Yala National Park (Block 1 & 2) | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $45 / $85 USD | $141.83 USD (~42,500 LKR) |
-| Udawalawe National Park | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $40 / $75 USD | $136.83 USD (~41,050 LKR) |
-| Minneriya / Kaudulla | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $45 / $85 USD | $141.83 USD (~42,500 LKR) |
-| Wilpattu National Park | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $55 / $95 USD | $151.83 USD (~45,550 LKR) |
+| Yala National Park (Block 1 & 2) | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $45 / $85 USD | $141.83 USD (~47,173 LKR) |
+| Udawalawe National Park | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $40 / $75 USD | $136.83 USD (~45,510 LKR) |
+| Minneriya / Kaudulla | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $45 / $85 USD | $141.83 USD (~47,173 LKR) |
+| Wilpattu National Park | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $55 / $95 USD | $151.83 USD (~50,499 LKR) |
 
 ## The Gate Fee Formula Explained (DWC Regulations)
 When calculating a self-booked safari at Yala, Udawalawe, or Wilpattu, the total cost comprises four distinct components:
@@ -2449,7 +2449,7 @@ Real-World Cost Engine
 
 Calculate the exact Department of Wildlife Conservation (DWC) foreign entry permits, 15% VAT, and private 4x4 jeep hire fees before you arrive at the gate.
 #### Itemized Gate Fee Breakdown
-Foreign Adult Permits ( 2 × $35 USD) **$70.00** Foreign Child Permits ( 0 × $18 USD) **$0.00** Park Vehicle Entry & DWC Service Surcharge **$5.50** Government VAT (15% on official permit fees) **$11.33** Private Modified 4x4 Jeep & Driver Hire **$45.00** Recommended Wildlife Tracker Tip (Cash at Gate) **$10.00** **Total Estimated Self-Booking Cost:** Approx. 42,500 LKR (cash needed at counter) $141.83 USD Best Practical Value
+Foreign Adult Permits ( 2 × $35 USD) **$70.00** Foreign Child Permits ( 0 × $18 USD) **$0.00** Park Vehicle Entry & DWC Service Surcharge **$5.50** Government VAT (15% on official permit fees) **$11.33** Private Modified 4x4 Jeep & Driver Hire **$45.00** Recommended Wildlife Tracker Tip (Cash at Gate) **$10.00** **Total Estimated Self-Booking Cost:** Approx. 47,173 LKR (cash needed at counter) $141.83 USD Best Practical Value
 #### Why Pre-Clearing on GetYourGuide Saves Money & Time
 At Palatupana (Yala) and Udawalawe gates, self-booking travelers queue 30–45 minutes at 05:45 AM while ticket terminals struggle with card signal. The curated GetYourGuide All-Inclusive package pre-purchases official permits, includes the private 4x4, licensed driver-tracker, hotel pickup, and provides **100% free cancellation up to 24 hours prior**.
 [View Pre-Cleared All-Inclusive Safari on GetYourGuide](https://www.getyourguide.com/tissamaharama-l147871/yala-safari-morningevening-7hours-12-hours-incl-meals-t776345/?partner_id=QOSQVIQ&utm_medium=online_publisher&cmp=lwf_dispatch_calc_yala_en)
@@ -2457,10 +2457,10 @@ At Palatupana (Yala) and Udawalawe gates, self-booking travelers queue 30–45 m
 
 | National Park | Foreign Adult / Child Permit | Tax & Vehicle Entry | Half-Day / Full-Day 4x4 Jeep | 2-Adult Half-Day Total (Self-Booked) |
 | --- | --- | --- | --- | --- |
-| Yala National Park (Block 1 & 2) | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $45 / $85 USD | $141.83 USD (~42,500 LKR) |
-| Udawalawe National Park | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $40 / $75 USD | $136.83 USD (~41,050 LKR) |
-| Minneriya / Kaudulla | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $45 / $85 USD | $141.83 USD (~42,500 LKR) |
-| Wilpattu National Park | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $55 / $95 USD | $151.83 USD (~45,550 LKR) |
+| Yala National Park (Block 1 & 2) | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $45 / $85 USD | $141.83 USD (~47,173 LKR) |
+| Udawalawe National Park | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $40 / $75 USD | $136.83 USD (~45,510 LKR) |
+| Minneriya / Kaudulla | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $45 / $85 USD | $141.83 USD (~47,173 LKR) |
+| Wilpattu National Park | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $55 / $95 USD | $151.83 USD (~50,499 LKR) |
 
 ## Side-by-Side Comparison: Yala vs Udawalawe
 While both parks fall under DWC management, their topography and animal behaviors differ fundamentally:
@@ -2993,7 +2993,7 @@ Set Drop-off to CMB Airport → Switch to Multi-Day → **Multi-Day Private Chau
 Where your driver meets you on **Day 1** — defaults to CMB Airport; change to a Colombo/Negombo hotel if already in Sri Lanka.
 Pickup Driver Meet ✕ Meet & Greet at CMB Arrivals Canopy • Leg to Day 1 calculated from here 📍 Map 3 4 5 6 7 8 9 10 11 12 13 14 Pickup → Drop-off **CMB Airport → Sigiriya** Highway Route **Google Maps Highway Directions** Est. Distance **148 km** Typical Drive Time **3 hrs 15 mins**
 ### Select Your Private Vehicle
-Includes fuel, driver's food & accommodation, tolls & vehicle parking charges **Economy Compact** 👤 1–2 • 🧳 2 Suzuki WagonR / Axia • AC + Expressway Tolls **$57** LKR 17,100 **Comfort Hybrid Sedan** Most Popular 👤 1–3 • 🧳 3 Toyota Prius / Axio • Smooth Highway Ride **$70** LKR 21,000 **Executive KDH Van** Family Pick 👤 4–6 • 🧳 6 Toyota KDH Flat-Roof • Dual AC + Generous Boot **$92** LKR 27,600 **Grand High-Roof Van** 👤 6–9 • 🧳 10 Toyota High-Roof Commuter • Large Group Hold **$107** LKR 32,100 **Included in the price**
+Includes fuel, driver's food & accommodation, tolls & vehicle parking charges **Economy Compact** 👤 1–2 • 🧳 2 Suzuki WagonR / Axia • AC + Expressway Tolls **$57** LKR 18,958 **Comfort Hybrid Sedan** Most Popular 👤 1–3 • 🧳 3 Toyota Prius / Axio • Smooth Highway Ride **$70** LKR 23,282 **Executive KDH Van** Family Pick 👤 4–6 • 🧳 6 Toyota KDH Flat-Roof • Dual AC + Generous Boot **$92** LKR 30,599 **Grand High-Roof Van** 👤 6–9 • 🧳 10 Toyota High-Roof Commuter • Large Group Hold **$107** LKR 35,588 **Included in the price**
 
 - **Fuel** ( for your full trip route )
 - **Driver's food & accommodation**
@@ -3001,7 +3001,7 @@ Includes fuel, driver's food & accommodation, tolls & vehicle parking charges **
 - **Vehicle parking charges**
 **Not included**
 Anything other than the items listed on the left is **not included** (such as your own hotels, meals, sightseeing tickets, safari jeeps, train tickets, or tips).
-Selected: Comfort Hybrid Sedan (One-Way Transfer) **$70 USD** (LKR 21,000 • 100% All-Inclusive) Book & Pay 100% Online ($70 / LKR 21,000) → 🔒 256-Bit SSL Encrypted • 💳 Dialog Genie IPG • ⚡ 100% Refund Guarantee Pickup: CMB Airport Drop-off: Sigiriya
+Selected: Comfort Hybrid Sedan (One-Way Transfer) **$70 USD** (LKR 23,282 • 100% All-Inclusive) Book & Pay 100% Online ($70 / LKR 23,282) → 🔒 256-Bit SSL Encrypted • 💳 Dialog Genie IPG • ⚡ 100% Refund Guarantee Pickup: CMB Airport Drop-off: Sigiriya
 ✓ Live Google Routes • ✓ CMB Connected • ✓ Highway Tolls Included
 Click anywhere on Sri Lanka to drop your pin (Esc to cancel)
 📍 Pick From
@@ -3011,7 +3011,7 @@ Road Map Satellite **All-Inclusive Fixed Fare:** No hidden airport parking fees,
 ### Confirm Passenger Details & Pay Full Fare Online
 **CMB Airport → Sigiriya (Comfort Hybrid Sedan)** 148 km • ~3 hrs 15 mins • 2 Passengers • 100% Prepaid
 ✎ Edit Route / Date / Time
-**$70 USD** LKR 21,000 • 100% Full Fare
+**$70 USD** LKR 23,282 • 100% Full Fare
 ## Privates Auto oder Van mit Fahrer in Sri Lanka mieten
 
 Vergleichen Sie Fahrzeugkategorien und Tagessätze. Inklusive Kraftstoff (bis 125 km/Tag im Schnitt), Verpflegung & Unterkunft des Fahrers, Autobahnmaut und Parkgebühren. Alles Weitere ist nicht enthalten.
@@ -3885,7 +3885,7 @@ Real-World Cost Engine
 
 Calculate the exact Department of Wildlife Conservation (DWC) foreign entry permits, 15% VAT, and private 4x4 jeep hire fees before you arrive at the gate.
 #### Itemized Gate Fee Breakdown
-Foreign Adult Permits ( 2 × $35 USD) **$70.00** Foreign Child Permits ( 0 × $18 USD) **$0.00** Park Vehicle Entry & DWC Service Surcharge **$5.50** Government VAT (15% on official permit fees) **$11.33** Private Modified 4x4 Jeep & Driver Hire **$45.00** Recommended Wildlife Tracker Tip (Cash at Gate) **$10.00** **Total Estimated Self-Booking Cost:** Approx. 42,500 LKR (cash needed at counter) $141.83 USD Best Practical Value
+Foreign Adult Permits ( 2 × $35 USD) **$70.00** Foreign Child Permits ( 0 × $18 USD) **$0.00** Park Vehicle Entry & DWC Service Surcharge **$5.50** Government VAT (15% on official permit fees) **$11.33** Private Modified 4x4 Jeep & Driver Hire **$45.00** Recommended Wildlife Tracker Tip (Cash at Gate) **$10.00** **Total Estimated Self-Booking Cost:** Approx. 47,173 LKR (cash needed at counter) $141.83 USD Best Practical Value
 #### Why Pre-Clearing on GetYourGuide Saves Money & Time
 At Palatupana (Yala) and Udawalawe gates, self-booking travelers queue 30–45 minutes at 05:45 AM while ticket terminals struggle with card signal. The curated GetYourGuide All-Inclusive package pre-purchases official permits, includes the private 4x4, licensed driver-tracker, hotel pickup, and provides **100% free cancellation up to 24 hours prior**.
 [View Pre-Cleared All-Inclusive Safari on GetYourGuide](https://www.getyourguide.com/tissamaharama-l147871/yala-safari-morningevening-7hours-12-hours-incl-meals-t776345/?partner_id=QOSQVIQ&utm_medium=online_publisher&cmp=lwf_dispatch_calc_yala_de&locale=de-DE)
@@ -3893,10 +3893,10 @@ At Palatupana (Yala) and Udawalawe gates, self-booking travelers queue 30–45 m
 
 | National Park | Foreign Adult / Child Permit | Tax & Vehicle Entry | Half-Day / Full-Day 4x4 Jeep | 2-Adult Half-Day Total (Self-Booked) |
 | --- | --- | --- | --- | --- |
-| Yala National Park (Block 1 & 2) | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $45 / $85 USD | $141.83 USD (~42,500 LKR) |
-| Udawalawe National Park | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $40 / $75 USD | $136.83 USD (~41,050 LKR) |
-| Minneriya / Kaudulla | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $45 / $85 USD | $141.83 USD (~42,500 LKR) |
-| Wilpattu National Park | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $55 / $95 USD | $151.83 USD (~45,550 LKR) |
+| Yala National Park (Block 1 & 2) | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $45 / $85 USD | $141.83 USD (~47,173 LKR) |
+| Udawalawe National Park | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $40 / $75 USD | $136.83 USD (~45,510 LKR) |
+| Minneriya / Kaudulla | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $45 / $85 USD | $141.83 USD (~47,173 LKR) |
+| Wilpattu National Park | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $55 / $95 USD | $151.83 USD (~50,499 LKR) |
 
 ## Critical Route Friction Solvers
 Bergland & Zugreisen 8 min read
@@ -4120,7 +4120,7 @@ Real-World Cost Engine
 
 Calculate the exact Department of Wildlife Conservation (DWC) foreign entry permits, 15% VAT, and private 4x4 jeep hire fees before you arrive at the gate.
 #### Itemized Gate Fee Breakdown
-Foreign Adult Permits ( 2 × $35 USD) **$70.00** Foreign Child Permits ( 0 × $18 USD) **$0.00** Park Vehicle Entry & DWC Service Surcharge **$5.50** Government VAT (15% on official permit fees) **$11.33** Private Modified 4x4 Jeep & Driver Hire **$45.00** Recommended Wildlife Tracker Tip (Cash at Gate) **$10.00** **Total Estimated Self-Booking Cost:** Approx. 42,500 LKR (cash needed at counter) $141.83 USD Best Practical Value
+Foreign Adult Permits ( 2 × $35 USD) **$70.00** Foreign Child Permits ( 0 × $18 USD) **$0.00** Park Vehicle Entry & DWC Service Surcharge **$5.50** Government VAT (15% on official permit fees) **$11.33** Private Modified 4x4 Jeep & Driver Hire **$45.00** Recommended Wildlife Tracker Tip (Cash at Gate) **$10.00** **Total Estimated Self-Booking Cost:** Approx. 47,173 LKR (cash needed at counter) $141.83 USD Best Practical Value
 #### Why Pre-Clearing on GetYourGuide Saves Money & Time
 At Palatupana (Yala) and Udawalawe gates, self-booking travelers queue 30–45 minutes at 05:45 AM while ticket terminals struggle with card signal. The curated GetYourGuide All-Inclusive package pre-purchases official permits, includes the private 4x4, licensed driver-tracker, hotel pickup, and provides **100% free cancellation up to 24 hours prior**.
 [View Pre-Cleared All-Inclusive Safari on GetYourGuide](https://www.getyourguide.com/tissamaharama-l147871/yala-safari-morningevening-7hours-12-hours-incl-meals-t776345/?partner_id=QOSQVIQ&utm_medium=online_publisher&cmp=lwf_dispatch_calc_yala_de&locale=de-DE)
@@ -4128,10 +4128,10 @@ At Palatupana (Yala) and Udawalawe gates, self-booking travelers queue 30–45 m
 
 | National Park | Foreign Adult / Child Permit | Tax & Vehicle Entry | Half-Day / Full-Day 4x4 Jeep | 2-Adult Half-Day Total (Self-Booked) |
 | --- | --- | --- | --- | --- |
-| Yala National Park (Block 1 & 2) | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $45 / $85 USD | $141.83 USD (~42,500 LKR) |
-| Udawalawe National Park | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $40 / $75 USD | $136.83 USD (~41,050 LKR) |
-| Minneriya / Kaudulla | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $45 / $85 USD | $141.83 USD (~42,500 LKR) |
-| Wilpattu National Park | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $55 / $95 USD | $151.83 USD (~45,550 LKR) |
+| Yala National Park (Block 1 & 2) | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $45 / $85 USD | $141.83 USD (~47,173 LKR) |
+| Udawalawe National Park | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $40 / $75 USD | $136.83 USD (~45,510 LKR) |
+| Minneriya / Kaudulla | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $45 / $85 USD | $141.83 USD (~47,173 LKR) |
+| Wilpattu National Park | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $55 / $95 USD | $151.83 USD (~50,499 LKR) |
 
 ## The Step-by-Step Transit Safari Blueprint
 Here is the exact schedule that maximizes wildlife sightings and reaches the beach before sunset:
@@ -4328,7 +4328,7 @@ Real-World Cost Engine
 
 Calculate the exact Department of Wildlife Conservation (DWC) foreign entry permits, 15% VAT, and private 4x4 jeep hire fees before you arrive at the gate.
 #### Itemized Gate Fee Breakdown
-Foreign Adult Permits ( 2 × $35 USD) **$70.00** Foreign Child Permits ( 0 × $18 USD) **$0.00** Park Vehicle Entry & DWC Service Surcharge **$5.50** Government VAT (15% on official permit fees) **$11.33** Private Modified 4x4 Jeep & Driver Hire **$45.00** Recommended Wildlife Tracker Tip (Cash at Gate) **$10.00** **Total Estimated Self-Booking Cost:** Approx. 42,500 LKR (cash needed at counter) $141.83 USD Best Practical Value
+Foreign Adult Permits ( 2 × $35 USD) **$70.00** Foreign Child Permits ( 0 × $18 USD) **$0.00** Park Vehicle Entry & DWC Service Surcharge **$5.50** Government VAT (15% on official permit fees) **$11.33** Private Modified 4x4 Jeep & Driver Hire **$45.00** Recommended Wildlife Tracker Tip (Cash at Gate) **$10.00** **Total Estimated Self-Booking Cost:** Approx. 47,173 LKR (cash needed at counter) $141.83 USD Best Practical Value
 #### Why Pre-Clearing on GetYourGuide Saves Money & Time
 At Palatupana (Yala) and Udawalawe gates, self-booking travelers queue 30–45 minutes at 05:45 AM while ticket terminals struggle with card signal. The curated GetYourGuide All-Inclusive package pre-purchases official permits, includes the private 4x4, licensed driver-tracker, hotel pickup, and provides **100% free cancellation up to 24 hours prior**.
 [View Pre-Cleared All-Inclusive Safari on GetYourGuide](https://www.getyourguide.com/tissamaharama-l147871/yala-safari-morningevening-7hours-12-hours-incl-meals-t776345/?partner_id=QOSQVIQ&utm_medium=online_publisher&cmp=lwf_dispatch_calc_yala_de&locale=de-DE)
@@ -4336,10 +4336,10 @@ At Palatupana (Yala) and Udawalawe gates, self-booking travelers queue 30–45 m
 
 | National Park | Foreign Adult / Child Permit | Tax & Vehicle Entry | Half-Day / Full-Day 4x4 Jeep | 2-Adult Half-Day Total (Self-Booked) |
 | --- | --- | --- | --- | --- |
-| Yala National Park (Block 1 & 2) | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $45 / $85 USD | $141.83 USD (~42,500 LKR) |
-| Udawalawe National Park | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $40 / $75 USD | $136.83 USD (~41,050 LKR) |
-| Minneriya / Kaudulla | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $45 / $85 USD | $141.83 USD (~42,500 LKR) |
-| Wilpattu National Park | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $55 / $95 USD | $151.83 USD (~45,550 LKR) |
+| Yala National Park (Block 1 & 2) | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $45 / $85 USD | $141.83 USD (~47,173 LKR) |
+| Udawalawe National Park | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $40 / $75 USD | $136.83 USD (~45,510 LKR) |
+| Minneriya / Kaudulla | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $45 / $85 USD | $141.83 USD (~47,173 LKR) |
+| Wilpattu National Park | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $55 / $95 USD | $151.83 USD (~50,499 LKR) |
 
 ## Why Elephants Migrate Between the Three Tanks
 The Great Elephant Gathering is not a static tourist attraction; it is an ancient survival migration driven by water and food.
@@ -4813,7 +4813,7 @@ Real-World Cost Engine
 
 Calculate the exact Department of Wildlife Conservation (DWC) foreign entry permits, 15% VAT, and private 4x4 jeep hire fees before you arrive at the gate.
 #### Itemized Gate Fee Breakdown
-Foreign Adult Permits ( 2 × $35 USD) **$70.00** Foreign Child Permits ( 0 × $18 USD) **$0.00** Park Vehicle Entry & DWC Service Surcharge **$5.50** Government VAT (15% on official permit fees) **$11.33** Private Modified 4x4 Jeep & Driver Hire **$45.00** Recommended Wildlife Tracker Tip (Cash at Gate) **$10.00** **Total Estimated Self-Booking Cost:** Approx. 42,500 LKR (cash needed at counter) $141.83 USD Best Practical Value
+Foreign Adult Permits ( 2 × $35 USD) **$70.00** Foreign Child Permits ( 0 × $18 USD) **$0.00** Park Vehicle Entry & DWC Service Surcharge **$5.50** Government VAT (15% on official permit fees) **$11.33** Private Modified 4x4 Jeep & Driver Hire **$45.00** Recommended Wildlife Tracker Tip (Cash at Gate) **$10.00** **Total Estimated Self-Booking Cost:** Approx. 47,173 LKR (cash needed at counter) $141.83 USD Best Practical Value
 #### Why Pre-Clearing on GetYourGuide Saves Money & Time
 At Palatupana (Yala) and Udawalawe gates, self-booking travelers queue 30–45 minutes at 05:45 AM while ticket terminals struggle with card signal. The curated GetYourGuide All-Inclusive package pre-purchases official permits, includes the private 4x4, licensed driver-tracker, hotel pickup, and provides **100% free cancellation up to 24 hours prior**.
 [View Pre-Cleared All-Inclusive Safari on GetYourGuide](https://www.getyourguide.com/tissamaharama-l147871/yala-safari-morningevening-7hours-12-hours-incl-meals-t776345/?partner_id=QOSQVIQ&utm_medium=online_publisher&cmp=lwf_dispatch_calc_yala_de&locale=de-DE)
@@ -4821,10 +4821,10 @@ At Palatupana (Yala) and Udawalawe gates, self-booking travelers queue 30–45 m
 
 | National Park | Foreign Adult / Child Permit | Tax & Vehicle Entry | Half-Day / Full-Day 4x4 Jeep | 2-Adult Half-Day Total (Self-Booked) |
 | --- | --- | --- | --- | --- |
-| Yala National Park (Block 1 & 2) | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $45 / $85 USD | $141.83 USD (~42,500 LKR) |
-| Udawalawe National Park | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $40 / $75 USD | $136.83 USD (~41,050 LKR) |
-| Minneriya / Kaudulla | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $45 / $85 USD | $141.83 USD (~42,500 LKR) |
-| Wilpattu National Park | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $55 / $95 USD | $151.83 USD (~45,550 LKR) |
+| Yala National Park (Block 1 & 2) | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $45 / $85 USD | $141.83 USD (~47,173 LKR) |
+| Udawalawe National Park | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $40 / $75 USD | $136.83 USD (~45,510 LKR) |
+| Minneriya / Kaudulla | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $45 / $85 USD | $141.83 USD (~47,173 LKR) |
+| Wilpattu National Park | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $55 / $95 USD | $151.83 USD (~50,499 LKR) |
 
 ## Sightings vs Wilderness Experience
 **Yala National Park (Block 1):** Known worldwide as having one of the highest densities of leopards on earth (*Panthera pardus kotiya*). The open coastal terrain and arid scrubland make cats visible perched on prominent rocky outcrops or strolling along sandy tracks.
@@ -4878,7 +4878,7 @@ Real-World Cost Engine
 
 Calculate the exact Department of Wildlife Conservation (DWC) foreign entry permits, 15% VAT, and private 4x4 jeep hire fees before you arrive at the gate.
 #### Itemized Gate Fee Breakdown
-Foreign Adult Permits ( 2 × $35 USD) **$70.00** Foreign Child Permits ( 0 × $18 USD) **$0.00** Park Vehicle Entry & DWC Service Surcharge **$5.50** Government VAT (15% on official permit fees) **$11.33** Private Modified 4x4 Jeep & Driver Hire **$45.00** Recommended Wildlife Tracker Tip (Cash at Gate) **$10.00** **Total Estimated Self-Booking Cost:** Approx. 42,500 LKR (cash needed at counter) $141.83 USD Best Practical Value
+Foreign Adult Permits ( 2 × $35 USD) **$70.00** Foreign Child Permits ( 0 × $18 USD) **$0.00** Park Vehicle Entry & DWC Service Surcharge **$5.50** Government VAT (15% on official permit fees) **$11.33** Private Modified 4x4 Jeep & Driver Hire **$45.00** Recommended Wildlife Tracker Tip (Cash at Gate) **$10.00** **Total Estimated Self-Booking Cost:** Approx. 47,173 LKR (cash needed at counter) $141.83 USD Best Practical Value
 #### Why Pre-Clearing on GetYourGuide Saves Money & Time
 At Palatupana (Yala) and Udawalawe gates, self-booking travelers queue 30–45 minutes at 05:45 AM while ticket terminals struggle with card signal. The curated GetYourGuide All-Inclusive package pre-purchases official permits, includes the private 4x4, licensed driver-tracker, hotel pickup, and provides **100% free cancellation up to 24 hours prior**.
 [View Pre-Cleared All-Inclusive Safari on GetYourGuide](https://www.getyourguide.com/tissamaharama-l147871/yala-safari-morningevening-7hours-12-hours-incl-meals-t776345/?partner_id=QOSQVIQ&utm_medium=online_publisher&cmp=lwf_dispatch_calc_yala_de&locale=de-DE)
@@ -4886,10 +4886,10 @@ At Palatupana (Yala) and Udawalawe gates, self-booking travelers queue 30–45 m
 
 | National Park | Foreign Adult / Child Permit | Tax & Vehicle Entry | Half-Day / Full-Day 4x4 Jeep | 2-Adult Half-Day Total (Self-Booked) |
 | --- | --- | --- | --- | --- |
-| Yala National Park (Block 1 & 2) | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $45 / $85 USD | $141.83 USD (~42,500 LKR) |
-| Udawalawe National Park | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $40 / $75 USD | $136.83 USD (~41,050 LKR) |
-| Minneriya / Kaudulla | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $45 / $85 USD | $141.83 USD (~42,500 LKR) |
-| Wilpattu National Park | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $55 / $95 USD | $151.83 USD (~45,550 LKR) |
+| Yala National Park (Block 1 & 2) | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $45 / $85 USD | $141.83 USD (~47,173 LKR) |
+| Udawalawe National Park | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $40 / $75 USD | $136.83 USD (~45,510 LKR) |
+| Minneriya / Kaudulla | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $45 / $85 USD | $141.83 USD (~47,173 LKR) |
+| Wilpattu National Park | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $55 / $95 USD | $151.83 USD (~50,499 LKR) |
 
 ## The Gate Fee Formula Explained (DWC Regulations)
 When calculating a self-booked safari at Yala, Udawalawe, or Wilpattu, the total cost comprises four distinct components:
@@ -4951,7 +4951,7 @@ Real-World Cost Engine
 
 Calculate the exact Department of Wildlife Conservation (DWC) foreign entry permits, 15% VAT, and private 4x4 jeep hire fees before you arrive at the gate.
 #### Itemized Gate Fee Breakdown
-Foreign Adult Permits ( 2 × $35 USD) **$70.00** Foreign Child Permits ( 0 × $18 USD) **$0.00** Park Vehicle Entry & DWC Service Surcharge **$5.50** Government VAT (15% on official permit fees) **$11.33** Private Modified 4x4 Jeep & Driver Hire **$45.00** Recommended Wildlife Tracker Tip (Cash at Gate) **$10.00** **Total Estimated Self-Booking Cost:** Approx. 42,500 LKR (cash needed at counter) $141.83 USD Best Practical Value
+Foreign Adult Permits ( 2 × $35 USD) **$70.00** Foreign Child Permits ( 0 × $18 USD) **$0.00** Park Vehicle Entry & DWC Service Surcharge **$5.50** Government VAT (15% on official permit fees) **$11.33** Private Modified 4x4 Jeep & Driver Hire **$45.00** Recommended Wildlife Tracker Tip (Cash at Gate) **$10.00** **Total Estimated Self-Booking Cost:** Approx. 47,173 LKR (cash needed at counter) $141.83 USD Best Practical Value
 #### Why Pre-Clearing on GetYourGuide Saves Money & Time
 At Palatupana (Yala) and Udawalawe gates, self-booking travelers queue 30–45 minutes at 05:45 AM while ticket terminals struggle with card signal. The curated GetYourGuide All-Inclusive package pre-purchases official permits, includes the private 4x4, licensed driver-tracker, hotel pickup, and provides **100% free cancellation up to 24 hours prior**.
 [View Pre-Cleared All-Inclusive Safari on GetYourGuide](https://www.getyourguide.com/tissamaharama-l147871/yala-safari-morningevening-7hours-12-hours-incl-meals-t776345/?partner_id=QOSQVIQ&utm_medium=online_publisher&cmp=lwf_dispatch_calc_yala_de&locale=de-DE)
@@ -4959,10 +4959,10 @@ At Palatupana (Yala) and Udawalawe gates, self-booking travelers queue 30–45 m
 
 | National Park | Foreign Adult / Child Permit | Tax & Vehicle Entry | Half-Day / Full-Day 4x4 Jeep | 2-Adult Half-Day Total (Self-Booked) |
 | --- | --- | --- | --- | --- |
-| Yala National Park (Block 1 & 2) | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $45 / $85 USD | $141.83 USD (~42,500 LKR) |
-| Udawalawe National Park | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $40 / $75 USD | $136.83 USD (~41,050 LKR) |
-| Minneriya / Kaudulla | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $45 / $85 USD | $141.83 USD (~42,500 LKR) |
-| Wilpattu National Park | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $55 / $95 USD | $151.83 USD (~45,550 LKR) |
+| Yala National Park (Block 1 & 2) | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $45 / $85 USD | $141.83 USD (~47,173 LKR) |
+| Udawalawe National Park | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $40 / $75 USD | $136.83 USD (~45,510 LKR) |
+| Minneriya / Kaudulla | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $45 / $85 USD | $141.83 USD (~47,173 LKR) |
+| Wilpattu National Park | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $55 / $95 USD | $151.83 USD (~50,499 LKR) |
 
 ## Side-by-Side Comparison: Yala vs Udawalawe
 While both parks fall under DWC management, their topography and animal behaviors differ fundamentally:
@@ -5600,7 +5600,7 @@ Set Drop-off to CMB Airport → Switch to Multi-Day → **Multi-Day Private Chau
 Where your driver meets you on **Day 1** — defaults to CMB Airport; change to a Colombo/Negombo hotel if already in Sri Lanka.
 Pickup Driver Meet ✕ Meet & Greet at CMB Arrivals Canopy • Leg to Day 1 calculated from here 📍 Map 3 4 5 6 7 8 9 10 11 12 13 14 Pickup → Drop-off **CMB Airport → Sigiriya** Highway Route **Google Maps Highway Directions** Est. Distance **148 km** Typical Drive Time **3 hrs 15 mins**
 ### Select Your Private Vehicle
-Includes fuel, driver's food & accommodation, tolls & vehicle parking charges **Economy Compact** 👤 1–2 • 🧳 2 Suzuki WagonR / Axia • AC + Expressway Tolls **$57** LKR 17,100 **Comfort Hybrid Sedan** Most Popular 👤 1–3 • 🧳 3 Toyota Prius / Axio • Smooth Highway Ride **$70** LKR 21,000 **Executive KDH Van** Family Pick 👤 4–6 • 🧳 6 Toyota KDH Flat-Roof • Dual AC + Generous Boot **$92** LKR 27,600 **Grand High-Roof Van** 👤 6–9 • 🧳 10 Toyota High-Roof Commuter • Large Group Hold **$107** LKR 32,100 **Included in the price**
+Includes fuel, driver's food & accommodation, tolls & vehicle parking charges **Economy Compact** 👤 1–2 • 🧳 2 Suzuki WagonR / Axia • AC + Expressway Tolls **$57** LKR 18,958 **Comfort Hybrid Sedan** Most Popular 👤 1–3 • 🧳 3 Toyota Prius / Axio • Smooth Highway Ride **$70** LKR 23,282 **Executive KDH Van** Family Pick 👤 4–6 • 🧳 6 Toyota KDH Flat-Roof • Dual AC + Generous Boot **$92** LKR 30,599 **Grand High-Roof Van** 👤 6–9 • 🧳 10 Toyota High-Roof Commuter • Large Group Hold **$107** LKR 35,588 **Included in the price**
 
 - **Fuel** ( for your full trip route )
 - **Driver's food & accommodation**
@@ -5608,7 +5608,7 @@ Includes fuel, driver's food & accommodation, tolls & vehicle parking charges **
 - **Vehicle parking charges**
 **Not included**
 Anything other than the items listed on the left is **not included** (such as your own hotels, meals, sightseeing tickets, safari jeeps, train tickets, or tips).
-Selected: Comfort Hybrid Sedan (One-Way Transfer) **$70 USD** (LKR 21,000 • 100% All-Inclusive) Book & Pay 100% Online ($70 / LKR 21,000) → 🔒 256-Bit SSL Encrypted • 💳 Dialog Genie IPG • ⚡ 100% Refund Guarantee Pickup: CMB Airport Drop-off: Sigiriya
+Selected: Comfort Hybrid Sedan (One-Way Transfer) **$70 USD** (LKR 23,282 • 100% All-Inclusive) Book & Pay 100% Online ($70 / LKR 23,282) → 🔒 256-Bit SSL Encrypted • 💳 Dialog Genie IPG • ⚡ 100% Refund Guarantee Pickup: CMB Airport Drop-off: Sigiriya
 ✓ Live Google Routes • ✓ CMB Connected • ✓ Highway Tolls Included
 Click anywhere on Sri Lanka to drop your pin (Esc to cancel)
 📍 Pick From
@@ -5618,7 +5618,7 @@ Road Map Satellite **All-Inclusive Fixed Fare:** No hidden airport parking fees,
 ### Confirm Passenger Details & Pay Full Fare Online
 **CMB Airport → Sigiriya (Comfort Hybrid Sedan)** 148 km • ~3 hrs 15 mins • 2 Passengers • 100% Prepaid
 ✎ Edit Route / Date / Time
-**$70 USD** LKR 21,000 • 100% Full Fare
+**$70 USD** LKR 23,282 • 100% Full Fare
 ## Alquiler de Coche o Furgoneta con Conductor en Sri Lanka
 
 Compara categorías de vehículos y tarifas diarias. Incluye combustible (125 km/día de media), comidas y alojamiento del conductor, peajes de autopista y aparcamiento del vehículo. Todo lo demás no está incluido.
@@ -6492,7 +6492,7 @@ Real-World Cost Engine
 
 Calculate the exact Department of Wildlife Conservation (DWC) foreign entry permits, 15% VAT, and private 4x4 jeep hire fees before you arrive at the gate.
 #### Itemized Gate Fee Breakdown
-Foreign Adult Permits ( 2 × $35 USD) **$70.00** Foreign Child Permits ( 0 × $18 USD) **$0.00** Park Vehicle Entry & DWC Service Surcharge **$5.50** Government VAT (15% on official permit fees) **$11.33** Private Modified 4x4 Jeep & Driver Hire **$45.00** Recommended Wildlife Tracker Tip (Cash at Gate) **$10.00** **Total Estimated Self-Booking Cost:** Approx. 42,500 LKR (cash needed at counter) $141.83 USD Best Practical Value
+Foreign Adult Permits ( 2 × $35 USD) **$70.00** Foreign Child Permits ( 0 × $18 USD) **$0.00** Park Vehicle Entry & DWC Service Surcharge **$5.50** Government VAT (15% on official permit fees) **$11.33** Private Modified 4x4 Jeep & Driver Hire **$45.00** Recommended Wildlife Tracker Tip (Cash at Gate) **$10.00** **Total Estimated Self-Booking Cost:** Approx. 47,173 LKR (cash needed at counter) $141.83 USD Best Practical Value
 #### Why Pre-Clearing on GetYourGuide Saves Money & Time
 At Palatupana (Yala) and Udawalawe gates, self-booking travelers queue 30–45 minutes at 05:45 AM while ticket terminals struggle with card signal. The curated GetYourGuide All-Inclusive package pre-purchases official permits, includes the private 4x4, licensed driver-tracker, hotel pickup, and provides **100% free cancellation up to 24 hours prior**.
 [View Pre-Cleared All-Inclusive Safari on GetYourGuide](https://www.getyourguide.com/tissamaharama-l147871/yala-safari-morningevening-7hours-12-hours-incl-meals-t776345/?partner_id=QOSQVIQ&utm_medium=online_publisher&cmp=lwf_dispatch_calc_yala_es&locale=es-ES)
@@ -6500,10 +6500,10 @@ At Palatupana (Yala) and Udawalawe gates, self-booking travelers queue 30–45 m
 
 | National Park | Foreign Adult / Child Permit | Tax & Vehicle Entry | Half-Day / Full-Day 4x4 Jeep | 2-Adult Half-Day Total (Self-Booked) |
 | --- | --- | --- | --- | --- |
-| Yala National Park (Block 1 & 2) | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $45 / $85 USD | $141.83 USD (~42,500 LKR) |
-| Udawalawe National Park | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $40 / $75 USD | $136.83 USD (~41,050 LKR) |
-| Minneriya / Kaudulla | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $45 / $85 USD | $141.83 USD (~42,500 LKR) |
-| Wilpattu National Park | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $55 / $95 USD | $151.83 USD (~45,550 LKR) |
+| Yala National Park (Block 1 & 2) | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $45 / $85 USD | $141.83 USD (~47,173 LKR) |
+| Udawalawe National Park | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $40 / $75 USD | $136.83 USD (~45,510 LKR) |
+| Minneriya / Kaudulla | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $45 / $85 USD | $141.83 USD (~47,173 LKR) |
+| Wilpattu National Park | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $55 / $95 USD | $151.83 USD (~50,499 LKR) |
 
 ## Critical Route Friction Solvers
 Tierras Altas y Tren 8 min read
@@ -6737,7 +6737,7 @@ Real-World Cost Engine
 
 Calculate the exact Department of Wildlife Conservation (DWC) foreign entry permits, 15% VAT, and private 4x4 jeep hire fees before you arrive at the gate.
 #### Itemized Gate Fee Breakdown
-Foreign Adult Permits ( 2 × $35 USD) **$70.00** Foreign Child Permits ( 0 × $18 USD) **$0.00** Park Vehicle Entry & DWC Service Surcharge **$5.50** Government VAT (15% on official permit fees) **$11.33** Private Modified 4x4 Jeep & Driver Hire **$45.00** Recommended Wildlife Tracker Tip (Cash at Gate) **$10.00** **Total Estimated Self-Booking Cost:** Approx. 42,500 LKR (cash needed at counter) $141.83 USD Best Practical Value
+Foreign Adult Permits ( 2 × $35 USD) **$70.00** Foreign Child Permits ( 0 × $18 USD) **$0.00** Park Vehicle Entry & DWC Service Surcharge **$5.50** Government VAT (15% on official permit fees) **$11.33** Private Modified 4x4 Jeep & Driver Hire **$45.00** Recommended Wildlife Tracker Tip (Cash at Gate) **$10.00** **Total Estimated Self-Booking Cost:** Approx. 47,173 LKR (cash needed at counter) $141.83 USD Best Practical Value
 #### Why Pre-Clearing on GetYourGuide Saves Money & Time
 At Palatupana (Yala) and Udawalawe gates, self-booking travelers queue 30–45 minutes at 05:45 AM while ticket terminals struggle with card signal. The curated GetYourGuide All-Inclusive package pre-purchases official permits, includes the private 4x4, licensed driver-tracker, hotel pickup, and provides **100% free cancellation up to 24 hours prior**.
 [View Pre-Cleared All-Inclusive Safari on GetYourGuide](https://www.getyourguide.com/tissamaharama-l147871/yala-safari-morningevening-7hours-12-hours-incl-meals-t776345/?partner_id=QOSQVIQ&utm_medium=online_publisher&cmp=lwf_dispatch_calc_yala_es&locale=es-ES)
@@ -6745,10 +6745,10 @@ At Palatupana (Yala) and Udawalawe gates, self-booking travelers queue 30–45 m
 
 | National Park | Foreign Adult / Child Permit | Tax & Vehicle Entry | Half-Day / Full-Day 4x4 Jeep | 2-Adult Half-Day Total (Self-Booked) |
 | --- | --- | --- | --- | --- |
-| Yala National Park (Block 1 & 2) | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $45 / $85 USD | $141.83 USD (~42,500 LKR) |
-| Udawalawe National Park | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $40 / $75 USD | $136.83 USD (~41,050 LKR) |
-| Minneriya / Kaudulla | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $45 / $85 USD | $141.83 USD (~42,500 LKR) |
-| Wilpattu National Park | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $55 / $95 USD | $151.83 USD (~45,550 LKR) |
+| Yala National Park (Block 1 & 2) | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $45 / $85 USD | $141.83 USD (~47,173 LKR) |
+| Udawalawe National Park | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $40 / $75 USD | $136.83 USD (~45,510 LKR) |
+| Minneriya / Kaudulla | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $45 / $85 USD | $141.83 USD (~47,173 LKR) |
+| Wilpattu National Park | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $55 / $95 USD | $151.83 USD (~50,499 LKR) |
 
 ## The Step-by-Step Transit Safari Blueprint
 Here is the exact schedule that maximizes wildlife sightings and reaches the beach before sunset:
@@ -6939,7 +6939,7 @@ Real-World Cost Engine
 
 Calculate the exact Department of Wildlife Conservation (DWC) foreign entry permits, 15% VAT, and private 4x4 jeep hire fees before you arrive at the gate.
 #### Itemized Gate Fee Breakdown
-Foreign Adult Permits ( 2 × $35 USD) **$70.00** Foreign Child Permits ( 0 × $18 USD) **$0.00** Park Vehicle Entry & DWC Service Surcharge **$5.50** Government VAT (15% on official permit fees) **$11.33** Private Modified 4x4 Jeep & Driver Hire **$45.00** Recommended Wildlife Tracker Tip (Cash at Gate) **$10.00** **Total Estimated Self-Booking Cost:** Approx. 42,500 LKR (cash needed at counter) $141.83 USD Best Practical Value
+Foreign Adult Permits ( 2 × $35 USD) **$70.00** Foreign Child Permits ( 0 × $18 USD) **$0.00** Park Vehicle Entry & DWC Service Surcharge **$5.50** Government VAT (15% on official permit fees) **$11.33** Private Modified 4x4 Jeep & Driver Hire **$45.00** Recommended Wildlife Tracker Tip (Cash at Gate) **$10.00** **Total Estimated Self-Booking Cost:** Approx. 47,173 LKR (cash needed at counter) $141.83 USD Best Practical Value
 #### Why Pre-Clearing on GetYourGuide Saves Money & Time
 At Palatupana (Yala) and Udawalawe gates, self-booking travelers queue 30–45 minutes at 05:45 AM while ticket terminals struggle with card signal. The curated GetYourGuide All-Inclusive package pre-purchases official permits, includes the private 4x4, licensed driver-tracker, hotel pickup, and provides **100% free cancellation up to 24 hours prior**.
 [View Pre-Cleared All-Inclusive Safari on GetYourGuide](https://www.getyourguide.com/tissamaharama-l147871/yala-safari-morningevening-7hours-12-hours-incl-meals-t776345/?partner_id=QOSQVIQ&utm_medium=online_publisher&cmp=lwf_dispatch_calc_yala_es&locale=es-ES)
@@ -6947,10 +6947,10 @@ At Palatupana (Yala) and Udawalawe gates, self-booking travelers queue 30–45 m
 
 | National Park | Foreign Adult / Child Permit | Tax & Vehicle Entry | Half-Day / Full-Day 4x4 Jeep | 2-Adult Half-Day Total (Self-Booked) |
 | --- | --- | --- | --- | --- |
-| Yala National Park (Block 1 & 2) | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $45 / $85 USD | $141.83 USD (~42,500 LKR) |
-| Udawalawe National Park | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $40 / $75 USD | $136.83 USD (~41,050 LKR) |
-| Minneriya / Kaudulla | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $45 / $85 USD | $141.83 USD (~42,500 LKR) |
-| Wilpattu National Park | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $55 / $95 USD | $151.83 USD (~45,550 LKR) |
+| Yala National Park (Block 1 & 2) | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $45 / $85 USD | $141.83 USD (~47,173 LKR) |
+| Udawalawe National Park | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $40 / $75 USD | $136.83 USD (~45,510 LKR) |
+| Minneriya / Kaudulla | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $45 / $85 USD | $141.83 USD (~47,173 LKR) |
+| Wilpattu National Park | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $55 / $95 USD | $151.83 USD (~50,499 LKR) |
 
 ## Why Elephants Migrate Between the Three Tanks
 The Great Elephant Gathering is not a static tourist attraction; it is an ancient survival migration driven by water and food.
@@ -7433,7 +7433,7 @@ Real-World Cost Engine
 
 Calculate the exact Department of Wildlife Conservation (DWC) foreign entry permits, 15% VAT, and private 4x4 jeep hire fees before you arrive at the gate.
 #### Itemized Gate Fee Breakdown
-Foreign Adult Permits ( 2 × $35 USD) **$70.00** Foreign Child Permits ( 0 × $18 USD) **$0.00** Park Vehicle Entry & DWC Service Surcharge **$5.50** Government VAT (15% on official permit fees) **$11.33** Private Modified 4x4 Jeep & Driver Hire **$45.00** Recommended Wildlife Tracker Tip (Cash at Gate) **$10.00** **Total Estimated Self-Booking Cost:** Approx. 42,500 LKR (cash needed at counter) $141.83 USD Best Practical Value
+Foreign Adult Permits ( 2 × $35 USD) **$70.00** Foreign Child Permits ( 0 × $18 USD) **$0.00** Park Vehicle Entry & DWC Service Surcharge **$5.50** Government VAT (15% on official permit fees) **$11.33** Private Modified 4x4 Jeep & Driver Hire **$45.00** Recommended Wildlife Tracker Tip (Cash at Gate) **$10.00** **Total Estimated Self-Booking Cost:** Approx. 47,173 LKR (cash needed at counter) $141.83 USD Best Practical Value
 #### Why Pre-Clearing on GetYourGuide Saves Money & Time
 At Palatupana (Yala) and Udawalawe gates, self-booking travelers queue 30–45 minutes at 05:45 AM while ticket terminals struggle with card signal. The curated GetYourGuide All-Inclusive package pre-purchases official permits, includes the private 4x4, licensed driver-tracker, hotel pickup, and provides **100% free cancellation up to 24 hours prior**.
 [View Pre-Cleared All-Inclusive Safari on GetYourGuide](https://www.getyourguide.com/tissamaharama-l147871/yala-safari-morningevening-7hours-12-hours-incl-meals-t776345/?partner_id=QOSQVIQ&utm_medium=online_publisher&cmp=lwf_dispatch_calc_yala_es&locale=es-ES)
@@ -7441,10 +7441,10 @@ At Palatupana (Yala) and Udawalawe gates, self-booking travelers queue 30–45 m
 
 | National Park | Foreign Adult / Child Permit | Tax & Vehicle Entry | Half-Day / Full-Day 4x4 Jeep | 2-Adult Half-Day Total (Self-Booked) |
 | --- | --- | --- | --- | --- |
-| Yala National Park (Block 1 & 2) | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $45 / $85 USD | $141.83 USD (~42,500 LKR) |
-| Udawalawe National Park | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $40 / $75 USD | $136.83 USD (~41,050 LKR) |
-| Minneriya / Kaudulla | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $45 / $85 USD | $141.83 USD (~42,500 LKR) |
-| Wilpattu National Park | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $55 / $95 USD | $151.83 USD (~45,550 LKR) |
+| Yala National Park (Block 1 & 2) | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $45 / $85 USD | $141.83 USD (~47,173 LKR) |
+| Udawalawe National Park | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $40 / $75 USD | $136.83 USD (~45,510 LKR) |
+| Minneriya / Kaudulla | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $45 / $85 USD | $141.83 USD (~47,173 LKR) |
+| Wilpattu National Park | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $55 / $95 USD | $151.83 USD (~50,499 LKR) |
 
 ## Sightings vs Wilderness Experience
 **Yala National Park (Block 1):** Known worldwide as having one of the highest densities of leopards on earth (*Panthera pardus kotiya*). The open coastal terrain and arid scrubland make cats visible perched on prominent rocky outcrops or strolling along sandy tracks.
@@ -7500,7 +7500,7 @@ Real-World Cost Engine
 
 Calculate the exact Department of Wildlife Conservation (DWC) foreign entry permits, 15% VAT, and private 4x4 jeep hire fees before you arrive at the gate.
 #### Itemized Gate Fee Breakdown
-Foreign Adult Permits ( 2 × $35 USD) **$70.00** Foreign Child Permits ( 0 × $18 USD) **$0.00** Park Vehicle Entry & DWC Service Surcharge **$5.50** Government VAT (15% on official permit fees) **$11.33** Private Modified 4x4 Jeep & Driver Hire **$45.00** Recommended Wildlife Tracker Tip (Cash at Gate) **$10.00** **Total Estimated Self-Booking Cost:** Approx. 42,500 LKR (cash needed at counter) $141.83 USD Best Practical Value
+Foreign Adult Permits ( 2 × $35 USD) **$70.00** Foreign Child Permits ( 0 × $18 USD) **$0.00** Park Vehicle Entry & DWC Service Surcharge **$5.50** Government VAT (15% on official permit fees) **$11.33** Private Modified 4x4 Jeep & Driver Hire **$45.00** Recommended Wildlife Tracker Tip (Cash at Gate) **$10.00** **Total Estimated Self-Booking Cost:** Approx. 47,173 LKR (cash needed at counter) $141.83 USD Best Practical Value
 #### Why Pre-Clearing on GetYourGuide Saves Money & Time
 At Palatupana (Yala) and Udawalawe gates, self-booking travelers queue 30–45 minutes at 05:45 AM while ticket terminals struggle with card signal. The curated GetYourGuide All-Inclusive package pre-purchases official permits, includes the private 4x4, licensed driver-tracker, hotel pickup, and provides **100% free cancellation up to 24 hours prior**.
 [View Pre-Cleared All-Inclusive Safari on GetYourGuide](https://www.getyourguide.com/tissamaharama-l147871/yala-safari-morningevening-7hours-12-hours-incl-meals-t776345/?partner_id=QOSQVIQ&utm_medium=online_publisher&cmp=lwf_dispatch_calc_yala_es&locale=es-ES)
@@ -7508,10 +7508,10 @@ At Palatupana (Yala) and Udawalawe gates, self-booking travelers queue 30–45 m
 
 | National Park | Foreign Adult / Child Permit | Tax & Vehicle Entry | Half-Day / Full-Day 4x4 Jeep | 2-Adult Half-Day Total (Self-Booked) |
 | --- | --- | --- | --- | --- |
-| Yala National Park (Block 1 & 2) | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $45 / $85 USD | $141.83 USD (~42,500 LKR) |
-| Udawalawe National Park | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $40 / $75 USD | $136.83 USD (~41,050 LKR) |
-| Minneriya / Kaudulla | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $45 / $85 USD | $141.83 USD (~42,500 LKR) |
-| Wilpattu National Park | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $55 / $95 USD | $151.83 USD (~45,550 LKR) |
+| Yala National Park (Block 1 & 2) | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $45 / $85 USD | $141.83 USD (~47,173 LKR) |
+| Udawalawe National Park | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $40 / $75 USD | $136.83 USD (~45,510 LKR) |
+| Minneriya / Kaudulla | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $45 / $85 USD | $141.83 USD (~47,173 LKR) |
+| Wilpattu National Park | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $55 / $95 USD | $151.83 USD (~50,499 LKR) |
 
 ## The Gate Fee Formula Explained (DWC Regulations)
 When calculating a self-booked safari at Yala, Udawalawe, or Wilpattu, the total cost comprises four distinct components:
@@ -7586,7 +7586,7 @@ Real-World Cost Engine
 
 Calculate the exact Department of Wildlife Conservation (DWC) foreign entry permits, 15% VAT, and private 4x4 jeep hire fees before you arrive at the gate.
 #### Itemized Gate Fee Breakdown
-Foreign Adult Permits ( 2 × $35 USD) **$70.00** Foreign Child Permits ( 0 × $18 USD) **$0.00** Park Vehicle Entry & DWC Service Surcharge **$5.50** Government VAT (15% on official permit fees) **$11.33** Private Modified 4x4 Jeep & Driver Hire **$45.00** Recommended Wildlife Tracker Tip (Cash at Gate) **$10.00** **Total Estimated Self-Booking Cost:** Approx. 42,500 LKR (cash needed at counter) $141.83 USD Best Practical Value
+Foreign Adult Permits ( 2 × $35 USD) **$70.00** Foreign Child Permits ( 0 × $18 USD) **$0.00** Park Vehicle Entry & DWC Service Surcharge **$5.50** Government VAT (15% on official permit fees) **$11.33** Private Modified 4x4 Jeep & Driver Hire **$45.00** Recommended Wildlife Tracker Tip (Cash at Gate) **$10.00** **Total Estimated Self-Booking Cost:** Approx. 47,173 LKR (cash needed at counter) $141.83 USD Best Practical Value
 #### Why Pre-Clearing on GetYourGuide Saves Money & Time
 At Palatupana (Yala) and Udawalawe gates, self-booking travelers queue 30–45 minutes at 05:45 AM while ticket terminals struggle with card signal. The curated GetYourGuide All-Inclusive package pre-purchases official permits, includes the private 4x4, licensed driver-tracker, hotel pickup, and provides **100% free cancellation up to 24 hours prior**.
 [View Pre-Cleared All-Inclusive Safari on GetYourGuide](https://www.getyourguide.com/tissamaharama-l147871/yala-safari-morningevening-7hours-12-hours-incl-meals-t776345/?partner_id=QOSQVIQ&utm_medium=online_publisher&cmp=lwf_dispatch_calc_yala_es&locale=es-ES)
@@ -7594,10 +7594,10 @@ At Palatupana (Yala) and Udawalawe gates, self-booking travelers queue 30–45 m
 
 | National Park | Foreign Adult / Child Permit | Tax & Vehicle Entry | Half-Day / Full-Day 4x4 Jeep | 2-Adult Half-Day Total (Self-Booked) |
 | --- | --- | --- | --- | --- |
-| Yala National Park (Block 1 & 2) | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $45 / $85 USD | $141.83 USD (~42,500 LKR) |
-| Udawalawe National Park | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $40 / $75 USD | $136.83 USD (~41,050 LKR) |
-| Minneriya / Kaudulla | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $45 / $85 USD | $141.83 USD (~42,500 LKR) |
-| Wilpattu National Park | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $55 / $95 USD | $151.83 USD (~45,550 LKR) |
+| Yala National Park (Block 1 & 2) | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $45 / $85 USD | $141.83 USD (~47,173 LKR) |
+| Udawalawe National Park | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $40 / $75 USD | $136.83 USD (~45,510 LKR) |
+| Minneriya / Kaudulla | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $45 / $85 USD | $141.83 USD (~47,173 LKR) |
+| Wilpattu National Park | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $55 / $95 USD | $151.83 USD (~50,499 LKR) |
 
 ## Side-by-Side Comparison: Yala vs Udawalawe
 While both parks fall under DWC management, their topography and animal behaviors differ fundamentally:
@@ -8235,7 +8235,7 @@ Set Drop-off to CMB Airport → Switch to Multi-Day → **Multi-Day Private Chau
 Where your driver meets you on **Day 1** — defaults to CMB Airport; change to a Colombo/Negombo hotel if already in Sri Lanka.
 Pickup Driver Meet ✕ Meet & Greet at CMB Arrivals Canopy • Leg to Day 1 calculated from here 📍 Map 3 4 5 6 7 8 9 10 11 12 13 14 Pickup → Drop-off **CMB Airport → Sigiriya** Highway Route **Google Maps Highway Directions** Est. Distance **148 km** Typical Drive Time **3 hrs 15 mins**
 ### Select Your Private Vehicle
-Includes fuel, driver's food & accommodation, tolls & vehicle parking charges **Economy Compact** 👤 1–2 • 🧳 2 Suzuki WagonR / Axia • AC + Expressway Tolls **$57** LKR 17,100 **Comfort Hybrid Sedan** Most Popular 👤 1–3 • 🧳 3 Toyota Prius / Axio • Smooth Highway Ride **$70** LKR 21,000 **Executive KDH Van** Family Pick 👤 4–6 • 🧳 6 Toyota KDH Flat-Roof • Dual AC + Generous Boot **$92** LKR 27,600 **Grand High-Roof Van** 👤 6–9 • 🧳 10 Toyota High-Roof Commuter • Large Group Hold **$107** LKR 32,100 **Included in the price**
+Includes fuel, driver's food & accommodation, tolls & vehicle parking charges **Economy Compact** 👤 1–2 • 🧳 2 Suzuki WagonR / Axia • AC + Expressway Tolls **$57** LKR 18,958 **Comfort Hybrid Sedan** Most Popular 👤 1–3 • 🧳 3 Toyota Prius / Axio • Smooth Highway Ride **$70** LKR 23,282 **Executive KDH Van** Family Pick 👤 4–6 • 🧳 6 Toyota KDH Flat-Roof • Dual AC + Generous Boot **$92** LKR 30,599 **Grand High-Roof Van** 👤 6–9 • 🧳 10 Toyota High-Roof Commuter • Large Group Hold **$107** LKR 35,588 **Included in the price**
 
 - **Fuel** ( for your full trip route )
 - **Driver's food & accommodation**
@@ -8243,7 +8243,7 @@ Includes fuel, driver's food & accommodation, tolls & vehicle parking charges **
 - **Vehicle parking charges**
 **Not included**
 Anything other than the items listed on the left is **not included** (such as your own hotels, meals, sightseeing tickets, safari jeeps, train tickets, or tips).
-Selected: Comfort Hybrid Sedan (One-Way Transfer) **$70 USD** (LKR 21,000 • 100% All-Inclusive) Book & Pay 100% Online ($70 / LKR 21,000) → 🔒 256-Bit SSL Encrypted • 💳 Dialog Genie IPG • ⚡ 100% Refund Guarantee Pickup: CMB Airport Drop-off: Sigiriya
+Selected: Comfort Hybrid Sedan (One-Way Transfer) **$70 USD** (LKR 23,282 • 100% All-Inclusive) Book & Pay 100% Online ($70 / LKR 23,282) → 🔒 256-Bit SSL Encrypted • 💳 Dialog Genie IPG • ⚡ 100% Refund Guarantee Pickup: CMB Airport Drop-off: Sigiriya
 ✓ Live Google Routes • ✓ CMB Connected • ✓ Highway Tolls Included
 Click anywhere on Sri Lanka to drop your pin (Esc to cancel)
 📍 Pick From
@@ -8253,7 +8253,7 @@ Road Map Satellite **All-Inclusive Fixed Fare:** No hidden airport parking fees,
 ### Confirm Passenger Details & Pay Full Fare Online
 **CMB Airport → Sigiriya (Comfort Hybrid Sedan)** 148 km • ~3 hrs 15 mins • 2 Passengers • 100% Prepaid
 ✎ Edit Route / Date / Time
-**$70 USD** LKR 21,000 • 100% Full Fare
+**$70 USD** LKR 23,282 • 100% Full Fare
 ## Louer une Voiture ou un Van avec Chauffeur au Sri Lanka
 
 Comparez nos catégories et tarifs journaliers. Carburant (125 km/jour en moyenne), repas et hébergement du chauffeur, péages d'autoroute et frais de stationnement inclus. Tout le reste n'est pas inclus.
@@ -9127,7 +9127,7 @@ Real-World Cost Engine
 
 Calculate the exact Department of Wildlife Conservation (DWC) foreign entry permits, 15% VAT, and private 4x4 jeep hire fees before you arrive at the gate.
 #### Itemized Gate Fee Breakdown
-Foreign Adult Permits ( 2 × $35 USD) **$70.00** Foreign Child Permits ( 0 × $18 USD) **$0.00** Park Vehicle Entry & DWC Service Surcharge **$5.50** Government VAT (15% on official permit fees) **$11.33** Private Modified 4x4 Jeep & Driver Hire **$45.00** Recommended Wildlife Tracker Tip (Cash at Gate) **$10.00** **Total Estimated Self-Booking Cost:** Approx. 42,500 LKR (cash needed at counter) $141.83 USD Best Practical Value
+Foreign Adult Permits ( 2 × $35 USD) **$70.00** Foreign Child Permits ( 0 × $18 USD) **$0.00** Park Vehicle Entry & DWC Service Surcharge **$5.50** Government VAT (15% on official permit fees) **$11.33** Private Modified 4x4 Jeep & Driver Hire **$45.00** Recommended Wildlife Tracker Tip (Cash at Gate) **$10.00** **Total Estimated Self-Booking Cost:** Approx. 47,173 LKR (cash needed at counter) $141.83 USD Best Practical Value
 #### Why Pre-Clearing on GetYourGuide Saves Money & Time
 At Palatupana (Yala) and Udawalawe gates, self-booking travelers queue 30–45 minutes at 05:45 AM while ticket terminals struggle with card signal. The curated GetYourGuide All-Inclusive package pre-purchases official permits, includes the private 4x4, licensed driver-tracker, hotel pickup, and provides **100% free cancellation up to 24 hours prior**.
 [View Pre-Cleared All-Inclusive Safari on GetYourGuide](https://www.getyourguide.com/tissamaharama-l147871/yala-safari-morningevening-7hours-12-hours-incl-meals-t776345/?partner_id=QOSQVIQ&utm_medium=online_publisher&cmp=lwf_dispatch_calc_yala_fr&locale=fr-FR)
@@ -9135,10 +9135,10 @@ At Palatupana (Yala) and Udawalawe gates, self-booking travelers queue 30–45 m
 
 | National Park | Foreign Adult / Child Permit | Tax & Vehicle Entry | Half-Day / Full-Day 4x4 Jeep | 2-Adult Half-Day Total (Self-Booked) |
 | --- | --- | --- | --- | --- |
-| Yala National Park (Block 1 & 2) | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $45 / $85 USD | $141.83 USD (~42,500 LKR) |
-| Udawalawe National Park | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $40 / $75 USD | $136.83 USD (~41,050 LKR) |
-| Minneriya / Kaudulla | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $45 / $85 USD | $141.83 USD (~42,500 LKR) |
-| Wilpattu National Park | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $55 / $95 USD | $151.83 USD (~45,550 LKR) |
+| Yala National Park (Block 1 & 2) | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $45 / $85 USD | $141.83 USD (~47,173 LKR) |
+| Udawalawe National Park | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $40 / $75 USD | $136.83 USD (~45,510 LKR) |
+| Minneriya / Kaudulla | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $45 / $85 USD | $141.83 USD (~47,173 LKR) |
+| Wilpattu National Park | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $55 / $95 USD | $151.83 USD (~50,499 LKR) |
 
 ## Critical Route Friction Solvers
 Hauts Plateaux & Train 8 min read
@@ -9372,7 +9372,7 @@ Real-World Cost Engine
 
 Calculate the exact Department of Wildlife Conservation (DWC) foreign entry permits, 15% VAT, and private 4x4 jeep hire fees before you arrive at the gate.
 #### Itemized Gate Fee Breakdown
-Foreign Adult Permits ( 2 × $35 USD) **$70.00** Foreign Child Permits ( 0 × $18 USD) **$0.00** Park Vehicle Entry & DWC Service Surcharge **$5.50** Government VAT (15% on official permit fees) **$11.33** Private Modified 4x4 Jeep & Driver Hire **$45.00** Recommended Wildlife Tracker Tip (Cash at Gate) **$10.00** **Total Estimated Self-Booking Cost:** Approx. 42,500 LKR (cash needed at counter) $141.83 USD Best Practical Value
+Foreign Adult Permits ( 2 × $35 USD) **$70.00** Foreign Child Permits ( 0 × $18 USD) **$0.00** Park Vehicle Entry & DWC Service Surcharge **$5.50** Government VAT (15% on official permit fees) **$11.33** Private Modified 4x4 Jeep & Driver Hire **$45.00** Recommended Wildlife Tracker Tip (Cash at Gate) **$10.00** **Total Estimated Self-Booking Cost:** Approx. 47,173 LKR (cash needed at counter) $141.83 USD Best Practical Value
 #### Why Pre-Clearing on GetYourGuide Saves Money & Time
 At Palatupana (Yala) and Udawalawe gates, self-booking travelers queue 30–45 minutes at 05:45 AM while ticket terminals struggle with card signal. The curated GetYourGuide All-Inclusive package pre-purchases official permits, includes the private 4x4, licensed driver-tracker, hotel pickup, and provides **100% free cancellation up to 24 hours prior**.
 [View Pre-Cleared All-Inclusive Safari on GetYourGuide](https://www.getyourguide.com/tissamaharama-l147871/yala-safari-morningevening-7hours-12-hours-incl-meals-t776345/?partner_id=QOSQVIQ&utm_medium=online_publisher&cmp=lwf_dispatch_calc_yala_fr&locale=fr-FR)
@@ -9380,10 +9380,10 @@ At Palatupana (Yala) and Udawalawe gates, self-booking travelers queue 30–45 m
 
 | National Park | Foreign Adult / Child Permit | Tax & Vehicle Entry | Half-Day / Full-Day 4x4 Jeep | 2-Adult Half-Day Total (Self-Booked) |
 | --- | --- | --- | --- | --- |
-| Yala National Park (Block 1 & 2) | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $45 / $85 USD | $141.83 USD (~42,500 LKR) |
-| Udawalawe National Park | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $40 / $75 USD | $136.83 USD (~41,050 LKR) |
-| Minneriya / Kaudulla | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $45 / $85 USD | $141.83 USD (~42,500 LKR) |
-| Wilpattu National Park | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $55 / $95 USD | $151.83 USD (~45,550 LKR) |
+| Yala National Park (Block 1 & 2) | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $45 / $85 USD | $141.83 USD (~47,173 LKR) |
+| Udawalawe National Park | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $40 / $75 USD | $136.83 USD (~45,510 LKR) |
+| Minneriya / Kaudulla | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $45 / $85 USD | $141.83 USD (~47,173 LKR) |
+| Wilpattu National Park | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $55 / $95 USD | $151.83 USD (~50,499 LKR) |
 
 ## The Step-by-Step Transit Safari Blueprint
 Here is the exact schedule that maximizes wildlife sightings and reaches the beach before sunset:
@@ -9575,7 +9575,7 @@ Real-World Cost Engine
 
 Calculate the exact Department of Wildlife Conservation (DWC) foreign entry permits, 15% VAT, and private 4x4 jeep hire fees before you arrive at the gate.
 #### Itemized Gate Fee Breakdown
-Foreign Adult Permits ( 2 × $35 USD) **$70.00** Foreign Child Permits ( 0 × $18 USD) **$0.00** Park Vehicle Entry & DWC Service Surcharge **$5.50** Government VAT (15% on official permit fees) **$11.33** Private Modified 4x4 Jeep & Driver Hire **$45.00** Recommended Wildlife Tracker Tip (Cash at Gate) **$10.00** **Total Estimated Self-Booking Cost:** Approx. 42,500 LKR (cash needed at counter) $141.83 USD Best Practical Value
+Foreign Adult Permits ( 2 × $35 USD) **$70.00** Foreign Child Permits ( 0 × $18 USD) **$0.00** Park Vehicle Entry & DWC Service Surcharge **$5.50** Government VAT (15% on official permit fees) **$11.33** Private Modified 4x4 Jeep & Driver Hire **$45.00** Recommended Wildlife Tracker Tip (Cash at Gate) **$10.00** **Total Estimated Self-Booking Cost:** Approx. 47,173 LKR (cash needed at counter) $141.83 USD Best Practical Value
 #### Why Pre-Clearing on GetYourGuide Saves Money & Time
 At Palatupana (Yala) and Udawalawe gates, self-booking travelers queue 30–45 minutes at 05:45 AM while ticket terminals struggle with card signal. The curated GetYourGuide All-Inclusive package pre-purchases official permits, includes the private 4x4, licensed driver-tracker, hotel pickup, and provides **100% free cancellation up to 24 hours prior**.
 [View Pre-Cleared All-Inclusive Safari on GetYourGuide](https://www.getyourguide.com/tissamaharama-l147871/yala-safari-morningevening-7hours-12-hours-incl-meals-t776345/?partner_id=QOSQVIQ&utm_medium=online_publisher&cmp=lwf_dispatch_calc_yala_fr&locale=fr-FR)
@@ -9583,10 +9583,10 @@ At Palatupana (Yala) and Udawalawe gates, self-booking travelers queue 30–45 m
 
 | National Park | Foreign Adult / Child Permit | Tax & Vehicle Entry | Half-Day / Full-Day 4x4 Jeep | 2-Adult Half-Day Total (Self-Booked) |
 | --- | --- | --- | --- | --- |
-| Yala National Park (Block 1 & 2) | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $45 / $85 USD | $141.83 USD (~42,500 LKR) |
-| Udawalawe National Park | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $40 / $75 USD | $136.83 USD (~41,050 LKR) |
-| Minneriya / Kaudulla | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $45 / $85 USD | $141.83 USD (~42,500 LKR) |
-| Wilpattu National Park | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $55 / $95 USD | $151.83 USD (~45,550 LKR) |
+| Yala National Park (Block 1 & 2) | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $45 / $85 USD | $141.83 USD (~47,173 LKR) |
+| Udawalawe National Park | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $40 / $75 USD | $136.83 USD (~45,510 LKR) |
+| Minneriya / Kaudulla | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $45 / $85 USD | $141.83 USD (~47,173 LKR) |
+| Wilpattu National Park | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $55 / $95 USD | $151.83 USD (~50,499 LKR) |
 
 ## Why Elephants Migrate Between the Three Tanks
 The Great Elephant Gathering is not a static tourist attraction; it is an ancient survival migration driven by water and food.
@@ -10069,7 +10069,7 @@ Real-World Cost Engine
 
 Calculate the exact Department of Wildlife Conservation (DWC) foreign entry permits, 15% VAT, and private 4x4 jeep hire fees before you arrive at the gate.
 #### Itemized Gate Fee Breakdown
-Foreign Adult Permits ( 2 × $35 USD) **$70.00** Foreign Child Permits ( 0 × $18 USD) **$0.00** Park Vehicle Entry & DWC Service Surcharge **$5.50** Government VAT (15% on official permit fees) **$11.33** Private Modified 4x4 Jeep & Driver Hire **$45.00** Recommended Wildlife Tracker Tip (Cash at Gate) **$10.00** **Total Estimated Self-Booking Cost:** Approx. 42,500 LKR (cash needed at counter) $141.83 USD Best Practical Value
+Foreign Adult Permits ( 2 × $35 USD) **$70.00** Foreign Child Permits ( 0 × $18 USD) **$0.00** Park Vehicle Entry & DWC Service Surcharge **$5.50** Government VAT (15% on official permit fees) **$11.33** Private Modified 4x4 Jeep & Driver Hire **$45.00** Recommended Wildlife Tracker Tip (Cash at Gate) **$10.00** **Total Estimated Self-Booking Cost:** Approx. 47,173 LKR (cash needed at counter) $141.83 USD Best Practical Value
 #### Why Pre-Clearing on GetYourGuide Saves Money & Time
 At Palatupana (Yala) and Udawalawe gates, self-booking travelers queue 30–45 minutes at 05:45 AM while ticket terminals struggle with card signal. The curated GetYourGuide All-Inclusive package pre-purchases official permits, includes the private 4x4, licensed driver-tracker, hotel pickup, and provides **100% free cancellation up to 24 hours prior**.
 [View Pre-Cleared All-Inclusive Safari on GetYourGuide](https://www.getyourguide.com/tissamaharama-l147871/yala-safari-morningevening-7hours-12-hours-incl-meals-t776345/?partner_id=QOSQVIQ&utm_medium=online_publisher&cmp=lwf_dispatch_calc_yala_fr&locale=fr-FR)
@@ -10077,10 +10077,10 @@ At Palatupana (Yala) and Udawalawe gates, self-booking travelers queue 30–45 m
 
 | National Park | Foreign Adult / Child Permit | Tax & Vehicle Entry | Half-Day / Full-Day 4x4 Jeep | 2-Adult Half-Day Total (Self-Booked) |
 | --- | --- | --- | --- | --- |
-| Yala National Park (Block 1 & 2) | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $45 / $85 USD | $141.83 USD (~42,500 LKR) |
-| Udawalawe National Park | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $40 / $75 USD | $136.83 USD (~41,050 LKR) |
-| Minneriya / Kaudulla | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $45 / $85 USD | $141.83 USD (~42,500 LKR) |
-| Wilpattu National Park | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $55 / $95 USD | $151.83 USD (~45,550 LKR) |
+| Yala National Park (Block 1 & 2) | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $45 / $85 USD | $141.83 USD (~47,173 LKR) |
+| Udawalawe National Park | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $40 / $75 USD | $136.83 USD (~45,510 LKR) |
+| Minneriya / Kaudulla | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $45 / $85 USD | $141.83 USD (~47,173 LKR) |
+| Wilpattu National Park | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $55 / $95 USD | $151.83 USD (~50,499 LKR) |
 
 ## Sightings vs Wilderness Experience
 **Yala National Park (Block 1):** Known worldwide as having one of the highest densities of leopards on earth (*Panthera pardus kotiya*). The open coastal terrain and arid scrubland make cats visible perched on prominent rocky outcrops or strolling along sandy tracks.
@@ -10136,7 +10136,7 @@ Real-World Cost Engine
 
 Calculate the exact Department of Wildlife Conservation (DWC) foreign entry permits, 15% VAT, and private 4x4 jeep hire fees before you arrive at the gate.
 #### Itemized Gate Fee Breakdown
-Foreign Adult Permits ( 2 × $35 USD) **$70.00** Foreign Child Permits ( 0 × $18 USD) **$0.00** Park Vehicle Entry & DWC Service Surcharge **$5.50** Government VAT (15% on official permit fees) **$11.33** Private Modified 4x4 Jeep & Driver Hire **$45.00** Recommended Wildlife Tracker Tip (Cash at Gate) **$10.00** **Total Estimated Self-Booking Cost:** Approx. 42,500 LKR (cash needed at counter) $141.83 USD Best Practical Value
+Foreign Adult Permits ( 2 × $35 USD) **$70.00** Foreign Child Permits ( 0 × $18 USD) **$0.00** Park Vehicle Entry & DWC Service Surcharge **$5.50** Government VAT (15% on official permit fees) **$11.33** Private Modified 4x4 Jeep & Driver Hire **$45.00** Recommended Wildlife Tracker Tip (Cash at Gate) **$10.00** **Total Estimated Self-Booking Cost:** Approx. 47,173 LKR (cash needed at counter) $141.83 USD Best Practical Value
 #### Why Pre-Clearing on GetYourGuide Saves Money & Time
 At Palatupana (Yala) and Udawalawe gates, self-booking travelers queue 30–45 minutes at 05:45 AM while ticket terminals struggle with card signal. The curated GetYourGuide All-Inclusive package pre-purchases official permits, includes the private 4x4, licensed driver-tracker, hotel pickup, and provides **100% free cancellation up to 24 hours prior**.
 [View Pre-Cleared All-Inclusive Safari on GetYourGuide](https://www.getyourguide.com/tissamaharama-l147871/yala-safari-morningevening-7hours-12-hours-incl-meals-t776345/?partner_id=QOSQVIQ&utm_medium=online_publisher&cmp=lwf_dispatch_calc_yala_fr&locale=fr-FR)
@@ -10144,10 +10144,10 @@ At Palatupana (Yala) and Udawalawe gates, self-booking travelers queue 30–45 m
 
 | National Park | Foreign Adult / Child Permit | Tax & Vehicle Entry | Half-Day / Full-Day 4x4 Jeep | 2-Adult Half-Day Total (Self-Booked) |
 | --- | --- | --- | --- | --- |
-| Yala National Park (Block 1 & 2) | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $45 / $85 USD | $141.83 USD (~42,500 LKR) |
-| Udawalawe National Park | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $40 / $75 USD | $136.83 USD (~41,050 LKR) |
-| Minneriya / Kaudulla | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $45 / $85 USD | $141.83 USD (~42,500 LKR) |
-| Wilpattu National Park | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $55 / $95 USD | $151.83 USD (~45,550 LKR) |
+| Yala National Park (Block 1 & 2) | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $45 / $85 USD | $141.83 USD (~47,173 LKR) |
+| Udawalawe National Park | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $40 / $75 USD | $136.83 USD (~45,510 LKR) |
+| Minneriya / Kaudulla | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $45 / $85 USD | $141.83 USD (~47,173 LKR) |
+| Wilpattu National Park | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $55 / $95 USD | $151.83 USD (~50,499 LKR) |
 
 ## The Gate Fee Formula Explained (DWC Regulations)
 When calculating a self-booked safari at Yala, Udawalawe, or Wilpattu, the total cost comprises four distinct components:
@@ -10221,7 +10221,7 @@ Real-World Cost Engine
 
 Calculate the exact Department of Wildlife Conservation (DWC) foreign entry permits, 15% VAT, and private 4x4 jeep hire fees before you arrive at the gate.
 #### Itemized Gate Fee Breakdown
-Foreign Adult Permits ( 2 × $35 USD) **$70.00** Foreign Child Permits ( 0 × $18 USD) **$0.00** Park Vehicle Entry & DWC Service Surcharge **$5.50** Government VAT (15% on official permit fees) **$11.33** Private Modified 4x4 Jeep & Driver Hire **$45.00** Recommended Wildlife Tracker Tip (Cash at Gate) **$10.00** **Total Estimated Self-Booking Cost:** Approx. 42,500 LKR (cash needed at counter) $141.83 USD Best Practical Value
+Foreign Adult Permits ( 2 × $35 USD) **$70.00** Foreign Child Permits ( 0 × $18 USD) **$0.00** Park Vehicle Entry & DWC Service Surcharge **$5.50** Government VAT (15% on official permit fees) **$11.33** Private Modified 4x4 Jeep & Driver Hire **$45.00** Recommended Wildlife Tracker Tip (Cash at Gate) **$10.00** **Total Estimated Self-Booking Cost:** Approx. 47,173 LKR (cash needed at counter) $141.83 USD Best Practical Value
 #### Why Pre-Clearing on GetYourGuide Saves Money & Time
 At Palatupana (Yala) and Udawalawe gates, self-booking travelers queue 30–45 minutes at 05:45 AM while ticket terminals struggle with card signal. The curated GetYourGuide All-Inclusive package pre-purchases official permits, includes the private 4x4, licensed driver-tracker, hotel pickup, and provides **100% free cancellation up to 24 hours prior**.
 [View Pre-Cleared All-Inclusive Safari on GetYourGuide](https://www.getyourguide.com/tissamaharama-l147871/yala-safari-morningevening-7hours-12-hours-incl-meals-t776345/?partner_id=QOSQVIQ&utm_medium=online_publisher&cmp=lwf_dispatch_calc_yala_fr&locale=fr-FR)
@@ -10229,10 +10229,10 @@ At Palatupana (Yala) and Udawalawe gates, self-booking travelers queue 30–45 m
 
 | National Park | Foreign Adult / Child Permit | Tax & Vehicle Entry | Half-Day / Full-Day 4x4 Jeep | 2-Adult Half-Day Total (Self-Booked) |
 | --- | --- | --- | --- | --- |
-| Yala National Park (Block 1 & 2) | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $45 / $85 USD | $141.83 USD (~42,500 LKR) |
-| Udawalawe National Park | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $40 / $75 USD | $136.83 USD (~41,050 LKR) |
-| Minneriya / Kaudulla | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $45 / $85 USD | $141.83 USD (~42,500 LKR) |
-| Wilpattu National Park | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $55 / $95 USD | $151.83 USD (~45,550 LKR) |
+| Yala National Park (Block 1 & 2) | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $45 / $85 USD | $141.83 USD (~47,173 LKR) |
+| Udawalawe National Park | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $40 / $75 USD | $136.83 USD (~45,510 LKR) |
+| Minneriya / Kaudulla | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $45 / $85 USD | $141.83 USD (~47,173 LKR) |
+| Wilpattu National Park | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $55 / $95 USD | $151.83 USD (~50,499 LKR) |
 
 ## Side-by-Side Comparison: Yala vs Udawalawe
 While both parks fall under DWC management, their topography and animal behaviors differ fundamentally:
@@ -10870,7 +10870,7 @@ Set Drop-off to CMB Airport → Switch to Multi-Day → **Multi-Day Private Chau
 Where your driver meets you on **Day 1** — defaults to CMB Airport; change to a Colombo/Negombo hotel if already in Sri Lanka.
 Pickup Driver Meet ✕ Meet & Greet at CMB Arrivals Canopy • Leg to Day 1 calculated from here 📍 Map 3 4 5 6 7 8 9 10 11 12 13 14 Pickup → Drop-off **CMB Airport → Sigiriya** Highway Route **Google Maps Highway Directions** Est. Distance **148 km** Typical Drive Time **3 hrs 15 mins**
 ### Select Your Private Vehicle
-Includes fuel, driver's food & accommodation, tolls & vehicle parking charges **Economy Compact** 👤 1–2 • 🧳 2 Suzuki WagonR / Axia • AC + Expressway Tolls **$57** LKR 17,100 **Comfort Hybrid Sedan** Most Popular 👤 1–3 • 🧳 3 Toyota Prius / Axio • Smooth Highway Ride **$70** LKR 21,000 **Executive KDH Van** Family Pick 👤 4–6 • 🧳 6 Toyota KDH Flat-Roof • Dual AC + Generous Boot **$92** LKR 27,600 **Grand High-Roof Van** 👤 6–9 • 🧳 10 Toyota High-Roof Commuter • Large Group Hold **$107** LKR 32,100 **Included in the price**
+Includes fuel, driver's food & accommodation, tolls & vehicle parking charges **Economy Compact** 👤 1–2 • 🧳 2 Suzuki WagonR / Axia • AC + Expressway Tolls **$57** LKR 18,958 **Comfort Hybrid Sedan** Most Popular 👤 1–3 • 🧳 3 Toyota Prius / Axio • Smooth Highway Ride **$70** LKR 23,282 **Executive KDH Van** Family Pick 👤 4–6 • 🧳 6 Toyota KDH Flat-Roof • Dual AC + Generous Boot **$92** LKR 30,599 **Grand High-Roof Van** 👤 6–9 • 🧳 10 Toyota High-Roof Commuter • Large Group Hold **$107** LKR 35,588 **Included in the price**
 
 - **Fuel** ( for your full trip route )
 - **Driver's food & accommodation**
@@ -10878,7 +10878,7 @@ Includes fuel, driver's food & accommodation, tolls & vehicle parking charges **
 - **Vehicle parking charges**
 **Not included**
 Anything other than the items listed on the left is **not included** (such as your own hotels, meals, sightseeing tickets, safari jeeps, train tickets, or tips).
-Selected: Comfort Hybrid Sedan (One-Way Transfer) **$70 USD** (LKR 21,000 • 100% All-Inclusive) Book & Pay 100% Online ($70 / LKR 21,000) → 🔒 256-Bit SSL Encrypted • 💳 Dialog Genie IPG • ⚡ 100% Refund Guarantee Pickup: CMB Airport Drop-off: Sigiriya
+Selected: Comfort Hybrid Sedan (One-Way Transfer) **$70 USD** (LKR 23,282 • 100% All-Inclusive) Book & Pay 100% Online ($70 / LKR 23,282) → 🔒 256-Bit SSL Encrypted • 💳 Dialog Genie IPG • ⚡ 100% Refund Guarantee Pickup: CMB Airport Drop-off: Sigiriya
 ✓ Live Google Routes • ✓ CMB Connected • ✓ Highway Tolls Included
 Click anywhere on Sri Lanka to drop your pin (Esc to cancel)
 📍 Pick From
@@ -10888,7 +10888,7 @@ Road Map Satellite **All-Inclusive Fixed Fare:** No hidden airport parking fees,
 ### Confirm Passenger Details & Pay Full Fare Online
 **CMB Airport → Sigiriya (Comfort Hybrid Sedan)** 148 km • ~3 hrs 15 mins • 2 Passengers • 100% Prepaid
 ✎ Edit Route / Date / Time
-**$70 USD** LKR 21,000 • 100% Full Fare
+**$70 USD** LKR 23,282 • 100% Full Fare
 ## Noleggio Auto o Van con Autista Privato in Sri Lanka
 
 Confronta le categorie di veicoli e le tariffe giornaliere. Include carburante (media 125 km/giorno), vitto e alloggio dell'autista, pedaggi autostradali e parcheggi del veicolo. Tutto il resto è escluso.
@@ -11762,7 +11762,7 @@ Real-World Cost Engine
 
 Calculate the exact Department of Wildlife Conservation (DWC) foreign entry permits, 15% VAT, and private 4x4 jeep hire fees before you arrive at the gate.
 #### Itemized Gate Fee Breakdown
-Foreign Adult Permits ( 2 × $35 USD) **$70.00** Foreign Child Permits ( 0 × $18 USD) **$0.00** Park Vehicle Entry & DWC Service Surcharge **$5.50** Government VAT (15% on official permit fees) **$11.33** Private Modified 4x4 Jeep & Driver Hire **$45.00** Recommended Wildlife Tracker Tip (Cash at Gate) **$10.00** **Total Estimated Self-Booking Cost:** Approx. 42,500 LKR (cash needed at counter) $141.83 USD Best Practical Value
+Foreign Adult Permits ( 2 × $35 USD) **$70.00** Foreign Child Permits ( 0 × $18 USD) **$0.00** Park Vehicle Entry & DWC Service Surcharge **$5.50** Government VAT (15% on official permit fees) **$11.33** Private Modified 4x4 Jeep & Driver Hire **$45.00** Recommended Wildlife Tracker Tip (Cash at Gate) **$10.00** **Total Estimated Self-Booking Cost:** Approx. 47,173 LKR (cash needed at counter) $141.83 USD Best Practical Value
 #### Why Pre-Clearing on GetYourGuide Saves Money & Time
 At Palatupana (Yala) and Udawalawe gates, self-booking travelers queue 30–45 minutes at 05:45 AM while ticket terminals struggle with card signal. The curated GetYourGuide All-Inclusive package pre-purchases official permits, includes the private 4x4, licensed driver-tracker, hotel pickup, and provides **100% free cancellation up to 24 hours prior**.
 [View Pre-Cleared All-Inclusive Safari on GetYourGuide](https://www.getyourguide.com/tissamaharama-l147871/yala-safari-morningevening-7hours-12-hours-incl-meals-t776345/?partner_id=QOSQVIQ&utm_medium=online_publisher&cmp=lwf_dispatch_calc_yala_it&locale=it-IT)
@@ -11770,10 +11770,10 @@ At Palatupana (Yala) and Udawalawe gates, self-booking travelers queue 30–45 m
 
 | National Park | Foreign Adult / Child Permit | Tax & Vehicle Entry | Half-Day / Full-Day 4x4 Jeep | 2-Adult Half-Day Total (Self-Booked) |
 | --- | --- | --- | --- | --- |
-| Yala National Park (Block 1 & 2) | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $45 / $85 USD | $141.83 USD (~42,500 LKR) |
-| Udawalawe National Park | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $40 / $75 USD | $136.83 USD (~41,050 LKR) |
-| Minneriya / Kaudulla | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $45 / $85 USD | $141.83 USD (~42,500 LKR) |
-| Wilpattu National Park | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $55 / $95 USD | $151.83 USD (~45,550 LKR) |
+| Yala National Park (Block 1 & 2) | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $45 / $85 USD | $141.83 USD (~47,173 LKR) |
+| Udawalawe National Park | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $40 / $75 USD | $136.83 USD (~45,510 LKR) |
+| Minneriya / Kaudulla | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $45 / $85 USD | $141.83 USD (~47,173 LKR) |
+| Wilpattu National Park | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $55 / $95 USD | $151.83 USD (~50,499 LKR) |
 
 ## Critical Route Friction Solvers
 Montagne & Treni 8 min read
@@ -12007,7 +12007,7 @@ Real-World Cost Engine
 
 Calculate the exact Department of Wildlife Conservation (DWC) foreign entry permits, 15% VAT, and private 4x4 jeep hire fees before you arrive at the gate.
 #### Itemized Gate Fee Breakdown
-Foreign Adult Permits ( 2 × $35 USD) **$70.00** Foreign Child Permits ( 0 × $18 USD) **$0.00** Park Vehicle Entry & DWC Service Surcharge **$5.50** Government VAT (15% on official permit fees) **$11.33** Private Modified 4x4 Jeep & Driver Hire **$45.00** Recommended Wildlife Tracker Tip (Cash at Gate) **$10.00** **Total Estimated Self-Booking Cost:** Approx. 42,500 LKR (cash needed at counter) $141.83 USD Best Practical Value
+Foreign Adult Permits ( 2 × $35 USD) **$70.00** Foreign Child Permits ( 0 × $18 USD) **$0.00** Park Vehicle Entry & DWC Service Surcharge **$5.50** Government VAT (15% on official permit fees) **$11.33** Private Modified 4x4 Jeep & Driver Hire **$45.00** Recommended Wildlife Tracker Tip (Cash at Gate) **$10.00** **Total Estimated Self-Booking Cost:** Approx. 47,173 LKR (cash needed at counter) $141.83 USD Best Practical Value
 #### Why Pre-Clearing on GetYourGuide Saves Money & Time
 At Palatupana (Yala) and Udawalawe gates, self-booking travelers queue 30–45 minutes at 05:45 AM while ticket terminals struggle with card signal. The curated GetYourGuide All-Inclusive package pre-purchases official permits, includes the private 4x4, licensed driver-tracker, hotel pickup, and provides **100% free cancellation up to 24 hours prior**.
 [View Pre-Cleared All-Inclusive Safari on GetYourGuide](https://www.getyourguide.com/tissamaharama-l147871/yala-safari-morningevening-7hours-12-hours-incl-meals-t776345/?partner_id=QOSQVIQ&utm_medium=online_publisher&cmp=lwf_dispatch_calc_yala_it&locale=it-IT)
@@ -12015,10 +12015,10 @@ At Palatupana (Yala) and Udawalawe gates, self-booking travelers queue 30–45 m
 
 | National Park | Foreign Adult / Child Permit | Tax & Vehicle Entry | Half-Day / Full-Day 4x4 Jeep | 2-Adult Half-Day Total (Self-Booked) |
 | --- | --- | --- | --- | --- |
-| Yala National Park (Block 1 & 2) | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $45 / $85 USD | $141.83 USD (~42,500 LKR) |
-| Udawalawe National Park | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $40 / $75 USD | $136.83 USD (~41,050 LKR) |
-| Minneriya / Kaudulla | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $45 / $85 USD | $141.83 USD (~42,500 LKR) |
-| Wilpattu National Park | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $55 / $95 USD | $151.83 USD (~45,550 LKR) |
+| Yala National Park (Block 1 & 2) | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $45 / $85 USD | $141.83 USD (~47,173 LKR) |
+| Udawalawe National Park | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $40 / $75 USD | $136.83 USD (~45,510 LKR) |
+| Minneriya / Kaudulla | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $45 / $85 USD | $141.83 USD (~47,173 LKR) |
+| Wilpattu National Park | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $55 / $95 USD | $151.83 USD (~50,499 LKR) |
 
 ## The Step-by-Step Transit Safari Blueprint
 Here is the exact schedule that maximizes wildlife sightings and reaches the beach before sunset:
@@ -12209,7 +12209,7 @@ Real-World Cost Engine
 
 Calculate the exact Department of Wildlife Conservation (DWC) foreign entry permits, 15% VAT, and private 4x4 jeep hire fees before you arrive at the gate.
 #### Itemized Gate Fee Breakdown
-Foreign Adult Permits ( 2 × $35 USD) **$70.00** Foreign Child Permits ( 0 × $18 USD) **$0.00** Park Vehicle Entry & DWC Service Surcharge **$5.50** Government VAT (15% on official permit fees) **$11.33** Private Modified 4x4 Jeep & Driver Hire **$45.00** Recommended Wildlife Tracker Tip (Cash at Gate) **$10.00** **Total Estimated Self-Booking Cost:** Approx. 42,500 LKR (cash needed at counter) $141.83 USD Best Practical Value
+Foreign Adult Permits ( 2 × $35 USD) **$70.00** Foreign Child Permits ( 0 × $18 USD) **$0.00** Park Vehicle Entry & DWC Service Surcharge **$5.50** Government VAT (15% on official permit fees) **$11.33** Private Modified 4x4 Jeep & Driver Hire **$45.00** Recommended Wildlife Tracker Tip (Cash at Gate) **$10.00** **Total Estimated Self-Booking Cost:** Approx. 47,173 LKR (cash needed at counter) $141.83 USD Best Practical Value
 #### Why Pre-Clearing on GetYourGuide Saves Money & Time
 At Palatupana (Yala) and Udawalawe gates, self-booking travelers queue 30–45 minutes at 05:45 AM while ticket terminals struggle with card signal. The curated GetYourGuide All-Inclusive package pre-purchases official permits, includes the private 4x4, licensed driver-tracker, hotel pickup, and provides **100% free cancellation up to 24 hours prior**.
 [View Pre-Cleared All-Inclusive Safari on GetYourGuide](https://www.getyourguide.com/tissamaharama-l147871/yala-safari-morningevening-7hours-12-hours-incl-meals-t776345/?partner_id=QOSQVIQ&utm_medium=online_publisher&cmp=lwf_dispatch_calc_yala_it&locale=it-IT)
@@ -12217,10 +12217,10 @@ At Palatupana (Yala) and Udawalawe gates, self-booking travelers queue 30–45 m
 
 | National Park | Foreign Adult / Child Permit | Tax & Vehicle Entry | Half-Day / Full-Day 4x4 Jeep | 2-Adult Half-Day Total (Self-Booked) |
 | --- | --- | --- | --- | --- |
-| Yala National Park (Block 1 & 2) | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $45 / $85 USD | $141.83 USD (~42,500 LKR) |
-| Udawalawe National Park | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $40 / $75 USD | $136.83 USD (~41,050 LKR) |
-| Minneriya / Kaudulla | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $45 / $85 USD | $141.83 USD (~42,500 LKR) |
-| Wilpattu National Park | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $55 / $95 USD | $151.83 USD (~45,550 LKR) |
+| Yala National Park (Block 1 & 2) | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $45 / $85 USD | $141.83 USD (~47,173 LKR) |
+| Udawalawe National Park | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $40 / $75 USD | $136.83 USD (~45,510 LKR) |
+| Minneriya / Kaudulla | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $45 / $85 USD | $141.83 USD (~47,173 LKR) |
+| Wilpattu National Park | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $55 / $95 USD | $151.83 USD (~50,499 LKR) |
 
 ## Why Elephants Migrate Between the Three Tanks
 The Great Elephant Gathering is not a static tourist attraction; it is an ancient survival migration driven by water and food.
@@ -12703,7 +12703,7 @@ Real-World Cost Engine
 
 Calculate the exact Department of Wildlife Conservation (DWC) foreign entry permits, 15% VAT, and private 4x4 jeep hire fees before you arrive at the gate.
 #### Itemized Gate Fee Breakdown
-Foreign Adult Permits ( 2 × $35 USD) **$70.00** Foreign Child Permits ( 0 × $18 USD) **$0.00** Park Vehicle Entry & DWC Service Surcharge **$5.50** Government VAT (15% on official permit fees) **$11.33** Private Modified 4x4 Jeep & Driver Hire **$45.00** Recommended Wildlife Tracker Tip (Cash at Gate) **$10.00** **Total Estimated Self-Booking Cost:** Approx. 42,500 LKR (cash needed at counter) $141.83 USD Best Practical Value
+Foreign Adult Permits ( 2 × $35 USD) **$70.00** Foreign Child Permits ( 0 × $18 USD) **$0.00** Park Vehicle Entry & DWC Service Surcharge **$5.50** Government VAT (15% on official permit fees) **$11.33** Private Modified 4x4 Jeep & Driver Hire **$45.00** Recommended Wildlife Tracker Tip (Cash at Gate) **$10.00** **Total Estimated Self-Booking Cost:** Approx. 47,173 LKR (cash needed at counter) $141.83 USD Best Practical Value
 #### Why Pre-Clearing on GetYourGuide Saves Money & Time
 At Palatupana (Yala) and Udawalawe gates, self-booking travelers queue 30–45 minutes at 05:45 AM while ticket terminals struggle with card signal. The curated GetYourGuide All-Inclusive package pre-purchases official permits, includes the private 4x4, licensed driver-tracker, hotel pickup, and provides **100% free cancellation up to 24 hours prior**.
 [View Pre-Cleared All-Inclusive Safari on GetYourGuide](https://www.getyourguide.com/tissamaharama-l147871/yala-safari-morningevening-7hours-12-hours-incl-meals-t776345/?partner_id=QOSQVIQ&utm_medium=online_publisher&cmp=lwf_dispatch_calc_yala_it&locale=it-IT)
@@ -12711,10 +12711,10 @@ At Palatupana (Yala) and Udawalawe gates, self-booking travelers queue 30–45 m
 
 | National Park | Foreign Adult / Child Permit | Tax & Vehicle Entry | Half-Day / Full-Day 4x4 Jeep | 2-Adult Half-Day Total (Self-Booked) |
 | --- | --- | --- | --- | --- |
-| Yala National Park (Block 1 & 2) | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $45 / $85 USD | $141.83 USD (~42,500 LKR) |
-| Udawalawe National Park | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $40 / $75 USD | $136.83 USD (~41,050 LKR) |
-| Minneriya / Kaudulla | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $45 / $85 USD | $141.83 USD (~42,500 LKR) |
-| Wilpattu National Park | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $55 / $95 USD | $151.83 USD (~45,550 LKR) |
+| Yala National Park (Block 1 & 2) | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $45 / $85 USD | $141.83 USD (~47,173 LKR) |
+| Udawalawe National Park | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $40 / $75 USD | $136.83 USD (~45,510 LKR) |
+| Minneriya / Kaudulla | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $45 / $85 USD | $141.83 USD (~47,173 LKR) |
+| Wilpattu National Park | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $55 / $95 USD | $151.83 USD (~50,499 LKR) |
 
 ## Sightings vs Wilderness Experience
 **Yala National Park (Block 1):** Known worldwide as having one of the highest densities of leopards on earth (*Panthera pardus kotiya*). The open coastal terrain and arid scrubland make cats visible perched on prominent rocky outcrops or strolling along sandy tracks.
@@ -12770,7 +12770,7 @@ Real-World Cost Engine
 
 Calculate the exact Department of Wildlife Conservation (DWC) foreign entry permits, 15% VAT, and private 4x4 jeep hire fees before you arrive at the gate.
 #### Itemized Gate Fee Breakdown
-Foreign Adult Permits ( 2 × $35 USD) **$70.00** Foreign Child Permits ( 0 × $18 USD) **$0.00** Park Vehicle Entry & DWC Service Surcharge **$5.50** Government VAT (15% on official permit fees) **$11.33** Private Modified 4x4 Jeep & Driver Hire **$45.00** Recommended Wildlife Tracker Tip (Cash at Gate) **$10.00** **Total Estimated Self-Booking Cost:** Approx. 42,500 LKR (cash needed at counter) $141.83 USD Best Practical Value
+Foreign Adult Permits ( 2 × $35 USD) **$70.00** Foreign Child Permits ( 0 × $18 USD) **$0.00** Park Vehicle Entry & DWC Service Surcharge **$5.50** Government VAT (15% on official permit fees) **$11.33** Private Modified 4x4 Jeep & Driver Hire **$45.00** Recommended Wildlife Tracker Tip (Cash at Gate) **$10.00** **Total Estimated Self-Booking Cost:** Approx. 47,173 LKR (cash needed at counter) $141.83 USD Best Practical Value
 #### Why Pre-Clearing on GetYourGuide Saves Money & Time
 At Palatupana (Yala) and Udawalawe gates, self-booking travelers queue 30–45 minutes at 05:45 AM while ticket terminals struggle with card signal. The curated GetYourGuide All-Inclusive package pre-purchases official permits, includes the private 4x4, licensed driver-tracker, hotel pickup, and provides **100% free cancellation up to 24 hours prior**.
 [View Pre-Cleared All-Inclusive Safari on GetYourGuide](https://www.getyourguide.com/tissamaharama-l147871/yala-safari-morningevening-7hours-12-hours-incl-meals-t776345/?partner_id=QOSQVIQ&utm_medium=online_publisher&cmp=lwf_dispatch_calc_yala_it&locale=it-IT)
@@ -12778,10 +12778,10 @@ At Palatupana (Yala) and Udawalawe gates, self-booking travelers queue 30–45 m
 
 | National Park | Foreign Adult / Child Permit | Tax & Vehicle Entry | Half-Day / Full-Day 4x4 Jeep | 2-Adult Half-Day Total (Self-Booked) |
 | --- | --- | --- | --- | --- |
-| Yala National Park (Block 1 & 2) | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $45 / $85 USD | $141.83 USD (~42,500 LKR) |
-| Udawalawe National Park | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $40 / $75 USD | $136.83 USD (~41,050 LKR) |
-| Minneriya / Kaudulla | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $45 / $85 USD | $141.83 USD (~42,500 LKR) |
-| Wilpattu National Park | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $55 / $95 USD | $151.83 USD (~45,550 LKR) |
+| Yala National Park (Block 1 & 2) | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $45 / $85 USD | $141.83 USD (~47,173 LKR) |
+| Udawalawe National Park | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $40 / $75 USD | $136.83 USD (~45,510 LKR) |
+| Minneriya / Kaudulla | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $45 / $85 USD | $141.83 USD (~47,173 LKR) |
+| Wilpattu National Park | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $55 / $95 USD | $151.83 USD (~50,499 LKR) |
 
 ## The Gate Fee Formula Explained (DWC Regulations)
 When calculating a self-booked safari at Yala, Udawalawe, or Wilpattu, the total cost comprises four distinct components:
@@ -12856,7 +12856,7 @@ Real-World Cost Engine
 
 Calculate the exact Department of Wildlife Conservation (DWC) foreign entry permits, 15% VAT, and private 4x4 jeep hire fees before you arrive at the gate.
 #### Itemized Gate Fee Breakdown
-Foreign Adult Permits ( 2 × $35 USD) **$70.00** Foreign Child Permits ( 0 × $18 USD) **$0.00** Park Vehicle Entry & DWC Service Surcharge **$5.50** Government VAT (15% on official permit fees) **$11.33** Private Modified 4x4 Jeep & Driver Hire **$45.00** Recommended Wildlife Tracker Tip (Cash at Gate) **$10.00** **Total Estimated Self-Booking Cost:** Approx. 42,500 LKR (cash needed at counter) $141.83 USD Best Practical Value
+Foreign Adult Permits ( 2 × $35 USD) **$70.00** Foreign Child Permits ( 0 × $18 USD) **$0.00** Park Vehicle Entry & DWC Service Surcharge **$5.50** Government VAT (15% on official permit fees) **$11.33** Private Modified 4x4 Jeep & Driver Hire **$45.00** Recommended Wildlife Tracker Tip (Cash at Gate) **$10.00** **Total Estimated Self-Booking Cost:** Approx. 47,173 LKR (cash needed at counter) $141.83 USD Best Practical Value
 #### Why Pre-Clearing on GetYourGuide Saves Money & Time
 At Palatupana (Yala) and Udawalawe gates, self-booking travelers queue 30–45 minutes at 05:45 AM while ticket terminals struggle with card signal. The curated GetYourGuide All-Inclusive package pre-purchases official permits, includes the private 4x4, licensed driver-tracker, hotel pickup, and provides **100% free cancellation up to 24 hours prior**.
 [View Pre-Cleared All-Inclusive Safari on GetYourGuide](https://www.getyourguide.com/tissamaharama-l147871/yala-safari-morningevening-7hours-12-hours-incl-meals-t776345/?partner_id=QOSQVIQ&utm_medium=online_publisher&cmp=lwf_dispatch_calc_yala_it&locale=it-IT)
@@ -12864,10 +12864,10 @@ At Palatupana (Yala) and Udawalawe gates, self-booking travelers queue 30–45 m
 
 | National Park | Foreign Adult / Child Permit | Tax & Vehicle Entry | Half-Day / Full-Day 4x4 Jeep | 2-Adult Half-Day Total (Self-Booked) |
 | --- | --- | --- | --- | --- |
-| Yala National Park (Block 1 & 2) | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $45 / $85 USD | $141.83 USD (~42,500 LKR) |
-| Udawalawe National Park | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $40 / $75 USD | $136.83 USD (~41,050 LKR) |
-| Minneriya / Kaudulla | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $45 / $85 USD | $141.83 USD (~42,500 LKR) |
-| Wilpattu National Park | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $55 / $95 USD | $151.83 USD (~45,550 LKR) |
+| Yala National Park (Block 1 & 2) | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $45 / $85 USD | $141.83 USD (~47,173 LKR) |
+| Udawalawe National Park | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $40 / $75 USD | $136.83 USD (~45,510 LKR) |
+| Minneriya / Kaudulla | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $45 / $85 USD | $141.83 USD (~47,173 LKR) |
+| Wilpattu National Park | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $55 / $95 USD | $151.83 USD (~50,499 LKR) |
 
 ## Side-by-Side Comparison: Yala vs Udawalawe
 While both parks fall under DWC management, their topography and animal behaviors differ fundamentally:
@@ -13851,7 +13851,7 @@ Set Drop-off to CMB Airport → Switch to Multi-Day → **Multi-Day Private Chau
 Where your driver meets you on **Day 1** — defaults to CMB Airport; change to a Colombo/Negombo hotel if already in Sri Lanka.
 Pickup Driver Meet ✕ Meet & Greet at CMB Arrivals Canopy • Leg to Day 1 calculated from here 📍 Map 3 4 5 6 7 8 9 10 11 12 13 14 Pickup → Drop-off **CMB Airport → Sigiriya** Highway Route **Google Maps Highway Directions** Est. Distance **148 km** Typical Drive Time **3 hrs 15 mins**
 ### Select Your Private Vehicle
-Includes fuel, driver's food & accommodation, tolls & vehicle parking charges **Economy Compact** 👤 1–2 • 🧳 2 Suzuki WagonR / Axia • AC + Expressway Tolls **$57** LKR 17,100 **Comfort Hybrid Sedan** Most Popular 👤 1–3 • 🧳 3 Toyota Prius / Axio • Smooth Highway Ride **$70** LKR 21,000 **Executive KDH Van** Family Pick 👤 4–6 • 🧳 6 Toyota KDH Flat-Roof • Dual AC + Generous Boot **$92** LKR 27,600 **Grand High-Roof Van** 👤 6–9 • 🧳 10 Toyota High-Roof Commuter • Large Group Hold **$107** LKR 32,100 **Included in the price**
+Includes fuel, driver's food & accommodation, tolls & vehicle parking charges **Economy Compact** 👤 1–2 • 🧳 2 Suzuki WagonR / Axia • AC + Expressway Tolls **$57** LKR 18,958 **Comfort Hybrid Sedan** Most Popular 👤 1–3 • 🧳 3 Toyota Prius / Axio • Smooth Highway Ride **$70** LKR 23,282 **Executive KDH Van** Family Pick 👤 4–6 • 🧳 6 Toyota KDH Flat-Roof • Dual AC + Generous Boot **$92** LKR 30,599 **Grand High-Roof Van** 👤 6–9 • 🧳 10 Toyota High-Roof Commuter • Large Group Hold **$107** LKR 35,588 **Included in the price**
 
 - **Fuel** ( for your full trip route )
 - **Driver's food & accommodation**
@@ -13859,7 +13859,7 @@ Includes fuel, driver's food & accommodation, tolls & vehicle parking charges **
 - **Vehicle parking charges**
 **Not included**
 Anything other than the items listed on the left is **not included** (such as your own hotels, meals, sightseeing tickets, safari jeeps, train tickets, or tips).
-Selected: Comfort Hybrid Sedan (One-Way Transfer) **$70 USD** (LKR 21,000 • 100% All-Inclusive) Book & Pay 100% Online ($70 / LKR 21,000) → 🔒 256-Bit SSL Encrypted • 💳 Dialog Genie IPG • ⚡ 100% Refund Guarantee Pickup: CMB Airport Drop-off: Sigiriya
+Selected: Comfort Hybrid Sedan (One-Way Transfer) **$70 USD** (LKR 23,282 • 100% All-Inclusive) Book & Pay 100% Online ($70 / LKR 23,282) → 🔒 256-Bit SSL Encrypted • 💳 Dialog Genie IPG • ⚡ 100% Refund Guarantee Pickup: CMB Airport Drop-off: Sigiriya
 ✓ Live Google Routes • ✓ CMB Connected • ✓ Highway Tolls Included
 Click anywhere on Sri Lanka to drop your pin (Esc to cancel)
 📍 Pick From
@@ -13869,7 +13869,7 @@ Road Map Satellite **All-Inclusive Fixed Fare:** No hidden airport parking fees,
 ### Confirm Passenger Details & Pay Full Fare Online
 **CMB Airport → Sigiriya (Comfort Hybrid Sedan)** 148 km • ~3 hrs 15 mins • 2 Passengers • 100% Prepaid
 ✎ Edit Route / Date / Time
-**$70 USD** LKR 21,000 • 100% Full Fare
+**$70 USD** LKR 23,282 • 100% Full Fare
 ## Аренда авто или минивэна с водителем на Шри-Ланке
 
 Сравните классы авто и тарифы за день. Включены топливо (в среднем 125 км/день), питание и проживание водителя, платные трассы и парковка автомобиля. Всё остальное не включено.
@@ -14743,7 +14743,7 @@ Real-World Cost Engine
 
 Calculate the exact Department of Wildlife Conservation (DWC) foreign entry permits, 15% VAT, and private 4x4 jeep hire fees before you arrive at the gate.
 #### Itemized Gate Fee Breakdown
-Foreign Adult Permits ( 2 × $35 USD) **$70.00** Foreign Child Permits ( 0 × $18 USD) **$0.00** Park Vehicle Entry & DWC Service Surcharge **$5.50** Government VAT (15% on official permit fees) **$11.33** Private Modified 4x4 Jeep & Driver Hire **$45.00** Recommended Wildlife Tracker Tip (Cash at Gate) **$10.00** **Total Estimated Self-Booking Cost:** Approx. 42,500 LKR (cash needed at counter) $141.83 USD Best Practical Value
+Foreign Adult Permits ( 2 × $35 USD) **$70.00** Foreign Child Permits ( 0 × $18 USD) **$0.00** Park Vehicle Entry & DWC Service Surcharge **$5.50** Government VAT (15% on official permit fees) **$11.33** Private Modified 4x4 Jeep & Driver Hire **$45.00** Recommended Wildlife Tracker Tip (Cash at Gate) **$10.00** **Total Estimated Self-Booking Cost:** Approx. 47,173 LKR (cash needed at counter) $141.83 USD Best Practical Value
 #### Why Pre-Clearing on GetYourGuide Saves Money & Time
 At Palatupana (Yala) and Udawalawe gates, self-booking travelers queue 30–45 minutes at 05:45 AM while ticket terminals struggle with card signal. The curated GetYourGuide All-Inclusive package pre-purchases official permits, includes the private 4x4, licensed driver-tracker, hotel pickup, and provides **100% free cancellation up to 24 hours prior**.
 [View Pre-Cleared All-Inclusive Safari on GetYourGuide](https://www.getyourguide.com/tissamaharama-l147871/yala-safari-morningevening-7hours-12-hours-incl-meals-t776345/?partner_id=QOSQVIQ&utm_medium=online_publisher&cmp=lwf_dispatch_calc_yala_ru&locale=ru-RU)
@@ -14751,10 +14751,10 @@ At Palatupana (Yala) and Udawalawe gates, self-booking travelers queue 30–45 m
 
 | National Park | Foreign Adult / Child Permit | Tax & Vehicle Entry | Half-Day / Full-Day 4x4 Jeep | 2-Adult Half-Day Total (Self-Booked) |
 | --- | --- | --- | --- | --- |
-| Yala National Park (Block 1 & 2) | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $45 / $85 USD | $141.83 USD (~42,500 LKR) |
-| Udawalawe National Park | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $40 / $75 USD | $136.83 USD (~41,050 LKR) |
-| Minneriya / Kaudulla | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $45 / $85 USD | $141.83 USD (~42,500 LKR) |
-| Wilpattu National Park | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $55 / $95 USD | $151.83 USD (~45,550 LKR) |
+| Yala National Park (Block 1 & 2) | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $45 / $85 USD | $141.83 USD (~47,173 LKR) |
+| Udawalawe National Park | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $40 / $75 USD | $136.83 USD (~45,510 LKR) |
+| Minneriya / Kaudulla | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $45 / $85 USD | $141.83 USD (~47,173 LKR) |
+| Wilpattu National Park | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $55 / $95 USD | $151.83 USD (~50,499 LKR) |
 
 ## Critical Route Friction Solvers
 Горы и поезд 8 min read
@@ -14988,7 +14988,7 @@ Real-World Cost Engine
 
 Calculate the exact Department of Wildlife Conservation (DWC) foreign entry permits, 15% VAT, and private 4x4 jeep hire fees before you arrive at the gate.
 #### Itemized Gate Fee Breakdown
-Foreign Adult Permits ( 2 × $35 USD) **$70.00** Foreign Child Permits ( 0 × $18 USD) **$0.00** Park Vehicle Entry & DWC Service Surcharge **$5.50** Government VAT (15% on official permit fees) **$11.33** Private Modified 4x4 Jeep & Driver Hire **$45.00** Recommended Wildlife Tracker Tip (Cash at Gate) **$10.00** **Total Estimated Self-Booking Cost:** Approx. 42,500 LKR (cash needed at counter) $141.83 USD Best Practical Value
+Foreign Adult Permits ( 2 × $35 USD) **$70.00** Foreign Child Permits ( 0 × $18 USD) **$0.00** Park Vehicle Entry & DWC Service Surcharge **$5.50** Government VAT (15% on official permit fees) **$11.33** Private Modified 4x4 Jeep & Driver Hire **$45.00** Recommended Wildlife Tracker Tip (Cash at Gate) **$10.00** **Total Estimated Self-Booking Cost:** Approx. 47,173 LKR (cash needed at counter) $141.83 USD Best Practical Value
 #### Why Pre-Clearing on GetYourGuide Saves Money & Time
 At Palatupana (Yala) and Udawalawe gates, self-booking travelers queue 30–45 minutes at 05:45 AM while ticket terminals struggle with card signal. The curated GetYourGuide All-Inclusive package pre-purchases official permits, includes the private 4x4, licensed driver-tracker, hotel pickup, and provides **100% free cancellation up to 24 hours prior**.
 [View Pre-Cleared All-Inclusive Safari on GetYourGuide](https://www.getyourguide.com/tissamaharama-l147871/yala-safari-morningevening-7hours-12-hours-incl-meals-t776345/?partner_id=QOSQVIQ&utm_medium=online_publisher&cmp=lwf_dispatch_calc_yala_ru&locale=ru-RU)
@@ -14996,10 +14996,10 @@ At Palatupana (Yala) and Udawalawe gates, self-booking travelers queue 30–45 m
 
 | National Park | Foreign Adult / Child Permit | Tax & Vehicle Entry | Half-Day / Full-Day 4x4 Jeep | 2-Adult Half-Day Total (Self-Booked) |
 | --- | --- | --- | --- | --- |
-| Yala National Park (Block 1 & 2) | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $45 / $85 USD | $141.83 USD (~42,500 LKR) |
-| Udawalawe National Park | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $40 / $75 USD | $136.83 USD (~41,050 LKR) |
-| Minneriya / Kaudulla | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $45 / $85 USD | $141.83 USD (~42,500 LKR) |
-| Wilpattu National Park | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $55 / $95 USD | $151.83 USD (~45,550 LKR) |
+| Yala National Park (Block 1 & 2) | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $45 / $85 USD | $141.83 USD (~47,173 LKR) |
+| Udawalawe National Park | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $40 / $75 USD | $136.83 USD (~45,510 LKR) |
+| Minneriya / Kaudulla | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $45 / $85 USD | $141.83 USD (~47,173 LKR) |
+| Wilpattu National Park | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $55 / $95 USD | $151.83 USD (~50,499 LKR) |
 
 ## The Step-by-Step Transit Safari Blueprint
 Here is the exact schedule that maximizes wildlife sightings and reaches the beach before sunset:
@@ -15190,7 +15190,7 @@ Real-World Cost Engine
 
 Calculate the exact Department of Wildlife Conservation (DWC) foreign entry permits, 15% VAT, and private 4x4 jeep hire fees before you arrive at the gate.
 #### Itemized Gate Fee Breakdown
-Foreign Adult Permits ( 2 × $35 USD) **$70.00** Foreign Child Permits ( 0 × $18 USD) **$0.00** Park Vehicle Entry & DWC Service Surcharge **$5.50** Government VAT (15% on official permit fees) **$11.33** Private Modified 4x4 Jeep & Driver Hire **$45.00** Recommended Wildlife Tracker Tip (Cash at Gate) **$10.00** **Total Estimated Self-Booking Cost:** Approx. 42,500 LKR (cash needed at counter) $141.83 USD Best Practical Value
+Foreign Adult Permits ( 2 × $35 USD) **$70.00** Foreign Child Permits ( 0 × $18 USD) **$0.00** Park Vehicle Entry & DWC Service Surcharge **$5.50** Government VAT (15% on official permit fees) **$11.33** Private Modified 4x4 Jeep & Driver Hire **$45.00** Recommended Wildlife Tracker Tip (Cash at Gate) **$10.00** **Total Estimated Self-Booking Cost:** Approx. 47,173 LKR (cash needed at counter) $141.83 USD Best Practical Value
 #### Why Pre-Clearing on GetYourGuide Saves Money & Time
 At Palatupana (Yala) and Udawalawe gates, self-booking travelers queue 30–45 minutes at 05:45 AM while ticket terminals struggle with card signal. The curated GetYourGuide All-Inclusive package pre-purchases official permits, includes the private 4x4, licensed driver-tracker, hotel pickup, and provides **100% free cancellation up to 24 hours prior**.
 [View Pre-Cleared All-Inclusive Safari on GetYourGuide](https://www.getyourguide.com/tissamaharama-l147871/yala-safari-morningevening-7hours-12-hours-incl-meals-t776345/?partner_id=QOSQVIQ&utm_medium=online_publisher&cmp=lwf_dispatch_calc_yala_ru&locale=ru-RU)
@@ -15198,10 +15198,10 @@ At Palatupana (Yala) and Udawalawe gates, self-booking travelers queue 30–45 m
 
 | National Park | Foreign Adult / Child Permit | Tax & Vehicle Entry | Half-Day / Full-Day 4x4 Jeep | 2-Adult Half-Day Total (Self-Booked) |
 | --- | --- | --- | --- | --- |
-| Yala National Park (Block 1 & 2) | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $45 / $85 USD | $141.83 USD (~42,500 LKR) |
-| Udawalawe National Park | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $40 / $75 USD | $136.83 USD (~41,050 LKR) |
-| Minneriya / Kaudulla | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $45 / $85 USD | $141.83 USD (~42,500 LKR) |
-| Wilpattu National Park | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $55 / $95 USD | $151.83 USD (~45,550 LKR) |
+| Yala National Park (Block 1 & 2) | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $45 / $85 USD | $141.83 USD (~47,173 LKR) |
+| Udawalawe National Park | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $40 / $75 USD | $136.83 USD (~45,510 LKR) |
+| Minneriya / Kaudulla | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $45 / $85 USD | $141.83 USD (~47,173 LKR) |
+| Wilpattu National Park | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $55 / $95 USD | $151.83 USD (~50,499 LKR) |
 
 ## Why Elephants Migrate Between the Three Tanks
 The Great Elephant Gathering is not a static tourist attraction; it is an ancient survival migration driven by water and food.
@@ -15684,7 +15684,7 @@ Real-World Cost Engine
 
 Calculate the exact Department of Wildlife Conservation (DWC) foreign entry permits, 15% VAT, and private 4x4 jeep hire fees before you arrive at the gate.
 #### Itemized Gate Fee Breakdown
-Foreign Adult Permits ( 2 × $35 USD) **$70.00** Foreign Child Permits ( 0 × $18 USD) **$0.00** Park Vehicle Entry & DWC Service Surcharge **$5.50** Government VAT (15% on official permit fees) **$11.33** Private Modified 4x4 Jeep & Driver Hire **$45.00** Recommended Wildlife Tracker Tip (Cash at Gate) **$10.00** **Total Estimated Self-Booking Cost:** Approx. 42,500 LKR (cash needed at counter) $141.83 USD Best Practical Value
+Foreign Adult Permits ( 2 × $35 USD) **$70.00** Foreign Child Permits ( 0 × $18 USD) **$0.00** Park Vehicle Entry & DWC Service Surcharge **$5.50** Government VAT (15% on official permit fees) **$11.33** Private Modified 4x4 Jeep & Driver Hire **$45.00** Recommended Wildlife Tracker Tip (Cash at Gate) **$10.00** **Total Estimated Self-Booking Cost:** Approx. 47,173 LKR (cash needed at counter) $141.83 USD Best Practical Value
 #### Why Pre-Clearing on GetYourGuide Saves Money & Time
 At Palatupana (Yala) and Udawalawe gates, self-booking travelers queue 30–45 minutes at 05:45 AM while ticket terminals struggle with card signal. The curated GetYourGuide All-Inclusive package pre-purchases official permits, includes the private 4x4, licensed driver-tracker, hotel pickup, and provides **100% free cancellation up to 24 hours prior**.
 [View Pre-Cleared All-Inclusive Safari on GetYourGuide](https://www.getyourguide.com/tissamaharama-l147871/yala-safari-morningevening-7hours-12-hours-incl-meals-t776345/?partner_id=QOSQVIQ&utm_medium=online_publisher&cmp=lwf_dispatch_calc_yala_ru&locale=ru-RU)
@@ -15692,10 +15692,10 @@ At Palatupana (Yala) and Udawalawe gates, self-booking travelers queue 30–45 m
 
 | National Park | Foreign Adult / Child Permit | Tax & Vehicle Entry | Half-Day / Full-Day 4x4 Jeep | 2-Adult Half-Day Total (Self-Booked) |
 | --- | --- | --- | --- | --- |
-| Yala National Park (Block 1 & 2) | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $45 / $85 USD | $141.83 USD (~42,500 LKR) |
-| Udawalawe National Park | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $40 / $75 USD | $136.83 USD (~41,050 LKR) |
-| Minneriya / Kaudulla | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $45 / $85 USD | $141.83 USD (~42,500 LKR) |
-| Wilpattu National Park | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $55 / $95 USD | $151.83 USD (~45,550 LKR) |
+| Yala National Park (Block 1 & 2) | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $45 / $85 USD | $141.83 USD (~47,173 LKR) |
+| Udawalawe National Park | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $40 / $75 USD | $136.83 USD (~45,510 LKR) |
+| Minneriya / Kaudulla | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $45 / $85 USD | $141.83 USD (~47,173 LKR) |
+| Wilpattu National Park | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $55 / $95 USD | $151.83 USD (~50,499 LKR) |
 
 ## Sightings vs Wilderness Experience
 **Yala National Park (Block 1):** Known worldwide as having one of the highest densities of leopards on earth (*Panthera pardus kotiya*). The open coastal terrain and arid scrubland make cats visible perched on prominent rocky outcrops or strolling along sandy tracks.
@@ -15751,7 +15751,7 @@ Real-World Cost Engine
 
 Calculate the exact Department of Wildlife Conservation (DWC) foreign entry permits, 15% VAT, and private 4x4 jeep hire fees before you arrive at the gate.
 #### Itemized Gate Fee Breakdown
-Foreign Adult Permits ( 2 × $35 USD) **$70.00** Foreign Child Permits ( 0 × $18 USD) **$0.00** Park Vehicle Entry & DWC Service Surcharge **$5.50** Government VAT (15% on official permit fees) **$11.33** Private Modified 4x4 Jeep & Driver Hire **$45.00** Recommended Wildlife Tracker Tip (Cash at Gate) **$10.00** **Total Estimated Self-Booking Cost:** Approx. 42,500 LKR (cash needed at counter) $141.83 USD Best Practical Value
+Foreign Adult Permits ( 2 × $35 USD) **$70.00** Foreign Child Permits ( 0 × $18 USD) **$0.00** Park Vehicle Entry & DWC Service Surcharge **$5.50** Government VAT (15% on official permit fees) **$11.33** Private Modified 4x4 Jeep & Driver Hire **$45.00** Recommended Wildlife Tracker Tip (Cash at Gate) **$10.00** **Total Estimated Self-Booking Cost:** Approx. 47,173 LKR (cash needed at counter) $141.83 USD Best Practical Value
 #### Why Pre-Clearing on GetYourGuide Saves Money & Time
 At Palatupana (Yala) and Udawalawe gates, self-booking travelers queue 30–45 minutes at 05:45 AM while ticket terminals struggle with card signal. The curated GetYourGuide All-Inclusive package pre-purchases official permits, includes the private 4x4, licensed driver-tracker, hotel pickup, and provides **100% free cancellation up to 24 hours prior**.
 [View Pre-Cleared All-Inclusive Safari on GetYourGuide](https://www.getyourguide.com/tissamaharama-l147871/yala-safari-morningevening-7hours-12-hours-incl-meals-t776345/?partner_id=QOSQVIQ&utm_medium=online_publisher&cmp=lwf_dispatch_calc_yala_ru&locale=ru-RU)
@@ -15759,10 +15759,10 @@ At Palatupana (Yala) and Udawalawe gates, self-booking travelers queue 30–45 m
 
 | National Park | Foreign Adult / Child Permit | Tax & Vehicle Entry | Half-Day / Full-Day 4x4 Jeep | 2-Adult Half-Day Total (Self-Booked) |
 | --- | --- | --- | --- | --- |
-| Yala National Park (Block 1 & 2) | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $45 / $85 USD | $141.83 USD (~42,500 LKR) |
-| Udawalawe National Park | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $40 / $75 USD | $136.83 USD (~41,050 LKR) |
-| Minneriya / Kaudulla | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $45 / $85 USD | $141.83 USD (~42,500 LKR) |
-| Wilpattu National Park | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $55 / $95 USD | $151.83 USD (~45,550 LKR) |
+| Yala National Park (Block 1 & 2) | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $45 / $85 USD | $141.83 USD (~47,173 LKR) |
+| Udawalawe National Park | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $40 / $75 USD | $136.83 USD (~45,510 LKR) |
+| Minneriya / Kaudulla | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $45 / $85 USD | $141.83 USD (~47,173 LKR) |
+| Wilpattu National Park | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $55 / $95 USD | $151.83 USD (~50,499 LKR) |
 
 ## The Gate Fee Formula Explained (DWC Regulations)
 When calculating a self-booked safari at Yala, Udawalawe, or Wilpattu, the total cost comprises four distinct components:
@@ -15837,7 +15837,7 @@ Real-World Cost Engine
 
 Calculate the exact Department of Wildlife Conservation (DWC) foreign entry permits, 15% VAT, and private 4x4 jeep hire fees before you arrive at the gate.
 #### Itemized Gate Fee Breakdown
-Foreign Adult Permits ( 2 × $35 USD) **$70.00** Foreign Child Permits ( 0 × $18 USD) **$0.00** Park Vehicle Entry & DWC Service Surcharge **$5.50** Government VAT (15% on official permit fees) **$11.33** Private Modified 4x4 Jeep & Driver Hire **$45.00** Recommended Wildlife Tracker Tip (Cash at Gate) **$10.00** **Total Estimated Self-Booking Cost:** Approx. 42,500 LKR (cash needed at counter) $141.83 USD Best Practical Value
+Foreign Adult Permits ( 2 × $35 USD) **$70.00** Foreign Child Permits ( 0 × $18 USD) **$0.00** Park Vehicle Entry & DWC Service Surcharge **$5.50** Government VAT (15% on official permit fees) **$11.33** Private Modified 4x4 Jeep & Driver Hire **$45.00** Recommended Wildlife Tracker Tip (Cash at Gate) **$10.00** **Total Estimated Self-Booking Cost:** Approx. 47,173 LKR (cash needed at counter) $141.83 USD Best Practical Value
 #### Why Pre-Clearing on GetYourGuide Saves Money & Time
 At Palatupana (Yala) and Udawalawe gates, self-booking travelers queue 30–45 minutes at 05:45 AM while ticket terminals struggle with card signal. The curated GetYourGuide All-Inclusive package pre-purchases official permits, includes the private 4x4, licensed driver-tracker, hotel pickup, and provides **100% free cancellation up to 24 hours prior**.
 [View Pre-Cleared All-Inclusive Safari on GetYourGuide](https://www.getyourguide.com/tissamaharama-l147871/yala-safari-morningevening-7hours-12-hours-incl-meals-t776345/?partner_id=QOSQVIQ&utm_medium=online_publisher&cmp=lwf_dispatch_calc_yala_ru&locale=ru-RU)
@@ -15845,10 +15845,10 @@ At Palatupana (Yala) and Udawalawe gates, self-booking travelers queue 30–45 m
 
 | National Park | Foreign Adult / Child Permit | Tax & Vehicle Entry | Half-Day / Full-Day 4x4 Jeep | 2-Adult Half-Day Total (Self-Booked) |
 | --- | --- | --- | --- | --- |
-| Yala National Park (Block 1 & 2) | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $45 / $85 USD | $141.83 USD (~42,500 LKR) |
-| Udawalawe National Park | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $40 / $75 USD | $136.83 USD (~41,050 LKR) |
-| Minneriya / Kaudulla | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $45 / $85 USD | $141.83 USD (~42,500 LKR) |
-| Wilpattu National Park | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $55 / $95 USD | $151.83 USD (~45,550 LKR) |
+| Yala National Park (Block 1 & 2) | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $45 / $85 USD | $141.83 USD (~47,173 LKR) |
+| Udawalawe National Park | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $40 / $75 USD | $136.83 USD (~45,510 LKR) |
+| Minneriya / Kaudulla | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $45 / $85 USD | $141.83 USD (~47,173 LKR) |
+| Wilpattu National Park | $35 / $18 USD | +15% VAT + $5.50 jeep levy | $55 / $95 USD | $151.83 USD (~50,499 LKR) |
 
 ## Side-by-Side Comparison: Yala vs Udawalawe
 While both parks fall under DWC management, their topography and animal behaviors differ fundamentally:

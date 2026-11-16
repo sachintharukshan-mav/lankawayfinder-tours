@@ -475,7 +475,7 @@ const { lang = defaultLang } = Astro.props;
               </div>
               <div class="uber-v-pricing">
                 <strong class="uber-v-usd" data-usd-for="compact">$57</strong>
-                <span class="uber-v-lkr" data-lkr-for="compact">LKR 17,100</span>
+                <span class="uber-v-lkr" data-lkr-for="compact">LKR 18,958</span>
               </div>
             </label>
 
@@ -493,7 +493,7 @@ const { lang = defaultLang } = Astro.props;
               </div>
               <div class="uber-v-pricing">
                 <strong class="uber-v-usd" data-usd-for="sedan">$70</strong>
-                <span class="uber-v-lkr" data-lkr-for="sedan">LKR 21,000</span>
+                <span class="uber-v-lkr" data-lkr-for="sedan">LKR 23,282</span>
               </div>
             </label>
 
@@ -511,7 +511,7 @@ const { lang = defaultLang } = Astro.props;
               </div>
               <div class="uber-v-pricing">
                 <strong class="uber-v-usd" data-usd-for="minivan">$92</strong>
-                <span class="uber-v-lkr" data-lkr-for="minivan">LKR 27,600</span>
+                <span class="uber-v-lkr" data-lkr-for="minivan">LKR 30,599</span>
               </div>
             </label>
 
@@ -528,7 +528,7 @@ const { lang = defaultLang } = Astro.props;
               </div>
               <div class="uber-v-pricing">
                 <strong class="uber-v-usd" data-usd-for="hiace">$107</strong>
-                <span class="uber-v-lkr" data-lkr-for="hiace">LKR 32,100</span>
+                <span class="uber-v-lkr" data-lkr-for="hiace">LKR 35,588</span>
               </div>
             </label>
           </div>
@@ -558,11 +558,11 @@ const { lang = defaultLang } = Astro.props;
               <span class="uber-total-label" id="uber-summary-label">Selected: Comfort Hybrid Sedan (One-Way Transfer)</span>
               <div class="uber-total-nums">
                 <strong class="uber-total-usd" id="uber-summary-usd">$70 USD</strong>
-                <span class="uber-total-lkr" id="uber-summary-lkr">(LKR 21,000 • 100% All-Inclusive)</span>
+                <span class="uber-total-lkr" id="uber-summary-lkr">(LKR 23,282 • 100% All-Inclusive)</span>
               </div>
             </div>
             <button type="button" id="uber-open-checkout-btn" class="uber-reserve-btn">
-              <span id="uber-pay-btn-label">Book &amp; Pay 100% Online ($70 / LKR 21,000) &rarr;</span>
+              <span id="uber-pay-btn-label">Book &amp; Pay 100% Online ($70 / LKR 23,282) &rarr;</span>
             </button>
             <div class="uber-security-badges">
               <span>🔒 256-Bit SSL Encrypted</span>
@@ -656,7 +656,7 @@ const { lang = defaultLang } = Astro.props;
         </div>
         <div class="lwf-dialog-recap__price">
           <strong id="modal-recap-usd">$70 USD</strong>
-          <span id="modal-recap-lkr">LKR 21,000 • 100% Full Fare</span>
+          <span id="modal-recap-lkr">LKR 23,282 • 100% Full Fare</span>
         </div>
       </div>
 
@@ -864,7 +864,7 @@ const { lang = defaultLang } = Astro.props;
               <strong>100% Full Fare Online (Zero Cash Owed to Driver)</strong>
               <span>Includes fuel, driver's food &amp; accommodation, tolls, and vehicle parking charges. Anything else is not included (hotels, entry tickets, safaris, your meals).</span>
             </div>
-            <strong class="lwf-pay-badge" id="pay-full-badge">$70 / LKR 21,000</strong>
+            <strong class="lwf-pay-badge" id="pay-full-badge">$70 / LKR 23,282</strong>
           </div>
           <div class="lwf-prepaid-trust-grid">
             <span>✈️ 60-Min Free Flight-Delay Waiting</span>
@@ -881,7 +881,7 @@ const { lang = defaultLang } = Astro.props;
             Cancel
           </button>
           <button type="submit" id="lwf-submit-pay-btn" class="btn btn--primary lwf-submit-pay-btn">
-            <span id="lwf-submit-pay-text">Pay 100% Full Fare — LKR 21,000 (~$70 USD) &rarr;</span>
+            <span id="lwf-submit-pay-text">Pay 100% Full Fare — LKR 23,282 (~$70 USD) &rarr;</span>
           </button>
         </div>
 
@@ -910,6 +910,11 @@ const { lang = defaultLang } = Astro.props;
     type PlacePrediction,
     type SriLankaHub
   } from "../scripts/multiday-itinerary";
+  import {
+    DEFAULT_USD_TO_LKR,
+    getLiveUsdToLkrRate,
+    syncStaticUsdLkrElements
+  } from "../scripts/exchange-rate";
 
   const CMB_AIRPORT_COORDS = { lat: 7.1808, lng: 79.8841 };
 
@@ -1124,7 +1129,7 @@ const { lang = defaultLang } = Astro.props;
     hiace: { label: "Grand High-Roof KDH Van", models: "Toyota KDH High-Roof", maxPax: 9, baseTransferUsd: 40, perKmUsd: 0.45, dailyMultiDayUsd: 130, extraKmUsd: 0.55 }
   };
 
-  const USD_TO_LKR = 300;
+  let usdToLkr = DEFAULT_USD_TO_LKR;
   const MULTIDAY_INCLUDED_KM_PER_DAY = 125;
 
   function getColomboDateStr(offsetDays = 0): string {
@@ -1588,7 +1593,7 @@ const { lang = defaultLang } = Astro.props;
       durationText: "3 hrs 15 mins",
       corridor: "Google Maps Highway Directions",
       totalUsd: 70,
-      totalLkr: 21000
+      totalLkr: Math.round(70 * usdToLkr)
     };
 
     function updateModalPaymentButton() {
@@ -3732,7 +3737,7 @@ const { lang = defaultLang } = Astro.props;
             tierUsd = Math.round(tierUsd * 1.9); // 10% round-trip discount
           }
         }
-        const tierLkr = Math.round(tierUsd * USD_TO_LKR);
+        const tierLkr = Math.round(tierUsd * usdToLkr);
         if (usdEl) usdEl.textContent = `$${tierUsd}`;
         if (lkrEl) lkrEl.textContent = `LKR ${tierLkr.toLocaleString()}`;
       });
@@ -3871,7 +3876,7 @@ const { lang = defaultLang } = Astro.props;
         }
       }
 
-      const totalLkr = Math.round(totalUsd * USD_TO_LKR);
+      const totalLkr = Math.round(totalUsd * usdToLkr);
 
       let safeOriginName = isOriginSelected ? (fromInput.value || originPlaceName) : "";
       let safeDestName = isDestSelected ? (toInput.value || destPlaceName) : "";
@@ -4023,7 +4028,7 @@ const { lang = defaultLang } = Astro.props;
           ? `${tourDays} Days (${formatShortIsoDate(mdSnap.startDate)} – ${formatShortIsoDate(mdSnap.endDate)}) • ${(mdSnap.route?.distanceKm ?? 0) > 0 ? `${mdSnap.route?.distanceKm} km planned` : `${tourDays * 150} km incl.`} • ${passengerCount} Pax`
           : `${distanceKm} km • ~${durationText} • ${formattedPickupDT}${returnSummarySnippet} • ${passengerCount} Pax`;
       modalRecapUsd.textContent = `$${totalUsd} USD`;
-      modalRecapLkr.textContent = `LKR ${totalLkr.toLocaleString()} • 100% Full Fare`;
+      modalRecapLkr.textContent = `LKR ${totalLkr.toLocaleString()} • 1 USD = ${usdToLkr} LKR`;
       payFullBadge.textContent = `$${totalUsd} / LKR ${totalLkr.toLocaleString()}`;
       modalPaxInput.value = `${passengerCount} Passenger${passengerCount > 1 ? "s" : ""}`;
       modalPickupDate.value = nativeDateInput.value;
@@ -5328,6 +5333,9 @@ const { lang = defaultLang } = Astro.props;
 
         const data = await response.json().catch(() => ({}));
         if (response.status === 409 && data?.code === "FARE_UPDATED" && typeof data.updatedDistanceKm === "number") {
+          if (typeof data.updatedLkr === "number" && typeof data.updatedUsd === "number" && data.updatedUsd > 0) {
+            usdToLkr = Number((data.updatedLkr / data.updatedUsd).toFixed(2));
+          }
           if (currentState.tripMode === "multiday") {
             multidayServerSyncedKm = data.updatedDistanceKm;
           } else {
@@ -6184,6 +6192,13 @@ const { lang = defaultLang } = Astro.props;
 
     updateBookingState(true);
     initInteractiveSriLankaMap();
+    getLiveUsdToLkrRate().then((fx) => {
+      syncStaticUsdLkrElements(fx.rate);
+      if (Math.abs(fx.rate - usdToLkr) > 0.001) {
+        usdToLkr = fx.rate;
+        updateBookingState(true);
+      }
+    });
   }
 
   if (document.readyState === "loading") {

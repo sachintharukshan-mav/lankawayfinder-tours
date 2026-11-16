@@ -12,6 +12,7 @@ import {
   getGenieBaseHost,
   isValidEmail
 } from "./_lib/dispatch.js";
+import { resolveUsdToLkrRate } from "./_lib/exchange-rate.js";
 import {
   buildCorsHeaders,
   buildMultiStopRouteCacheKey,
@@ -22,7 +23,6 @@ import {
   withGoogleMapsCache
 } from "./_lib/google-maps.js";
 
-const USD_TO_LKR = 300;
 const MULTIDAY_INCLUDED_KM_PER_DAY = 125;
 const CMB_LAT = 7.1808;
 const CMB_LNG = 79.8841;
@@ -906,7 +906,9 @@ export async function onRequestPost(context) {
       }
     }
 
-    const totalLkr = totalUsd * USD_TO_LKR;
+    const fxQuote = await resolveUsdToLkrRate({ cacheOnly: Boolean(env?.DISABLE_LIVE_FX) });
+    const usdToLkr = fxQuote.rate;
+    const totalLkr = Math.round(totalUsd * usdToLkr);
     if (body.paymentPlan === "deposit25" || parseBoolean(body.payDepositOnly)) {
       return jsonError(
         "Partial 25% deposits are not accepted. Full 100% online payment is required to confirm your reservation.",
@@ -1136,7 +1138,8 @@ export async function onRequestPost(context) {
     if (hasGenieKey) {
       const genieBaseUrl = `${getGenieBaseHost(env)}/public/v2/transactions`;
       const genieCurrency = env.GENIE_CURRENCY || "LKR";
-      const genieAmountCents = genieCurrency === "USD" ? bookingRecord.chargeUsd * 100 : bookingRecord.chargeLkr * 100;
+      const genieAmountCents =
+        genieCurrency === "USD" ? Math.round(bookingRecord.chargeUsd * 100) : Math.round(bookingRecord.chargeLkr * 100);
 
       // Compact redirectUrl strictly ?id=...&inv=...&status=VERIFYING&sig=... (<= 175 chars, under Genie 200-char limit)
       const genieRedirectParams = new URLSearchParams({
@@ -1227,6 +1230,8 @@ export async function onRequestPost(context) {
         bookingId: bookingRecord.bookingId,
         invoiceId: bookingRecord.invoiceId,
         sig,
+        usdToLkr,
+        fxDate: fxQuote.date || "",
         transactionId: sandboxTxId,
         paymentUrl: fallbackUrl,
         emailChannel: dispatchOutcome.emailChannel || "none"

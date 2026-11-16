@@ -19,6 +19,7 @@ import * as googleMapsLib from "../functions/api/_lib/google-maps.js";
 import * as routeDirectionsHandler from "../functions/api/route-directions.js";
 import * as createPaymentHandler from "../functions/api/create-payment.js";
 import * as bookingStatusHandler from "../functions/api/booking-status.js";
+import * as exchangeRateHandler from "../functions/api/exchange-rate.js";
 
 const ROOT_DIR = process.cwd();
 const ORIGIN = "https://www.lankawayfinder.tours";
@@ -1225,6 +1226,108 @@ async function runSuite() {
       assert.ok(row.special_notes.includes(`Day 1 Pickup (${validPayload.pickupDate}): Bandaranaike Int'l Airport (CMB)`));
       assert.ok(row.special_notes.includes(`Day 1 (${validPayload.pickupDate}): Colombo City`));
       assert.ok(row.special_notes.includes("Back to Day 1 Pickup (Bandaranaike Int'l Airport (CMB)) [Round Trip]"));
+    });
+
+    await test("4.6 GET /api/exchange-rate caches live Frankfurter v2 USD->LKR and falls back safely on upstream failure", async () => {
+      const evilReq = new Request(`${ORIGIN}/api/exchange-rate`, {
+        method: "GET",
+        headers: { Origin: "https://evil.example", Referer: "https://evil.example/" }
+      });
+      const evilRes = await exchangeRateHandler.onRequest({ request: evilReq, env: {} });
+      assert.equal(evilRes.status, 403, "Cross-site request to /api/exchange-rate must be rejected");
+
+      let fxFetchCount = 0;
+      globalThis.fetch = async (url) => {
+        fxFetchCount++;
+        if (String(url).includes("api.frankfurter.dev/v2/rates")) {
+          return new Response(JSON.stringify({ date: "2026-11-16", base: "USD", quote: "LKR", rate: 99999 }), {
+            status: 200
+          });
+        }
+        throw new Error(`Unexpected FX test fetch: ${url}`);
+      };
+      const bogusRes = await exchangeRateHandler.onRequest({
+        request: makeMapsGetRequest("/api/exchange-rate"),
+        env: {}
+      });
+      assert.equal(bogusRes.status, 200);
+      const bogusJson = await bogusRes.json();
+      assert.equal(bogusJson.isFallback, true, "Out-of-bounds rate must fall back without caching");
+      assert.equal(bogusJson.rate, 332.6);
+      assert.equal(bogusRes.headers.get("cache-control"), "no-store");
+
+      globalThis.fetch = async () => new Response("Service Unavailable", { status: 503 });
+      const errRes = await exchangeRateHandler.onRequest({
+        request: makeMapsGetRequest("/api/exchange-rate"),
+        env: {}
+      });
+      assert.equal(errRes.status, 200);
+      const errJson = await errRes.json();
+      assert.equal(errJson.isFallback, true);
+      assert.equal(errJson.rate, 332.6);
+
+      fxFetchCount = 0;
+      globalThis.fetch = async (url) => {
+        fxFetchCount++;
+        if (String(url).includes("api.frankfurter.dev/v2/rates")) {
+          // Real Frankfurter v2 /rates?base=USD&quotes=LKR returns a JSON array
+          return new Response(
+            JSON.stringify([{ date: "2026-11-16", base: "USD", quote: "LKR", rate: 335.4 }]),
+            { status: 200, headers: { "Content-Type": "application/json" } }
+          );
+        }
+        throw new Error(`Unexpected live FX fetch: ${url}`);
+      };
+      const liveRes = await exchangeRateHandler.onRequest({
+        request: makeMapsGetRequest("/api/exchange-rate"),
+        env: {}
+      });
+      assert.equal(liveRes.status, 200);
+      assert.equal(liveRes.headers.get("cache-control"), "public, max-age=3600");
+      const liveJson = await liveRes.json();
+      assert.equal(liveJson.rate, 335.4);
+      assert.equal(liveJson.isFallback, false);
+      assert.equal(fxFetchCount, 1);
+
+      globalThis.fetch = async (url) => {
+        throw new Error(`Cached /api/exchange-rate must not call upstream again: ${url}`);
+      };
+      const cachedRes = await exchangeRateHandler.onRequest({
+        request: makeMapsGetRequest("/api/exchange-rate"),
+        env: {}
+      });
+      assert.equal(cachedRes.status, 200);
+      const cachedJson = await cachedRes.json();
+      assert.equal(cachedJson.rate, 335.4);
+      assert.equal(cachedJson.cacheStatus, "HIT-MEM");
+    });
+
+    await test("4.7 POST /api/create-payment uses cached live USD->LKR rate cleanly without extra upstream calls", async () => {
+      const d1 = createInMemoryD1();
+      const env = {
+        DB: d1,
+        GENIE_ENV: "sandbox",
+        BOOKING_TOKEN_SECRET: TEST_TOKEN_SECRET,
+        FORMSUBMIT_ENDPOINT: "disabled"
+      };
+
+      globalThis.fetch = async (url) => {
+        throw new Error(`Warm checkout must reuse cached USD->LKR rate without calling: ${url}`);
+      };
+
+      const body = buildMultidayPayload({ tourDays: 5, vehicleTier: "sedan", passengers: 2 });
+      const res = await createPaymentHandler.onRequestPost({
+        request: makeMapsPostRequest("/api/create-payment", body),
+        env
+      });
+      assert.equal(res.status, 200);
+      const resJson = await res.json();
+      assert.equal(resJson.usdToLkr, 335.4);
+
+      const row = await d1.prepare("SELECT * FROM bookings WHERE booking_id = ?").bind(resJson.bookingId).first();
+      assert.equal(row.total_usd, 400);
+      assert.equal(row.total_lkr, Math.round(400 * 335.4), "Must persist integer Math.round(400 * 335.4) = 134160");
+      assert.equal(row.charge_lkr, 134160);
     });
   } finally {
     globalThis.fetch = originalFetch;
