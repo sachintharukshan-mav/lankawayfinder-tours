@@ -310,7 +310,7 @@ const { lang = defaultLang } = Astro.props;
         <div class="uber-multiday-header">
           <div class="uber-multiday-info">
             <strong>Multi-Day Private Chauffeur Touring Planner (3–14 Days)</strong>
-            <span>Plan your daily Sri Lanka route &amp; overnight stops. Includes 150 km/day average, fuel, highway tolls, driver meals &amp; accommodation.</span>
+            <span>Plan your daily Sri Lanka route &amp; overnight stops. Includes 125 km/day average (extended routes priced upfront), fuel, driver's food &amp; accommodation, tolls, and vehicle parking charges.</span>
           </div>
           <div class="uber-multiday-date-controls">
             <div class="uber-md-date-field">
@@ -322,7 +322,7 @@ const { lang = defaultLang } = Astro.props;
               <input type="date" id="uber-multiday-end-date" class="uber-md-date-input" aria-label="Tour End Date" />
             </div>
             <div class="uber-md-badge-wrap">
-              <span id="uber-multiday-days-badge" class="uber-md-days-badge" aria-live="polite">7 Days / 6 Nights • 1,050 km Included</span>
+              <span id="uber-multiday-days-badge" class="uber-md-days-badge" aria-live="polite">7 Days / 6 Nights • 875 km Included</span>
             </div>
             <button type="button" id="uber-multiday-reset-btn" class="uber-md-reset-btn" aria-disabled="false">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true">
@@ -395,7 +395,7 @@ const { lang = defaultLang } = Astro.props;
         </div>
       </div>
 
-      <!-- Multi-Day Mileage Allowance Informational Notice (never charged extra online) -->
+      <!-- Multi-Day Extended Route Mileage Notice (priced upfront online, or add +1 tour day) -->
       <div id="uber-multiday-mileage-note" class="uber-mileage-note" hidden role="status" aria-live="polite"></div>
 
       <!-- Main Results Split: Left Vehicles | Right Real Google Map -->
@@ -404,7 +404,7 @@ const { lang = defaultLang } = Astro.props;
         <div class="uber-vehicles-col">
           <div class="uber-section-title-wrap">
             <h3 class="uber-section-title">Select Your Private Vehicle</h3>
-            <span class="uber-section-sub">All-inclusive fixed fares: Fuel, tolls, driver allowances included</span>
+            <span class="uber-section-sub">Includes fuel, driver's food &amp; accommodation, tolls &amp; vehicle parking charges</span>
           </div>
 
           <!-- Capacity Warning / Guard Notice -->
@@ -481,6 +481,25 @@ const { lang = defaultLang } = Astro.props;
                 <span class="uber-v-lkr" data-lkr-for="hiace">LKR 32,100</span>
               </div>
             </label>
+          </div>
+
+          <!-- Clear Plain-English Price Inclusions & Exclusions -->
+          <div class="uber-inclusions-card" id="uber-inclusions-card" aria-label="What is included and not included in the price">
+            <div class="uber-inc-col uber-inc-col--yes">
+              <strong class="uber-inc-heading">Included in the price</strong>
+              <ul class="uber-inc-list">
+                <li><strong>Fuel</strong> (<span id="uber-inc-fuel-note">for your full trip route</span>)</li>
+                <li><strong>Driver's food &amp; accommodation</strong></li>
+                <li><strong>Expressway &amp; highway tolls</strong></li>
+                <li><strong>Vehicle parking charges</strong></li>
+              </ul>
+            </div>
+            <div class="uber-inc-col uber-inc-col--no">
+              <strong class="uber-inc-heading uber-inc-heading--no">Not included</strong>
+              <p class="uber-inc-excluded-copy">
+                Anything other than the items listed on the left is <strong>not included</strong> (such as your own hotels, meals, sightseeing tickets, safari jeeps, train tickets, or tips).
+              </p>
+            </div>
           </div>
 
           <!-- Primary CTA Box -->
@@ -793,14 +812,14 @@ const { lang = defaultLang } = Astro.props;
           <div class="lwf-prepaid-guarantee__top">
             <div class="lwf-prepaid-guarantee__copy">
               <strong>100% Full Fare Online (Zero Cash Owed to Driver)</strong>
-              <span>All expressway tolls, airport parking, fuel &amp; chauffeur fees are 100% settled online.</span>
+              <span>Includes fuel, driver's food &amp; accommodation, tolls, and vehicle parking charges. Anything else is not included (hotels, entry tickets, safaris, your meals).</span>
             </div>
             <strong class="lwf-pay-badge" id="pay-full-badge">$70 / LKR 21,000</strong>
           </div>
           <div class="lwf-prepaid-trust-grid">
             <span>✈️ 60-Min Free Flight-Delay Waiting</span>
             <span>🪧 Name Paging Sign at CMB Arrivals</span>
-            <span>🛣️ Expressways, Fuel &amp; Parking Covered</span>
+            <span>🛣️ Fuel, Driver Stay/Food, Tolls &amp; Parking</span>
             <span>🔄 100% Refundable up to 24h Before Pickup</span>
           </div>
         </div>
@@ -830,6 +849,7 @@ const { lang = defaultLang } = Astro.props;
   import {
     MultidayItineraryController,
     MULTIDAY_STARTER_PRESETS,
+    addIsoDays,
     formatCompactDayDate,
     formatShortIsoDate,
     coordsEqualAtPrecision,
@@ -1045,15 +1065,17 @@ const { lang = defaultLang } = Astro.props;
       baseTransferUsd: number;
       perKmUsd: number;
       dailyMultiDayUsd: number;
+      extraKmUsd: number;
     }
   > = {
-    compact: { label: "Economy Compact Car", models: "Suzuki WagonR / Axia", maxPax: 2, baseTransferUsd: 20, perKmUsd: 0.25, dailyMultiDayUsd: 60 },
-    sedan: { label: "Comfort Hybrid Sedan", models: "Toyota Prius / Axio", maxPax: 3, baseTransferUsd: 24, perKmUsd: 0.31, dailyMultiDayUsd: 80 },
-    minivan: { label: "Executive KDH Mini-Van", models: "Toyota KDH Flat-Roof", maxPax: 6, baseTransferUsd: 34, perKmUsd: 0.39, dailyMultiDayUsd: 115 },
-    hiace: { label: "Grand High-Roof KDH Van", models: "Toyota KDH High-Roof", maxPax: 9, baseTransferUsd: 40, perKmUsd: 0.45, dailyMultiDayUsd: 130 }
+    compact: { label: "Economy Compact Car", models: "Suzuki WagonR / Axia", maxPax: 2, baseTransferUsd: 20, perKmUsd: 0.25, dailyMultiDayUsd: 60, extraKmUsd: 0.35 },
+    sedan: { label: "Comfort Hybrid Sedan", models: "Toyota Prius / Axio", maxPax: 3, baseTransferUsd: 24, perKmUsd: 0.31, dailyMultiDayUsd: 80, extraKmUsd: 0.40 },
+    minivan: { label: "Executive KDH Mini-Van", models: "Toyota KDH Flat-Roof", maxPax: 6, baseTransferUsd: 34, perKmUsd: 0.39, dailyMultiDayUsd: 115, extraKmUsd: 0.50 },
+    hiace: { label: "Grand High-Roof KDH Van", models: "Toyota KDH High-Roof", maxPax: 9, baseTransferUsd: 40, perKmUsd: 0.45, dailyMultiDayUsd: 130, extraKmUsd: 0.55 }
   };
 
   const USD_TO_LKR = 300;
+  const MULTIDAY_INCLUDED_KM_PER_DAY = 125;
 
   function getColomboDateStr(offsetDays = 0): string {
     return new Date(Date.now() + offsetDays * 86400000).toLocaleDateString("en-CA", {
@@ -1227,6 +1249,8 @@ const { lang = defaultLang } = Astro.props;
     const multidayReturnRow = document.getElementById("uber-multiday-return-row");
     const multidayApiStatusEl = document.getElementById("uber-multiday-api-status");
     const multidayMileageNote = document.getElementById("uber-multiday-mileage-note");
+    const multidayIncFuelNote = document.getElementById("uber-inc-fuel-note");
+    let multidayServerSyncedKm: number | null = null;
 
     // Search Bar Elements
     const fromInput = document.getElementById("bar-from-input") as HTMLInputElement;
@@ -2920,6 +2944,7 @@ const { lang = defaultLang } = Astro.props;
     let latestMultidaySnapshot: MultidayStateSnapshot;
 
     function renderMultidaySnapshot(snap: MultidayStateSnapshot) {
+      multidayServerSyncedKm = null;
       latestMultidaySnapshot = snap;
 
       if (multidayStartDateInput) {
@@ -2936,7 +2961,7 @@ const { lang = defaultLang } = Astro.props;
         }
       }
       if (multidayDaysBadge) {
-        multidayDaysBadge.textContent = `${snap.tourDays} Days / ${snap.tourDays - 1} Nights • ${(snap.tourDays * 150).toLocaleString()} km Included (${formatShortIsoDate(snap.startDate)} – ${formatShortIsoDate(snap.endDate)})`;
+        multidayDaysBadge.textContent = `${snap.tourDays} Days / ${snap.tourDays - 1} Nights • ${(snap.tourDays * MULTIDAY_INCLUDED_KM_PER_DAY).toLocaleString()} km Included (${formatShortIsoDate(snap.startDate)} – ${formatShortIsoDate(snap.endDate)})`;
       }
       if (tourDaysSelect && tourDaysSelect.value !== String(snap.tourDays)) {
         tourDaysSelect.value = String(snap.tourDays);
@@ -3450,9 +3475,9 @@ const { lang = defaultLang } = Astro.props;
       let corridor = "Google Maps Highway Route";
 
       if (tripMode === "multiday") {
-        const includedKm = tourDays * 150;
-        const plannedKm = mdSnap?.route?.distanceKm ?? 0;
-        const hasRoadRoute = Boolean(mdSnap?.route?.isRoadPolyline && plannedKm > 0);
+        const includedKm = tourDays * MULTIDAY_INCLUDED_KM_PER_DAY;
+        const plannedKm = multidayServerSyncedKm ?? (mdSnap?.route?.distanceKm ?? 0);
+        const hasRoadRoute = Boolean((mdSnap?.route?.isRoadPolyline || multidayServerSyncedKm !== null) && plannedKm > 0);
         distanceKm = hasRoadRoute ? plannedKm : includedKm;
         durationMins =
           mdSnap?.route?.durationMins && mdSnap.route.durationMins > 0
@@ -3503,6 +3528,24 @@ const { lang = defaultLang } = Astro.props;
 
       const durationText = formatDuration(durationMins);
 
+      const multidayIncludedKm = tourDays * MULTIDAY_INCLUDED_KM_PER_DAY;
+      const multidayRouteKm = multidayServerSyncedKm ?? (mdSnap?.route?.distanceKm ?? 0);
+      const hasVerifiedMultidayKm =
+        tripMode === "multiday" &&
+        Boolean((mdSnap?.route?.isRoadPolyline || multidayServerSyncedKm !== null) && multidayRouteKm > 0);
+      const multidayExcessKm = hasVerifiedMultidayKm ? Math.max(0, multidayRouteKm - multidayIncludedKm) : 0;
+
+      if (multidayIncFuelNote) {
+        if (tripMode === "multiday") {
+          multidayIncFuelNote.textContent =
+            multidayExcessKm > 0
+              ? `125 km/day included + ${multidayExcessKm.toLocaleString()} extra route km priced upfront below`
+              : "125 km/day average included (longer routes priced upfront)";
+        } else {
+          multidayIncFuelNote.textContent = "for your full transfer route";
+        }
+      }
+
       // Vehicle Pricing Calculation
       Object.entries(VEHICLE_TIERS).forEach(([vKey, spec]) => {
         const usdEl = document.querySelector<HTMLElement>(`[data-usd-for="${vKey}"]`);
@@ -3513,8 +3556,10 @@ const { lang = defaultLang } = Astro.props;
           return;
         }
         let tierUsd = 0;
+        let tierExtraKmUsd = 0;
         if (tripMode === "multiday") {
-          tierUsd = Math.round(spec.dailyMultiDayUsd * tourDays);
+          tierExtraKmUsd = multidayExcessKm > 0 ? Math.round(multidayExcessKm * spec.extraKmUsd) : 0;
+          tierUsd = Math.round(spec.dailyMultiDayUsd * tourDays) + tierExtraKmUsd;
         } else {
           tierUsd = Math.round(spec.baseTransferUsd + distanceKm * spec.perKmUsd);
           if (isRoundTripActive) {
@@ -3523,16 +3568,24 @@ const { lang = defaultLang } = Astro.props;
         }
         const tierLkr = Math.round(tierUsd * USD_TO_LKR);
         if (usdEl) usdEl.textContent = `$${tierUsd}`;
-        if (lkrEl) lkrEl.textContent = `LKR ${tierLkr.toLocaleString()}`;
+        if (lkrEl) {
+          lkrEl.textContent =
+            tierExtraKmUsd > 0
+              ? `LKR ${tierLkr.toLocaleString()} (+$${tierExtraKmUsd} extra km)`
+              : `LKR ${tierLkr.toLocaleString()}`;
+        }
       });
 
       const selectedSpec = VEHICLE_TIERS[vehicleKey] || VEHICLE_TIERS.sedan;
       const oneWaySelectedUsd = Math.round(
         selectedSpec.baseTransferUsd + distanceKm * selectedSpec.perKmUsd
       );
+      const multidayBaseSelectedUsd = Math.round(selectedSpec.dailyMultiDayUsd * tourDays);
+      const multidayExtraSelectedUsd =
+        tripMode === "multiday" && multidayExcessKm > 0 ? Math.round(multidayExcessKm * selectedSpec.extraKmUsd) : 0;
       let totalUsd = 0;
       if (tripMode === "multiday") {
-        totalUsd = Math.round(selectedSpec.dailyMultiDayUsd * tourDays);
+        totalUsd = multidayBaseSelectedUsd + multidayExtraSelectedUsd;
       } else {
         totalUsd = isRoundTripActive ? Math.round(oneWaySelectedUsd * 1.9) : oneWaySelectedUsd;
       }
@@ -3733,9 +3786,9 @@ const { lang = defaultLang } = Astro.props;
         payBtnLabel.textContent = "Select From & To Locations Above ↑";
       } else {
         if (tripMode === "multiday") {
-          const includedKm = tourDays * 150;
-          const plannedKm = mdSnap?.route?.distanceKm ?? 0;
-          const hasRoadKm = Boolean(mdSnap?.route?.isRoadPolyline && plannedKm > 0);
+          const includedKm = tourDays * MULTIDAY_INCLUDED_KM_PER_DAY;
+          const plannedKm = multidayRouteKm;
+          const hasRoadKm = hasVerifiedMultidayKm;
           const isEstimatingRoad = Boolean(mdSnap?.route && !mdSnap.route.isRoadPolyline && !mdSnap.route.routeError && mdSnap.collapsedStopCount >= 2);
           outDistance.textContent = isEstimatingRoad
             ? `Calculating road km (${includedKm.toLocaleString()} km incl.)`
@@ -3749,11 +3802,35 @@ const { lang = defaultLang } = Astro.props;
           if (multidayMileageNote) {
             if (hasRoadKm && plannedKm > includedKm) {
               const overKm = plannedKm - includedKm;
-              multidayMileageNote.textContent = `Mileage Allowance Info: Planned circuit is ~${plannedKm.toLocaleString()} km vs ${includedKm.toLocaleString()} km included (${tourDays} × 150 km/day, +${overKm.toLocaleString()} km). No extra online surcharge applies at checkout — any excess km driven is settled locally at ~LKR 120–160/km.`;
+              const addDayNextEnd = latestMultidaySnapshot ? addIsoDays(latestMultidaySnapshot.endDate, 1) : "";
+              const msgWrap = createEl(
+                "div",
+                { className: "uber-mileage-note__copy" },
+                `Long-distance route: ${plannedKm.toLocaleString()} km planned vs ${includedKm.toLocaleString()} km included (${tourDays} × 125 km/day). +$${multidayExtraSelectedUsd} USD (+${overKm.toLocaleString()} km) is added upfront so your total stays fixed online.`
+              );
+              const children: Array<Node> = [msgWrap];
+              if (tourDays < 14 && addDayNextEnd) {
+                const addDayBtn = createEl(
+                  "button",
+                  {
+                    type: "button",
+                    id: "uber-md-add-day-btn",
+                    className: "uber-md-add-day-btn"
+                  },
+                  `+ Add 1 Tour Day (+125 km) instead`
+                );
+                addDayBtn.addEventListener("click", () => {
+                  clearMultidayValidationBanner();
+                  closeAllDayDropdowns();
+                  multidayController.setDates({ endDate: addIsoDays(latestMultidaySnapshot.endDate, 1) });
+                });
+                children.push(addDayBtn);
+              }
+              multidayMileageNote.replaceChildren(...children);
               multidayMileageNote.hidden = false;
             } else {
               multidayMileageNote.hidden = true;
-              multidayMileageNote.textContent = "";
+              multidayMileageNote.replaceChildren();
             }
           }
         } else {
@@ -3763,9 +3840,15 @@ const { lang = defaultLang } = Astro.props;
         }
         outCorridor.textContent = corridor;
 
-        summaryLabel.textContent = `Selected: ${selectedSpec.label} (${tripMode === "multiday" ? `${tourDays} Days Touring` : isRoundTripActive ? "Round-Trip 10% Off" : "One-Way Transfer"})`;
+        summaryLabel.textContent =
+          tripMode === "multiday" && multidayExcessKm > 0
+            ? `Selected: ${selectedSpec.label} (${tourDays} Days • +${multidayExcessKm.toLocaleString()} km Extended Route)`
+            : `Selected: ${selectedSpec.label} (${tripMode === "multiday" ? `${tourDays} Days Touring` : isRoundTripActive ? "Round-Trip 10% Off" : "One-Way Transfer"})`;
         summaryUsd.textContent = `$${totalUsd} USD`;
-        summaryLkr.textContent = `(LKR ${totalLkr.toLocaleString()} • 100% All-Inclusive)`;
+        summaryLkr.textContent =
+          tripMode === "multiday" && multidayExtraSelectedUsd > 0
+            ? `(LKR ${totalLkr.toLocaleString()} • $${multidayBaseSelectedUsd} base + $${multidayExtraSelectedUsd} extra km)`
+            : `(LKR ${totalLkr.toLocaleString()} • All-Inclusive)`;
         payBtnLabel.textContent = `Book & Pay 100% Online ($${totalUsd} / LKR ${totalLkr.toLocaleString()}) →`;
       }
 
@@ -5058,10 +5141,14 @@ const { lang = defaultLang } = Astro.props;
 
         const data = await response.json().catch(() => ({}));
         if (response.status === 409 && data?.code === "FARE_UPDATED" && typeof data.updatedDistanceKm === "number") {
-          liveGmpRouteMetrics = {
-            km: data.updatedDistanceKm,
-            mins: typeof data.updatedDurationMins === "number" ? data.updatedDurationMins : currentDurationMins
-          };
+          if (currentState.tripMode === "multiday") {
+            multidayServerSyncedKm = data.updatedDistanceKm;
+          } else {
+            liveGmpRouteMetrics = {
+              km: data.updatedDistanceKm,
+              mins: typeof data.updatedDurationMins === "number" ? data.updatedDurationMins : currentDurationMins
+            };
+          }
           updateBookingState(true);
           checkoutAlert.replaceChildren(
             createEl("strong", {}, "Fare Synced to Verified Highway Distance: "),
@@ -7388,15 +7475,56 @@ const { lang = defaultLang } = Astro.props;
   }
 
   .uber-mileage-note {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.65rem 1rem;
     background: #EFF6FF;
     color: #1E3A8A;
     border: 1px solid #93C5FD;
     border-radius: 10px;
-    padding: 0.65rem 0.95rem;
+    padding: 0.68rem 0.95rem;
     font-size: 0.8rem;
     font-weight: 600;
     line-height: 1.45;
     margin-bottom: 0.9rem;
+  }
+
+  .uber-mileage-note :global(.uber-mileage-note__copy) {
+    flex: 1 1 320px;
+  }
+
+  .uber-mileage-note :global(.uber-md-add-day-btn) {
+    appearance: none;
+    background: #16252B;
+    color: #F3B755;
+    border: 1px solid #16252B;
+    border-radius: 999px;
+    min-height: 34px;
+    padding: 0.35rem 0.85rem;
+    font-size: 0.76rem;
+    font-weight: 800;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease;
+  }
+
+  .uber-mileage-note :global(.uber-md-add-day-btn:hover) {
+    background: #DC8B19;
+    border-color: #DC8B19;
+    color: #16252B;
+  }
+
+  .uber-mileage-note :global(.uber-md-add-day-btn:focus-visible) {
+    outline: 3px solid #DC8B19;
+    outline-offset: 2px;
+  }
+
+  @media (pointer: coarse) {
+    .uber-mileage-note :global(.uber-md-add-day-btn) {
+      min-height: 44px;
+    }
   }
 
   :global(.lwf-md-pin-wrap) {
@@ -7632,6 +7760,76 @@ const { lang = defaultLang } = Astro.props;
     font-size: 0.74rem;
     color: #64748B;
     font-weight: 600;
+  }
+
+  /* Clear Inclusions & Exclusions Summary Card */
+  .uber-inclusions-card {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+    margin: 0.85rem 0;
+  }
+
+  .uber-inc-col {
+    border-radius: 12px;
+    padding: 0.8rem 0.95rem;
+    border: 1px solid #E2E8F0;
+    background: #FFFFFF;
+  }
+
+  .uber-inc-col--yes {
+    background: #F4FBF7;
+    border-color: #BBF7D0;
+  }
+
+  .uber-inc-col--no {
+    background: #FFF9F2;
+    border-color: #FED7AA;
+  }
+
+  .uber-inc-heading {
+    display: block;
+    font-size: 0.78rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: #0E6A3B;
+    margin-bottom: 0.42rem;
+  }
+
+  .uber-inc-heading--no {
+    color: #9A3412;
+  }
+
+  .uber-inc-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.28rem;
+    font-size: 0.79rem;
+    line-height: 1.4;
+    color: #1E293B;
+  }
+
+  .uber-inc-list li::before {
+    content: "✓ ";
+    color: #0E6A3B;
+    font-weight: 900;
+  }
+
+  .uber-inc-excluded-copy {
+    margin: 0;
+    font-size: 0.79rem;
+    line-height: 1.48;
+    color: #334155;
+  }
+
+  @media (max-width: 560px) {
+    .uber-inclusions-card {
+      grid-template-columns: 1fr;
+    }
   }
 
   /* Primary Action Footer */

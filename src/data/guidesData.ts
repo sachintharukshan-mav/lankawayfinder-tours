@@ -870,8 +870,8 @@ You must travel to the **Automobile Association of Ceylon (AAC)** in Colombo dur
 |---|---|---|
 | Daily Base Rate (Sedan) | $35 / day ($245) | $65 / day ($455) |
 | AAC Driving Permit | $40 (plus 3h in Colombo) | $0 (Driver is licensed) |
-| Fuel (1,050 km at local pump) | ~$110 USD | **$0 Included** |
-| Expressway Tolls | ~$20 USD | **$0 Included** |
+| Fuel (875 km at local pump) | ~$95 USD | **$0 Included** |
+| Expressway Tolls & Vehicle Parking | ~$22 USD | **$0 Included** |
 | Driver Lodging & Food | N/A | **$0 Included** |
 | Security Deposit Hold | $800–$1,200 USD | **$0 No deposit hold** |
 | **Total 7-Day Out-of-Pocket** | **~$415 USD** | **~$455 USD** |

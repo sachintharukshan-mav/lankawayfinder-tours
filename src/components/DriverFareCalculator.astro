@@ -27,7 +27,7 @@ const transferBookingHref = getLocalizedUrl(lang, "/getting-around/#uber-map-boo
     </div>
     <h3 class="driver-calc__title">2026 Sri Lanka Vehicle Category &amp; Chauffeur Rate Estimator</h3>
     <p class="driver-calc__subtitle">
-      Select your trip duration and vehicle category to check approximate all-inclusive daily and circuit rates. We strictly provide the private vehicle and licensed driver only—fuel, expressway tolls, and the driver's own meals &amp; lodging are already built into the rate.
+      Select your trip duration and vehicle category to check approximate daily and circuit rates. The price includes only the vehicle &amp; driver, fuel (up to 125 km/day avg), driver's food &amp; accommodation, expressway tolls, and vehicle parking charges. Anything else (your hotels, meals, tickets, safaris) is not included.
     </p>
   </div>
 
@@ -39,14 +39,14 @@ const transferBookingHref = getLocalizedUrl(lang, "/getting-around/#uber-map-boo
           <input type="radio" name="itinerary" value="3day" />
           <span class="driver-calc__radio-box">
             <strong>3-Day Triangle Express</strong>
-            <small>CMB &rarr; Sigiriya &rarr; Kandy (450 km incl.)</small>
+            <small>CMB &rarr; Sigiriya &rarr; Kandy (375 km incl.)</small>
           </span>
         </label>
         <label class="driver-calc__radio-label">
           <input type="radio" name="itinerary" value="5day" />
           <span class="driver-calc__radio-box">
             <strong>5-Day Hills + Beach Drop</strong>
-            <small>Triangle &rarr; Ella &rarr; South Coast Drop (750 km)</small>
+            <small>Triangle &rarr; Ella &rarr; South Coast Drop (625 km)</small>
           </span>
         </label>
         <label class="driver-calc__radio-label">
@@ -60,7 +60,7 @@ const transferBookingHref = getLocalizedUrl(lang, "/getting-around/#uber-map-boo
           <input type="radio" name="itinerary" value="10day" />
           <span class="driver-calc__radio-box">
             <strong>10-Day Grand Circuit</strong>
-            <small>Complete Island Heritage &amp; Wildlife (1,500 km)</small>
+            <small>Complete Island Heritage &amp; Wildlife (1,250 km)</small>
           </span>
         </label>
       </div>
@@ -111,19 +111,19 @@ const transferBookingHref = getLocalizedUrl(lang, "/getting-around/#uber-map-boo
       </div>
       <div class="driver-calc__row">
         <span>Duration &amp; Included Mileage (<span id="out-driver-days">7</span> Days)</span>
-        <strong id="out-km-limit">1,050 km Included</strong>
+        <strong id="out-km-limit">875 km Included</strong>
       </div>
       <div class="driver-calc__row">
-        <span>Fuel, Commercial Insurance &amp; Expressway Tolls</span>
+        <span>Fuel (125 km/day avg), Expressway Tolls &amp; Vehicle Parking Charges</span>
         <strong style="color:#0E6A3B;">Included</strong>
       </div>
       <div class="driver-calc__row">
-        <span>Driver's Own Meals &amp; Overnight Accommodation</span>
+        <span>Driver's Own Food &amp; Overnight Accommodation</span>
         <strong style="color:#0E6A3B;">Included in Daily Rate</strong>
       </div>
       <div class="driver-calc__row">
-        <span>Client Hotels / Resort Stays</span>
-        <strong style="color:#B26A06;">Not Included (You Book Your Own)</strong>
+        <span>Anything Else (Your Hotels, Tickets, Meals, Safaris, Tips)</span>
+        <strong style="color:#B26A06;">Not Included</strong>
       </div>
       <div class="driver-calc__row">
         <span>Zero-Commission Charter (No Spice/Gem Traps)</span>
@@ -306,7 +306,7 @@ const transferBookingHref = getLocalizedUrl(lang, "/getting-around/#uber-map-boo
 
       const spec = vehicleSpecs[vehicleKey] || vehicleSpecs.sedan;
       const total = days * spec.daily;
-      const totalKm = days * 150;
+      const totalKm = days * 125;
 
       outVehicleName.textContent = spec.label;
       outDriverDays.textContent = days.toString();

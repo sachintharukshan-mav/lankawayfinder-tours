@@ -1000,6 +1000,87 @@ async function runSuite() {
       assert.equal(data.collapsedStopCount, 15);
       assert.equal(data.legs.length, 14);
     });
+
+    await test("4.3 POST /api/create-payment enforces 125 km/day Option 1 extended-route pricing and 409 FARE_UPDATED guard", async () => {
+      const d1 = createInMemoryD1();
+      const env = {
+        DB: d1,
+        GENIE_ENV: "sandbox",
+        BOOKING_TOKEN_SECRET: TEST_TOKEN_SECRET,
+        FORMSUBMIT_ENDPOINT: "disabled"
+      };
+
+      const heavyFiveDayStops = [
+        { name: "Bandaranaike Int'l Airport (CMB)", lat: 7.1808, lng: 79.8841 },
+        { name: "Sigiriya Lion Rock", lat: 7.9570, lng: 80.7603 },
+        { name: "Kandy Tooth Relic", lat: 7.2906, lng: 80.6337 },
+        { name: "Ella Nine Arch Bridge", lat: 6.8667, lng: 81.0466 },
+        { name: "Galle Dutch Fort", lat: 6.0269, lng: 80.2170 }
+      ];
+
+      globalThis.fetch = async (url) => {
+        if (String(url).includes("routes.googleapis.com")) {
+          return new Response(
+            JSON.stringify({
+              routes: [
+                {
+                  distanceMeters: 723000,
+                  duration: "43200s",
+                  polyline: { encodedPolyline: encodePolyline(heavyFiveDayStops.map((s) => [s.lat, s.lng])) },
+                  legs: Array.from({ length: 5 }, () => ({ distanceMeters: 144600, duration: "8640s" }))
+                }
+              ]
+            }),
+            { status: 200 }
+          );
+        }
+        throw new Error(`Unexpected fetch during heavy route warm: ${url}`);
+      };
+
+      const warmRes = await routeDirectionsHandler.onRequest({
+        request: makeMapsPostRequest("/api/route-directions", {
+          stops: [...heavyFiveDayStops, heavyFiveDayStops[0]].map((s) => ({ lat: s.lat, lng: s.lng }))
+        }),
+        env: { GOOGLE_MAPS_SERVER_KEY: "test-key" }
+      });
+      assert.equal(warmRes.status, 200);
+
+      globalThis.fetch = async (url) => {
+        throw new Error(`create-payment must not hit upstream APIs during Option 1 test: ${url}`);
+      };
+
+      const tamperedPayload = {
+        ...buildMultidayPayload({ tourDays: 5, vehicleTier: "sedan", passengers: 2, stops: heavyFiveDayStops }),
+        roundTripReturnToStart: true,
+        chargeUsd: 400
+      };
+      const tamperedRes = await createPaymentHandler.onRequestPost({
+        request: makeMapsPostRequest("/api/create-payment", tamperedPayload),
+        env
+      });
+      assert.equal(tamperedRes.status, 409, "Expected 409 FARE_UPDATED when client omits extended-route fee");
+      const tamperedJson = await tamperedRes.json();
+      assert.equal(tamperedJson.code, "FARE_UPDATED");
+      assert.equal(tamperedJson.updatedUsd, 439, "5 days * $80 + round((723 - 625) * 0.40) = $439");
+      assert.equal(tamperedJson.updatedDistanceKm, 723);
+
+      const validExtendedPayload = {
+        ...buildMultidayPayload({ tourDays: 5, vehicleTier: "compact", passengers: 2, stops: heavyFiveDayStops }),
+        roundTripReturnToStart: true,
+        chargeUsd: 334
+      };
+      const validRes = await createPaymentHandler.onRequestPost({
+        request: makeMapsPostRequest("/api/create-payment", validExtendedPayload),
+        env
+      });
+      assert.equal(validRes.status, 200);
+      const validJson = await validRes.json();
+      const row = await d1.prepare("SELECT * FROM bookings WHERE booking_id = ?").bind(validJson.bookingId).first();
+      assert.equal(row.total_usd, 334, "5 days * $60 + round((723 - 625) * 0.35) = $334");
+      assert.equal(row.distance_km, 723);
+      assert.ok(row.special_notes.includes("Extended route (+98 km = +$34 USD) prepaid online"));
+      assert.ok(row.special_notes.includes("vehicle parking charges"));
+    });
   } finally {
     globalThis.fetch = originalFetch;
   }

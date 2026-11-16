@@ -23,6 +23,7 @@ import {
 } from "./_lib/google-maps.js";
 
 const USD_TO_LKR = 300;
+const MULTIDAY_INCLUDED_KM_PER_DAY = 125;
 const CMB_LAT = 7.1808;
 const CMB_LNG = 79.8841;
 
@@ -34,10 +35,10 @@ const SRI_LANKA_BOUNDS = {
 };
 
 const VEHICLE_RATES = {
-  compact: { label: "Economy Compact Car", baseTransferUsd: 20, perKmUsd: 0.25, dailyMultiDayUsd: 60, maxPax: 2 },
-  sedan: { label: "Comfort Hybrid Sedan", baseTransferUsd: 24, perKmUsd: 0.31, dailyMultiDayUsd: 80, maxPax: 3 },
-  minivan: { label: "Executive KDH Mini-Van", baseTransferUsd: 34, perKmUsd: 0.39, dailyMultiDayUsd: 115, maxPax: 6 },
-  hiace: { label: "Grand High-Roof KDH Van", baseTransferUsd: 40, perKmUsd: 0.45, dailyMultiDayUsd: 130, maxPax: 9 }
+  compact: { label: "Economy Compact Car", baseTransferUsd: 20, perKmUsd: 0.25, dailyMultiDayUsd: 60, extraKmUsd: 0.35, maxPax: 2 },
+  sedan: { label: "Comfort Hybrid Sedan", baseTransferUsd: 24, perKmUsd: 0.31, dailyMultiDayUsd: 80, extraKmUsd: 0.40, maxPax: 3 },
+  minivan: { label: "Executive KDH Mini-Van", baseTransferUsd: 34, perKmUsd: 0.39, dailyMultiDayUsd: 115, extraKmUsd: 0.50, maxPax: 6 },
+  hiace: { label: "Grand High-Roof KDH Van", baseTransferUsd: 40, perKmUsd: 0.45, dailyMultiDayUsd: 130, extraKmUsd: 0.55, maxPax: 9 }
 };
 
 const ALLOWED_AIRPORT_HUBS = {
@@ -156,7 +157,15 @@ function formatMultidayWaypointLabel(tourDays, stops, includeRoundTripReturn = f
   return `${formatted.slice(0, 217).trimEnd()}...`;
 }
 
-function formatMultidaySpecialNotes(pickupDate, endDate, tourDays, stops, rawUserNotes, includeRoundTripReturn = false) {
+function formatMultidaySpecialNotes(
+  pickupDate,
+  endDate,
+  tourDays,
+  stops,
+  rawUserNotes,
+  includeRoundTripReturn = false,
+  mileageSummary = null
+) {
   const cleanNotes = String(rawUserNotes || "").trim();
   if (!Array.isArray(stops) || stops.length === 0) {
     return cleanNotes.slice(0, 2000);
@@ -174,6 +183,15 @@ function formatMultidaySpecialNotes(pickupDate, endDate, tourDays, stops, rawUse
     }
   }
   const blocks = [header, ...dayLines];
+  if (mileageSummary) {
+    const { includedKm, plannedKm, excessKm, extraKmFeeUsd } = mileageSummary;
+    blocks.push(
+      excessKm > 0
+        ? `Mileage Plan: ~${plannedKm} km route vs ${includedKm} km included (${tourDays} x ${MULTIDAY_INCLUDED_KM_PER_DAY} km/day). Extended route (+${excessKm} km = +$${extraKmFeeUsd} USD) prepaid online.`
+        : `Mileage Plan: ${includedKm} km included (${tourDays} x ${MULTIDAY_INCLUDED_KM_PER_DAY} km/day).`
+    );
+  }
+  blocks.push("Included: Fuel, driver's food & accommodation, tolls, and vehicle parking charges. Anything else is not included.");
   if (cleanNotes && !cleanNotes.startsWith("[Multi-Day Itinerary")) {
     blocks.push(`Passenger Notes: ${cleanNotes}`);
   } else if (cleanNotes) {
@@ -754,6 +772,8 @@ export async function onRequestPost(context) {
     let distanceKm = 0;
     let routeDurationMins = 0;
     let multidayCachedDurationMins = 0;
+    let multidayHasVerifiedRoadKm = false;
+    const multidayIncludedKm = tourDays * MULTIDAY_INCLUDED_KM_PER_DAY;
     if (tripMode === "transfer") {
       const distResult = await resolveTransferRouteMetrics(body, originCoords, env);
       if (distResult.error) {
@@ -762,7 +782,7 @@ export async function onRequestPost(context) {
       distanceKm = distResult.distanceKm;
       routeDurationMins = distResult.durationMins;
     } else {
-      distanceKm = tourDays * 150;
+      distanceKm = multidayIncludedKm;
       if (validatedMultidayStops.length >= 2) {
         const routeSequence = [...validatedMultidayStops];
         if (multidayRoundTripReturn) {
@@ -784,9 +804,16 @@ export async function onRequestPost(context) {
             const cachedRoute = await readGoogleMapsCache(routeCacheKey, 604800);
             if (cachedRoute.hit && Number.isFinite(Number(cachedRoute.data?.distanceKm))) {
               distanceKm = Math.max(0, Math.round(Number(cachedRoute.data.distanceKm)));
+              multidayHasVerifiedRoadKm = true;
               const rawMins = Number(cachedRoute.data?.durationMins);
               if (Number.isFinite(rawMins) && rawMins > 0) {
                 multidayCachedDurationMins = Math.round(rawMins);
+              }
+            } else if (isPresent(body.distanceKm)) {
+              const rawClientKm = Math.round(Number(body.distanceKm));
+              if (Number.isFinite(rawClientKm) && rawClientKm > multidayIncludedKm && rawClientKm <= 4500) {
+                distanceKm = rawClientKm;
+                multidayHasVerifiedRoadKm = true;
               }
             }
           } catch {
@@ -818,9 +845,14 @@ export async function onRequestPost(context) {
     }
 
     // Server-side fare calculation (synced 1:1 with frontend UI to prevent tampering)
+    const multidayExcessKm =
+      tripMode === "multiday" && multidayHasVerifiedRoadKm ? Math.max(0, distanceKm - multidayIncludedKm) : 0;
+    const multidayExtraKmFeeUsd =
+      multidayExcessKm > 0 ? Math.round(multidayExcessKm * (vSpec.extraKmUsd || 0.4)) : 0;
+
     let totalUsd = 0;
     if (tripMode === "multiday") {
-      totalUsd = Math.round(tourDays * vSpec.dailyMultiDayUsd);
+      totalUsd = Math.round(tourDays * vSpec.dailyMultiDayUsd) + multidayExtraKmFeeUsd;
     } else {
       totalUsd = Math.round(vSpec.baseTransferUsd + distanceKm * vSpec.perKmUsd);
       if (isRoundTrip) {
@@ -839,7 +871,6 @@ export async function onRequestPost(context) {
 
     const clientRequestedUsd = Number(body.chargeUsd);
     if (
-      tripMode === "transfer" &&
       isPresent(body.chargeUsd) &&
       Number.isFinite(clientRequestedUsd) &&
       clientRequestedUsd > 0 &&
@@ -849,11 +880,14 @@ export async function onRequestPost(context) {
         {
           ok: false,
           code: "FARE_UPDATED",
-          error: `Route distance verified at ${distanceKm} km ($${totalUsd} USD). Please review the updated fare and click Pay again.`,
+          error:
+            tripMode === "multiday" && multidayExcessKm > 0
+              ? `Extended route verified at ${distanceKm} km (+${multidayExcessKm} km above ${multidayIncludedKm} km included = $${totalUsd} USD). Please review and click Pay again.`
+              : `Route distance verified at ${distanceKm} km ($${totalUsd} USD). Please review the updated fare and click Pay again.`,
           updatedUsd: totalUsd,
           updatedLkr: totalLkr,
           updatedDistanceKm: distanceKm,
-          updatedDurationMins: routeDurationMins
+          updatedDurationMins: tripMode === "multiday" ? multidayCachedDurationMins : routeDurationMins
         },
         409,
         allowedOrigin
@@ -931,7 +965,13 @@ export async function onRequestPost(context) {
             tourDays,
             validatedMultidayStops,
             rawUserNotes,
-            multidayRoundTripReturn
+            multidayRoundTripReturn,
+            {
+              includedKm: multidayIncludedKm,
+              plannedKm: distanceKm,
+              excessKm: multidayExcessKm,
+              extraKmFeeUsd: multidayExtraKmFeeUsd
+            }
           )
         : rawUserNotes;
 

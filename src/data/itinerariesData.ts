@@ -46,7 +46,7 @@ export const itinerariesData: ItineraryData[] = [
     title: "7-Day Sri Lanka Classic Island Loop with Private Driver (2026–27)",
     shortTitle: "7-Day Classic Island Loop",
     durationDays: 7,
-    totalKm: "~1,050 km",
+    totalKm: "~875 km",
     overview: "The gold-standard Sri Lanka travel route. Connect ancient UNESCO citadels in Sigiriya, royal Buddhist temples in Kandy, misty tea plantations in Nuwara Eliya, the scenic mountain railway to Ella, wild elephant safari in Udawalawe, and colonial ramparts in Galle—all with seamless door-to-door luggage custody.",
     idealFor: "First-time travelers, couples, and families wanting the perfect balance of culture, scenic trains, wildlife, and southern beaches.",
     routeCorridor: "Colombo Airport (CMB) → Sigiriya → Kandy → Nuwara Eliya → Ella → Udawalawe Safari → Mirissa / Galle",
@@ -177,7 +177,7 @@ export const itinerariesData: ItineraryData[] = [
     title: "10-Day Sri Lanka Grand Heritage & Wildlife Itinerary (2026–27)",
     shortTitle: "10-Day Grand Circuit",
     durationDays: 10,
-    totalKm: "~1,500 km",
+    totalKm: "~1,250 km",
     overview: "The comprehensive island expedition. Adds ancient ruins in Anuradhapura or Polonnaruwa, Horton Plains World's End trekking, leopard safari in Yala, and south coast ocean relaxation to the classic route.",
     idealFor: "Travelers with a full holiday window seeking deep archaeological immersion, high-altitude trekking, and double safari adventures.",
     routeCorridor: "Negombo → Anuradhapura → Sigiriya → Kandy → Nuwara Eliya → Horton Plains → Ella → Yala → Mirissa → Galle → Colombo",
@@ -199,7 +199,7 @@ export const itinerariesData: ItineraryData[] = [
     roadAdvice: [
       "10 days allows a relaxed 2-night stay in Sigiriya, 2 nights in Ella, and 2 nights on the beach, reducing daily travel fatigue.",
       "Book Horton Plains early: Entry gate opens at 06:00 AM and clouds roll in over World's End by 09:30 AM.",
-      "1,500 km is included in our 10-day rate (150 km/day averaged), giving you abundant headroom for dinner and excursion detours."
+      "1,250 km is included in our 10-day rate (125 km/day averaged), giving you generous headroom for dinner and excursion detours."
     ],
     calculatorPreset: {
       itinerary: "10day",
@@ -309,7 +309,7 @@ export const itinerariesData: ItineraryData[] = [
     faqs: [
       {
         q: "What is the total driver fare for this 10-day tour?",
-        a: "A comfortable Toyota hybrid sedan with driver is $800 USD ($80/day) for the entire 10 days. An executive KDH mini-van is $1,150 USD ($115/day) total. Includes all fuel, expressway tolls, and the driver's own expenses."
+        a: "A comfortable Toyota hybrid sedan with driver is $800 USD ($80/day) for the entire 10 days. An executive KDH mini-van is $1,150 USD ($115/day) total. Includes fuel (up to 125 km/day avg), driver's food & accommodation, expressway tolls, and vehicle parking charges. Anything else is not included."
       }
     ]
   },
@@ -318,7 +318,7 @@ export const itinerariesData: ItineraryData[] = [
     title: "5-Day Sri Lanka Highlights: Cultural Triangle & Hill Country Express (2026–27)",
     shortTitle: "5-Day Highlights Express",
     durationDays: 5,
-    totalKm: "~750 km",
+    totalKm: "~625 km",
     overview: "Designed for travelers with limited vacation days who want to experience the core highlights: Sigiriya Rock, elephant safari, Kandy Tooth Relic Temple, tea highlands, and scenic train without wasting a single hour.",
     idealFor: "Short-break travelers, business stopovers, and visitors continuing onward to the Maldives.",
     routeCorridor: "CMB Airport → Sigiriya → Kandy → Nuwara Eliya → Colombo Airport / South Coast",
