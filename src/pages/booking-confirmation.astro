@@ -395,7 +395,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
       pickupTime: b.pickupTime || "",
       isRoundTrip: Boolean(b.isRoundTrip),
       returnDate: b.returnDate || b.endDate || "",
-      returnTime: b.returnTime || "12:00",
+      returnTime: b.tripMode === "multiday" ? (b.returnTime || "") : (b.returnTime || "12:00"),
       flightNumber: b.flightNumber || b.flightOrHotel || "Standard Pickup",
       flightOrHotel: b.flightOrHotel || b.originName || "Standard Pickup",
       dropoffDetail: b.dropoffDetail || b.destName || "Standard Drop-off",
@@ -658,7 +658,10 @@ import BaseLayout from "../layouts/BaseLayout.astro";
         if (isMultidayEnd) {
           returnRow.hidden = false;
           setText("inv-return-label", "Tour End Date:");
-          setText("inv-return-datetime", state.returnDate);
+          setText(
+            "inv-return-datetime",
+            state.returnTime ? `${state.returnDate} (Target Drop-off: ${state.returnTime})` : state.returnDate
+          );
         } else {
           returnRow.hidden = !returnInfo;
           setText("inv-return-label", "Return Pickup:");

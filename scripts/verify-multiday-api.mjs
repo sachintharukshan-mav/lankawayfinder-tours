@@ -1223,7 +1223,7 @@ async function runSuite() {
         row.waypoint_label,
         "3-Day Circuit (Round Trip): CMB Airport -> Colombo City -> Sigiriya Lion Rock -> Kandy Tooth Relic -> CMB Airport"
       );
-      assert.ok(row.special_notes.includes(`Day 1 Pickup (${validPayload.pickupDate}): Bandaranaike Int'l Airport (CMB)`));
+      assert.ok(row.special_notes.includes(`Day 1 Pickup (${validPayload.pickupDate} at ${validPayload.pickupTime}): Bandaranaike Int'l Airport (CMB)`));
       assert.ok(row.special_notes.includes(`Day 1 (${validPayload.pickupDate}): Colombo City`));
       assert.ok(row.special_notes.includes("Back to Day 1 Pickup (Bandaranaike Int'l Airport (CMB)) [Round Trip]"));
     });
@@ -1328,6 +1328,134 @@ async function runSuite() {
       assert.equal(row.total_usd, 400);
       assert.equal(row.total_lkr, Math.round(400 * 335.4), "Must persist integer Math.round(400 * 335.4) = 134160");
       assert.equal(row.charge_lkr, 134160);
+    });
+
+    await test("4.8 Multi-Day pickupTime, final-day returnTime, luggageCount & childSeat validate, persist & format HTML emails", async () => {
+      const d1 = createInMemoryD1();
+      const sentEmails = [];
+      globalThis.fetch = async (url, init) => {
+        const u = String(url);
+        if (u === "https://api.resend.com/emails") {
+          sentEmails.push(JSON.parse(init.body));
+          return new Response(JSON.stringify({ id: `email_4_8_${sentEmails.length}` }), { status: 200 });
+        }
+        throw new Error(`Unexpected external fetch in Test 4.8: ${u}`);
+      };
+
+      const env = {
+        DB: d1,
+        GENIE_ENV: "sandbox",
+        BOOKING_TOKEN_SECRET: TEST_TOKEN_SECRET,
+        RESEND_API_KEY: "re_test_key",
+        FORMSUBMIT_ENDPOINT: "disabled",
+        DISABLE_LIVE_FX: "1"
+      };
+
+      const badTimeRes = await createPaymentHandler.onRequestPost({
+        request: makeMapsPostRequest("/api/create-payment", {
+          ...buildMultidayPayload({ tourDays: 4, vehicleTier: "sedan", passengers: 2 }),
+          returnTime: "25:99"
+        }),
+        env
+      });
+      assert.equal(badTimeRes.status, 400, "Invalid multi-day returnTime must fail validation");
+
+      const badLuggageRes = await createPaymentHandler.onRequestPost({
+        request: makeMapsPostRequest("/api/create-payment", {
+          ...buildMultidayPayload({ tourDays: 4, vehicleTier: "sedan", passengers: 2 }),
+          luggageCount: 25
+        }),
+        env
+      });
+      assert.equal(badLuggageRes.status, 400, "Out-of-range luggageCount must fail validation");
+
+      const badSeatRes = await createPaymentHandler.onRequestPost({
+        request: makeMapsPostRequest("/api/create-payment", {
+          ...buildMultidayPayload({ tourDays: 4, vehicleTier: "sedan", passengers: 2 }),
+          childSeat: "S".repeat(81)
+        }),
+        env
+      });
+      assert.equal(badSeatRes.status, 400, "Oversized childSeat (> 80 chars) must fail validation");
+
+      const body = {
+        ...buildMultidayPayload({ tourDays: 4, vehicleTier: "sedan", passengers: 2 }),
+        multidayPickup: {
+          name: "Bandaranaike Int'l Airport (CMB)",
+          shortLabel: "CMB Airport",
+          lat: 7.1808,
+          lng: 79.8841
+        },
+        pickupTime: "08:30",
+        returnTime: "16:30",
+        luggageCount: 4,
+        childSeat: "1x Infant / Toddler Seat (0-3 yrs)"
+      };
+      const okRes = await createPaymentHandler.onRequestPost({
+        request: makeMapsPostRequest("/api/create-payment", body),
+        env
+      });
+      assert.equal(okRes.status, 200, "Valid multi-day logistics booking must succeed even above advisory trunk size");
+      const okJson = await okRes.json();
+
+      const row = await d1.prepare("SELECT * FROM bookings WHERE booking_id = ?").bind(okJson.bookingId).first();
+      assert.equal(row.is_round_trip, 0, "Multi-day booking must keep is_round_trip = 0");
+      assert.equal(row.pickup_time, "08:30");
+      assert.equal(row.return_time, "16:30");
+      assert.equal(row.passengers_summary, "2 Passengers • 4 Large Suitcases • 1x Infant / Toddler Seat (0-3 yrs)");
+      assert.ok(
+        row.special_notes.includes(`Day 1 Pickup (${body.pickupDate} at 08:30): Bandaranaike Int'l Airport (CMB)`),
+        "special_notes must include Day 1 pickup time on pickupStop line"
+      );
+      assert.ok(
+        row.special_notes.includes(`Final-Day Target Time (${body.endDate}): 16:30`),
+        "special_notes must include Final-Day Target Time"
+      );
+      assert.ok(
+        row.special_notes.includes("Luggage & Child Seats: 4 Large Suitcases • Safety Seat: 1x Infant / Toddler Seat (0-3 yrs)"),
+        "special_notes must include luggage and child seat details"
+      );
+
+      const statusRes = await bookingStatusHandler.onRequestGet({
+        request: makeMapsGetRequest(
+          `/api/booking-status?id=${encodeURIComponent(okJson.bookingId)}&sig=${encodeURIComponent(okJson.sig)}`
+        ),
+        env
+      });
+      assert.equal(statusRes.status, 200);
+      const statusJson = await statusRes.json();
+      assert.equal(statusJson.booking.returnTime, "16:30");
+      assert.equal(statusJson.booking.isRoundTrip, false);
+      assert.equal(statusJson.booking.passengersSummary, "2 Passengers • 4 Large Suitcases • 1x Infant / Toddler Seat (0-3 yrs)");
+
+      const adminEmail = sentEmails.find((e) => e.subject.includes(okJson.bookingId));
+      const custEmail = sentEmails.find(
+        (e) => e.to?.includes("anura@example.com") && e.subject.includes(okJson.invoiceId)
+      );
+      assert.ok(adminEmail?.html.includes(`${body.endDate} (Target Drop-off: 16:30)`), "Admin email must include final-day target drop-off time");
+      assert.ok(custEmail?.html.includes(`${body.endDate} (Target Drop-off: 16:30)`), "Customer email must include final-day target drop-off time");
+      assert.ok(adminEmail?.html.includes("4 Large Suitcases"), "Admin email must include luggage summary");
+
+      // Zero luggage + "None" childSeat + omitted multidayPickup covers fallback branch cleanly
+      const zeroBagsBody = {
+        ...buildMultidayPayload({ tourDays: 3, vehicleTier: "compact", passengers: 2 }),
+        pickupTime: "09:15",
+        luggageCount: 0,
+        childSeat: "None"
+      };
+      const zeroRes = await createPaymentHandler.onRequestPost({
+        request: makeMapsPostRequest("/api/create-payment", zeroBagsBody),
+        env
+      });
+      assert.equal(zeroRes.status, 200);
+      const zeroJson = await zeroRes.json();
+      const zeroRow = await d1.prepare("SELECT * FROM bookings WHERE booking_id = ?").bind(zeroJson.bookingId).first();
+      assert.equal(zeroRow.passengers_summary, "2 Passengers • 0 Large Suitcases");
+      assert.ok(
+        zeroRow.special_notes.includes(`Day 1 Pickup Time (${zeroBagsBody.pickupDate}): 09:15`),
+        "Omitted multidayPickup must emit Day 1 Pickup Time fallback line"
+      );
+      assert.ok(!zeroRow.special_notes.includes("Safety Seat:"), "None childSeat must not emit Safety Seat line");
     });
   } finally {
     globalThis.fetch = originalFetch;

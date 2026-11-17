@@ -784,6 +784,100 @@ const { lang = defaultLang } = Astro.props;
           <div class="lwf-error-msg" role="alert">Please enter your Flight Number (or click the button above if picking up from a hotel).</div>
         </div>
 
+        <!-- Above-the-Fold Multi-Day Pickup Timing, Luggage & Safety Seat Logistics -->
+        <div class="lwf-md-logistics-block" id="lwf-md-logistics-block" hidden>
+          <div class="lwf-md-logistics-head">
+            <span class="lwf-md-logistics-title">Multi-Day Timing, Luggage &amp; Safety Seat Check</span>
+            <span class="lwf-md-logistics-badge">Chauffeur Readiness</span>
+          </div>
+
+          <div class="lwf-field-row">
+            <div class="lwf-field">
+              <label for="md-pickup-time" class="lwf-label">
+                Day 1 Pickup Time <span class="req-star">*</span>
+              </label>
+              <span class="lwf-hint">Local Sri Lanka time your chauffeur meets you on Day 1.</span>
+              <input
+                type="time"
+                id="md-pickup-time"
+                name="mdPickupTime"
+                class="lwf-input"
+                value="10:00"
+                aria-invalid="false"
+              />
+              <div class="lwf-error-msg" id="md-pickup-time-error" role="alert">Please select a valid Day 1 pickup time (Sri Lanka time).</div>
+            </div>
+
+            <div class="lwf-field">
+              <label for="md-dropoff-time" class="lwf-label">
+                Final-Day Target Time <span style="font-weight:500;color:#5C6B73;">(Optional)</span>
+              </label>
+              <span class="lwf-hint">Target hotel finish or airport drop-off time on final day.</span>
+              <input
+                type="time"
+                id="md-dropoff-time"
+                name="mdDropoffTime"
+                class="lwf-input"
+                value="16:00"
+                aria-invalid="false"
+              />
+              <div class="lwf-error-msg" id="md-dropoff-time-error" role="alert">Please select a valid final-day target time in HH:MM format.</div>
+            </div>
+          </div>
+
+          <div class="lwf-field-row" style="margin-top:0.75rem;">
+            <div class="lwf-field" style="margin-block-end:0;">
+              <label for="md-luggage-count" class="lwf-label">
+                Large Suitcases (Checked Bags)
+              </label>
+              <select
+                id="md-luggage-count"
+                name="luggageCount"
+                class="lwf-input lwf-select"
+                aria-invalid="false"
+              >
+                <option value="0">0 Large Suitcases (Carry-on / backpacks only)</option>
+                <option value="1">1 Large Suitcase</option>
+                <option value="2" selected>2 Large Suitcases</option>
+                <option value="3">3 Large Suitcases</option>
+                <option value="4">4 Large Suitcases</option>
+                <option value="5">5 Large Suitcases</option>
+                <option value="6">6 Large Suitcases</option>
+                <option value="7">7 Large Suitcases</option>
+                <option value="8">8 Large Suitcases</option>
+                <option value="9">9 Large Suitcases</option>
+                <option value="10">10 Large Suitcases</option>
+              </select>
+            </div>
+
+            <div class="lwf-field" style="margin-block-end:0;">
+              <label for="md-child-seat" class="lwf-label">
+                Child / Booster Seat Needed?
+              </label>
+              <select
+                id="md-child-seat"
+                name="childSeat"
+                class="lwf-input lwf-select"
+                aria-invalid="false"
+              >
+                <option value="" selected>None needed</option>
+                <option value="1x Infant / Toddler Seat (0-3 yrs)">1x Infant / Toddler Seat (0-3 yrs)</option>
+                <option value="1x Booster Seat (4-8 yrs)">1x Booster Seat (4-8 yrs)</option>
+                <option value="1x Infant Seat + 1x Booster Seat">1x Infant Seat + 1x Booster Seat</option>
+                <option value="2x Child / Booster Seats">2x Child / Booster Seats</option>
+              </select>
+            </div>
+          </div>
+
+          <div
+            class="lwf-luggage-advisory"
+            id="lwf-luggage-advisory"
+            role="status"
+            aria-live="polite"
+            hidden
+          ></div>
+        </div>
+
         <!-- Collapsible Pre-Filled Trip & Hotel Details Drawer (Keeps Modal Fast & Compact) -->
         <details class="lwf-trip-details-drawer" id="lwf-trip-details-drawer">
           <summary class="lwf-trip-details-summary">
@@ -797,7 +891,7 @@ const { lang = defaultLang } = Astro.props;
                 <input type="date" id="pickup-date" name="pickupDate" class="lwf-input" required />
                 <div class="lwf-error-msg" role="alert">Please choose your pickup date.</div>
               </div>
-              <div class="lwf-field">
+              <div class="lwf-field" id="lwf-drawer-pickup-time-wrap">
                 <label for="pickup-time" class="lwf-label">Pickup Time <span class="req-star">*</span></label>
                 <input type="time" id="pickup-time" name="pickupTime" class="lwf-input" value="10:00" required />
                 <div class="lwf-error-msg" role="alert">Please select a valid future pickup time (Sri Lanka time).</div>
@@ -1117,16 +1211,17 @@ const { lang = defaultLang } = Astro.props;
       label: string;
       models: string;
       maxPax: number;
+      maxBags: number;
       baseTransferUsd: number;
       perKmUsd: number;
       dailyMultiDayUsd: number;
       extraKmUsd: number;
     }
   > = {
-    compact: { label: "Economy Compact Car", models: "Suzuki WagonR / Axia", maxPax: 2, baseTransferUsd: 20, perKmUsd: 0.25, dailyMultiDayUsd: 60, extraKmUsd: 0.35 },
-    sedan: { label: "Comfort Hybrid Sedan", models: "Toyota Prius / Axio", maxPax: 3, baseTransferUsd: 24, perKmUsd: 0.31, dailyMultiDayUsd: 80, extraKmUsd: 0.40 },
-    minivan: { label: "Executive KDH Mini-Van", models: "Toyota KDH Flat-Roof", maxPax: 6, baseTransferUsd: 34, perKmUsd: 0.39, dailyMultiDayUsd: 115, extraKmUsd: 0.50 },
-    hiace: { label: "Grand High-Roof KDH Van", models: "Toyota KDH High-Roof", maxPax: 9, baseTransferUsd: 40, perKmUsd: 0.45, dailyMultiDayUsd: 130, extraKmUsd: 0.55 }
+    compact: { label: "Economy Compact Car", models: "Suzuki WagonR / Axia", maxPax: 2, maxBags: 2, baseTransferUsd: 20, perKmUsd: 0.25, dailyMultiDayUsd: 60, extraKmUsd: 0.35 },
+    sedan: { label: "Comfort Hybrid Sedan", models: "Toyota Prius / Axio", maxPax: 3, maxBags: 3, baseTransferUsd: 24, perKmUsd: 0.31, dailyMultiDayUsd: 80, extraKmUsd: 0.40 },
+    minivan: { label: "Executive KDH Mini-Van", models: "Toyota KDH Flat-Roof", maxPax: 6, maxBags: 6, baseTransferUsd: 34, perKmUsd: 0.39, dailyMultiDayUsd: 115, extraKmUsd: 0.50 },
+    hiace: { label: "Grand High-Roof KDH Van", models: "Toyota KDH High-Roof", maxPax: 9, maxBags: 10, baseTransferUsd: 40, perKmUsd: 0.45, dailyMultiDayUsd: 130, extraKmUsd: 0.55 }
   };
 
   let usdToLkr = DEFAULT_USD_TO_LKR;
@@ -1387,6 +1482,13 @@ const { lang = defaultLang } = Astro.props;
     const tripDetailsDrawer = document.getElementById("lwf-trip-details-drawer") as HTMLDetailsElement | null;
     const modalPickupDate = document.getElementById("pickup-date") as HTMLInputElement;
     const modalPickupTime = document.getElementById("pickup-time") as HTMLInputElement;
+    const mdLogisticsBlock = document.getElementById("lwf-md-logistics-block") as HTMLElement | null;
+    const mdPickupTimeInput = document.getElementById("md-pickup-time") as HTMLInputElement | null;
+    const mdDropoffTimeInput = document.getElementById("md-dropoff-time") as HTMLInputElement | null;
+    const mdLuggageSelect = document.getElementById("md-luggage-count") as HTMLSelectElement | null;
+    const mdChildSeatSelect = document.getElementById("md-child-seat") as HTMLSelectElement | null;
+    const luggageAdvisoryEl = document.getElementById("lwf-luggage-advisory") as HTMLElement | null;
+    const drawerPickupTimeWrap = document.getElementById("lwf-drawer-pickup-time-wrap") as HTMLElement | null;
     const modalReturnDatetimeRow = document.getElementById("modal-return-datetime-row") as HTMLElement | null;
     const modalReturnDate = document.getElementById("modal-return-date") as HTMLInputElement | null;
     const modalReturnTime = document.getElementById("modal-return-time") as HTMLInputElement | null;
@@ -1464,6 +1566,9 @@ const { lang = defaultLang } = Astro.props;
       dateDisplay.textContent = formatDisplayDate(dVal, tVal);
       if (modalPickupDate) modalPickupDate.value = dVal;
       if (modalPickupTime) modalPickupTime.value = tVal;
+      if (mdPickupTimeInput && document.activeElement !== mdPickupTimeInput) {
+        mdPickupTimeInput.value = tVal;
+      }
       if (returnDateInput && dVal) {
         returnDateInput.min = dVal;
         if (returnDateInput.value && returnDateInput.value < dVal) {
@@ -2483,8 +2588,67 @@ const { lang = defaultLang } = Astro.props;
       if (modalPickupTime.value) {
         modalPickupTime.classList.remove("user-invalid-fallback");
         nativeTimeInput.value = modalPickupTime.value;
+        if (mdPickupTimeInput) mdPickupTimeInput.value = modalPickupTime.value;
         handleDateOrTimeChange();
       }
+    });
+
+    function updateLuggageAdvisory() {
+      if (!luggageAdvisoryEl) return;
+      if (currentTripMode !== "multiday" || !mdLuggageSelect) {
+        luggageAdvisoryEl.hidden = true;
+        luggageAdvisoryEl.textContent = "";
+        return;
+      }
+      const bags = parseInt(mdLuggageSelect.value || "2", 10);
+      const spec = VEHICLE_TIERS[selectedVehicleTier] || VEHICLE_TIERS.sedan;
+      const recommendedTier =
+        bags > VEHICLE_TIERS.minivan.maxBags
+          ? VEHICLE_TIERS.hiace.label
+          : bags > VEHICLE_TIERS.sedan.maxBags
+          ? VEHICLE_TIERS.minivan.label
+          : VEHICLE_TIERS.sedan.label;
+      if (Number.isFinite(bags) && bags > spec.maxBags) {
+        luggageAdvisoryEl.textContent =
+          `Trunk capacity note: ${spec.label} comfortably fits up to ${spec.maxBags} large suitcases. ` +
+          `With ${bags} large suitcases, we recommend selecting ${recommendedTier} — or leave this if bringing soft bags.`;
+        luggageAdvisoryEl.hidden = false;
+      } else {
+        luggageAdvisoryEl.hidden = true;
+        luggageAdvisoryEl.textContent = "";
+      }
+    }
+
+    const syncMdPickupTimeFromModal = () => {
+      if (!mdPickupTimeInput) return;
+      if (mdPickupTimeInput.value) {
+        mdPickupTimeInput.classList.remove("user-invalid-fallback");
+        mdPickupTimeInput.setAttribute("aria-invalid", "false");
+        mdPickupTimeInput.removeAttribute("aria-describedby");
+        nativeTimeInput.value = mdPickupTimeInput.value;
+        if (modalPickupTime) modalPickupTime.value = mdPickupTimeInput.value;
+        handleDateOrTimeChange();
+      }
+    };
+    mdPickupTimeInput?.addEventListener("input", syncMdPickupTimeFromModal);
+    mdPickupTimeInput?.addEventListener("change", syncMdPickupTimeFromModal);
+
+    const clearMdDropoffInvalid = () => {
+      if (!mdDropoffTimeInput) return;
+      mdDropoffTimeInput.classList.remove("user-invalid-fallback");
+      mdDropoffTimeInput.setAttribute("aria-invalid", "false");
+      mdDropoffTimeInput.removeAttribute("aria-describedby");
+    };
+    mdDropoffTimeInput?.addEventListener("input", clearMdDropoffInvalid);
+    mdDropoffTimeInput?.addEventListener("change", clearMdDropoffInvalid);
+
+    mdLuggageSelect?.addEventListener("change", () => {
+      mdLuggageSelect.setAttribute("aria-invalid", "false");
+      updateLuggageAdvisory();
+    });
+
+    mdChildSeatSelect?.addEventListener("change", () => {
+      mdChildSeatSelect.setAttribute("aria-invalid", "false");
     });
 
     modalReturnDate?.addEventListener("change", () => {
@@ -2531,6 +2695,7 @@ const { lang = defaultLang } = Astro.props;
         const radio = c.querySelector('input[type="radio"]') as HTMLInputElement | null;
         if (radio) radio.checked = isMatch;
       });
+      updateLuggageAdvisory();
     }
 
     function resetRoundTripSelection() {
@@ -3779,6 +3944,16 @@ const { lang = defaultLang } = Astro.props;
       if (modalReturnDatetimeRow) {
         modalReturnDatetimeRow.hidden = !(tripMode === "transfer" && isRoundTripActive);
       }
+      if (mdLogisticsBlock) {
+        mdLogisticsBlock.hidden = tripMode !== "multiday";
+      }
+      if (drawerPickupTimeWrap) {
+        drawerPickupTimeWrap.hidden = tripMode === "multiday";
+      }
+      if (modalPickupTime) {
+        modalPickupTime.required = tripMode !== "multiday";
+      }
+      updateLuggageAdvisory();
       if (modalReturnDate && returnDateInput) {
         const minRet = nativeDateInput.value || todayStr;
         modalReturnDate.min = minRet;
@@ -4025,7 +4200,7 @@ const { lang = defaultLang } = Astro.props;
       modalRecapTitle.textContent = `${shortOrigLabel} → ${shortDestLabel} (${selectedSpec.label})`;
       modalRecapMeta.textContent =
         tripMode === "multiday" && mdSnap
-          ? `${tourDays} Days (${formatShortIsoDate(mdSnap.startDate)} – ${formatShortIsoDate(mdSnap.endDate)}) • ${(mdSnap.route?.distanceKm ?? 0) > 0 ? `${mdSnap.route?.distanceKm} km planned` : `${tourDays * 150} km incl.`} • ${passengerCount} Pax`
+          ? `${tourDays} Days (${formatShortIsoDate(mdSnap.startDate)} – ${formatShortIsoDate(mdSnap.endDate)}) • ${(mdSnap.route?.distanceKm ?? 0) > 0 ? `${mdSnap.route?.distanceKm} km planned` : `${tourDays * MULTIDAY_INCLUDED_KM_PER_DAY} km incl.`} • ${passengerCount} Pax`
           : `${distanceKm} km • ~${durationText} • ${formattedPickupDT}${returnSummarySnippet} • ${passengerCount} Pax`;
       modalRecapUsd.textContent = `$${totalUsd} USD`;
       modalRecapLkr.textContent = `LKR ${totalLkr.toLocaleString()} • 1 USD = ${usdToLkr} LKR`;
@@ -4033,6 +4208,9 @@ const { lang = defaultLang } = Astro.props;
       modalPaxInput.value = `${passengerCount} Passenger${passengerCount > 1 ? "s" : ""}`;
       modalPickupDate.value = nativeDateInput.value;
       modalPickupTime.value = nativeTimeInput.value;
+      if (mdPickupTimeInput && document.activeElement !== mdPickupTimeInput) {
+        mdPickupTimeInput.value = nativeTimeInput.value || "10:00";
+      }
       if (isOriginSelected && !flightHotelInput.value) {
         flightHotelInput.value = isCmbAirportTerminalOrigin()
           ? "CMB International Arrivals Canopy (Meet & Greet)"
@@ -4208,6 +4386,18 @@ const { lang = defaultLang } = Astro.props;
         if (modalPickupDate) {
           modalPickupDate.value = mdSnap.startDate;
         }
+        if (mdPickupTimeInput) {
+          mdPickupTimeInput.value = nativeTimeInput.value || "10:00";
+          mdPickupTimeInput.classList.remove("user-invalid-fallback");
+          mdPickupTimeInput.setAttribute("aria-invalid", "false");
+          mdPickupTimeInput.removeAttribute("aria-describedby");
+        }
+        if (mdDropoffTimeInput) {
+          mdDropoffTimeInput.classList.remove("user-invalid-fallback");
+          mdDropoffTimeInput.setAttribute("aria-invalid", "false");
+          mdDropoffTimeInput.removeAttribute("aria-describedby");
+        }
+        updateLuggageAdvisory();
       }
       if (currentTripMode === "transfer" && !isRouteAirportConnected()) {
         syncGeoblockAlert();
@@ -5101,8 +5291,15 @@ const { lang = defaultLang } = Astro.props;
       const colomboToday = getColomboDateStr(0);
       const colomboNowMins = getColomboCurrentMinutes();
       const effectivePickupDate = (modalPickupDate.value || nativeDateInput.value).trim();
-      const effectivePickupTime = (modalPickupTime.value || nativeTimeInput.value || "10:00").trim();
+      const rawMdPickupTime = mdPickupTimeInput ? mdPickupTimeInput.value.trim() : "";
+      const effectivePickupTime = (
+        currentState.tripMode === "multiday"
+          ? rawMdPickupTime
+          : modalPickupTime.value || nativeTimeInput.value || "10:00"
+      ).trim();
       const pickupTimeMins = parseTimeMinutes(effectivePickupTime);
+      const rawMdDropoffTime =
+        currentState.tripMode === "multiday" && mdDropoffTimeInput ? mdDropoffTimeInput.value.trim() : "";
 
       if (!effectivePickupDate || effectivePickupDate < colomboToday) {
         if (tripDetailsDrawer) tripDetailsDrawer.open = true;
@@ -5117,7 +5314,45 @@ const { lang = defaultLang } = Astro.props;
         modalPickupDate.classList.remove("user-invalid-fallback");
       }
 
-      if (
+      if (currentState.tripMode === "multiday") {
+        if (
+          pickupTimeMins === null ||
+          (effectivePickupDate === colomboToday && pickupTimeMins < colomboNowMins - 15)
+        ) {
+          if (mdPickupTimeInput) {
+            mdPickupTimeInput.classList.add("user-invalid-fallback");
+            mdPickupTimeInput.setAttribute("aria-invalid", "true");
+            mdPickupTimeInput.setAttribute("aria-describedby", "md-pickup-time-error");
+          }
+          if (!firstInvalidEl) {
+            firstInvalidEl = mdPickupTimeInput || modalPickupTime;
+            validationMessage =
+              pickupTimeMins === null
+                ? "Please choose your Day 1 pickup time."
+                : "Selected Day 1 pickup time has already passed today in Sri Lanka time.";
+          }
+        } else if (mdPickupTimeInput) {
+          mdPickupTimeInput.classList.remove("user-invalid-fallback");
+          mdPickupTimeInput.setAttribute("aria-invalid", "false");
+          mdPickupTimeInput.removeAttribute("aria-describedby");
+        }
+
+        if (rawMdDropoffTime && parseTimeMinutes(rawMdDropoffTime) === null) {
+          if (mdDropoffTimeInput) {
+            mdDropoffTimeInput.classList.add("user-invalid-fallback");
+            mdDropoffTimeInput.setAttribute("aria-invalid", "true");
+            mdDropoffTimeInput.setAttribute("aria-describedby", "md-dropoff-time-error");
+          }
+          if (!firstInvalidEl && mdDropoffTimeInput) {
+            firstInvalidEl = mdDropoffTimeInput;
+            validationMessage = "Please enter a valid Final-Day Target Time (HH:MM) or leave it blank.";
+          }
+        } else if (mdDropoffTimeInput) {
+          mdDropoffTimeInput.classList.remove("user-invalid-fallback");
+          mdDropoffTimeInput.setAttribute("aria-invalid", "false");
+          mdDropoffTimeInput.removeAttribute("aria-describedby");
+        }
+      } else if (
         currentState.tripMode === "transfer" &&
         (pickupTimeMins === null ||
           (effectivePickupDate === colomboToday && pickupTimeMins < colomboNowMins - 15))
@@ -5139,6 +5374,8 @@ const { lang = defaultLang } = Astro.props;
         : "";
       const effectiveReturnTime = effectiveRoundTrip
         ? (modalReturnTime?.value || returnTimeInput?.value || "12:00").trim()
+        : currentState.tripMode === "multiday"
+        ? rawMdDropoffTime
         : "";
 
       if (effectiveRoundTrip) {
@@ -5241,7 +5478,23 @@ const { lang = defaultLang } = Astro.props;
         : rawPickupInput;
       const cleanDropoffDetail = dropoffHotelInput.value.trim() || currentState.destName;
       const cleanSpecialNotes = (document.getElementById("special-requests") as HTMLTextAreaElement)?.value.trim() || "";
-      const paxSummary = `${passengerCount} Passenger${passengerCount > 1 ? "s" : ""}`;
+      const mdLuggageCount =
+        currentState.tripMode === "multiday" && mdLuggageSelect
+          ? Math.max(0, Math.min(20, parseInt(mdLuggageSelect.value || "2", 10) || 0))
+          : null;
+      const mdChildSeat =
+        currentState.tripMode === "multiday" && mdChildSeatSelect ? mdChildSeatSelect.value.trim() : "";
+      const basePaxSummary = `${passengerCount} Passenger${passengerCount > 1 ? "s" : ""}`;
+      const paxSummary =
+        currentState.tripMode === "multiday" && mdLuggageCount !== null
+          ? [
+              basePaxSummary,
+              `${mdLuggageCount} Large Suitcase${mdLuggageCount === 1 ? "" : "s"}`,
+              mdChildSeat
+            ]
+              .filter(Boolean)
+              .join(" • ")
+          : basePaxSummary;
 
       const effectivePickupDateForSubmit =
         currentState.tripMode === "multiday" && mdSubmitSnap
@@ -5296,6 +5549,8 @@ const { lang = defaultLang } = Astro.props;
           ? {
               endDate: mdSubmitSnap.endDate,
               roundTripReturnToStart: mdSubmitSnap.includeRoundTripReturn,
+              ...(mdLuggageCount !== null ? { luggageCount: mdLuggageCount } : {}),
+              ...(mdChildSeat ? { childSeat: mdChildSeat } : {}),
               ...(mdSubmitSnap.hasPickup
                 ? {
                     multidayPickup: {
@@ -8934,8 +9189,8 @@ const { lang = defaultLang } = Astro.props;
     margin-top: 0.25rem;
   }
 
-  .lwf-input.user-invalid-fallback,
-  .lwf-phone-combo.user-invalid-fallback {
+  .lwf-input:is(:user-invalid, .user-invalid-fallback),
+  .lwf-phone-combo:is(:user-invalid, .user-invalid-fallback) {
     border-color: #D93025;
     background-color: #FCE8E6;
   }
@@ -8945,9 +9200,66 @@ const { lang = defaultLang } = Astro.props;
     border-right-color: rgba(217, 48, 37, 0.25);
   }
 
-  .lwf-input.user-invalid-fallback + .lwf-error-msg,
-  .lwf-phone-combo.user-invalid-fallback ~ .lwf-error-msg {
+  .lwf-input:is(:user-invalid, .user-invalid-fallback) + .lwf-error-msg,
+  .lwf-phone-combo:is(:user-invalid, .user-invalid-fallback) ~ .lwf-error-msg {
     display: block;
+  }
+
+  .lwf-select {
+    cursor: pointer;
+    background-color: #FFFFFF;
+  }
+
+  .lwf-md-logistics-block {
+    border: 1px solid #CBD5E1;
+    border-radius: 10px;
+    background: #F8FAFC;
+    padding: 0.85rem 0.95rem 0.95rem 0.95rem;
+    margin-bottom: 1rem;
+  }
+
+  .lwf-md-logistics-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    margin-bottom: 0.7rem;
+  }
+
+  .lwf-md-logistics-title {
+    font-size: 0.82rem;
+    font-weight: 800;
+    color: #16252B;
+  }
+
+  .lwf-md-logistics-badge {
+    font-size: 0.68rem;
+    font-weight: 800;
+    color: #0E6A3B;
+    background: #EAF6EE;
+    padding: 0.16rem 0.5rem;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+
+  .lwf-luggage-advisory {
+    margin-top: 0.75rem;
+    padding: 0.6rem 0.8rem;
+    border-radius: 8px;
+    border: 1px solid #F59E0B;
+    background: #FEF3C7;
+    color: #92400E;
+    font-size: 0.8rem;
+    font-weight: 600;
+    line-height: 1.4;
+  }
+
+  @media (pointer: coarse) {
+    .lwf-input,
+    .lwf-select {
+      font-size: max(1rem, 1em);
+    }
   }
 
   .lwf-flight-head {
@@ -9107,6 +9419,9 @@ const { lang = defaultLang } = Astro.props;
   .uber-capacity-notice[hidden],
   .lwf-checkout-alert[hidden],
   .lwf-country-popover[hidden],
+  .lwf-md-logistics-block[hidden],
+  .lwf-luggage-advisory[hidden],
+  #lwf-drawer-pickup-time-wrap[hidden],
   .map-layer-btn[hidden] {
     display: none !important;
   }

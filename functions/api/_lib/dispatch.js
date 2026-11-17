@@ -357,7 +357,12 @@ function buildAdminDispatchEmailHtml(b, siteOrigin, invoiceSig) {
     !isMultiDay && b.isRoundTrip && b.returnDate
       ? `${b.returnDate} at ${b.returnTime || "12:00"} (10% Round-Trip Applied)`
       : "";
-  const tourEndDate = isMultiDay && b.returnDate ? b.returnDate : "";
+  const tourEndDate =
+    isMultiDay && b.returnDate
+      ? b.returnTime
+        ? `${b.returnDate} (Target Drop-off: ${b.returnTime})`
+        : b.returnDate
+      : "";
 
   const waCustomerLink = `https://wa.me/${cleanPhoneDigits}?text=${encodeURIComponent(
     `Hi ${b.customerName}! Thank you for your confirmed booking (${b.bookingId}) with LankaWayfinder.\n\n` +
@@ -480,7 +485,12 @@ function buildCustomerInvoiceEmailHtml(b, siteOrigin, invoiceSig, hasD1) {
   const isMultiDay = b.tripMode === "multiday";
   const returnInfo =
     !isMultiDay && b.isRoundTrip && b.returnDate ? `${b.returnDate} at ${b.returnTime || "12:00"} (10% Round-Trip Applied)` : "";
-  const tourEndDate = isMultiDay && b.returnDate ? b.returnDate : "";
+  const tourEndDate =
+    isMultiDay && b.returnDate
+      ? b.returnTime
+        ? `${b.returnDate} (Target Drop-off: ${b.returnTime})`
+        : b.returnDate
+      : "";
 
   const invoiceLink = buildCustomerInvoiceUrl(b, siteOrigin, invoiceSig, hasD1);
 

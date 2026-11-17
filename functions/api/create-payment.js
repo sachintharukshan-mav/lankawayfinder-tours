@@ -35,10 +35,10 @@ const SRI_LANKA_BOUNDS = {
 };
 
 const VEHICLE_RATES = {
-  compact: { label: "Economy Compact Car", baseTransferUsd: 20, perKmUsd: 0.25, dailyMultiDayUsd: 60, extraKmUsd: 0.35, maxPax: 2 },
-  sedan: { label: "Comfort Hybrid Sedan", baseTransferUsd: 24, perKmUsd: 0.31, dailyMultiDayUsd: 80, extraKmUsd: 0.40, maxPax: 3 },
-  minivan: { label: "Executive KDH Mini-Van", baseTransferUsd: 34, perKmUsd: 0.39, dailyMultiDayUsd: 115, extraKmUsd: 0.50, maxPax: 6 },
-  hiace: { label: "Grand High-Roof KDH Van", baseTransferUsd: 40, perKmUsd: 0.45, dailyMultiDayUsd: 130, extraKmUsd: 0.55, maxPax: 9 }
+  compact: { label: "Economy Compact Car", baseTransferUsd: 20, perKmUsd: 0.25, dailyMultiDayUsd: 60, extraKmUsd: 0.35, maxPax: 2, maxBags: 2 },
+  sedan: { label: "Comfort Hybrid Sedan", baseTransferUsd: 24, perKmUsd: 0.31, dailyMultiDayUsd: 80, extraKmUsd: 0.40, maxPax: 3, maxBags: 3 },
+  minivan: { label: "Executive KDH Mini-Van", baseTransferUsd: 34, perKmUsd: 0.39, dailyMultiDayUsd: 115, extraKmUsd: 0.50, maxPax: 6, maxBags: 6 },
+  hiace: { label: "Grand High-Roof KDH Van", baseTransferUsd: 40, perKmUsd: 0.45, dailyMultiDayUsd: 130, extraKmUsd: 0.55, maxPax: 9, maxBags: 10 }
 };
 
 const ALLOWED_AIRPORT_HUBS = {
@@ -169,16 +169,20 @@ function formatMultidaySpecialNotes(
   rawUserNotes,
   includeRoundTripReturn = false,
   mileageSummary = null,
-  pickupStop = null
+  pickupStop = null,
+  logistics = null
 ) {
   const cleanNotes = String(rawUserNotes || "").trim();
   if (!Array.isArray(stops) || stops.length === 0) {
     return cleanNotes.slice(0, 2000);
   }
+  const pickupTimeStr = logistics?.pickupTime ? ` at ${logistics.pickupTime}` : "";
   const header = `[Multi-Day Itinerary: ${pickupDate} to ${endDate} (${tourDays} Days)]`;
   const dayLines = [];
   if (pickupStop && typeof pickupStop === "object" && pickupStop.name) {
-    dayLines.push(`Day 1 Pickup (${pickupDate}): ${pickupStop.name}`);
+    dayLines.push(`Day 1 Pickup (${pickupDate}${pickupTimeStr}): ${pickupStop.name}`);
+  } else if (pickupTimeStr) {
+    dayLines.push(`Day 1 Pickup Time (${pickupDate}): ${logistics.pickupTime}`);
   }
   for (const s of stops) {
     dayLines.push(`Day ${s.day} (${s.date}): ${s.name}`);
@@ -192,6 +196,22 @@ function formatMultidaySpecialNotes(
     if (!sameEnd) {
       const returnLabel = pickupStop ? "Day 1 Pickup" : "Day 1 Base";
       dayLines.push(`Return (${endDate} End of Tour): Back to ${returnLabel} (${returnAnchor.name}) [Round Trip]`);
+    }
+  }
+  if (logistics && typeof logistics === "object") {
+    if (logistics.returnTime) {
+      dayLines.push(`Final-Day Target Time (${endDate}): ${logistics.returnTime}`);
+    }
+    const bagSeatParts = [];
+    if (logistics.luggageCount !== null && logistics.luggageCount !== undefined) {
+      const nBags = Number(logistics.luggageCount);
+      bagSeatParts.push(`${nBags} Large Suitcase${nBags === 1 ? "" : "s"}`);
+    }
+    if (logistics.childSeat) {
+      bagSeatParts.push(`Safety Seat: ${logistics.childSeat}`);
+    }
+    if (bagSeatParts.length > 0) {
+      dayLines.push(`Luggage & Child Seats: ${bagSeatParts.join(" • ")}`);
     }
   }
   const blocks = [header, ...dayLines];
@@ -650,6 +670,8 @@ export async function onRequestPost(context) {
     let returnDate = "";
     let returnTime = "";
     let isRoundTrip = false;
+    let validatedLuggageCount = null;
+    let validatedChildSeat = "";
     let validatedMultidayPickup = null;
     let validatedMultidayStops = [];
     const multidayRoundTripReturn =
@@ -728,6 +750,30 @@ export async function onRequestPost(context) {
           tourDays = 7;
         }
         returnDate = addIsoDays(pickupDate, tourDays - 1);
+      }
+
+      if (isPresent(body.returnTime)) {
+        const rawMdReturnTime = String(body.returnTime).trim();
+        if (parseTimeMinutes(rawMdReturnTime) === null) {
+          return jsonError("Invalid final-day target time format (expected HH:MM).", 400, allowedOrigin);
+        }
+        returnTime = rawMdReturnTime;
+      }
+
+      if (isPresent(body.luggageCount)) {
+        const parsedBags = Number(body.luggageCount);
+        if (!Number.isFinite(parsedBags) || !Number.isInteger(parsedBags) || parsedBags < 0 || parsedBags > 20) {
+          return jsonError("Luggage count must be a whole number between 0 and 20.", 400, allowedOrigin);
+        }
+        validatedLuggageCount = parsedBags;
+      }
+
+      if (isPresent(body.childSeat)) {
+        const normalizedSeat = String(body.childSeat).replace(/[\r\n\t]+/g, " ").replace(/\s+/g, " ").trim();
+        if (normalizedSeat.length > 80) {
+          return jsonError("Child/booster seat selection must be 80 characters or fewer.", 400, allowedOrigin);
+        }
+        validatedChildSeat = /^(none|0|no)$/i.test(normalizedSeat) ? "" : normalizedSeat;
       }
 
       if (body.multidayPickup !== undefined && body.multidayPickup !== null) {
@@ -999,9 +1045,24 @@ export async function onRequestPost(context) {
       tripMode === "multiday" && validatedMultidayStops.length > 0
         ? String(body.dropoffDetail || effectiveDestName).trim()
         : String(body.dropoffDetail || body.destName || "Sigiriya").trim();
-    const passengersSummary = String(
-      body.passengersSummary || `${passengers} Passenger${passengers > 1 ? "s" : ""}`
-    ).trim();
+    const basePaxSummary = `${passengers} Passenger${passengers > 1 ? "s" : ""}`;
+    const defaultMdSummary = [
+      basePaxSummary,
+      validatedLuggageCount !== null
+        ? `${validatedLuggageCount} Large Suitcase${validatedLuggageCount === 1 ? "" : "s"}`
+        : "",
+      validatedChildSeat
+    ]
+      .filter(Boolean)
+      .join(" • ");
+    const rawPaxSummary = String(body.passengersSummary || "").replace(/[\r\n\t]+/g, " ").replace(/\s+/g, " ").trim();
+    const shouldUpgradeMdSummary =
+      tripMode === "multiday" &&
+      (validatedLuggageCount !== null || Boolean(validatedChildSeat)) &&
+      (!rawPaxSummary || !/suitcase/i.test(rawPaxSummary));
+    const passengersSummary = (
+      shouldUpgradeMdSummary ? defaultMdSummary : rawPaxSummary || (tripMode === "multiday" ? defaultMdSummary : basePaxSummary)
+    ).slice(0, 140);
     const rawUserNotes = String(body.specialNotes || body.specialRequests || "").trim();
     const specialNotes =
       tripMode === "multiday"
@@ -1018,7 +1079,13 @@ export async function onRequestPost(context) {
               excessKm: multidayExcessKm,
               extraKmFeeUsd: multidayExtraKmFeeUsd
             },
-            validatedMultidayPickup
+            validatedMultidayPickup,
+            {
+              pickupTime,
+              returnTime,
+              luggageCount: validatedLuggageCount,
+              childSeat: validatedChildSeat
+            }
           )
         : rawUserNotes;
 
