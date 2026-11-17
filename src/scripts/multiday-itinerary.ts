@@ -119,6 +119,11 @@ export interface MultidayPlacesSearchResult {
 export interface MultidayStateSnapshot {
   startDate: string;
   endDate: string;
+  hasStartDate: boolean;
+  hasEndDate: boolean;
+  hasDates: boolean;
+  minStartDate: string;
+  maxStartDate: string;
   minEndDate: string;
   maxEndDate: string;
   tourDays: number;
@@ -779,11 +784,13 @@ export class MultidayItineraryController {
   private readonly onStateChange: (snapshot: MultidayStateSnapshot) => void;
   private readonly onRequestMapPickDay?: (dayIndex: number) => void;
 
-  private startDate: string;
-  private endDate: string;
+  private startDate = "";
+  private endDate = "";
+  private minStartDate: string;
+  private maxStartDate = "";
   private minEndDate: string;
-  private maxEndDate: string;
-  private tourDays: number;
+  private maxEndDate = "";
+  private tourDays = 0;
   private pickupStop: MultidayDayStop;
   private days: MultidayDayStop[] = [];
   private activeDayIndex = 0;
@@ -830,31 +837,47 @@ export class MultidayItineraryController {
     this.onStateChange = options.onStateChange;
     this.onRequestMapPickDay = options.onRequestMapPickDay;
 
-    const initialDays = Math.min(this.maxDays, Math.max(this.minDays, options.initialDaysCount ?? 7));
-    const defaultStart =
+    const requestedDays = options.initialDaysCount ?? 0;
+    const rawInitialStart =
       options.initialStartDate && isValidIsoDate(options.initialStartDate) && options.initialStartDate >= this.todayColombo
         ? options.initialStartDate
-        : addIsoDays(this.todayColombo, 1);
-    const defaultEnd = addIsoDays(defaultStart, initialDays - 1);
-
-    const clamped = clampMultidayDates(defaultStart, defaultEnd, this.todayColombo, this.minDays, this.maxDays);
-    this.startDate = clamped.startDate;
-    this.endDate = clamped.endDate;
-    this.minEndDate = clamped.minEndDate;
-    this.maxEndDate = clamped.maxEndDate;
-    this.tourDays = clamped.tourDays;
-
-    this.defaultStartDate = clamped.startDate;
-    this.defaultDaysCount = clamped.tourDays;
-    this.defaultIncludeRoundTrip = this.includeRoundTripReturn;
+        : "";
+    this.minStartDate = this.todayColombo;
+    this.minEndDate = addIsoDays(this.todayColombo, this.minDays - 1);
 
     const cmbHub = HUB_BY_KEY.get("cmb-airport") || SRI_LANKA_MULTIDAY_HUBS[0];
     this.defaultPickupHub = cmbHub;
-    this.pickupStop = makeHubDayStop(0, this.startDate, cmbHub);
-    this.days = Array.from({ length: this.tourDays }, (_, idx) => {
-      const dayDate = addIsoDays(this.startDate, idx);
-      return makeEmptyDayStop(idx + 1, dayDate);
-    });
+
+    if (requestedDays >= this.minDays && requestedDays <= this.maxDays) {
+      const initialDays = Math.min(this.maxDays, Math.max(this.minDays, requestedDays));
+      const defaultStart = rawInitialStart || addIsoDays(this.todayColombo, 1);
+      const defaultEnd = addIsoDays(defaultStart, initialDays - 1);
+      const clamped = clampMultidayDates(defaultStart, defaultEnd, this.todayColombo, this.minDays, this.maxDays);
+      this.startDate = clamped.startDate;
+      this.endDate = clamped.endDate;
+      this.minEndDate = clamped.minEndDate;
+      this.maxEndDate = clamped.maxEndDate;
+      this.tourDays = clamped.tourDays;
+      this.defaultStartDate = clamped.startDate;
+      this.defaultDaysCount = clamped.tourDays;
+      this.pickupStop = makeHubDayStop(0, this.startDate, cmbHub);
+      this.days = Array.from({ length: this.tourDays }, (_, idx) => {
+        const dayDate = addIsoDays(this.startDate, idx);
+        return makeEmptyDayStop(idx + 1, dayDate);
+      });
+    } else {
+      this.startDate = rawInitialStart;
+      this.endDate = "";
+      this.tourDays = 0;
+      this.maxStartDate = "";
+      this.minEndDate = addIsoDays(this.startDate || this.todayColombo, this.minDays - 1);
+      this.maxEndDate = this.startDate ? addIsoDays(this.startDate, this.maxDays - 1) : "";
+      this.defaultStartDate = this.startDate;
+      this.defaultDaysCount = 0;
+      this.pickupStop = makeHubDayStop(0, this.startDate, cmbHub);
+      this.days = [];
+    }
+    this.defaultIncludeRoundTrip = this.includeRoundTripReturn;
   }
 
   public activate(): void {
@@ -883,6 +906,7 @@ export class MultidayItineraryController {
 
   public getDefaults(): {
     startDate: string;
+    endDate: string;
     tourDays: number;
     includeRoundTripReturn: boolean;
     pickupLat: number;
@@ -891,6 +915,10 @@ export class MultidayItineraryController {
   } {
     return {
       startDate: this.defaultStartDate,
+      endDate:
+        this.defaultDaysCount >= this.minDays && this.defaultStartDate
+          ? addIsoDays(this.defaultStartDate, this.defaultDaysCount - 1)
+          : "",
       tourDays: this.defaultDaysCount,
       includeRoundTripReturn: this.defaultIncludeRoundTrip,
       pickupLat: this.defaultPickupHub.lat,
@@ -909,25 +937,39 @@ export class MultidayItineraryController {
     this.activeDayIndex = 0;
     this.includeRoundTripReturn = this.defaultIncludeRoundTrip;
 
-    const defaultEnd = addIsoDays(this.defaultStartDate, this.defaultDaysCount - 1);
-    const clamped = clampMultidayDates(
-      this.defaultStartDate,
-      defaultEnd,
-      this.todayColombo,
-      this.minDays,
-      this.maxDays
-    );
-    this.startDate = clamped.startDate;
-    this.endDate = clamped.endDate;
-    this.minEndDate = clamped.minEndDate;
-    this.maxEndDate = clamped.maxEndDate;
-    this.tourDays = clamped.tourDays;
-
-    this.pickupStop = makeHubDayStop(0, this.startDate, this.defaultPickupHub);
-    this.days = Array.from({ length: this.tourDays }, (_, idx) => {
-      const dayDate = addIsoDays(this.startDate, idx);
-      return makeEmptyDayStop(idx + 1, dayDate);
-    });
+    if (this.defaultDaysCount >= this.minDays && this.defaultDaysCount <= this.maxDays) {
+      const baseStart = this.defaultStartDate || addIsoDays(this.todayColombo, 1);
+      const defaultEnd = addIsoDays(baseStart, this.defaultDaysCount - 1);
+      const clamped = clampMultidayDates(
+        baseStart,
+        defaultEnd,
+        this.todayColombo,
+        this.minDays,
+        this.maxDays
+      );
+      this.startDate = clamped.startDate;
+      this.endDate = clamped.endDate;
+      this.minStartDate = this.todayColombo;
+      this.maxStartDate = "";
+      this.minEndDate = clamped.minEndDate;
+      this.maxEndDate = clamped.maxEndDate;
+      this.tourDays = clamped.tourDays;
+      this.pickupStop = makeHubDayStop(0, this.startDate, this.defaultPickupHub);
+      this.days = Array.from({ length: this.tourDays }, (_, idx) => {
+        const dayDate = addIsoDays(this.startDate, idx);
+        return makeEmptyDayStop(idx + 1, dayDate);
+      });
+    } else {
+      this.startDate = this.defaultStartDate;
+      this.endDate = "";
+      this.tourDays = 0;
+      this.minStartDate = this.todayColombo;
+      this.maxStartDate = "";
+      this.minEndDate = addIsoDays(this.startDate || this.todayColombo, this.minDays - 1);
+      this.maxEndDate = this.startDate ? addIsoDays(this.startDate, this.maxDays - 1) : "";
+      this.pickupStop = makeHubDayStop(0, this.startDate, this.defaultPickupHub);
+      this.days = [];
+    }
 
     this.syncRouteAndEmit();
   }
@@ -947,9 +989,17 @@ export class MultidayItineraryController {
     }
     const collapsed = collapseConsecutiveStops(rawStops, 4);
     const firstEmptyIdx = this.days.findIndex((d) => d.lat === null || d.lng === null);
+    const hasStartDate = Boolean(this.startDate && isValidIsoDate(this.startDate));
+    const hasEndDate = Boolean(this.endDate && isValidIsoDate(this.endDate));
+    const hasDates = hasStartDate && hasEndDate && this.tourDays >= this.minDays;
     return {
       startDate: this.startDate,
       endDate: this.endDate,
+      hasStartDate,
+      hasEndDate,
+      hasDates,
+      minStartDate: this.minStartDate,
+      maxStartDate: this.maxStartDate,
       minEndDate: this.minEndDate,
       maxEndDate: this.maxEndDate,
       tourDays: this.tourDays,
@@ -968,55 +1018,129 @@ export class MultidayItineraryController {
             returnLeg: this.currentRoute.returnLeg ? { ...this.currentRoute.returnLeg } : null
           }
         : null,
-      isComplete: Boolean(filledPickup) && firstEmptyIdx === -1 && this.days.length >= this.minDays,
+      isComplete: Boolean(filledPickup) && hasDates && this.days.length >= this.minDays && firstEmptyIdx === -1,
       isPickupMissing: !filledPickup,
-      incompleteDayNumber: firstEmptyIdx === -1 ? null : firstEmptyIdx + 1,
+      incompleteDayNumber: hasDates ? (firstEmptyIdx === -1 ? null : firstEmptyIdx + 1) : null,
       filledCount: filledDays.length,
       collapsedStopCount: collapsed.length,
       apiCallStats: this.getApiCallStats()
     };
   }
 
-  public setDates(next: { startDate?: string; endDate?: string }): void {
-    const targetStart = next.startDate ?? this.startDate;
-    const targetEnd = next.endDate ?? this.endDate;
-    const clamped = clampMultidayDates(targetStart, targetEnd, this.todayColombo, this.minDays, this.maxDays);
-
+  private applyDateState(nextStart: string, nextEnd: string): void {
     const prevLen = this.days.length;
-    this.startDate = clamped.startDate;
-    this.endDate = clamped.endDate;
-    this.minEndDate = clamped.minEndDate;
-    this.maxEndDate = clamped.maxEndDate;
-    this.tourDays = clamped.tourDays;
-    this.pickupStop = { ...this.pickupStop, day: 0, date: this.startDate };
+    this.startDate = nextStart;
+    this.endDate = nextEnd;
 
-    const resized: MultidayDayStop[] = [];
-    for (let i = 0; i < this.tourDays; i++) {
-      const date = addIsoDays(this.startDate, i);
-      const existing = i < prevLen ? this.days[i] : null;
-      if (existing) {
-        resized.push({ ...existing, day: i + 1, date });
-      } else {
-        resized.push(makeEmptyDayStop(i + 1, date));
+    if (this.startDate && this.endDate) {
+      const clamped = clampMultidayDates(this.startDate, this.endDate, this.todayColombo, this.minDays, this.maxDays);
+      this.startDate = clamped.startDate;
+      this.endDate = clamped.endDate;
+      this.minStartDate = this.todayColombo;
+      this.maxStartDate = "";
+      this.minEndDate = clamped.minEndDate;
+      this.maxEndDate = clamped.maxEndDate;
+      this.tourDays = clamped.tourDays;
+      this.pickupStop = { ...this.pickupStop, day: 0, date: this.startDate };
+
+      const resized: MultidayDayStop[] = [];
+      for (let i = 0; i < this.tourDays; i++) {
+        const date = addIsoDays(this.startDate, i);
+        const existing = i < prevLen ? this.days[i] : null;
+        if (existing) {
+          resized.push({ ...existing, day: i + 1, date });
+        } else {
+          resized.push(makeEmptyDayStop(i + 1, date));
+        }
       }
-    }
 
-    for (let i = this.tourDays; i < prevLen; i++) {
-      this.cancelDayAutocomplete(i);
-    }
+      for (let i = this.tourDays; i < prevLen; i++) {
+        this.cancelDayAutocomplete(i);
+      }
 
-    this.days = resized;
-    if (this.activeDayIndex >= this.tourDays) {
-      this.activeDayIndex = Math.max(0, this.tourDays - 1);
-    }
-    if (this.activePresetId && this.activePresetId !== "blank") {
-      const preset = MULTIDAY_STARTER_PRESETS.find((p) => p.id === this.activePresetId);
-      if (preset && preset.hubKeys.length !== this.tourDays) {
+      this.days = resized;
+      if (this.activeDayIndex >= this.tourDays) {
+        this.activeDayIndex = Math.max(0, this.tourDays - 1);
+      }
+      if (this.activePresetId && this.activePresetId !== "blank") {
+        const preset = MULTIDAY_STARTER_PRESETS.find((p) => p.id === this.activePresetId);
+        if (preset && preset.hubKeys.length !== this.tourDays) {
+          this.activePresetId = null;
+        }
+      }
+    } else {
+      for (let i = 0; i < prevLen; i++) {
+        this.cancelDayAutocomplete(i);
+      }
+      this.days = [];
+      this.tourDays = 0;
+      this.activeDayIndex = 0;
+      if (this.activePresetId && this.activePresetId !== "blank") {
         this.activePresetId = null;
+      }
+      this.pickupStop = { ...this.pickupStop, day: 0, date: this.startDate };
+      if (this.startDate) {
+        this.minStartDate = this.todayColombo;
+        this.maxStartDate = "";
+        this.minEndDate = addIsoDays(this.startDate, this.minDays - 1);
+        this.maxEndDate = addIsoDays(this.startDate, this.maxDays - 1);
+      } else if (this.endDate) {
+        const earliestFromEnd = addIsoDays(this.endDate, -(this.maxDays - 1));
+        this.minStartDate = earliestFromEnd > this.todayColombo ? earliestFromEnd : this.todayColombo;
+        this.maxStartDate = addIsoDays(this.endDate, -(this.minDays - 1));
+        this.minEndDate = addIsoDays(this.todayColombo, this.minDays - 1);
+        this.maxEndDate = "";
+      } else {
+        this.minStartDate = this.todayColombo;
+        this.maxStartDate = "";
+        this.minEndDate = addIsoDays(this.todayColombo, this.minDays - 1);
+        this.maxEndDate = "";
       }
     }
 
     this.syncRouteAndEmit();
+  }
+
+  public setDates(next: { startDate?: string | null; endDate?: string | null }): void {
+    const hasStartProp = Object.prototype.hasOwnProperty.call(next, "startDate");
+    const hasEndProp = Object.prototype.hasOwnProperty.call(next, "endDate");
+
+    let candidateStart = hasStartProp ? String(next.startDate ?? "").trim() : this.startDate;
+    let candidateEnd = hasEndProp ? String(next.endDate ?? "").trim() : this.endDate;
+
+    if (candidateStart) {
+      if (!isValidIsoDate(candidateStart)) {
+        candidateStart = "";
+      } else if (candidateStart < this.todayColombo) {
+        candidateStart = this.todayColombo;
+      }
+    }
+
+    if (candidateEnd) {
+      if (!isValidIsoDate(candidateEnd)) {
+        candidateEnd = "";
+      } else {
+        const globalMinEnd = addIsoDays(this.todayColombo, this.minDays - 1);
+        if (candidateEnd < globalMinEnd) {
+          candidateEnd = globalMinEnd;
+        }
+      }
+    }
+
+    if (candidateStart && candidateEnd) {
+      const diff = diffIsoDaysInclusive(candidateStart, candidateEnd);
+      if (hasStartProp && !hasEndProp && this.endDate) {
+        if (diff < this.minDays || diff > this.maxDays) {
+          candidateEnd = "";
+        }
+      } else if (diff < this.minDays || diff > this.maxDays) {
+        const clamped = clampMultidayDates(candidateStart, candidateEnd, this.todayColombo, this.minDays, this.maxDays);
+        candidateStart = clamped.startDate;
+        candidateEnd = clamped.endDate;
+      }
+    }
+
+    this.applyDateState(candidateStart, candidateEnd);
   }
 
   public applyPreset(presetId: string): void {
@@ -1033,10 +1157,13 @@ export class MultidayItineraryController {
     const preset = MULTIDAY_STARTER_PRESETS.find((p) => p.id === presetId);
     if (!preset) return;
 
-    const targetEnd = addIsoDays(this.startDate, preset.hubKeys.length - 1);
-    const clamped = clampMultidayDates(this.startDate, targetEnd, this.todayColombo, this.minDays, this.maxDays);
+    const baseStart = this.startDate && isValidIsoDate(this.startDate) ? this.startDate : addIsoDays(this.todayColombo, 1);
+    const targetEnd = addIsoDays(baseStart, preset.hubKeys.length - 1);
+    const clamped = clampMultidayDates(baseStart, targetEnd, this.todayColombo, this.minDays, this.maxDays);
     this.startDate = clamped.startDate;
     this.endDate = clamped.endDate;
+    this.minStartDate = this.todayColombo;
+    this.maxStartDate = "";
     this.minEndDate = clamped.minEndDate;
     this.maxEndDate = clamped.maxEndDate;
     this.tourDays = clamped.tourDays;

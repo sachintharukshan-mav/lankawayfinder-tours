@@ -20,6 +20,7 @@ import * as routeDirectionsHandler from "../functions/api/route-directions.js";
 import * as createPaymentHandler from "../functions/api/create-payment.js";
 import * as bookingStatusHandler from "../functions/api/booking-status.js";
 import * as exchangeRateHandler from "../functions/api/exchange-rate.js";
+import { MultidayItineraryController, addIsoDays } from "../src/scripts/multiday-itinerary.ts";
 
 const ROOT_DIR = process.cwd();
 const ORIGIN = "https://www.lankawayfinder.tours";
@@ -1456,6 +1457,90 @@ async function runSuite() {
         "Omitted multidayPickup must emit Day 1 Pickup Time fallback line"
       );
       assert.ok(!zeroRow.special_notes.includes("Safety Seat:"), "None childSeat must not emit Safety Seat line");
+    });
+
+    await test("4.9 MultidayItineraryController leaves Start & End dates unlocked initially and transitions cleanly", async () => {
+      const today = getColomboDateOffset(0);
+      let latestSnap = null;
+      const ctrl = new MultidayItineraryController({
+        minDays: 3,
+        maxDays: 14,
+        todayColombo: today,
+        initialStartDate: "",
+        initialDaysCount: 0,
+        onStateChange: (snap) => {
+          latestSnap = snap;
+        }
+      });
+
+      const s0 = ctrl.getSnapshot();
+      assert.equal(s0.startDate, "", "Initial startDate must start empty (unlocked)");
+      assert.equal(s0.endDate, "", "Initial endDate must start empty (unlocked)");
+      assert.equal(s0.hasStartDate, false);
+      assert.equal(s0.hasEndDate, false);
+      assert.equal(s0.hasDates, false);
+      assert.equal(s0.tourDays, 0, "Initial tourDays must be 0 rather than forced 7 days");
+      assert.equal(s0.days.length, 0, "Daily stop rows must stay empty until dates are selected");
+      assert.equal(s0.isComplete, false);
+      assert.equal(s0.minEndDate, addIsoDays(today, 2));
+      assert.equal(s0.maxEndDate, "");
+
+      // Picking Start Date alone updates End Date bounds without inventing a 7-day endDate
+      const dStart = addIsoDays(today, 5);
+      ctrl.setDates({ startDate: dStart });
+      assert.equal(latestSnap.startDate, dStart);
+      assert.equal(latestSnap.endDate, "", "Setting Start Date alone must not auto-lock Tour End Date");
+      assert.equal(latestSnap.hasDates, false);
+      assert.equal(latestSnap.tourDays, 0);
+      assert.equal(latestSnap.minEndDate, addIsoDays(dStart, 2));
+      assert.equal(latestSnap.maxEndDate, addIsoDays(dStart, 13));
+
+      // Picking valid Tour End Date (4 days) unlocks daily rows
+      const dEnd4 = addIsoDays(dStart, 3);
+      ctrl.setDates({ endDate: dEnd4 });
+      assert.equal(latestSnap.hasDates, true);
+      assert.equal(latestSnap.tourDays, 4);
+      assert.equal(latestSnap.days.length, 4);
+      assert.equal(latestSnap.days[0].date, dStart);
+      assert.equal(latestSnap.days[3].date, dEnd4);
+
+      // Moving Start Date by +1 day while End Date stays within 3..14 preserves End Date (respects return flight)
+      const dStartNext = addIsoDays(dStart, 1);
+      ctrl.setDates({ startDate: dStartNext });
+      assert.equal(latestSnap.endDate, dEnd4, "End Date within 3..14 window must stay anchored");
+      assert.equal(latestSnap.tourDays, 3);
+
+      // Moving Start Date beyond End Date window clears End Date consciously instead of clamping to 3 days
+      const dStartAfter = addIsoDays(dEnd4, 1);
+      ctrl.setDates({ startDate: dStartAfter });
+      assert.equal(latestSnap.startDate, dStartAfter);
+      assert.equal(latestSnap.endDate, "", "Out-of-range Start Date shift must clear End Date");
+      assert.equal(latestSnap.tourDays, 0);
+      assert.equal(latestSnap.days.length, 0);
+
+      // Reset returns to clean unlocked initial state
+      ctrl.reset();
+      const sReset = ctrl.getSnapshot();
+      assert.equal(sReset.startDate, "");
+      assert.equal(sReset.endDate, "");
+      assert.equal(sReset.tourDays, 0);
+
+      // Picking End Date first when Start Date is empty sets minStartDate & maxStartDate
+      const dEndOnly = addIsoDays(today, 10);
+      ctrl.setDates({ endDate: dEndOnly });
+      assert.equal(latestSnap.startDate, "");
+      assert.equal(latestSnap.endDate, dEndOnly);
+      assert.equal(latestSnap.hasDates, false);
+      assert.equal(latestSnap.maxStartDate, addIsoDays(dEndOnly, -2));
+
+      // Quick Preset auto-fills tomorrow + preset duration when dates were unset
+      ctrl.reset();
+      ctrl.applyPreset("5-day-hills-heritage");
+      assert.equal(latestSnap.hasDates, true);
+      assert.equal(latestSnap.tourDays, 5);
+      assert.equal(latestSnap.startDate, addIsoDays(today, 1));
+      assert.equal(latestSnap.endDate, addIsoDays(today, 5));
+      assert.equal(latestSnap.isComplete, true);
     });
   } finally {
     globalThis.fetch = originalFetch;

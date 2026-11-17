@@ -315,14 +315,14 @@ const { lang = defaultLang } = Astro.props;
           <div class="uber-multiday-date-controls">
             <div class="uber-md-date-field">
               <label for="uber-multiday-start-date" class="bar-label uber-md-label">Start Date (Day 1)</label>
-              <input type="date" id="uber-multiday-start-date" class="uber-md-date-input" aria-label="Tour Start Date (Day 1 Pickup)" />
+              <input type="date" id="uber-multiday-start-date" class="uber-md-date-input" aria-label="Tour Start Date (Day 1 Pickup)" aria-invalid="false" />
             </div>
             <div class="uber-md-date-field">
               <label for="uber-multiday-end-date" class="bar-label uber-md-label">Tour End Date</label>
-              <input type="date" id="uber-multiday-end-date" class="uber-md-date-input" aria-label="Tour End Date" />
+              <input type="date" id="uber-multiday-end-date" class="uber-md-date-input" aria-label="Tour End Date" aria-invalid="false" />
             </div>
             <div class="uber-md-badge-wrap">
-              <span id="uber-multiday-days-badge" class="uber-md-days-badge" aria-live="polite">7 Days / 6 Nights • 875 km Included</span>
+              <span id="uber-multiday-days-badge" class="uber-md-days-badge" aria-live="polite">Select Start &amp; End Dates (3–14 Days)</span>
             </div>
             <button type="button" id="uber-multiday-reset-btn" class="uber-md-reset-btn" aria-disabled="true">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true">
@@ -402,17 +402,22 @@ const { lang = defaultLang } = Astro.props;
           </div>
         </div>
 
+        <div id="uber-multiday-date-prompt" class="uber-md-date-prompt" aria-live="polite">
+          Step 1: Choose your <strong>Start Date (Day 1)</strong> and <strong>Tour End Date</strong> above (3–14 days) — or click a Quick Preset to auto-fill sample stops.
+        </div>
+
         <div id="uber-multiday-days-list" class="uber-md-days-list" role="list" aria-label="Daily Tour Stops and Overnight Bases"></div>
 
         <div id="uber-multiday-return-row" class="uber-md-return-row" hidden aria-live="polite"></div>
 
         <!-- Hidden legacy selector kept synchronized for external telemetry / compatibility -->
         <select id="uber-tour-days" name="tourDays" class="uber-days-select" hidden aria-hidden="true" tabindex="-1">
+          <option value="" selected>—</option>
           <option value="3">3</option>
           <option value="4">4</option>
           <option value="5">5</option>
           <option value="6">6</option>
-          <option value="7" selected>7</option>
+          <option value="7">7</option>
           <option value="8">8</option>
           <option value="9">9</option>
           <option value="10">10</option>
@@ -1397,6 +1402,7 @@ const { lang = defaultLang } = Astro.props;
     const multidayResetBtn = document.getElementById("uber-multiday-reset-btn") as HTMLButtonElement | null;
     const multidayRoundTripCheckbox = document.getElementById("uber-multiday-roundtrip") as HTMLInputElement | null;
     const multidayValidationMsg = document.getElementById("uber-multiday-validation-msg");
+    const multidayDatePrompt = document.getElementById("uber-multiday-date-prompt");
     const multidayDaysList = document.getElementById("uber-multiday-days-list");
     const multidayReturnRow = document.getElementById("uber-multiday-return-row");
     const multidayApiStatusEl = document.getElementById("uber-multiday-api-status");
@@ -1558,12 +1564,19 @@ const { lang = defaultLang } = Astro.props;
       modalReturnDate.min = tomorrowStr;
     }
 
+    let passengerCount = 2;
+    let isRoundTripActive = false;
+    let currentTripMode: "transfer" | "multiday" = "transfer";
+
     const syncDateDisplay = () => {
+      const isMdNoStart = currentTripMode === "multiday" && !nativeDateInput.value;
       const dVal = nativeDateInput.value || tomorrowStr;
       const tVal = nativeTimeInput.value || "10:00";
-      if (dateOnlyDisplay) dateOnlyDisplay.textContent = formatShortDateOnly(dVal);
+      if (dateOnlyDisplay) {
+        dateOnlyDisplay.textContent = isMdNoStart ? "Select start date" : formatShortDateOnly(dVal);
+      }
       if (timeOnlyDisplay) timeOnlyDisplay.textContent = formatTimeOnly(tVal);
-      dateDisplay.textContent = formatDisplayDate(dVal, tVal);
+      dateDisplay.textContent = isMdNoStart ? `Select start date • ${formatTimeOnly(tVal)}` : formatDisplayDate(dVal, tVal);
       if (modalPickupDate) modalPickupDate.value = dVal;
       if (modalPickupTime) modalPickupTime.value = tVal;
       if (mdPickupTimeInput && document.activeElement !== mdPickupTimeInput) {
@@ -1584,10 +1597,6 @@ const { lang = defaultLang } = Astro.props;
       }
     };
     syncDateDisplay();
-
-    let passengerCount = 2;
-    let isRoundTripActive = false;
-    let currentTripMode: "transfer" | "multiday" = "transfer";
 
     // Dynamic Google Maps Coordinates & Place Labels
     let originPlaceName = "Bandaranaike International Airport (CMB)";
@@ -2566,8 +2575,8 @@ const { lang = defaultLang } = Astro.props;
 
     const handleDateOrTimeChange = () => {
       syncDateDisplay();
-      if (currentTripMode === "multiday" && nativeDateInput.value && typeof (window as any).__lwfSyncMultidayStartDate === "function") {
-        (window as any).__lwfSyncMultidayStartDate(nativeDateInput.value);
+      if (currentTripMode === "multiday" && typeof (window as any).__lwfSyncMultidayStartDate === "function") {
+        (window as any).__lwfSyncMultidayStartDate(nativeDateInput.value || "");
       }
       updateBookingState(true);
     };
@@ -2857,6 +2866,16 @@ const { lang = defaultLang } = Astro.props;
         multidayValidationMsg.hidden = true;
         multidayValidationMsg.textContent = "";
       }
+      if (multidayStartDateInput) {
+        multidayStartDateInput.classList.remove("uber-md-date-input--invalid");
+        multidayStartDateInput.setAttribute("aria-invalid", "false");
+        multidayStartDateInput.removeAttribute("aria-describedby");
+      }
+      if (multidayEndDateInput) {
+        multidayEndDateInput.classList.remove("uber-md-date-input--invalid");
+        multidayEndDateInput.setAttribute("aria-invalid", "false");
+        multidayEndDateInput.removeAttribute("aria-describedby");
+      }
       dayRowRefs.forEach((refs) => refs.rowEl.classList.remove("uber-md-day-row--invalid"));
     }
 
@@ -2864,88 +2883,116 @@ const { lang = defaultLang } = Astro.props;
       const refs = dayRowRefs.get(dayIndex);
       if (!refs) return;
       const list = refs.dropListEl;
-      list.replaceChildren();
 
-      if (result.loading) {
-        const loadingEl = createEl("div", { className: "uber-md-drop-status" }, "Fetching hotels, bases & cities from Google Maps...");
-        list.appendChild(loadingEl);
+      let hubsSection = list.querySelector<HTMLElement>('[data-section="hubs"]');
+      let googleSection = list.querySelector<HTMLElement>('[data-section="google"]');
+      let emptySection = list.querySelector<HTMLElement>('[data-section="empty"]');
+      if (!hubsSection || !googleSection || !emptySection) {
+        hubsSection = createEl("div", { className: "uber-md-drop-section", "data-section": "hubs" });
+        googleSection = createEl("div", { className: "uber-md-drop-section", "data-section": "google" });
+        emptySection = createEl("div", { className: "uber-md-drop-section", "data-section": "empty" });
+        list.replaceChildren(hubsSection, googleSection, emptySection);
       }
 
-      if (result.predictions.length > 0) {
-        const gHeader = createEl(
-          "div",
-          { className: "uber-md-drop-group-label" },
-          "Google Maps Locations (Hotels, Cities & Addresses)"
-        );
-        list.appendChild(gHeader);
-
-        result.predictions.forEach((pred: PlacePrediction) => {
-          const btn = createEl("button", {
-            type: "button",
-            className: "uber-md-drop-item",
-            role: "option"
-          });
-          const title = createEl("span", { className: "uber-md-drop-main" }, pred.mainText);
-          const sub = createEl("span", { className: "uber-md-drop-sub" }, pred.secondaryText || "Sri Lanka");
-          btn.appendChild(title);
-          btn.appendChild(sub);
-          btn.addEventListener("mousedown", (e) => {
-            e.preventDefault();
-          });
-          btn.addEventListener("click", async (e) => {
-            e.stopPropagation();
-            clearMultidayValidationBanner();
-            closeAllDayDropdowns();
-            refs.inputEl.value = pred.mainText;
-            await multidayController.selectPredictionForSlot(dayIndex, pred);
-          });
-          list.appendChild(btn);
-        });
-      }
-
-      if (result.localHubs.length > 0) {
-        const header = createEl(
-          "div",
-          { className: "uber-md-drop-group-label" },
-          "Quick Sri Lanka Tourist Hubs (Instant • 0 API calls)"
-        );
-        list.appendChild(header);
-
-        result.localHubs.forEach((hub: SriLankaHub) => {
-          const btn = createEl("button", {
-            type: "button",
-            className: "uber-md-drop-item",
-            role: "option"
-          });
-          const title = createEl("span", { className: "uber-md-drop-main" }, hub.label);
-          const sub = createEl(
-            "span",
-            { className: "uber-md-drop-sub" },
-            `${hub.region} • ${hub.sub}`
+      // Render curated hubs first in a stable container so async Google predictions never shift or detach hovered hub buttons.
+      const nextHubsSig = result.localHubs.map((hub: SriLankaHub) => hub.id).join("|");
+      if (hubsSection.dataset.sig !== nextHubsSig) {
+        hubsSection.dataset.sig = nextHubsSig;
+        hubsSection.replaceChildren();
+        if (result.localHubs.length > 0) {
+          const header = createEl(
+            "div",
+            { className: "uber-md-drop-group-label" },
+            "Quick Sri Lanka Tourist Hubs (Instant • 0 API calls)"
           );
-          btn.appendChild(title);
-          btn.appendChild(sub);
-          btn.addEventListener("mousedown", (e) => {
-            e.preventDefault();
+          hubsSection.appendChild(header);
+
+          result.localHubs.forEach((hub: SriLankaHub) => {
+            const btn = createEl("button", {
+              type: "button",
+              className: "uber-md-drop-item",
+              role: "option"
+            });
+            const title = createEl("span", { className: "uber-md-drop-main" }, hub.label);
+            const sub = createEl(
+              "span",
+              { className: "uber-md-drop-sub" },
+              `${hub.region} • ${hub.sub}`
+            );
+            btn.appendChild(title);
+            btn.appendChild(sub);
+            btn.addEventListener("mousedown", (e) => {
+              e.preventDefault();
+            });
+            btn.addEventListener("click", (e) => {
+              e.stopPropagation();
+              clearMultidayValidationBanner();
+              closeAllDayDropdowns();
+              refs.inputEl.value = hub.label;
+              multidayController.setSlotFromHub(dayIndex, hub);
+            });
+            hubsSection!.appendChild(btn);
           });
-          btn.addEventListener("click", (e) => {
-            e.stopPropagation();
-            clearMultidayValidationBanner();
-            closeAllDayDropdowns();
-            refs.inputEl.value = hub.label;
-            multidayController.setSlotFromHub(dayIndex, hub);
-          });
-          list.appendChild(btn);
-        });
+        }
       }
 
+      const nextGoogleSig = result.loading
+        ? "__loading__"
+        : result.predictions.map((p: PlacePrediction) => p.placeId).join("|");
+      if (googleSection.dataset.sig !== nextGoogleSig) {
+        googleSection.dataset.sig = nextGoogleSig;
+        googleSection.replaceChildren();
+
+        if (result.loading) {
+          const loadingEl = createEl(
+            "div",
+            { className: "uber-md-drop-status" },
+            "Fetching hotels, bases & cities from Google Maps..."
+          );
+          googleSection.appendChild(loadingEl);
+        }
+
+        if (result.predictions.length > 0) {
+          const gHeader = createEl(
+            "div",
+            { className: "uber-md-drop-group-label" },
+            "Google Maps Locations (Hotels, Cities & Addresses)"
+          );
+          googleSection.appendChild(gHeader);
+
+          result.predictions.forEach((pred: PlacePrediction) => {
+            const btn = createEl("button", {
+              type: "button",
+              className: "uber-md-drop-item",
+              role: "option"
+            });
+            const title = createEl("span", { className: "uber-md-drop-main" }, pred.mainText);
+            const sub = createEl("span", { className: "uber-md-drop-sub" }, pred.secondaryText || "Sri Lanka");
+            btn.appendChild(title);
+            btn.appendChild(sub);
+            btn.addEventListener("mousedown", (e) => {
+              e.preventDefault();
+            });
+            btn.addEventListener("click", async (e) => {
+              e.stopPropagation();
+              clearMultidayValidationBanner();
+              closeAllDayDropdowns();
+              refs.inputEl.value = pred.mainText;
+              await multidayController.selectPredictionForSlot(dayIndex, pred);
+            });
+            googleSection!.appendChild(btn);
+          });
+        }
+      }
+
+      emptySection.replaceChildren();
       if (!result.loading && result.localHubs.length === 0 && result.predictions.length === 0) {
         const emptyText = result.error
           ? `Google Maps lookup unavailable (${result.error}). Try selecting a quick hub or Drop Pin on Map.`
           : refs.inputEl.value.trim().length < 3
           ? "Type 3+ characters to search Sri Lanka hotels or cities via Google Maps."
           : "No matches found in Sri Lanka — try a hotel or town name, or click 📍 Map.";
-        list.appendChild(createEl("div", { className: "uber-md-drop-status" }, emptyText));
+        emptySection.appendChild(createEl("div", { className: "uber-md-drop-status" }, emptyText));
       }
 
       activeOpenDayDropdown = dayIndex;
@@ -3240,10 +3287,17 @@ const { lang = defaultLang } = Astro.props;
       latestMultidaySnapshot = snap;
 
       if (multidayStartDateInput) {
-        multidayStartDateInput.min = todayStr;
+        multidayStartDateInput.min = snap.minStartDate;
+        multidayStartDateInput.max = snap.maxStartDate;
         if (multidayStartDateInput.value !== snap.startDate) {
           multidayStartDateInput.value = snap.startDate;
         }
+        if (snap.hasStartDate) {
+          multidayStartDateInput.classList.remove("uber-md-date-input--invalid");
+          multidayStartDateInput.setAttribute("aria-invalid", "false");
+          multidayStartDateInput.removeAttribute("aria-describedby");
+        }
+        multidayStartDateInput.classList.toggle("uber-md-date-input--next", !snap.hasStartDate && snap.hasEndDate);
       }
       if (multidayEndDateInput) {
         multidayEndDateInput.min = snap.minEndDate;
@@ -3251,12 +3305,29 @@ const { lang = defaultLang } = Astro.props;
         if (multidayEndDateInput.value !== snap.endDate) {
           multidayEndDateInput.value = snap.endDate;
         }
+        if (snap.hasEndDate) {
+          multidayEndDateInput.classList.remove("uber-md-date-input--invalid");
+          multidayEndDateInput.setAttribute("aria-invalid", "false");
+          multidayEndDateInput.removeAttribute("aria-describedby");
+        }
+        multidayEndDateInput.classList.toggle("uber-md-date-input--next", snap.hasStartDate && !snap.hasEndDate);
       }
       if (multidayDaysBadge) {
-        multidayDaysBadge.textContent = `${snap.tourDays} Days / ${snap.tourDays - 1} Nights • ${(snap.tourDays * MULTIDAY_INCLUDED_KM_PER_DAY).toLocaleString()} km Included (${formatShortIsoDate(snap.startDate)} – ${formatShortIsoDate(snap.endDate)})`;
+        if (snap.hasDates) {
+          multidayDaysBadge.textContent = `${snap.tourDays} Days / ${snap.tourDays - 1} Nights • ${(snap.tourDays * MULTIDAY_INCLUDED_KM_PER_DAY).toLocaleString()} km Included (${formatShortIsoDate(snap.startDate)} – ${formatShortIsoDate(snap.endDate)})`;
+        } else if (snap.hasStartDate && !snap.hasEndDate) {
+          multidayDaysBadge.textContent = "Step 2: Pick Tour End Date (3–14 Days)";
+        } else if (!snap.hasStartDate && snap.hasEndDate) {
+          multidayDaysBadge.textContent = "Step 2: Pick Start Date (Day 1)";
+        } else {
+          multidayDaysBadge.textContent = "Select Start & End Dates (3–14 Days)";
+        }
       }
-      if (tourDaysSelect && tourDaysSelect.value !== String(snap.tourDays)) {
-        tourDaysSelect.value = String(snap.tourDays);
+      if (tourDaysSelect) {
+        const targetVal = snap.hasDates ? String(snap.tourDays) : "";
+        if (tourDaysSelect.value !== targetVal) {
+          tourDaysSelect.value = targetVal;
+        }
       }
 
       multidayPresetBtns.forEach((btn) => {
@@ -3272,17 +3343,19 @@ const { lang = defaultLang } = Astro.props;
       multidayBanner.setAttribute("data-routes-calls", String(snap.apiCallStats.routesCalls));
 
       if (multidayApiStatusEl) {
-        multidayApiStatusEl.textContent = `${snap.filledCount}/${snap.tourDays} days set`;
+        multidayApiStatusEl.textContent = snap.hasDates
+          ? `${snap.filledCount}/${snap.tourDays} days set`
+          : "Choose tour dates above";
       }
 
       if (multidayPickupDateInline) {
-        multidayPickupDateInline.textContent = formatShortIsoDate(snap.startDate);
+        multidayPickupDateInline.textContent = snap.hasStartDate ? formatShortIsoDate(snap.startDate) : "Day 1";
       }
 
       const pickupRefs = dayRowRefs.get(PICKUP_SLOT_INDEX);
       if (pickupRefs) {
         const p = snap.pickupStop;
-        pickupRefs.dateEl.textContent = formatCompactDayDate(snap.startDate);
+        pickupRefs.dateEl.textContent = snap.hasStartDate ? formatCompactDayDate(snap.startDate) : "Day 1";
         pickupRefs.roleEl.textContent = "Driver Meet";
         pickupRefs.rowEl.classList.toggle("uber-md-day-row--active", snap.activeDayIndex === PICKUP_SLOT_INDEX);
         pickupRefs.rowEl.classList.toggle("uber-md-day-row--filled", snap.hasPickup);
@@ -3326,10 +3399,24 @@ const { lang = defaultLang } = Astro.props;
           allDaysBlank &&
           isPickupDefault &&
           snap.startDate === defaults.startDate &&
+          snap.endDate === defaults.endDate &&
           snap.tourDays === defaults.tourDays &&
           snap.includeRoundTripReturn === defaults.includeRoundTripReturn &&
           !snap.activePresetId;
         multidayResetBtn.setAttribute("aria-disabled", String(isCleanDefault));
+      }
+
+      if (multidayDatePrompt) {
+        multidayDatePrompt.hidden = snap.hasDates;
+        if (!snap.hasDates) {
+          if (snap.hasStartDate && !snap.hasEndDate) {
+            multidayDatePrompt.textContent = `Step 2: Choose your Tour End Date above (between ${formatCompactDayDate(snap.minEndDate)} and ${formatCompactDayDate(snap.maxEndDate)}) to unlock your daily itinerary and fixed total.`;
+          } else if (!snap.hasStartDate && snap.hasEndDate) {
+            multidayDatePrompt.textContent = `Step 2: Choose your Start Date (Day 1) above (between ${formatCompactDayDate(snap.minStartDate)} and ${formatCompactDayDate(snap.maxStartDate)}) to unlock your daily itinerary and fixed total.`;
+          } else {
+            multidayDatePrompt.textContent = "Step 1: Choose your Start Date (Day 1) and Tour End Date above (3–14 days) — or click a Quick Preset below to auto-fill sample stops.";
+          }
+        }
       }
 
       reconcileMultidayDaysDom(snap);
@@ -3384,16 +3471,20 @@ const { lang = defaultLang } = Astro.props;
         const lastFilled = filledStops.length > 0 ? filledStops[filledStops.length - 1] : null;
         if (nativeDateInput && nativeDateInput.value !== snap.startDate) {
           nativeDateInput.value = snap.startDate;
-          syncDateDisplay();
         }
+        syncDateDisplay();
         fromInput.value = leadStop?.name?.trim() || "";
         toInput.value = lastFilled
           ? `${lastFilled.shortLabel} (${snap.tourDays}-Day Circuit)`
-          : `${snap.tourDays}-Day Custom Island Circuit`;
+          : snap.hasDates
+          ? `${snap.tourDays}-Day Custom Island Circuit`
+          : "Custom Tour (3–14 Days)";
         if (dropoffHotelInput) {
           dropoffHotelInput.value = lastFilled
             ? lastFilled.name
-            : `${snap.tourDays}-Day Multi-Stop Island Circuit`;
+            : snap.hasDates
+            ? `${snap.tourDays}-Day Multi-Stop Island Circuit`
+            : "";
         }
         updateBookingState(true);
         (window as any).__lwfUpdateMultidayMap?.(snap);
@@ -3406,8 +3497,8 @@ const { lang = defaultLang } = Astro.props;
       minDays: 3,
       maxDays: 14,
       todayColombo: todayStr,
-      initialStartDate: nativeDateInput?.value || tomorrowStr,
-      initialDaysCount: 7,
+      initialStartDate: "",
+      initialDaysCount: 0,
       onStateChange: (snap) => renderMultidaySnapshot(snap),
       onRequestMapPickDay: (dayIndex) => {
         (window as any).__lwfStartMultidayMapPick?.(dayIndex);
@@ -3445,15 +3536,21 @@ const { lang = defaultLang } = Astro.props;
     };
 
     multidayStartDateInput?.addEventListener("change", () => {
-      if (!multidayStartDateInput.value) return;
+      const wasEndMissing = !latestMultidaySnapshot.hasEndDate;
       clearMultidayValidationBanner();
-      multidayController.setDates({ startDate: multidayStartDateInput.value });
+      multidayController.setDates({ startDate: multidayStartDateInput.value || "" });
+      if (multidayStartDateInput.value && wasEndMissing && !latestMultidaySnapshot.hasEndDate && multidayEndDateInput) {
+        multidayEndDateInput.focus({ preventScroll: true });
+      }
     });
 
     multidayEndDateInput?.addEventListener("change", () => {
-      if (!multidayEndDateInput.value) return;
+      const wasStartMissing = !latestMultidaySnapshot.hasStartDate;
       clearMultidayValidationBanner();
-      multidayController.setDates({ endDate: multidayEndDateInput.value });
+      multidayController.setDates({ endDate: multidayEndDateInput.value || "" });
+      if (multidayEndDateInput.value && wasStartMissing && !latestMultidaySnapshot.hasStartDate && multidayStartDateInput) {
+        multidayStartDateInput.focus({ preventScroll: true });
+      }
     });
 
     multidayPresetBtns.forEach((btn) => {
@@ -3782,10 +3879,10 @@ const { lang = defaultLang } = Astro.props;
       if (currentTripMode === "multiday") {
         const nextDays = parseInt(tourDaysSelect.value || "7", 10);
         if (Number.isFinite(nextDays) && nextDays >= 3 && nextDays <= 14 && nextDays !== latestMultidaySnapshot.tourDays) {
-          const baseStart = latestMultidaySnapshot.startDate;
+          const baseStart = latestMultidaySnapshot.startDate || tomorrowStr;
           const endD = new Date(`${baseStart}T00:00:00Z`);
           endD.setUTCDate(endD.getUTCDate() + nextDays - 1);
-          multidayController.setDates({ endDate: endD.toISOString().slice(0, 10) });
+          multidayController.setDates({ startDate: baseStart, endDate: endD.toISOString().slice(0, 10) });
           return;
         }
       }
@@ -3802,7 +3899,8 @@ const { lang = defaultLang } = Astro.props;
       const waypointKey = "none";
       const mdSnap = tripMode === "multiday" ? latestMultidaySnapshot : null;
       const tourDays = mdSnap ? mdSnap.tourDays : parseInt(tourDaysSelect.value || "7", 10);
-      const isRouteReady = tripMode === "multiday" || (isOriginSelected && isDestSelected);
+      const hasMdDates = Boolean(mdSnap?.hasDates && tourDays >= 3);
+      const isRouteReady = tripMode === "multiday" ? hasMdDates : isOriginSelected && isDestSelected;
 
       syncClearControlsVisibility();
 
@@ -3812,15 +3910,19 @@ const { lang = defaultLang } = Astro.props;
       let corridor = "Google Maps Highway Route";
 
       if (tripMode === "multiday") {
-        const includedKm = tourDays * MULTIDAY_INCLUDED_KM_PER_DAY;
+        const includedKm = hasMdDates ? tourDays * MULTIDAY_INCLUDED_KM_PER_DAY : MULTIDAY_INCLUDED_KM_PER_DAY;
         const plannedKm = multidayServerSyncedKm ?? (mdSnap?.route?.distanceKm ?? 0);
         const hasRoadRoute = Boolean((mdSnap?.route?.isRoadPolyline || multidayServerSyncedKm !== null) && plannedKm > 0);
         distanceKm = hasRoadRoute ? plannedKm : includedKm;
         durationMins =
           mdSnap?.route?.durationMins && mdSnap.route.durationMins > 0
             ? mdSnap.route.durationMins
-            : tourDays * 480;
-        if (mdSnap?.route) {
+            : hasMdDates
+            ? tourDays * 480
+            : 480;
+        if (!hasMdDates) {
+          corridor = "Pick Start & End Date above (3–14 Days)";
+        } else if (mdSnap?.route) {
           if (mdSnap.collapsedStopCount < 2 && mdSnap.filledCount >= 2) {
             corridor = "Same-Base Private Chauffeur Touring";
           } else if (mdSnap.route.routeError) {
@@ -3888,8 +3990,14 @@ const { lang = defaultLang } = Astro.props;
         const usdEl = document.querySelector<HTMLElement>(`[data-usd-for="${vKey}"]`);
         const lkrEl = document.querySelector<HTMLElement>(`[data-lkr-for="${vKey}"]`);
         if (!isRouteReady) {
-          if (usdEl) usdEl.textContent = "—";
-          if (lkrEl) lkrEl.textContent = "Select route";
+          if (tripMode === "multiday") {
+            const dailyLkr = Math.round(spec.dailyMultiDayUsd * usdToLkr);
+            if (usdEl) usdEl.textContent = `$${spec.dailyMultiDayUsd}/day`;
+            if (lkrEl) lkrEl.textContent = `LKR ${dailyLkr.toLocaleString()}/day`;
+          } else {
+            if (usdEl) usdEl.textContent = "—";
+            if (lkrEl) lkrEl.textContent = "Select route";
+          }
           return;
         }
         let tierUsd = 0;
@@ -4129,7 +4237,7 @@ const { lang = defaultLang } = Astro.props;
           : null;
       const shortDestLabel =
         tripMode === "multiday"
-          ? mdDestFilled?.shortLabel || `${tourDays}-Day Circuit`
+          ? mdDestFilled?.shortLabel || (hasMdDates ? `${tourDays}-Day Circuit` : "Select Tour Dates")
           : safeDestName
           ? safeDestName.split(",")[0].trim()
           : "Select drop-off";
@@ -4137,18 +4245,33 @@ const { lang = defaultLang } = Astro.props;
       // Update Telemetry Display
       hudRouteTitle.textContent = `${shortOrigLabel} → ${shortDestLabel}`;
       if (!isRouteReady) {
-        outDistance.textContent = "—";
-        outDuration.textContent = "—";
-        outCorridor.textContent =
-          !isOriginSelected && !isDestSelected
-            ? "Select From & To via Google Maps"
-            : !isOriginSelected
-            ? "Select From location in Sri Lanka"
-            : "Select To destination in Sri Lanka";
-        summaryLabel.textContent = `Selected: ${selectedSpec.label} (Awaiting From & To)`;
-        summaryUsd.textContent = "—";
-        summaryLkr.textContent = "Select pickup & drop-off above to calculate fare";
-        payBtnLabel.textContent = "Select From & To Locations Above ↑";
+        if (tripMode === "multiday") {
+          const dailyLkr = Math.round(selectedSpec.dailyMultiDayUsd * usdToLkr);
+          outDistance.textContent = "125 km / day incl.";
+          outDuration.textContent = "3–14 Days (Flexible)";
+          outCorridor.textContent = corridor;
+          summaryLabel.textContent = `Selected: ${selectedSpec.label} ($${selectedSpec.dailyMultiDayUsd}/day • 125 km/day incl.)`;
+          summaryUsd.textContent = `$${selectedSpec.dailyMultiDayUsd}/day`;
+          summaryLkr.textContent = `LKR ${dailyLkr.toLocaleString()}/day • Pick Start & End Date above for fixed total`;
+          payBtnLabel.textContent = mdSnap?.hasStartDate
+            ? "Select Tour End Date Above ↑"
+            : !mdSnap?.hasStartDate && mdSnap?.hasEndDate
+            ? "Select Start Date (Day 1) Above ↑"
+            : "Select Start & End Dates Above ↑";
+        } else {
+          outDistance.textContent = "—";
+          outDuration.textContent = "—";
+          outCorridor.textContent =
+            !isOriginSelected && !isDestSelected
+              ? "Select From & To via Google Maps"
+              : !isOriginSelected
+              ? "Select From location in Sri Lanka"
+              : "Select To destination in Sri Lanka";
+          summaryLabel.textContent = `Selected: ${selectedSpec.label} (Awaiting From & To)`;
+          summaryUsd.textContent = "—";
+          summaryLkr.textContent = "Select pickup & drop-off above to calculate fare";
+          payBtnLabel.textContent = "Select From & To Locations Above ↑";
+        }
       } else {
         if (tripMode === "multiday") {
           const includedKm = tourDays * MULTIDAY_INCLUDED_KM_PER_DAY;
@@ -4185,7 +4308,9 @@ const { lang = defaultLang } = Astro.props;
       // Update Map Overlay
       if (tripMode === "multiday" && mdSnap) {
         badgeOrigin.textContent = `Day 1: ${shortOrigLabel}`;
-        badgeDest.textContent = `Stops Set: ${mdSnap.filledCount}/${tourDays} Days`;
+        badgeDest.textContent = mdSnap.hasDates
+          ? `Stops Set: ${mdSnap.filledCount}/${tourDays} Days`
+          : "Tour Dates: Not selected";
       } else {
         badgeOrigin.textContent = isOriginSelected && safeOriginName ? `Pickup: ${shortOrigLabel}` : "Pickup: Not selected";
         badgeDest.textContent = isDestSelected && safeDestName ? `Drop-off: ${shortDestLabel}` : "Drop-off: Not selected";
@@ -4200,11 +4325,20 @@ const { lang = defaultLang } = Astro.props;
       modalRecapTitle.textContent = `${shortOrigLabel} → ${shortDestLabel} (${selectedSpec.label})`;
       modalRecapMeta.textContent =
         tripMode === "multiday" && mdSnap
-          ? `${tourDays} Days (${formatShortIsoDate(mdSnap.startDate)} – ${formatShortIsoDate(mdSnap.endDate)}) • ${(mdSnap.route?.distanceKm ?? 0) > 0 ? `${mdSnap.route?.distanceKm} km planned` : `${tourDays * MULTIDAY_INCLUDED_KM_PER_DAY} km incl.`} • ${passengerCount} Pax`
+          ? hasMdDates
+            ? `${tourDays} Days (${formatShortIsoDate(mdSnap.startDate)} – ${formatShortIsoDate(mdSnap.endDate)}) • ${(mdSnap.route?.distanceKm ?? 0) > 0 ? `${mdSnap.route?.distanceKm} km planned` : `${tourDays * MULTIDAY_INCLUDED_KM_PER_DAY} km incl.`} • ${passengerCount} Pax`
+            : `$${selectedSpec.dailyMultiDayUsd}/day • 125 km/day incl. • Choose dates (3–14 days) • ${passengerCount} Pax`
           : `${distanceKm} km • ~${durationText} • ${formattedPickupDT}${returnSummarySnippet} • ${passengerCount} Pax`;
-      modalRecapUsd.textContent = `$${totalUsd} USD`;
-      modalRecapLkr.textContent = `LKR ${totalLkr.toLocaleString()} • 1 USD = ${usdToLkr} LKR`;
-      payFullBadge.textContent = `$${totalUsd} / LKR ${totalLkr.toLocaleString()}`;
+      modalRecapUsd.textContent =
+        tripMode === "multiday" && !hasMdDates ? `$${selectedSpec.dailyMultiDayUsd}/day` : `$${totalUsd} USD`;
+      modalRecapLkr.textContent =
+        tripMode === "multiday" && !hasMdDates
+          ? `LKR ${Math.round(selectedSpec.dailyMultiDayUsd * usdToLkr).toLocaleString()}/day • 1 USD = ${usdToLkr} LKR`
+          : `LKR ${totalLkr.toLocaleString()} • 1 USD = ${usdToLkr} LKR`;
+      payFullBadge.textContent =
+        tripMode === "multiday" && !hasMdDates
+          ? `$${selectedSpec.dailyMultiDayUsd}/day`
+          : `$${totalUsd} / LKR ${totalLkr.toLocaleString()}`;
       modalPaxInput.value = `${passengerCount} Passenger${passengerCount > 1 ? "s" : ""}`;
       modalPickupDate.value = nativeDateInput.value;
       modalPickupTime.value = nativeTimeInput.value;
@@ -4216,7 +4350,7 @@ const { lang = defaultLang } = Astro.props;
           ? "CMB International Arrivals Canopy (Meet & Greet)"
           : currentState.originName;
       }
-      if ((isDestSelected || tripMode === "multiday") && !dropoffHotelInput.value) {
+      if ((isDestSelected || (tripMode === "multiday" && hasMdDates)) && !dropoffHotelInput.value) {
         dropoffHotelInput.value = currentState.destName;
       }
       updateModalPaymentButton();
@@ -4331,6 +4465,35 @@ const { lang = defaultLang } = Astro.props;
         }
       } else {
         const mdSnap = multidayController.getSnapshot();
+        if (!mdSnap.hasStartDate) {
+          if (multidayValidationMsg) {
+            multidayValidationMsg.textContent =
+              "Please choose your Tour Start Date (Day 1) above (or click a Quick Preset) before continuing to checkout.";
+            multidayValidationMsg.hidden = false;
+          }
+          if (multidayStartDateInput) {
+            multidayStartDateInput.classList.add("uber-md-date-input--invalid");
+            multidayStartDateInput.setAttribute("aria-invalid", "true");
+            multidayStartDateInput.setAttribute("aria-describedby", "uber-multiday-validation-msg");
+          }
+          multidayBanner.scrollIntoView({ behavior: "smooth", block: "center" });
+          setTimeout(() => multidayStartDateInput?.focus(), 220);
+          return;
+        }
+        if (!mdSnap.hasEndDate) {
+          if (multidayValidationMsg) {
+            multidayValidationMsg.textContent = `Please choose your Tour End Date above (${formatCompactDayDate(mdSnap.minEndDate)} – ${formatCompactDayDate(mdSnap.maxEndDate)}, or click a Quick Preset) before continuing to checkout.`;
+            multidayValidationMsg.hidden = false;
+          }
+          if (multidayEndDateInput) {
+            multidayEndDateInput.classList.add("uber-md-date-input--invalid");
+            multidayEndDateInput.setAttribute("aria-invalid", "true");
+            multidayEndDateInput.setAttribute("aria-describedby", "uber-multiday-validation-msg");
+          }
+          multidayBanner.scrollIntoView({ behavior: "smooth", block: "center" });
+          setTimeout(() => multidayEndDateInput?.focus(), 220);
+          return;
+        }
         if (!mdSnap.isComplete) {
           if (mdSnap.isPickupMissing) {
             if (multidayValidationMsg) {
@@ -6610,7 +6773,7 @@ const { lang = defaultLang } = Astro.props;
     align-items: center;
     gap: 0.72rem;
     text-align: left;
-    transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+    transition: border-color 0.16s ease, box-shadow 0.16s ease;
   }
 
   .uber-mode-btn::after {
@@ -6642,6 +6805,13 @@ const { lang = defaultLang } = Astro.props;
     border-color: #FFFFFF;
     color: #16252B;
     box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28);
+  }
+
+  .uber-mode-btn[aria-selected="true"] .uber-mode-copy,
+  .uber-mode-btn--active .uber-mode-copy,
+  .uber-mode-btn[aria-selected="true"] .uber-mode-title,
+  .uber-mode-btn--active .uber-mode-title {
+    color: #16252B;
   }
 
   .uber-mode-btn[aria-selected="true"]::after,
@@ -7560,12 +7730,40 @@ const { lang = defaultLang } = Astro.props;
   .uber-md-date-input {
     background: #FFFFFF;
     color: #0F172A;
-    border: 1px solid #CBD5E1;
+    border: 1.5px solid #CBD5E1;
     border-radius: 8px;
     font-size: 0.84rem;
     font-weight: 700;
     padding: 0.42rem 0.6rem;
     min-height: 36px;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+  }
+
+  .uber-md-date-input--next {
+    border-color: #F59E0B;
+    box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.3);
+  }
+
+  .uber-md-date-input--invalid {
+    border-color: #DC2626;
+    background: #FEF2F2;
+    box-shadow: 0 0 0 2px rgba(248, 113, 113, 0.35);
+  }
+
+  .uber-md-date-prompt {
+    background: rgba(245, 158, 11, 0.14);
+    border: 1px dashed rgba(243, 183, 85, 0.5);
+    border-radius: 10px;
+    padding: 0.72rem 0.9rem;
+    color: #FDE68A;
+    font-size: 0.82rem;
+    font-weight: 600;
+    line-height: 1.45;
+  }
+
+  .uber-md-date-prompt strong {
+    color: #FFFFFF;
+    font-weight: 800;
   }
 
   .uber-md-badge-wrap {
@@ -7617,6 +7815,11 @@ const { lang = defaultLang } = Astro.props;
     outline-offset: 2px;
   }
 
+  .uber-md-reset-btn svg,
+  .uber-md-reset-btn span {
+    pointer-events: none;
+  }
+
   .uber-md-reset-btn[aria-disabled="true"] {
     opacity: 0.45;
     cursor: not-allowed;
@@ -7654,7 +7857,7 @@ const { lang = defaultLang } = Astro.props;
     font-size: 0.76rem;
     font-weight: 700;
     cursor: pointer;
-    transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+    transition: border-color 0.14s ease;
   }
 
   .uber-md-preset-btn:hover {
@@ -7970,6 +8173,15 @@ const { lang = defaultLang } = Astro.props;
     color: #0F172A;
   }
 
+  .uber-multiday-inner :global(.uber-md-drop-section) {
+    display: contents;
+  }
+
+  .uber-multiday-inner :global(.uber-md-drop-main),
+  .uber-multiday-inner :global(.uber-md-drop-sub) {
+    pointer-events: none;
+  }
+
   .uber-multiday-inner :global(.uber-md-drop-sub) {
     font-size: 0.68rem;
     color: #64748B;
@@ -8267,6 +8479,8 @@ const { lang = defaultLang } = Astro.props;
     font-size: 1.15rem;
     font-weight: 900;
     color: #0F172A;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
   }
 
   .uber-v-lkr {
@@ -9413,6 +9627,7 @@ const { lang = defaultLang } = Astro.props;
   .bar-return-popover[hidden],
   .uber-multiday-banner[hidden],
   .uber-md-validation-msg[hidden],
+  .uber-md-date-prompt[hidden],
   .uber-md-return-row[hidden],
   .uber-multiday-inner :global(.uber-md-dropdown[hidden]),
   .uber-multiday-inner :global(.uber-md-clear-btn[hidden]),
