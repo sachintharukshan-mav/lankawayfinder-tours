@@ -1,0 +1,19 @@
+---
+import TermsConditionsPage from "../../components/TermsConditionsPage.astro";
+import { nonDefaultLanguages, type SupportedLanguage } from "../../i18n/languages";
+
+export function getStaticPaths() {
+  return nonDefaultLanguages.map((lang) => ({
+    params: { lang },
+    props: { lang },
+  }));
+}
+
+interface Props {
+  lang: SupportedLanguage;
+}
+
+const { lang } = Astro.props;
+---
+
+<TermsConditionsPage lang={lang} />

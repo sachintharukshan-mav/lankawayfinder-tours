@@ -201,7 +201,7 @@ const { lang = defaultLang } = Astro.props;
 
         <div class="bar-divider" aria-hidden="true"></div>
 
-        <!-- SEGMENT 3: PICKUP DATE & TIME (Separately Clickable Date + Time Triggers) -->
+        <!-- SEGMENT 3: PICKUP DATE & TIME (Separately Clickable Triggers + Visible Popover) -->
         <div class="bar-segment bar-segment--date" id="bar-seg-date">
           <div class="bar-icon-wrap" aria-hidden="true">
             <svg class="bar-cal-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -215,15 +215,45 @@ const { lang = defaultLang } = Astro.props;
             <span class="bar-label" id="bar-date-label">Pickup date &amp; time</span>
             <span id="bar-date-display" class="sr-only">Thu, Nov 12 • 10:00 AM</span>
             <div class="bar-date-display-wrap">
-              <div class="bar-datetime-pill" id="bar-date-trigger" title="Choose pickup date">
+              <button
+                type="button"
+                class="bar-datetime-pill"
+                id="bar-date-trigger"
+                title="Choose pickup date"
+                aria-expanded="false"
+                aria-controls="bar-pickup-popover"
+              >
                 <span id="bar-date-only-display" class="bar-date-display">Thu, Nov 12</span>
-                <input type="date" id="bar-native-date" class="bar-native-input" aria-label="Pickup Date" />
-              </div>
+              </button>
               <span class="bar-datetime-sep" aria-hidden="true">•</span>
-              <div class="bar-datetime-pill bar-datetime-pill--time" id="bar-time-trigger" title="Choose pickup time">
+              <button
+                type="button"
+                class="bar-datetime-pill bar-datetime-pill--time"
+                id="bar-time-trigger"
+                title="Choose pickup time"
+                aria-expanded="false"
+                aria-controls="bar-pickup-popover"
+              >
                 <span id="bar-time-only-display" class="bar-time-display">10:00 AM</span>
-                <input type="time" id="bar-native-time" class="bar-native-input" value="10:00" aria-label="Pickup Time" />
+              </button>
+            </div>
+          </div>
+          <div id="bar-pickup-popover" class="bar-return-popover bar-pickup-popover" hidden>
+            <div class="bar-popover-label">Select Pickup Date &amp; Time (Sri Lanka UTC+5:30)</div>
+            <div class="bar-return-inputs">
+              <div class="bar-sub-field">
+                <label for="bar-native-date" class="bar-sub-label">Pickup Date</label>
+                <input type="date" id="bar-native-date" class="bar-sub-input" aria-label="Pickup Date" />
               </div>
+              <div class="bar-sub-field">
+                <label for="bar-native-time" class="bar-sub-label">Pickup Time</label>
+                <input type="time" id="bar-native-time" class="bar-sub-input" value="10:00" aria-label="Pickup Time" />
+              </div>
+            </div>
+            <div class="bar-pickup-shortcuts">
+              <button type="button" id="bar-pickup-today-btn" class="bar-quick-day-btn">Today</button>
+              <button type="button" id="bar-pickup-tomorrow-btn" class="bar-quick-day-btn">Tomorrow</button>
+              <button type="button" id="bar-pickup-done-btn" class="bar-popover-done-btn">Done ✓</button>
             </div>
           </div>
         </div>
@@ -776,7 +806,7 @@ const { lang = defaultLang } = Astro.props;
               Hotel Pickup (No Flight)
             </button>
           </div>
-          <span class="lwf-hint" id="lwf-flight-hint">Crucial for real-time flight tracking &amp; 60-minute complimentary waiting at CMB Arrivals.</span>
+          <span class="lwf-hint" id="lwf-flight-hint">Crucial for real-time flight tracking &amp; 90-minute complimentary waiting from flight touchdown at CMB Arrivals (30 min at hotels).</span>
           <input
             type="text"
             id="flight-number"
@@ -966,10 +996,10 @@ const { lang = defaultLang } = Astro.props;
             <strong class="lwf-pay-badge" id="pay-full-badge">$70 / LKR 23,282</strong>
           </div>
           <div class="lwf-prepaid-trust-grid">
-            <span>✈️ 60-Min Free Flight-Delay Waiting</span>
+            <span>✈️ 90-Min CMB / 30-Min Hotel Free Wait</span>
             <span>🪧 Name Paging Sign at CMB Arrivals</span>
             <span>🛣️ Fuel, Driver Stay/Food, Tolls &amp; Parking</span>
-            <span>🔄 100% Refundable up to 24h Before Pickup</span>
+            <span id="lwf-cancel-trust-pill">🔄 100% Refundable &ge;24h Before Pickup</span>
           </div>
         </div>
 
@@ -985,7 +1015,7 @@ const { lang = defaultLang } = Astro.props;
         </div>
 
         <p class="lwf-security-note">
-          🔒 Secure 256-bit SSL 100% full-fare payment processed by Dialog Genie IPG (Central Bank of Sri Lanka licensed). Supports Visa, Mastercard, American Express, and LankaQR.
+          🔒 TLS / 256-bit SSL encrypted checkout powered by Dialog Genie Business IPG (Dialog Finance PLC, Sri Lanka). Refunds to original card only in 5–7 working days (within 60 days of payment). Domicile: Sri Lanka • <a href="/terms-and-conditions/" target="_blank" rel="noopener noreferrer" style="color:#8A4F04;text-decoration:underline;font-weight:600;">Terms &amp; Cancellation Policy</a>.
         </p>
       </form>
     </div>
@@ -1425,13 +1455,18 @@ const { lang = defaultLang } = Astro.props;
     const switchMultidayBtn = document.getElementById("bar-switch-multiday-btn")!;
 
     // Date & Time
+    const pickupSeg = document.getElementById("bar-seg-date");
     const dateDisplay = document.getElementById("bar-date-display")!;
     const dateOnlyDisplay = document.getElementById("bar-date-only-display");
     const timeOnlyDisplay = document.getElementById("bar-time-only-display");
-    const dateTrigger = document.getElementById("bar-date-trigger");
-    const timeTrigger = document.getElementById("bar-time-trigger");
+    const dateTrigger = document.getElementById("bar-date-trigger") as HTMLButtonElement | null;
+    const timeTrigger = document.getElementById("bar-time-trigger") as HTMLButtonElement | null;
+    const pickupPopover = document.getElementById("bar-pickup-popover") as HTMLElement | null;
     const nativeDateInput = document.getElementById("bar-native-date") as HTMLInputElement;
     const nativeTimeInput = document.getElementById("bar-native-time") as HTMLInputElement;
+    const pickupTodayBtn = document.getElementById("bar-pickup-today-btn") as HTMLButtonElement | null;
+    const pickupTomorrowBtn = document.getElementById("bar-pickup-tomorrow-btn") as HTMLButtonElement | null;
+    const pickupDoneBtn = document.getElementById("bar-pickup-done-btn") as HTMLButtonElement | null;
 
     // Return Toggle
     const returnSeg = document.getElementById("bar-seg-return") as HTMLElement | null;
@@ -2536,41 +2571,105 @@ const { lang = defaultLang } = Astro.props;
       }
     });
 
-    // Close dropdowns on outside click
+    let activePickupPart: "date" | "time" | null = null;
+
+    const closePickupPopover = (returnFocus = false) => {
+      const prevPart = activePickupPart;
+      if (pickupPopover) pickupPopover.hidden = true;
+      dateTrigger?.setAttribute("aria-expanded", "false");
+      timeTrigger?.setAttribute("aria-expanded", "false");
+      activePickupPart = null;
+      if (returnFocus) {
+        (prevPart === "time" ? timeTrigger : dateTrigger)?.focus();
+      }
+    };
+
+    const openPickupPopover = (part: "date" | "time", triggerNativePicker = true) => {
+      fromDropdown.hidden = true;
+      toDropdown.hidden = true;
+      returnPopover.hidden = true;
+      if (pickupPopover) pickupPopover.hidden = false;
+      activePickupPart = part;
+      dateTrigger?.setAttribute("aria-expanded", String(part === "date"));
+      timeTrigger?.setAttribute("aria-expanded", String(part === "time"));
+      const targetInput = part === "time" ? nativeTimeInput : nativeDateInput;
+      if (targetInput) {
+        targetInput.focus();
+        if (triggerNativePicker) {
+          try {
+            if (typeof targetInput.showPicker === "function") {
+              targetInput.showPicker();
+            }
+          } catch {
+            // Visible input inside popover remains interactive when native picker is suppressed.
+          }
+        }
+      }
+    };
+
+    // Close dropdowns & popovers on outside click
     document.addEventListener("click", (e) => {
       const target = e.target as HTMLElement;
       if (!target.closest("#bar-seg-from")) fromDropdown.hidden = true;
       if (!target.closest("#bar-seg-to")) toDropdown.hidden = true;
+      if (!target.closest("#bar-seg-date")) closePickupPopover(false);
       if (!target.closest("#bar-seg-return")) returnPopover.hidden = true;
     });
 
-    // Separate Clickable Date & Time Triggers (Item 3 Fix)
+    // Separately Clickable Date & Time Triggers + Whole Date Segment
     dateTrigger?.addEventListener("click", (e) => {
       e.stopPropagation();
-      if (e.target === nativeDateInput) return;
-      try {
-        if (typeof nativeDateInput.showPicker === "function") {
-          nativeDateInput.showPicker();
-        } else {
-          nativeDateInput.focus();
-        }
-      } catch {
-        nativeDateInput.focus();
+      if (pickupPopover && !pickupPopover.hidden && activePickupPart === "date") {
+        closePickupPopover(false);
+        return;
       }
+      openPickupPopover("date", true);
     });
 
     timeTrigger?.addEventListener("click", (e) => {
       e.stopPropagation();
-      if (e.target === nativeTimeInput) return;
-      try {
-        if (typeof nativeTimeInput.showPicker === "function") {
-          nativeTimeInput.showPicker();
-        } else {
-          nativeTimeInput.focus();
-        }
-      } catch {
-        nativeTimeInput.focus();
+      if (pickupPopover && !pickupPopover.hidden && activePickupPart === "time") {
+        closePickupPopover(false);
+        return;
       }
+      openPickupPopover("time", true);
+    });
+
+    pickupSeg?.addEventListener("click", (e) => {
+      const target = e.target as HTMLElement;
+      if (target.closest("#bar-pickup-popover") || target.closest("#bar-date-trigger") || target.closest("#bar-time-trigger")) {
+        return;
+      }
+      e.stopPropagation();
+      openPickupPopover("date", true);
+    });
+
+    pickupPopover?.addEventListener("click", (e) => {
+      e.stopPropagation();
+    });
+
+    pickupPopover?.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        e.preventDefault();
+        closePickupPopover(true);
+      }
+    });
+
+    pickupTodayBtn?.addEventListener("click", (e) => {
+      e.stopPropagation();
+      nativeDateInput.value = getColomboDateStr(0);
+      handleDateOrTimeChange();
+    });
+
+    pickupTomorrowBtn?.addEventListener("click", (e) => {
+      e.stopPropagation();
+      nativeDateInput.value = getColomboDateStr(1);
+      handleDateOrTimeChange();
+    });
+
+    pickupDoneBtn?.addEventListener("click", (e) => {
+      e.stopPropagation();
+      closePickupPopover(false);
     });
 
     const handleDateOrTimeChange = () => {
@@ -3629,6 +3728,7 @@ const { lang = defaultLang } = Astro.props;
         toInput.readOnly = true;
         fromDropdown.hidden = true;
         toDropdown.hidden = true;
+        closePickupPopover(false);
         geoblockAlert.hidden = true;
         if (returnSeg) returnSeg.hidden = true;
         if (returnDivider) returnDivider.hidden = true;
@@ -3645,6 +3745,11 @@ const { lang = defaultLang } = Astro.props;
         if (pMdBtn) pMdBtn.hidden = false;
         (window as any).__lwfCancelMapPickMode?.();
 
+        const cancelTrustPill = document.getElementById("lwf-cancel-trust-pill");
+        if (cancelTrustPill) {
+          cancelTrustPill.textContent = "🔄 100% Refund ≥72h • 50% 24–72h (Day 1)";
+        }
+
         syncClearControlsVisibility();
         multidayController.activate();
       } else {
@@ -3656,6 +3761,7 @@ const { lang = defaultLang } = Astro.props;
 
         closeAllDayDropdowns();
         clearMultidayValidationBanner();
+        closePickupPopover(false);
         (window as any).__lwfCancelMapPickMode?.();
         currentTripMode = "transfer";
 
@@ -3694,8 +3800,8 @@ const { lang = defaultLang } = Astro.props;
           isDestSelected = snap.isDestSelected;
           fromInput.value = snap.fromValue;
           toInput.value = snap.toValue;
-          nativeDateInput.value = snap.nativeDate;
-          nativeTimeInput.value = snap.nativeTime;
+          nativeDateInput.value = snap.nativeDate || tomorrowStr;
+          nativeTimeInput.value = snap.nativeTime || "10:00";
           isRoundTripActive = snap.isRoundTripActive;
           returnBtn.setAttribute("aria-pressed", String(isRoundTripActive));
           returnBtn.classList.toggle("bar-return-toggle-btn--active", isRoundTripActive);
@@ -3704,6 +3810,11 @@ const { lang = defaultLang } = Astro.props;
           if (flightHotelInput) flightHotelInput.value = snap.flightHotelValue;
           if (dropoffHotelInput) dropoffHotelInput.value = snap.dropoffHotelValue;
           syncDateDisplay();
+        }
+
+        const cancelTrustPill = document.getElementById("lwf-cancel-trust-pill");
+        if (cancelTrustPill) {
+          cancelTrustPill.textContent = "🔄 100% Refundable ≥24h Before Pickup";
         }
 
         if (returnSeg) returnSeg.hidden = false;
@@ -4108,7 +4219,7 @@ const { lang = defaultLang } = Astro.props;
             flightLabelText.textContent = "✈️ Arrival Flight Number (For CMB Paging Sign & Delay Tracking)";
           }
           if (flightHint) {
-            flightHint.textContent = "Crucial for real-time flight tracking & 60-minute complimentary waiting at CMB Arrivals.";
+            flightHint.textContent = "Crucial for real-time flight tracking & 90-minute complimentary waiting from flight touchdown at CMB Arrivals (30 min at hotels).";
           }
           if (noFlightHotelBtn) {
             noFlightHotelBtn.textContent = "No Flight / TBA";
@@ -7158,10 +7269,13 @@ const { lang = defaultLang } = Astro.props;
   }
 
   .bar-datetime-pill {
+    appearance: none;
+    font-family: inherit;
     position: relative;
     display: inline-flex;
     align-items: center;
-    padding: 0.15rem 0.38rem;
+    min-height: 28px;
+    padding: 0.15rem 0.42rem;
     border-radius: 6px;
     background: #F8FAFC;
     border: 1px solid #E2E8F0;
@@ -7169,9 +7283,17 @@ const { lang = defaultLang } = Astro.props;
     transition: background-color 0.15s ease, border-color 0.15s ease;
   }
 
-  .bar-datetime-pill:hover {
+  .bar-datetime-pill:hover,
+  .bar-datetime-pill[aria-expanded="true"] {
     background: #FEF3C7;
     border-color: #F59E0B;
+  }
+
+  .bar-datetime-pill:focus-visible,
+  .bar-quick-day-btn:focus-visible,
+  .bar-popover-done-btn:focus-visible {
+    outline: 2px solid #DC8B19;
+    outline-offset: 2px;
   }
 
   .bar-datetime-sep {
@@ -7188,14 +7310,52 @@ const { lang = defaultLang } = Astro.props;
     white-space: nowrap;
   }
 
-  .bar-native-input {
-    position: absolute;
-    opacity: 0;
-    width: 100%;
-    height: 100%;
-    left: 0;
-    top: 0;
+  .bar-pickup-popover {
+    min-width: 295px;
+  }
+
+  .bar-sub-field {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+
+  .bar-sub-label {
+    font-size: 0.68rem;
+    font-weight: 700;
+    color: #475569;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
+
+  .bar-pickup-shortcuts {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-top: 0.2rem;
+  }
+
+  .bar-pickup-shortcuts .bar-popover-done-btn {
+    margin-left: auto;
+  }
+
+  .bar-quick-day-btn {
+    appearance: none;
+    background: #F8FAFC;
+    color: #16252B;
+    border: 1px solid #CBD5E1;
+    border-radius: 6px;
+    padding: 0.3rem 0.55rem;
+    font-size: 0.74rem;
+    font-weight: 700;
     cursor: pointer;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+  }
+
+  .bar-quick-day-btn:hover {
+    background: #FEF3C7;
+    border-color: #F59E0B;
   }
 
   /* Return Button & Popover */
@@ -7269,6 +7429,8 @@ const { lang = defaultLang } = Astro.props;
     box-shadow: 0 12px 28px rgba(15, 23, 42, 0.18);
     z-index: 60;
     min-width: 265px;
+    white-space: normal;
+    cursor: default;
     animation: fadeIn 0.15s ease;
   }
 
@@ -9725,9 +9887,12 @@ const { lang = defaultLang } = Astro.props;
       justify-content: center;
       min-height: 48px;
     }
-    .bar-dropdown {
+    .bar-dropdown,
+    .bar-return-popover,
+    .bar-pickup-popover {
       left: 0;
       right: 0;
+      transform: none;
       min-width: unset;
       width: 100%;
     }

@@ -59,15 +59,15 @@ import BaseLayout from "../layouts/BaseLayout.astro";
           </button>
 
           <button type="button" id="btn-cancel-booking" class="btn btn--cancel" hidden>
-            Cancel Booking (24h Free Refund)
+            Cancel Booking &amp; Request Refund
           </button>
         </div>
 
         <div id="inv-cancel-panel" class="invoice-cancel-panel" hidden>
           <div class="invoice-cancel-panel__head">
-            <strong>Cancel Reservation &amp; Request 100% Full Refund</strong>
-            <p>
-              Online self-service cancellation with a 100% full refund is available up to 24 hours before your scheduled pickup. Within 24 hours of pickup, please contact our 24/7 Chauffeur Dispatch Desk on WhatsApp (+94 77 405 2202).
+            <strong id="inv-cancel-panel-title">Cancel Reservation &amp; Request Refund</strong>
+            <p id="inv-cancel-panel-desc">
+              Point-to-Point transfers qualify for a 100% refund up to 24 hours before pickup. Multi-Day charters qualify for a 100% refund at least 72 hours before Day 1 pickup, or 50% between 24–72 hours. Refunds return to your original payment method in 5–7 working days via Dialog Genie IPG (or manual dispatch settlement if paid &gt; 60 days ago). Inside 24 hours, contact our 24/7 Chauffeur Dispatch Desk on WhatsApp (+94 77 405 2202).
             </p>
           </div>
           <label for="inv-cancel-reason" class="invoice-cancel-label">Optional Cancellation Reason</label>
@@ -81,7 +81,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
           <div id="inv-cancel-msg" class="invoice-cancel-msg" role="alert" hidden></div>
           <div class="invoice-cancel-actions">
             <button type="button" id="btn-confirm-cancel" class="btn btn--cancel-solid">
-              Confirm Cancellation &amp; Request 100% Refund
+              Confirm Cancellation &amp; Request Refund
             </button>
             <button type="button" id="btn-dismiss-cancel" class="btn btn--secondary">
               Keep My Booking
@@ -254,9 +254,12 @@ import BaseLayout from "../layouts/BaseLayout.astro";
             <p>
               This official voucher includes only your private air-conditioned vehicle, licensed driver, fuel for your booked itinerary, driver's food &amp; accommodation, expressway tolls, and vehicle parking charges. Anything other than these items is not included (such as your hotels, meals, sightseeing tickets, safaris, or tips). Zero forced shopping detours guaranteed.
             </p>
-            <strong style="display:block;margin-top:0.65rem;">24-Hour Free Cancellation &amp; 100% Refund Policy:</strong>
+            <strong style="display:block;margin-top:0.65rem;">Cancellation, Waiting &amp; Dialog Genie IPG Refund Policy:</strong>
             <p>
-              Cancel anytime at least 24 hours before your scheduled pickup for a 100% full refund to your original payment method (refunded within 3–5 business days via Dialog Genie IPG). For urgent changes or cancellations inside 24 hours, contact our 24/7 Dispatch Desk on WhatsApp (+94 77 405 2202).
+              <strong>Point-to-Point Transfers:</strong> 100% free refund &ge; 24 hours before pickup (non-refundable &lt; 24h; free time shift for notified flight delays). <strong>Multi-Day Charters (3–14d):</strong> 100% refund &ge; 72 hours before Day 1 pickup, 50% refund between 24h–72h, non-refundable &lt; 24h or for unused days ending early. Complimentary wait time is <strong>90 minutes</strong> from flight touchdown at CMB Arrivals (<strong>30 minutes</strong> at hotels/stations); unnotified absence counts as a No-Show.
+            </p>
+            <p style="margin-top:0.4rem;">
+              Online payments use TLS/256-bit SSL encrypted Dialog Genie Business IPG in LKR. Refunds settle strictly to the original card/account (no cash refunds) within <strong>5–7 working days</strong> (within Dialog Genie's 60-day reversal window; older payments settled manually via Dispatch/Dialog Finance). Full <a href="/terms-and-conditions/" style="color:#8A4F04;text-decoration:underline;font-weight:600;">Terms &amp; Conditions</a> apply.
             </p>
           </div>
 
@@ -279,7 +282,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
         <!-- Footer Signature -->
         <footer class="invoice-footer">
           <div>
-            <strong>LankaWayfinder Chauffeur Dispatch Desk</strong> • WhatsApp: +94 77 405 2202 • lankawayfinder@gmail.com
+            <strong>LankaWayfinder.tours Dispatch Desk</strong> • Domicile: Democratic Socialist Republic of Sri Lanka • WhatsApp: +94 77 405 2202 • lankawayfinder@gmail.com
           </div>
           <div>
             Computer-generated official tax invoice &amp; booking voucher — valid without physical signature.
@@ -461,6 +464,28 @@ import BaseLayout from "../layouts/BaseLayout.astro";
       !verificationErrorType &&
       ["CONFIRMED", "PAID", "CONFIRMED_VOUCHER", "COMPLETED", "CAPTURED", "SETTLED"].includes(upperStatus);
 
+    const cancelPctMatch = notesStr.match(/\[CANCELLED BY CUSTOMER[^\]]*?(\d{1,3})%\s*(?:Full\s+)?Refund Eligible/i);
+    const parsedRefundPct = cancelPctMatch ? Math.min(100, Math.max(0, Number(cancelPctMatch[1]))) : 100;
+    const cancelAmtMatch = notesStr.match(/Refund Eligible\s*\(LKR\s*([\d,]+)\s*\/\s*\$(\d+(?:\.\d+)?)\s*USD/i);
+    const parsedRefundLkr = cancelAmtMatch ? Number(cancelAmtMatch[1].replace(/,/g, "")) : Math.round((state.paidLkr * parsedRefundPct) / 100);
+    const parsedRefundUsd = cancelAmtMatch ? Math.round(Number(cancelAmtMatch[2])) : Math.round((state.paidUsd * parsedRefundPct) / 100);
+    const parsedOver60Days = />\s*60 days/i.test(notesStr);
+
+    const isMultiDayMode = state.tripMode === "multiday";
+    const pickupTs = /^\d{4}-\d{2}-\d{2}$/.test(state.pickupDate)
+      ? Date.parse(`${state.pickupDate}T${(/^\d{2}:\d{2}/.test(state.pickupTime) ? state.pickupTime.slice(0, 5) : "09:00")}:00+05:30`)
+      : NaN;
+    const hoursUntilPickup = Number.isFinite(pickupTs) ? (pickupTs - Date.now()) / 3600000 : NaN;
+    const createdTs = state.createdAt ? Date.parse(state.createdAt) : NaN;
+    const isOver60DaysLive = Number.isFinite(createdTs) && (Date.now() - createdTs) / 86400000 > 60;
+    const eligiblePctLive = !Number.isFinite(hoursUntilPickup) || hoursUntilPickup < 24
+      ? 0
+      : isMultiDayMode && hoursUntilPickup < 72
+      ? 50
+      : 100;
+    const eligibleLkrLive = Math.round((state.paidLkr * eligiblePctLive) / 100);
+    const eligibleUsdLive = Math.round((state.paidUsd * eligiblePctLive) / 100);
+
     setText("inv-number", serverVerified ? state.invoiceId : "—");
     setText("inv-booking-id", serverVerified ? state.bookingId : "—");
     setText("inv-issue-date", serverVerified ? formatColomboDateFromIso(state.createdAt) : "—");
@@ -521,6 +546,52 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 
     if (cancelBtn) {
       cancelBtn.hidden = !isConfirmed;
+      if (isConfirmed) {
+        cancelBtn.textContent =
+          eligiblePctLive === 100
+            ? "Cancel Booking (100% Free Refund)"
+            : eligiblePctLive === 50
+            ? "Cancel Booking (50% Multi-Day Refund)"
+            : "Cancel Booking (<24h Dispatch Desk)";
+      }
+    }
+    if (isConfirmed) {
+      const cancelPanelTitleEl = document.getElementById("inv-cancel-panel-title");
+      const cancelPanelDescEl = document.getElementById("inv-cancel-panel-desc");
+      const confirmCancelBtnEl = document.getElementById("btn-confirm-cancel") as HTMLButtonElement | null;
+      const reasonInputEl = document.getElementById("inv-cancel-reason") as HTMLInputElement | null;
+      const canSelfCancel = eligiblePctLive > 0;
+      if (cancelPanelTitleEl) {
+        cancelPanelTitleEl.textContent =
+          eligiblePctLive === 100
+            ? "Cancel Reservation & Request 100% Full Refund"
+            : eligiblePctLive === 50
+            ? `Cancel Multi-Day Charter & Request 50% Partial Refund (LKR ${eligibleLkrLive.toLocaleString()} / ~$${eligibleUsdLive} USD)`
+            : "Within 24 Hours of Pickup — Dispatch Desk Required";
+      }
+      if (cancelPanelDescEl) {
+        const ageExtra = isOver60DaysLive
+          ? " Note: Your payment is >60 days old (beyond Dialog Genie's 60-day automated card-reversal window); our Colombo Dispatch Desk will coordinate manual settlement back to your payment account."
+          : " Refunds settle strictly to your original card/account in 5–7 working days via Dialog Genie IPG (no cash refunds).";
+        cancelPanelDescEl.textContent =
+          eligiblePctLive === 100
+            ? isMultiDayMode
+              ? `Multi-Day charters cancelled at least 72 hours before Day 1 pickup qualify for a 100% full refund (LKR ${eligibleLkrLive.toLocaleString()} / ~$${eligibleUsdLive} USD).${ageExtra}`
+              : `Point-to-Point transfers cancelled at least 24 hours before pickup qualify for a 100% full refund (LKR ${eligibleLkrLive.toLocaleString()} / ~$${eligibleUsdLive} USD).${ageExtra}`
+            : eligiblePctLive === 50
+            ? `Your Multi-Day charter is between 24 and 72 hours of Day 1 pickup and qualifies for a 50% partial refund (LKR ${eligibleLkrLive.toLocaleString()} / ~$${eligibleUsdLive} USD).${ageExtra}`
+            : `Self-service online cancellation closes 24 hours before scheduled pickup (Asia/Colombo UTC+05:30). For urgent flight delays or emergency assistance inside 24 hours, contact our 24/7 Chauffeur Dispatch Desk on WhatsApp (+94 77 405 2202).`;
+      }
+      if (confirmCancelBtnEl) {
+        confirmCancelBtnEl.hidden = !canSelfCancel;
+        confirmCancelBtnEl.textContent =
+          eligiblePctLive === 100
+            ? "Confirm Cancellation & Request 100% Refund"
+            : "Confirm Cancellation & Request 50% Refund";
+      }
+      if (reasonInputEl) {
+        reasonInputEl.disabled = !canSelfCancel;
+      }
     }
     if (cancelPanel && !isConfirmed) {
       cancelPanel.hidden = true;
@@ -531,7 +602,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
       isConfirmed
         ? "Official Tax Invoice & Chauffeur Dispatch Voucher"
         : isCancelledByCustomer
-        ? "Cancelled Booking & 100% Refund Voucher"
+        ? `Cancelled Booking & ${parsedRefundPct}% Refund Voucher`
         : "Provisional Reservation Summary — Payment Required to Confirm"
     );
 
@@ -568,18 +639,21 @@ import BaseLayout from "../layouts/BaseLayout.astro";
       }
     } else if (serverVerified && isCancelledByCustomer) {
       if (upperStatus === "REFUNDED") {
-        setBannerStyle("#FEF2F2", "#DC2626", "↺", "#991B1B", "REFUNDED IN FULL", "#991B1B");
-        if (bannerTitleEl) bannerTitleEl.textContent = "Booking Cancelled & 100% Refund Processed";
+        setBannerStyle("#FEF2F2", "#DC2626", "↺", "#991B1B", `REFUNDED (${parsedRefundPct}%)`, "#991B1B");
+        if (bannerTitleEl) bannerTitleEl.textContent = `Booking Cancelled & ${parsedRefundPct}% Refund Processed`;
         if (bannerSubEl) {
           bannerSubEl.textContent =
-            "This booking has been cancelled and your 100% full refund has been processed via Dialog Genie IPG. Contact our 24/7 Chauffeur Desk on WhatsApp (+94 77 405 2202) if you wish to rebook.";
+            `This booking has been cancelled and your ${parsedRefundPct}% refund (LKR ${parsedRefundLkr.toLocaleString()} / ~$${parsedRefundUsd} USD) has been processed via Dialog Genie IPG. Contact our 24/7 Chauffeur Desk on WhatsApp (+94 77 405 2202) if you wish to rebook.`;
         }
       } else {
-        setBannerStyle("#FFF7ED", "#EA580C", "↺", "#C2410C", "CANCELLED • 100% REFUND ELIGIBLE", "#C2410C");
-        if (bannerTitleEl) bannerTitleEl.textContent = "Booking Cancelled — 100% Full Refund Eligible";
+        setBannerStyle("#FFF7ED", "#EA580C", "↺", "#C2410C", `CANCELLED • ${parsedRefundPct}% REFUND ELIGIBLE`, "#C2410C");
+        if (bannerTitleEl) bannerTitleEl.textContent = `Booking Cancelled — ${parsedRefundPct}% Refund Eligible`;
         if (bannerSubEl) {
+          const settlementTail = parsedOver60Days
+            ? "Since payment occurred >60 days ago (beyond Dialog Genie's 60-day automated card-reversal window), our Dispatch Desk is coordinating direct settlement to your payment account."
+            : "Refunds return strictly to your original card/account via Dialog Genie IPG within 5–7 working days (no cash refunds).";
           bannerSubEl.textContent =
-            `Your reservation (${state.bookingId}) was cancelled at least 24 hours before pickup and qualifies for a 100% full refund (LKR ${state.paidLkr.toLocaleString()} / $${state.paidUsd} USD) back to your original payment method. Our dispatch desk has been notified automatically and your refund is being processed.`;
+            `Your reservation (${state.bookingId}) was cancelled under our policy and qualifies for a ${parsedRefundPct}% refund (LKR ${parsedRefundLkr.toLocaleString()} / ~$${parsedRefundUsd} USD) back to your original payment method. ${settlementTail}`;
         }
       }
     } else if (serverVerified && (upperStatus === "CANCELLED" || upperStatus === "FAILED" || upperStatus === "VOIDED")) {
@@ -712,14 +786,14 @@ import BaseLayout from "../layouts/BaseLayout.astro";
       } else if (isCancelledByCustomer) {
         paidRow?.classList.remove("invoice-total-row--paid");
         paidRow?.classList.add("invoice-total-row--unpaid");
-        setText("inv-paid-label", "Amount Paid Online (100% Refund Eligible):");
+        setText("inv-paid-label", `Amount Originally Paid (${parsedRefundPct}% Refund Eligible):`);
         setText("inv-paid-both", `LKR ${state.paidLkr.toLocaleString()} (~$${state.paidUsd}.00 USD)`);
         setText("inv-balance-label", "Refund Status:");
         setText(
           "inv-balance-both",
           upperStatus === "REFUNDED"
-            ? "Refunded in Full ($0.00 Due)"
-            : `100% Refund Eligible ($${state.paidUsd}.00 USD / LKR ${state.paidLkr.toLocaleString()})`
+            ? `Refunded ${parsedRefundPct}% (LKR ${parsedRefundLkr.toLocaleString()} / ~$${parsedRefundUsd}.00 USD)`
+            : `${parsedRefundPct}% Refund Eligible (~$${parsedRefundUsd}.00 USD / LKR ${parsedRefundLkr.toLocaleString()})`
         );
       } else {
         paidRow?.classList.remove("invoice-total-row--paid");

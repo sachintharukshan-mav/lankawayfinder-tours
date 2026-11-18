@@ -57,6 +57,7 @@ export const ui = {
     'footer.rights': 'All rights reserved. Independent route intelligence & verified field dispatch.',
     'footer.disclosure': 'Affiliate Disclosure',
     'footer.privacy': 'Privacy Policy',
+    'footer.terms': 'Terms & Conditions',
     'lang.select': 'Language',
   },
   de: {
@@ -115,6 +116,7 @@ export const ui = {
     'footer.rights': 'Alle Rechte vorbehalten. Unabhängige Routenberatung & verifizierter Vor-Ort-Service.',
     'footer.disclosure': 'Partner-Offenlegung',
     'footer.privacy': 'Datenschutzerklärung',
+    'footer.terms': 'Allgemeine Geschäftsbedingungen',
     'lang.select': 'Sprache',
   },
   fr: {
@@ -173,6 +175,7 @@ export const ui = {
     'footer.rights': 'Tous droits réservés. Renseignements indépendants et logistique de terrain.',
     'footer.disclosure': 'Divulgation d’affiliation',
     'footer.privacy': 'Politique de Confidentialité',
+    'footer.terms': 'Conditions Générales',
     'lang.select': 'Langue',
   },
   ru: {
@@ -231,6 +234,7 @@ export const ui = {
     'footer.rights': 'Все права защищены. Независимый путеводитель и логистика.',
     'footer.disclosure': 'Партнерское раскрытие',
     'footer.privacy': 'Политика конфиденциальности',
+    'footer.terms': 'Условия использования',
     'lang.select': 'Язык',
   },
   it: {
@@ -289,6 +293,7 @@ export const ui = {
     'footer.rights': 'Tutti i diritti riservati. Informazioni indipendenti e assistenza sul posto.',
     'footer.disclosure': 'Divulgazione affiliati',
     'footer.privacy': 'Informativa sulla Privacy',
+    'footer.terms': 'Termini e Condizioni',
     'lang.select': 'Lingua',
   },
   es: {
@@ -347,6 +352,7 @@ export const ui = {
     'footer.rights': 'Todos los derechos reservados. Inteligencia de rutas y logística verificada.',
     'footer.disclosure': 'Divulgación de afiliados',
     'footer.privacy': 'Política de Privacidad',
+    'footer.terms': 'Términos y Condiciones',
     'lang.select': 'Idioma',
   },
 } as const;

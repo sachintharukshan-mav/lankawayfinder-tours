@@ -18,8 +18,10 @@ import { DatabaseSync } from "node:sqlite";
 import * as googleMapsLib from "../functions/api/_lib/google-maps.js";
 import * as routeDirectionsHandler from "../functions/api/route-directions.js";
 import * as createPaymentHandler from "../functions/api/create-payment.js";
+import * as cancelBookingHandler from "../functions/api/cancel-booking.js";
 import * as bookingStatusHandler from "../functions/api/booking-status.js";
 import * as exchangeRateHandler from "../functions/api/exchange-rate.js";
+import { signBookingToken } from "../functions/api/_lib/booking-token.js";
 import { MultidayItineraryController, addIsoDays } from "../src/scripts/multiday-itinerary.ts";
 
 const ROOT_DIR = process.cwd();
@@ -1541,6 +1543,152 @@ async function runSuite() {
       assert.equal(latestSnap.startDate, addIsoDays(today, 1));
       assert.equal(latestSnap.endDate, addIsoDays(today, 5));
       assert.equal(latestSnap.isComplete, true);
+    });
+
+    await test("4.10 POST /api/cancel-booking enforces 24h transfer, 72h/24-72h multiday tiers & >60d IPG notice", async () => {
+      const db = createInMemoryD1();
+      const formatColomboParts = (ms) => {
+        const parts = new Intl.DateTimeFormat("en-CA", {
+          timeZone: "Asia/Colombo",
+          year: "numeric",
+          month: "2-digit",
+          day: "2-digit",
+          hour: "2-digit",
+          minute: "2-digit",
+          hour12: false
+        }).formatToParts(new Date(ms));
+        const m = {};
+        for (const p of parts) m[p.type] = p.value;
+        const hh = m.hour === "24" ? "00" : m.hour;
+        return { date: `${m.year}-${m.month}-${m.day}`, time: `${hh}:${m.minute}` };
+      };
+
+      const insertConfirmedBooking = async ({
+        id,
+        tripMode,
+        offsetHours,
+        chargeUsd,
+        chargeLkr,
+        createdAtIso = new Date().toISOString()
+      }) => {
+        const { date, time } = formatColomboParts(Date.now() + offsetHours * 3600000);
+        const invoiceId = `INV-${id}`;
+        await db
+          .prepare(
+            `INSERT INTO bookings (
+              booking_id, invoice_id, status, payment_plan, trip_mode, tour_days,
+              origin_name, dest_name, waypoint_label, vehicle_tier, vehicle_label,
+              distance_km, duration_text, total_usd, total_lkr, charge_usd, charge_lkr,
+              customer_name, customer_email, customer_phone, pickup_date, pickup_time,
+              created_at, updated_at
+            ) VALUES (?, ?, 'CONFIRMED', 'full', ?, ?, 'CMB Airport', 'Kandy', 'Direct', 'sedan', 'Comfort Hybrid Sedan', 115, '3 hrs', ?, ?, ?, ?, 'Alex Perera', 'alex@example.com', '+94771234567', ?, ?, ?, ?)`
+          )
+          .bind(
+            id,
+            invoiceId,
+            tripMode,
+            tripMode === "multiday" ? 5 : 1,
+            chargeUsd,
+            chargeLkr,
+            chargeUsd,
+            chargeLkr,
+            date,
+            time,
+            createdAtIso,
+            createdAtIso
+          )
+          .run();
+        const sig = await signBookingToken(id, invoiceId, TEST_TOKEN_SECRET);
+        return { id, invoiceId, sig };
+      };
+
+      const sentPayloads = [];
+      globalThis.fetch = async (url, init) => {
+        if (String(url).includes("api.resend.com/emails")) {
+          sentPayloads.push(JSON.parse(String(init?.body || "{}")));
+          return new Response(JSON.stringify({ id: `email_${sentPayloads.length}` }), { status: 200 });
+        }
+        return new Response(JSON.stringify({ ok: true }), { status: 200 });
+      };
+
+      const env = {
+        DB: db,
+        BOOKING_TOKEN_SECRET: TEST_TOKEN_SECRET,
+        RESEND_API_KEY: "re_test_key",
+        FORMSUBMIT_ENDPOINT: "disabled"
+      };
+
+      const callCancel = async (id, sig, reason = "") => {
+        const req = new Request(`${ORIGIN}/api/cancel-booking`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Origin: ORIGIN,
+            Referer: `${ORIGIN}/booking-confirmation/`
+          },
+          body: JSON.stringify({ id, sig, reason })
+        });
+        const res = await cancelBookingHandler.onRequestPost({ request: req, env });
+        return { status: res.status, json: await res.json() };
+      };
+
+      // 1. Transfer >= 24h -> 100% refund
+      const tOk = await insertConfirmedBooking({ id: "LWF-CANC-T1", tripMode: "transfer", offsetHours: 30, chargeUsd: 90, chargeLkr: 30000 });
+      const resT1 = await callCancel(tOk.id, tOk.sig, "Flight shifted");
+      assert.equal(resT1.status, 200);
+      assert.equal(resT1.json.refundPercent, 100);
+      assert.equal(resT1.json.refundLkr, 30000);
+      assert.equal(resT1.json.over60Days, false);
+      const resT1Repeat = await callCancel(tOk.id, tOk.sig);
+      assert.equal(resT1Repeat.json.alreadyCancelled, true);
+      assert.equal(resT1Repeat.json.refundPercent, 100);
+
+      // 2. Transfer < 24h -> 400 blocked
+      const tLate = await insertConfirmedBooking({ id: "LWF-CANC-T2", tripMode: "transfer", offsetHours: 12, chargeUsd: 90, chargeLkr: 30000 });
+      const resT2 = await callCancel(tLate.id, tLate.sig);
+      assert.equal(resT2.status, 400);
+
+      // 3. Multi-Day >= 72h -> 100% refund
+      const mOk = await insertConfirmedBooking({ id: "LWF-CANC-M1", tripMode: "multiday", offsetHours: 80, chargeUsd: 300, chargeLkr: 100000 });
+      const resM1 = await callCancel(mOk.id, mOk.sig);
+      assert.equal(resM1.status, 200);
+      assert.equal(resM1.json.refundPercent, 100);
+      assert.equal(resM1.json.refundLkr, 100000);
+
+      // 4. Multi-Day 24-72h -> 50% partial refund + email reflects 50% & 5-7 working days
+      sentPayloads.length = 0;
+      const mHalf = await insertConfirmedBooking({ id: "LWF-CANC-M2", tripMode: "multiday", offsetHours: 48, chargeUsd: 300, chargeLkr: 100000 });
+      const resM2 = await callCancel(mHalf.id, mHalf.sig, "Schedule change");
+      assert.equal(resM2.status, 200);
+      assert.equal(resM2.json.refundPercent, 50);
+      assert.equal(resM2.json.refundLkr, 50000);
+      assert.equal(resM2.json.refundUsd, 150);
+      assert.equal(resM2.json.refundTier, "multiday_24_72h");
+      const custMailM2 = sentPayloads.find((e) => Array.isArray(e.to) && e.to.includes("alex@example.com"));
+      assert.ok(custMailM2 && custMailM2.html.includes("50% partial refund"), "Customer mail must reflect 50% tier");
+      assert.ok(custMailM2 && custMailM2.html.includes("5–7 working days"), "Customer mail must state 5-7 working days");
+
+      // 5. Multi-Day < 24h -> 400 blocked
+      const mLate = await insertConfirmedBooking({ id: "LWF-CANC-M3", tripMode: "multiday", offsetHours: 10, chargeUsd: 300, chargeLkr: 100000 });
+      const resM3 = await callCancel(mLate.id, mLate.sig);
+      assert.equal(resM3.status, 400);
+
+      // 6. Payment > 60 days old -> over60Days flag & audit warning
+      sentPayloads.length = 0;
+      const oldCreatedIso = new Date(Date.now() - 65 * 86400000).toISOString();
+      const oldBooking = await insertConfirmedBooking({
+        id: "LWF-CANC-OLD",
+        tripMode: "multiday",
+        offsetHours: 96,
+        chargeUsd: 400,
+        chargeLkr: 120000,
+        createdAtIso: oldCreatedIso
+      });
+      const resOld = await callCancel(oldBooking.id, oldBooking.sig);
+      assert.equal(resOld.status, 200);
+      assert.equal(resOld.json.over60Days, true);
+      const adminMailOld = sentPayloads.find((e) => Array.isArray(e.to) && e.to.includes("lankawayfinder@gmail.com"));
+      assert.ok(adminMailOld && adminMailOld.html.includes("60-day"), "Admin alert must flag >60 day reversal window");
     });
   } finally {
     globalThis.fetch = originalFetch;

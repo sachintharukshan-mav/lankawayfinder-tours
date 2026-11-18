@@ -2,8 +2,10 @@
  * Cloudflare Pages Function: POST /api/cancel-booking
  * - Validates CORS / same-origin request headers
  * - Verifies HMAC-SHA256 booking access signature (`id` + `sig`)
- * - Enforces the 24-hour free cancellation policy (`pickup_date` / `pickup_time` in Asia/Colombo UTC+5:30)
- * - Updates D1 `bookings.status` to `CANCELLED` with audit note when >= 24h before pickup
+ * - Enforces split cancellation rules in Asia/Colombo (UTC+5:30):
+ *     * Point-to-Point transfers: >= 24h before pickup -> 100% refund
+ *     * Multi-Day charters (3-14d): >= 72h -> 100% refund; 24h–72h -> 50% refund
+ * - Updates D1 `bookings.status` to `CANCELLED` with audit note
  */
 
 import {
@@ -11,7 +13,13 @@ import {
   getPreviousBookingTokenSecret,
   verifyBookingTokenAny
 } from "./_lib/booking-token.js";
-import { dispatchCancelledBookingNotifications, isConfirmedPaymentState, mapD1RowToBooking } from "./_lib/dispatch.js";
+import {
+  computeCancellationRefundPolicy,
+  dispatchCancelledBookingNotifications,
+  isConfirmedPaymentState,
+  mapD1RowToBooking,
+  parseCancellationSummaryFromBooking
+} from "./_lib/dispatch.js";
 import { buildCorsHeaders, evaluateRequestCors } from "./_lib/google-maps.js";
 
 function jsonResponse(data, status = 200, allowedOrigin = null) {
@@ -28,18 +36,6 @@ function jsonResponse(data, status = 200, allowedOrigin = null) {
 
 function jsonError(error, status = 400, allowedOrigin = null) {
   return jsonResponse({ ok: false, error }, status, allowedOrigin);
-}
-
-/**
- * Parses a booking's scheduled pickup date & time in Asia/Colombo (UTC+05:30).
- */
-function parsePickupTimestampMs(pickupDate, pickupTime) {
-  const cleanDate = String(pickupDate || "").trim();
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(cleanDate)) return NaN;
-  const rawTime = String(pickupTime || "09:00").trim();
-  const cleanTime = /^\d{2}:\d{2}/.test(rawTime) ? rawTime.slice(0, 5) : "09:00";
-  const ms = Date.parse(`${cleanDate}T${cleanTime}:00+05:30`);
-  return Number.isFinite(ms) ? ms : NaN;
 }
 
 export async function onRequestOptions(context) {
@@ -104,11 +100,16 @@ export async function onRequestPost(context) {
     const existingNotes = String(row.special_notes || "").trim();
     const isCustomerCancelled = /\[CANCELLED BY CUSTOMER/i.test(existingNotes);
     if (upperStatus === "REFUNDED" || (upperStatus === "CANCELLED" && isCustomerCancelled)) {
+      const parsedSummary = parseCancellationSummaryFromBooking(row);
       return jsonResponse(
         {
           ok: true,
           alreadyCancelled: true,
-          refundEligible: true,
+          refundEligible: parsedSummary.refundPercent > 0,
+          refundPercent: parsedSummary.refundPercent,
+          refundLkr: parsedSummary.refundLkr,
+          refundUsd: parsedSummary.refundUsd,
+          over60Days: parsedSummary.over60Days,
           booking: mapD1RowToBooking(row)
         },
         200,
@@ -123,20 +124,18 @@ export async function onRequestPost(context) {
       );
     }
 
-    const pickupMs = parsePickupTimestampMs(row.pickup_date, row.pickup_time);
-    const hoursUntilPickup = Number.isFinite(pickupMs) ? (pickupMs - Date.now()) / 3600000 : NaN;
-    if (!Number.isFinite(hoursUntilPickup) || hoursUntilPickup < 24) {
-      return jsonError(
-        "Online self-service cancellation is available up to 24 hours before pickup for a 100% full refund. Since your scheduled pickup is within 24 hours, please contact our 24/7 Chauffeur Dispatch Desk on WhatsApp (+94 77 405 2202) for immediate assistance.",
-        400,
-        allowedOrigin
-      );
+    const policy = computeCancellationRefundPolicy(row);
+    if (!policy.eligible) {
+      return jsonError(policy.error, 400, allowedOrigin);
     }
 
     const nowIso = new Date().toISOString();
+    const formattedLkr = Number(policy.refundLkr).toLocaleString("en-US");
+    const tierNote = policy.tier === "multiday_24_72h" ? " • Multi-Day 24h-72h Tier" : "";
+    const ageNote = policy.over60Days ? " • Paid >60 days ago (manual settlement required)" : "";
     const cancelTag = `[CANCELLED BY CUSTOMER (${nowIso})${
       cleanReason ? ` — Reason: ${cleanReason}` : ""
-    } • 100% Full Refund Eligible]`;
+    } • ${policy.refundPercent}% Refund Eligible (LKR ${formattedLkr} / $${policy.refundUsd} USD)${tierNote}${ageNote}]`;
     const updatedNotes = existingNotes ? `${existingNotes}\n${cancelTag}` : cancelTag;
 
     const updateRes = await env.DB.prepare(
@@ -148,11 +147,16 @@ export async function onRequestPost(context) {
     if ((updateRes?.meta?.changes ?? 0) !== 1) {
       const latestRow =
         (await env.DB.prepare(`SELECT * FROM bookings WHERE booking_id = ?`).bind(bookingId).first()) || row;
+      const latestSummary = parseCancellationSummaryFromBooking(latestRow);
       return jsonResponse(
         {
           ok: true,
           alreadyCancelled: true,
-          refundEligible: true,
+          refundEligible: latestSummary.refundPercent > 0,
+          refundPercent: latestSummary.refundPercent,
+          refundLkr: latestSummary.refundLkr,
+          refundUsd: latestSummary.refundUsd,
+          over60Days: latestSummary.over60Days,
           booking: mapD1RowToBooking(latestRow)
         },
         200,
@@ -169,12 +173,19 @@ export async function onRequestPost(context) {
       };
 
     const cancelledBooking = mapD1RowToBooking(updatedRow);
+    const refundSummary = {
+      refundPercent: policy.refundPercent,
+      refundLkr: policy.refundLkr,
+      refundUsd: policy.refundUsd,
+      over60Days: policy.over60Days
+    };
     let dispatchResult = null;
     try {
       const siteOrigin = new URL(request.url).origin || "https://lankawayfinder.tours";
       dispatchResult = await dispatchCancelledBookingNotifications(env, cancelledBooking, {
         reason: cleanReason,
-        siteOrigin
+        siteOrigin,
+        refundSummary
       });
     } catch (dispatchErr) {
       console.warn("Automatic cancellation dispatch warning:", dispatchErr);
@@ -184,6 +195,11 @@ export async function onRequestPost(context) {
       {
         ok: true,
         refundEligible: true,
+        refundPercent: policy.refundPercent,
+        refundLkr: policy.refundLkr,
+        refundUsd: policy.refundUsd,
+        refundTier: policy.tier,
+        over60Days: policy.over60Days,
         autoDispatched: Boolean(dispatchResult?.deliveredToAdmin || dispatchResult?.customerEmailSent),
         emailDispatch: dispatchResult || null,
         booking: cancelledBooking

@@ -36,6 +36,7 @@ include: /destinations/
 include: /where-to-stay/
 include: /travel-guide/*
 include: /privacy-policy/
+include: /terms-and-conditions/
 include: /llms.txt
 include: /llms-full.txt
 exclude: /404.html
@@ -43,4 +44,4 @@ exclude: /booking-confirmation/
 exclude: /api/*
 
 [metadata]
-last_updated: 2026-11-17
+last_updated: 2026-11-18

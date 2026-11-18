@@ -1,0 +1,393 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import {
+  defaultLang,
+  getLocalizedUrl,
+  type SupportedLanguage,
+} from "../i18n/languages";
+import { useTranslations } from "../i18n/ui";
+import { termsContent } from "../data/legal/terms-conditions";
+
+interface Props {
+  lang?: SupportedLanguage;
+}
+
+const { lang = defaultLang } = Astro.props;
+const t = useTranslations(lang);
+const c = termsContent[lang] || termsContent.en;
+const homePath = getLocalizedUrl(lang, "/");
+const currentPath = getLocalizedUrl(lang, "/terms-and-conditions/");
+---
+
+<BaseLayout
+  title={c.title}
+  description={c.desc}
+  currentPath={currentPath}
+  lang={lang}
+>
+  <section
+    class="section"
+    style="padding-top:clamp(3.5rem, 6vw, 5rem);padding-bottom:clamp(2.5rem, 4vw, 3.5rem);"
+  >
+    <div class="container" style="max-width:960px;">
+      <nav aria-label="Breadcrumb" class="breadcrumb" data-ui>
+        <ol>
+          <li><a href={homePath}>{t("nav.home")}</a></li>
+          <li><a href={currentPath} aria-current="page">{t("footer.terms")}</a></li>
+        </ol>
+      </nav>
+
+      <h1 class="animate-enter" style="margin-bottom:1rem;">{c.heading}</h1>
+      <p class="lead animate-enter" style="max-width:62ch;margin-bottom:0.85rem;">
+        {c.lead}
+      </p>
+      <p class="terms-meta animate-enter" data-ui>
+        {c.lastUpdatedLabel}
+      </p>
+
+      <script
+        type="application/ld+json"
+        set:html={JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          itemListElement: [
+            {
+              "@type": "ListItem",
+              position: 1,
+              name: t("nav.home"),
+              item: `https://lankawayfinder.tours${homePath}`,
+            },
+            {
+              "@type": "ListItem",
+              position: 2,
+              name: t("footer.terms"),
+              item: `https://lankawayfinder.tours${currentPath}`,
+            },
+          ],
+        })}
+      />
+    </div>
+  </section>
+
+  <section
+    class="section--surface"
+    style="padding-top:clamp(3rem, 5vw, 4.5rem);padding-bottom:clamp(4rem, 6vw, 6rem);"
+  >
+    <div class="container" style="max-width:960px;">
+      <article class="policy-content animate-enter" data-ui>
+        <aside class="summary-box animate-enter" aria-labelledby="terms-summary-heading">
+          <h2 id="terms-summary-heading" class="summary-box__title">
+            {c.summaryTitle}
+          </h2>
+          <p class="summary-box__body">{c.summaryBody}</p>
+        </aside>
+
+        <section class="policy-block animate-enter">
+          <h2>{c.s1Title}</h2>
+          <div class="partners-stack">
+            {
+              c.s1Cards.map((card) => (
+                <div class="partner-card">
+                  <h3 class="partner-card__title">{card.title}</h3>
+                  <p>{card.body}</p>
+                </div>
+              ))
+            }
+          </div>
+        </section>
+
+        <section class="policy-block animate-enter">
+          <h2>{c.s2Title}</h2>
+          <ul class="criteria-list" role="list">
+            {
+              c.s2Bullets.map((item) => (
+                <li>
+                  <strong>{item.label}</strong> {item.body}
+                </li>
+              ))
+            }
+          </ul>
+        </section>
+
+        <section class="policy-block animate-enter">
+          <h2>{c.s3Title}</h2>
+          <div class="rules-grid">
+            {
+              c.s3Cards.map((card) => (
+                <div class="rule-card">
+                  <h3>{card.title}</h3>
+                  <p>{card.body}</p>
+                </div>
+              ))
+            }
+          </div>
+        </section>
+
+        <section class="policy-block animate-enter">
+          <h2>{c.s4Title}</h2>
+          <div class="rules-grid">
+            {
+              c.s4Cards.map((card) => (
+                <div class="rule-card">
+                  <h3>{card.title}</h3>
+                  <p>{card.body}</p>
+                </div>
+              ))
+            }
+          </div>
+        </section>
+
+        <section class="policy-block animate-enter">
+          <h2>{c.s5Title}</h2>
+          <ul class="criteria-list" role="list">
+            {
+              c.s5Bullets.map((item) => (
+                <li>
+                  <strong>{item.label}</strong> {item.body}
+                </li>
+              ))
+            }
+          </ul>
+        </section>
+
+        <section class="policy-block animate-enter">
+          <h2>{c.s6Title}</h2>
+          <p class="policy-prose">{c.s6Body1}</p>
+          <p class="policy-prose">{c.s6Body2}</p>
+        </section>
+
+        <section class="policy-block animate-enter">
+          <h2>{c.s7Title}</h2>
+          <p class="policy-prose">{c.s7Body1}</p>
+          <p class="policy-prose">
+            {c.s7ContactLead}{" "}
+            <a href={getLocalizedUrl(lang, "/contact/")} class="policy-link">
+              {t("nav.contact")}
+            </a>.
+          </p>
+          <p class="policy-crosslinks">
+            <span>{c.privacyCrossLinkPrefix}</span>{" "}
+            <a href={getLocalizedUrl(lang, "/privacy-policy/")} class="policy-link">
+              {c.privacyCrossLinkLabel}
+            </a>{" "}
+            <span aria-hidden="true">•</span>{" "}
+            <a href={getLocalizedUrl(lang, "/affiliate-disclosure/")} class="policy-link">
+              {c.disclosureCrossLinkLabel}
+            </a>
+          </p>
+        </section>
+      </article>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .breadcrumb ol {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    list-style: none;
+    padding: 0;
+    margin: 0 0 1.25rem 0;
+    font-size: var(--step-small);
+    color: var(--ink-muted);
+  }
+
+  .breadcrumb li {
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .breadcrumb li + li::before {
+    content: "/" / "";
+    margin-inline-end: 0.5rem;
+    color: var(--ink-muted);
+  }
+
+  .breadcrumb a {
+    color: #8a4f04;
+    text-decoration: underline;
+    text-underline-offset: 0.18em;
+    min-block-size: 24px;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .breadcrumb a[aria-current="page"] {
+    color: var(--ink-primary);
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .breadcrumb a:focus-visible,
+  .policy-link:focus-visible {
+    outline: 3px solid var(--border-focus);
+    outline-offset: 3px;
+    border-radius: 3px;
+  }
+
+  .terms-meta {
+    margin: 0;
+    font-size: var(--step-small);
+    color: var(--ink-muted);
+    font-weight: 500;
+  }
+
+  .policy-content {
+    display: flex;
+    flex-direction: column;
+    gap: 2.75rem;
+  }
+
+  .summary-box {
+    background-color: var(--bg-surface-raised);
+    border: 1px solid var(--border-light);
+    padding: clamp(1.5rem, 3.5vw, 2.25rem);
+    border-radius: var(--radius-lg);
+  }
+
+  .summary-box__title {
+    font-family: var(--font-serif);
+    font-size: 1.3rem;
+    color: var(--ink-primary);
+    margin: 0 0 0.65rem 0;
+    font-weight: 600;
+  }
+
+  .summary-box__body {
+    margin: 0;
+    font-size: 1rem;
+    color: var(--ink-body);
+    line-height: 1.65;
+  }
+
+  .policy-block {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .policy-block h2 {
+    font-size: clamp(1.5rem, 1.35rem + 0.9vw, 2rem);
+    margin: 0;
+  }
+
+  .partners-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    margin-top: 0.25rem;
+  }
+
+  .partner-card {
+    background-color: #ffffff;
+    border: 1px solid var(--border-subtle);
+    padding: 1.75rem;
+    border-radius: var(--radius-lg);
+  }
+
+  .partner-card__title {
+    font-family: var(--font-serif);
+    font-size: 1.25rem;
+    color: var(--ink-primary);
+    margin: 0 0 0.55rem 0;
+    font-weight: 600;
+  }
+
+  .partner-card p {
+    margin: 0;
+    font-size: 1rem;
+    color: var(--ink-body);
+    line-height: 1.65;
+  }
+
+  .rules-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+    margin-top: 0.25rem;
+  }
+
+  @media (min-width: 640px) {
+    .rules-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  .rule-card {
+    background-color: #ffffff;
+    border: 1px solid var(--border-subtle);
+    padding: 1.5rem;
+    border-radius: var(--radius-lg);
+  }
+
+  .rule-card h3 {
+    font-family: var(--font-serif);
+    font-size: 1.15rem;
+    color: #8a4f04;
+    margin: 0 0 0.5rem 0;
+    font-weight: 600;
+    line-height: 1.35;
+  }
+
+  .rule-card p {
+    margin: 0;
+    font-size: 1rem;
+    color: var(--ink-body);
+    line-height: 1.6;
+  }
+
+  .criteria-list {
+    list-style: none;
+    padding: 0;
+    margin: 0.25rem 0 0 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .criteria-list li {
+    background-color: #ffffff;
+    border: 1px solid var(--border-subtle);
+    padding: 1.25rem 1.5rem;
+    border-radius: var(--radius);
+    font-size: 1rem;
+    color: var(--ink-body);
+    line-height: 1.6;
+  }
+
+  .criteria-list strong {
+    color: var(--ink-primary);
+  }
+
+  .policy-prose {
+    margin: 0;
+    font-size: 1rem;
+    color: var(--ink-body);
+    line-height: 1.65;
+  }
+
+  .policy-crosslinks {
+    margin: 0.25rem 0 0 0;
+    font-size: var(--step-small);
+    color: var(--ink-muted);
+    line-height: 1.6;
+  }
+
+  .policy-link {
+    color: #8a4f04;
+    text-decoration: underline;
+    text-underline-offset: 0.18em;
+    font-weight: 600;
+  }
+
+  @media (forced-colors: active) {
+    .summary-box,
+    .partner-card,
+    .rule-card,
+    .criteria-list li {
+      border: 1px solid CanvasText;
+    }
+  }
+</style>

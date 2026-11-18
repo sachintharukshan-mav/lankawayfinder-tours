@@ -35,6 +35,105 @@ export function isConfirmedPaymentState(rawState) {
   return PAID_GENIE_STATES.has(String(rawState || "").toUpperCase().trim());
 }
 
+/**
+ * Parses a booking's scheduled pickup date & time in Asia/Colombo (UTC+05:30).
+ */
+export function parseColomboPickupMs(pickupDate, pickupTime) {
+  const cleanDate = String(pickupDate || "").trim();
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(cleanDate)) return NaN;
+  const rawTime = String(pickupTime || "09:00").trim();
+  const cleanTime = /^\d{2}:\d{2}/.test(rawTime) ? rawTime.slice(0, 5) : "09:00";
+  const ms = Date.parse(`${cleanDate}T${cleanTime}:00+05:30`);
+  return Number.isFinite(ms) ? ms : NaN;
+}
+
+/**
+ * Computes cancellation refund eligibility using live LankaWayfinder business rules:
+ * - Point-to-Point transfers: 100% refund when cancelled >= 24h before pickup
+ * - Multi-Day charters: 100% refund >= 72h, 50% refund between 24h and < 72h before Day 1 pickup
+ * - Within 24h: non-refundable online (requires WhatsApp dispatch assistance)
+ * - Notes Dialog Genie's 60-day card reversal window when payment is > 60 days old
+ */
+export function computeCancellationRefundPolicy(record, nowMs = Date.now()) {
+  const pickupDate = record?.pickup_date ?? record?.pickupDate;
+  const pickupTime = record?.pickup_time ?? record?.pickupTime;
+  const tripMode = String(record?.trip_mode ?? record?.tripMode ?? "transfer").toLowerCase().trim();
+  const chargeLkr = Math.max(0, Math.round(Number(record?.charge_lkr ?? record?.chargeLkr ?? 0) || 0));
+  const chargeUsd = Math.max(0, Math.round(Number(record?.charge_usd ?? record?.chargeUsd ?? 0) || 0));
+  const createdAt = record?.created_at ?? record?.createdAt;
+
+  const pickupMs = parseColomboPickupMs(pickupDate, pickupTime);
+  const hoursUntilPickup = Number.isFinite(pickupMs) ? (pickupMs - nowMs) / 3600000 : NaN;
+  const createdMs = createdAt ? Date.parse(String(createdAt)) : NaN;
+  const paymentAgeDays = Number.isFinite(createdMs) ? (nowMs - createdMs) / 86400000 : 0;
+  const over60Days = Number.isFinite(paymentAgeDays) && paymentAgeDays > 60;
+  const isMultiDay = tripMode === "multiday";
+
+  if (!Number.isFinite(hoursUntilPickup) || hoursUntilPickup < 24) {
+    return {
+      eligible: false,
+      isMultiDay,
+      hoursUntilPickup,
+      refundPercent: 0,
+      refundLkr: 0,
+      refundUsd: 0,
+      tier: isMultiDay ? "multiday_under_24h" : "transfer_under_24h",
+      over60Days,
+      error: isMultiDay
+        ? "Online self-service cancellation for Multi-Day charters closes 24 hours before Day 1 pickup (100% refund >= 72h; 50% refund 24h–72h). Inside 24 hours, please contact our 24/7 Chauffeur Dispatch Desk on WhatsApp (+94 77 405 2202) for urgent or emergency assistance."
+        : "Online self-service cancellation is available up to 24 hours before pickup for a 100% full refund. Since your scheduled pickup is within 24 hours, please contact our 24/7 Chauffeur Dispatch Desk on WhatsApp (+94 77 405 2202) for immediate assistance."
+    };
+  }
+
+  if (isMultiDay && hoursUntilPickup < 72) {
+    return {
+      eligible: true,
+      isMultiDay: true,
+      hoursUntilPickup,
+      refundPercent: 50,
+      refundLkr: Math.round(chargeLkr * 0.5),
+      refundUsd: Math.round(chargeUsd * 0.5),
+      tier: "multiday_24_72h",
+      over60Days,
+      error: ""
+    };
+  }
+
+  return {
+    eligible: true,
+    isMultiDay,
+    hoursUntilPickup,
+    refundPercent: 100,
+    refundLkr: chargeLkr,
+    refundUsd: chargeUsd,
+    tier: isMultiDay ? "multiday_72h" : "transfer_24h",
+    over60Days,
+    error: ""
+  };
+}
+
+/**
+ * Extracts persisted cancellation refund tier/amounts from a booking's audit notes.
+ */
+export function parseCancellationSummaryFromBooking(record) {
+  const notes = String(record?.special_notes ?? record?.specialNotes ?? "");
+  const chargeLkr = Math.max(0, Math.round(Number(record?.charge_lkr ?? record?.chargeLkr ?? 0) || 0));
+  const chargeUsd = Math.max(0, Math.round(Number(record?.charge_usd ?? record?.chargeUsd ?? 0) || 0));
+  const pctMatch = notes.match(/\[CANCELLED BY CUSTOMER[^\]]*?(\d{1,3})%\s*(?:Full\s+)?Refund Eligible/i);
+  const percent = pctMatch ? Math.min(100, Math.max(0, Number(pctMatch[1]))) : 100;
+  const amtMatch = notes.match(/Refund Eligible\s*\(LKR\s*([\d,]+)\s*\/\s*\$(\d+(?:\.\d+)?)\s*USD/i);
+  const refundLkr = amtMatch ? Number(amtMatch[1].replace(/,/g, "")) : Math.round((chargeLkr * percent) / 100);
+  const refundUsd = amtMatch ? Math.round(Number(amtMatch[2])) : Math.round((chargeUsd * percent) / 100);
+  const over60Days = />\s*60 days/i.test(notes);
+
+  return {
+    refundPercent: percent,
+    refundLkr: Number.isFinite(refundLkr) ? refundLkr : chargeLkr,
+    refundUsd: Number.isFinite(refundUsd) ? refundUsd : chargeUsd,
+    over60Days
+  };
+}
+
 export function getGenieBaseHost(env) {
   return env?.GENIE_ENV === "sandbox" ? "https://api.uat.geniebiz.lk" : "https://api.geniebiz.lk";
 }
@@ -576,6 +675,20 @@ function buildCustomerInvoiceEmailHtml(b, siteOrigin, invoiceSig, hasD1) {
         </a>
       </div>
 
+      <div style="background:#FAF8F5;border:1px solid #E2DFD9;border-radius:10px;padding:12px 14px;margin-bottom:16px;font-size:12px;line-height:1.55;color:#364952;">
+        <strong>Cancellation, Waiting &amp; Payment Security Terms:</strong>
+        <ul style="margin:6px 0 0 18px;padding:0;">
+          <li><strong>Cancellation &amp; Refunds:</strong> ${
+            isMultiDay
+              ? "Multi-Day charters allow 100% refund up to 72 hours before Day 1 pickup, 50% refund between 24h–72h, and are non-refundable within 24h or for unused days ending early."
+              : "Point-to-Point transfers allow 100% free refund up to 24 hours before pickup (non-refundable within 24h; free time shift for notified flight delays)."
+          }</li>
+          <li><strong>Waiting &amp; No-Show:</strong> 90 minutes free after flight touchdown at CMB Arrivals; 30 minutes at hotels/stations. Absence without contacting Dispatch counts as a No-Show (non-refundable).</li>
+          <li><strong>IPG Reversal &amp; Security:</strong> Paid via TLS/256-bit SSL encrypted Dialog Genie Business IPG (LKR). Refunds return to your original card/account only (no cash refunds) within <strong>5–7 working days</strong> for payments within 60 days (<a href="${escapeHtml(siteOrigin)}/terms-and-conditions/" style="color:#8A4F04;">Full Terms &amp; Conditions</a>).</li>
+          <li><strong>Merchant Details:</strong> LankaWayfinder.tours • Domicile: Democratic Socialist Republic of Sri Lanka • Dispatch: lankawayfinder@gmail.com • +94 77 405 2202</li>
+        </ul>
+      </div>
+
       <p style="font-size:12px;color:#5C6B73;margin:0;line-height:1.5;">
         Need to update your flight number or pickup time? Reply directly to this email (<a href="mailto:lankawayfinder@gmail.com">lankawayfinder@gmail.com</a>) or message our 24/7 Dispatch Desk on WhatsApp at <strong>+94 77 405 2202</strong>.
       </p>
@@ -917,30 +1030,42 @@ export async function dispatchGenericGenieAlert(env, payload, genieTxId) {
   return genericResult;
 }
 
-function buildAdminCancellationEmailHtml(b, reason, siteOrigin, invoiceSig) {
+function buildAdminCancellationEmailHtml(b, reason, siteOrigin, invoiceSig, summary = null) {
+  const refundSummary = summary || parseCancellationSummaryFromBooking(b);
   const flightNo = b.flightNumber || b.flightOrHotel || "Not specified";
   const invoiceLink = buildCompactSignedInvoiceUrl(b, siteOrigin, invoiceSig, flightNo);
+  const windowLabel =
+    b.tripMode === "multiday"
+      ? refundSummary.refundPercent >= 100
+        ? "Multi-Day Cancelled Online (&ge; 72 Hours Before Day 1 Pickup)"
+        : `Multi-Day Cancelled Online (24h–72h Before Day 1 Pickup • ${refundSummary.refundPercent}% Refund)`
+      : `Customer Cancelled Online (&ge; 24 Hours Before Pickup • ${refundSummary.refundPercent}% Refund)`;
+  const ageAlert = refundSummary.over60Days
+    ? `<div style="margin-top:8px;padding:8px 10px;background:#FEF2F2;border:1px solid #DC2626;border-radius:6px;color:#991B1B;font-weight:700;">⚠ Payment is &gt; 60 days old — exceeds Dialog Genie's 60-day automated card-reversal window. Coordinate manual Dialog Finance / bank settlement!</div>`
+    : `<div style="margin-top:6px;color:#5C6B73;font-size:12px;">Process LKR reversal in Dialog Genie Merchant Portal (original card only — strictly no cash refunds; completes in 5–7 working days).</div>`;
+
   return `
   <div style="font-family:system-ui,-apple-system,sans-serif;max-width:640px;margin:0 auto;border:2px solid #C2410C;border-radius:12px;overflow:hidden;background:#FFFFFF;color:#16252B;">
     <div style="background:#7C2D12;color:#FFFFFF;padding:20px 24px;">
       <div style="font-size:12px;font-weight:800;color:#FED7AA;text-transform:uppercase;letter-spacing:0.06em;">
-        LankaWayfinder Chauffeur Dispatch Desk • Automatic Cancellation &amp; 100% Refund Alert
+        LankaWayfinder Chauffeur Dispatch Desk • Cancellation &amp; ${refundSummary.refundPercent}% Refund Alert
       </div>
       <h2 style="margin:6px 0 0 0;font-size:22px;color:#FFFFFF;">
         Booking Cancelled: ${escapeHtml(b.bookingId)}
       </h2>
       <p style="margin:4px 0 0 0;font-size:14px;color:#FFEDD5;">
-        Invoice: <strong>${escapeHtml(b.invoiceId)}</strong> • Refund Eligible: <strong>LKR ${Number(b.chargeLkr).toLocaleString()} (~$${escapeHtml(b.chargeUsd)} USD)</strong>
+        Invoice: <strong>${escapeHtml(b.invoiceId)}</strong> • Refund Eligible (${refundSummary.refundPercent}%): <strong>LKR ${Number(refundSummary.refundLkr).toLocaleString()} (~$${escapeHtml(refundSummary.refundUsd)} USD)</strong>
       </p>
     </div>
     <div style="padding:24px;font-size:14px;">
       <div style="background:#FFF7ED;border:1px solid #EA580C;border-radius:8px;padding:14px 16px;margin-bottom:18px;">
         <div style="font-size:13px;font-weight:800;color:#C2410C;text-transform:uppercase;">
-          Customer Cancelled Online (&ge; 24 Hours Before Pickup)
+          ${windowLabel}
         </div>
         <div style="margin-top:6px;color:#364952;">
           <strong>Cancellation Reason:</strong> ${escapeHtml(reason || "Customer self-service cancellation")}
         </div>
+        ${ageAlert}
       </div>
       <table style="width:100%;font-size:14px;border-collapse:collapse;margin-bottom:18px;">
         <tr><td style="padding:5px 0;color:#5C6B73;width:165px;">Customer Name:</td><td style="padding:5px 0;font-weight:700;">${escapeHtml(b.customerName)}</td></tr>
@@ -950,6 +1075,7 @@ function buildAdminCancellationEmailHtml(b, reason, siteOrigin, invoiceSig) {
         <tr><td style="padding:5px 0;color:#5C6B73;">Route:</td><td style="padding:5px 0;">${escapeHtml(b.originName)} &rarr; ${escapeHtml(b.destName)}</td></tr>
         <tr><td style="padding:5px 0;color:#5C6B73;">Scheduled Pickup:</td><td style="padding:5px 0;font-weight:700;">${escapeHtml(b.pickupDate)} at ${escapeHtml(b.pickupTime)}</td></tr>
         <tr><td style="padding:5px 0;color:#5C6B73;">Flight Number:</td><td style="padding:5px 0;">${escapeHtml(flightNo)}</td></tr>
+        <tr><td style="padding:5px 0;color:#5C6B73;">Original Charge Paid:</td><td style="padding:5px 0;">LKR ${Number(b.chargeLkr).toLocaleString()} (~$${escapeHtml(b.chargeUsd)} USD)</td></tr>
         <tr><td style="padding:5px 0;color:#5C6B73;">Gateway Ref:</td><td style="padding:5px 0;">${escapeHtml(b.genieTransactionId || "CONFIRMED")}</td></tr>
       </table>
       <a href="${escapeHtml(invoiceLink)}" style="display:inline-block;background:#16252B;color:#FFFFFF;text-decoration:none;padding:10px 16px;border-radius:8px;font-weight:700;font-size:14px;">
@@ -959,14 +1085,25 @@ function buildAdminCancellationEmailHtml(b, reason, siteOrigin, invoiceSig) {
   </div>`;
 }
 
-function buildCustomerCancellationEmailHtml(b, reason, siteOrigin, invoiceSig) {
+function buildCustomerCancellationEmailHtml(b, reason, siteOrigin, invoiceSig, summary = null) {
+  const refundSummary = summary || parseCancellationSummaryFromBooking(b);
   const flightNo = b.flightNumber || b.flightOrHotel || "Standard Pickup";
   const invoiceLink = buildCompactSignedInvoiceUrl(b, siteOrigin, invoiceSig, flightNo);
+  const policyReasonText =
+    refundSummary.refundPercent >= 100
+      ? b.tripMode === "multiday"
+        ? "cancelled at least 72 hours before Day 1 pickup and qualifies for a <strong>100% full refund</strong>"
+        : "cancelled at least 24 hours before your scheduled pickup and qualifies for a <strong>100% full refund</strong>"
+      : "cancelled 24–72 hours before Multi-Day Day 1 pickup and qualifies for a <strong>50% partial refund</strong> under our Multi-Day Cancellation Policy";
+  const ipgTimelineNote = refundSummary.over60Days
+    ? "Because your original payment occurred more than 60 days ago (beyond Dialog Genie IPG's automated 60-day card-reversal window), our Colombo Dispatch Desk is coordinating direct settlement via Dialog Finance PLC / bank transfer to your original account."
+    : "Refunds return strictly to your original payment card/account via Dialog Genie Business IPG (no cash refunds) within <strong>5–7 working days</strong>, subject to your issuing bank.";
+
   return `
   <div style="font-family:system-ui,-apple-system,sans-serif;max-width:640px;margin:0 auto;border:1px solid #DCD8D0;border-radius:12px;overflow:hidden;background:#FFFFFF;color:#16252B;">
     <div style="background:#16252B;color:#FFFFFF;padding:24px;">
       <span style="font-size:12px;font-weight:800;color:#F3B755;text-transform:uppercase;letter-spacing:0.06em;">
-        LankaWayfinder.tours • Booking Cancellation &amp; 100% Refund Notice
+        LankaWayfinder.tours • Booking Cancellation &amp; ${refundSummary.refundPercent}% Refund Notice
       </span>
       <h2 style="margin:6px 0 0 0;font-size:22px;color:#FFFFFF;">
         Reservation Cancelled: ${escapeHtml(b.bookingId)}
@@ -975,28 +1112,34 @@ function buildCustomerCancellationEmailHtml(b, reason, siteOrigin, invoiceSig) {
     <div style="padding:24px;">
       <p style="margin:0 0 16px 0;font-size:15px;line-height:1.55;color:#364952;">
         Dear <strong>${escapeHtml(b.customerName)}</strong>,<br/>
-        Your booking (${escapeHtml(b.bookingId)}) for <strong>${escapeHtml(b.vehicleLabel)}</strong> has been cancelled at least 24 hours before your scheduled pickup and qualifies for a <strong>100% full refund</strong> of <strong>LKR ${Number(b.chargeLkr).toLocaleString()} (~$${escapeHtml(b.chargeUsd)} USD)</strong> back to your original payment method.
+        Your booking (${escapeHtml(b.bookingId)}) for <strong>${escapeHtml(b.vehicleLabel)}</strong> has been ${policyReasonText} of <strong>LKR ${Number(refundSummary.refundLkr).toLocaleString()} (~$${escapeHtml(refundSummary.refundUsd)} USD)</strong> back to your original payment method.
       </p>
       <div style="background:#FFF7ED;border:1px solid #EA580C;border-radius:10px;padding:16px;margin-bottom:18px;font-size:14px;">
         <div><strong>Route:</strong> ${escapeHtml(b.originName)} &rarr; ${escapeHtml(b.destName)}</div>
         <div style="margin-top:4px;"><strong>Scheduled Pickup:</strong> ${escapeHtml(b.pickupDate)} at ${escapeHtml(b.pickupTime)}</div>
+        <div style="margin-top:4px;"><strong>Refund Eligible:</strong> ${refundSummary.refundPercent}% — LKR ${Number(refundSummary.refundLkr).toLocaleString()} (~$${escapeHtml(refundSummary.refundUsd)} USD)</div>
         ${reason ? `<div style="margin-top:4px;"><strong>Reason:</strong> ${escapeHtml(reason)}</div>` : ""}
-        <div style="margin-top:6px;color:#C2410C;font-weight:700;">Refunds are processed within 3–5 business days via Dialog Genie IPG.</div>
+        <div style="margin-top:8px;color:#C2410C;font-weight:700;">${ipgTimelineNote}</div>
       </div>
       <a href="${escapeHtml(invoiceLink)}" style="display:inline-block;background:#DC8B19;color:#16252B;text-decoration:none;padding:12px 18px;border-radius:8px;font-weight:800;font-size:14px;">
         View Updated Cancellation Record &rarr;
       </a>
+      <p style="margin:16px 0 0 0;font-size:12px;color:#5C6B73;line-height:1.5;">
+        LankaWayfinder.tours • Country of Domicile: Democratic Socialist Republic of Sri Lanka • Dispatch Support: lankawayfinder@gmail.com • WhatsApp: +94 77 405 2202 • <a href="${escapeHtml(siteOrigin)}/terms-and-conditions/" style="color:#8A4F04;">Terms &amp; Conditions</a>
+      </p>
     </div>
   </div>`;
 }
 
-async function sendTelegramCancellationNotification(env, booking, reason) {
+async function sendTelegramCancellationNotification(env, booking, reason, summary = null) {
   if (!env?.TELEGRAM_BOT_TOKEN || !env?.TELEGRAM_CHAT_ID) return;
+  const refundSummary = summary || parseCancellationSummaryFromBooking(booking);
   try {
     const tgText =
-      `↺ <b>BOOKING CANCELLED (100% REFUND ELIGIBLE) ${escapeHtml(booking.bookingId)}</b>\n` +
+      `↺ <b>BOOKING CANCELLED (${refundSummary.refundPercent}% REFUND ELIGIBLE) ${escapeHtml(booking.bookingId)}</b>\n` +
       `🧾 Invoice: <code>${escapeHtml(booking.invoiceId)}</code>\n` +
-      `💳 Refund Amount: <b>LKR ${Number(booking.chargeLkr).toLocaleString()} (~$${escapeHtml(booking.chargeUsd)} USD)</b>\n` +
+      `💳 Refund Amount: <b>LKR ${Number(refundSummary.refundLkr).toLocaleString()} (~$${escapeHtml(refundSummary.refundUsd)} USD)</b> (${refundSummary.refundPercent}%)\n` +
+      (refundSummary.over60Days ? `⚠️ <b>&gt;60 DAYS SINCE PAYMENT — Manual Dialog Finance Settlement Required</b>\n` : "") +
       `👤 Customer: <b>${escapeHtml(booking.customerName)}</b> (${escapeHtml(booking.customerPhone)})\n` +
       `🚘 Vehicle: <b>${escapeHtml(booking.vehicleLabel)}</b>\n` +
       `📍 Route: <b>${escapeHtml(booking.originName)}</b> → <b>${escapeHtml(booking.destName)}</b>\n` +
@@ -1028,13 +1171,14 @@ async function sendTelegramCancellationNotification(env, booking, reason) {
 export async function dispatchCancelledBookingNotifications(
   env,
   booking,
-  { reason = "", siteOrigin = "https://lankawayfinder.tours" } = {}
+  { reason = "", siteOrigin = "https://lankawayfinder.tours", refundSummary = null } = {}
 ) {
   const adminEmail = resolveAdminEmail(env);
   const senderEmail = (env && env.SENDER_EMAIL) || SENDER_EMAIL_DEFAULT;
   const flightNo = booking.flightNumber || booking.flightOrHotel || "Not specified";
   const tokenSecret = getBookingTokenSecret(env);
   const invoiceSig = tokenSecret ? await signBookingToken(booking.bookingId, booking.invoiceId, tokenSecret) : "";
+  const effectiveRefund = refundSummary || parseCancellationSummaryFromBooking(booking);
 
   let emailDispatchedVia = "none";
   let deliveredDirectlyToAdmin = false;
@@ -1049,8 +1193,8 @@ export async function dispatchCancelledBookingNotifications(
         senderEmail,
         adminEmail,
         replyTo: booking.customerEmail,
-        subject: `↺ BOOKING CANCELLED (100% REFUND) ${booking.bookingId} [${booking.vehicleLabel}]: ${booking.originName} -> ${booking.destName}`,
-        html: buildAdminCancellationEmailHtml(booking, reason, siteOrigin, invoiceSig)
+        subject: `↺ BOOKING CANCELLED (${effectiveRefund.refundPercent}% REFUND) ${booking.bookingId} [${booking.vehicleLabel}]: ${booking.originName} -> ${booking.destName}`,
+        html: buildAdminCancellationEmailHtml(booking, reason, siteOrigin, invoiceSig, effectiveRefund)
       });
 
       if (adminSend.ok) {
@@ -1067,8 +1211,8 @@ export async function dispatchCancelledBookingNotifications(
           senderEmail,
           adminEmail,
           toEmail: booking.customerEmail,
-          subject: `Booking Cancelled & 100% Refund Initiated (${booking.bookingId}) — LankaWayfinder.tours`,
-          html: buildCustomerCancellationEmailHtml(booking, reason, siteOrigin, invoiceSig),
+          subject: `Booking Cancelled & ${effectiveRefund.refundPercent}% Refund Initiated (${booking.bookingId}) — LankaWayfinder.tours`,
+          html: buildCustomerCancellationEmailHtml(booking, reason, siteOrigin, invoiceSig, effectiveRefund),
           label: "Customer cancellation email"
         });
         customerEmailSent = custOutcome.sent;
@@ -1089,14 +1233,16 @@ export async function dispatchCancelledBookingNotifications(
           siteOrigin,
           refererPath: "/booking-confirmation/",
           payload: {
-            _subject: `↺ BOOKING CANCELLED (100% REFUND) ${booking.bookingId} — ${booking.vehicleLabel}`,
+            _subject: `↺ BOOKING CANCELLED (${effectiveRefund.refundPercent}% REFUND) ${booking.bookingId} — ${booking.vehicleLabel}`,
             _replyto: booking.customerEmail,
             _template: "table",
             booking_reference: booking.bookingId,
             invoice_number: booking.invoiceId,
-            cancellation_status: `CANCELLED BY CUSTOMER — 100% Refund Eligible (LKR ${Number(
-              booking.chargeLkr
-            ).toLocaleString()} / ~$${booking.chargeUsd} USD)`,
+            cancellation_status: `CANCELLED BY CUSTOMER — ${effectiveRefund.refundPercent}% Refund Eligible (LKR ${Number(
+              effectiveRefund.refundLkr
+            ).toLocaleString()} / ~$${effectiveRefund.refundUsd} USD${
+              effectiveRefund.over60Days ? " • Paid >60 days ago (manual settlement)" : ""
+            })`,
             cancellation_reason: reason || "Customer self-service cancellation",
             vehicle_selected: `${booking.vehicleLabel} (${booking.passengersSummary})`,
             pickup_date_and_time: `${booking.pickupDate} at ${booking.pickupTime}`,
@@ -1118,7 +1264,7 @@ export async function dispatchCancelledBookingNotifications(
       }
     }
 
-    await sendTelegramCancellationNotification(env, booking, reason);
+    await sendTelegramCancellationNotification(env, booking, reason, effectiveRefund);
     await syncGoogleSheet(env, booking);
   } catch (err) {
     console.warn("Cancellation dispatch error:", err?.message || err);

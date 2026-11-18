@@ -363,6 +363,7 @@ ${routePricing.map((r) => `  - ${r.from} to ${r.to}: ${r.price} (${r.duration} v
 - [XML Sitemap](${SITE_URL}/sitemap.xml): Canonical HTML URLs.
 - [Affiliate & Editorial Disclosure](${SITE_URL}/affiliate-disclosure.md) ([HTML](${SITE_URL}/affiliate-disclosure/)): Official GetYourGuide (Partner ID: \`${site.partnerId}\`) and Trip.com (Alliance ID: \`${site.tripAllianceId}\`) transparency policy.
 - [Privacy Policy](${SITE_URL}/privacy-policy.md) ([HTML](${SITE_URL}/privacy-policy/)): Strict data minimization, Dialog Genie hosted IPG payments, privacy-first telemetry, and data deletion rights.
+- [Terms & Conditions](${SITE_URL}/terms-and-conditions.md) ([HTML](${SITE_URL}/terms-and-conditions/)): Service scope (Vehicle + Driver Only vs third-party partner bookings), 100% prepaid TLS/Dialog Genie IPG checkout, split cancellation rules (24h transfers / 72h 100% & 24–72h 50% multi-day), 5–7 working day refunds, 60-day reversal note, and Sri Lanka governing domicile.
 `;
 }
 
@@ -414,6 +415,7 @@ include: /destinations/
 include: /where-to-stay/
 include: /travel-guide/*
 include: /privacy-policy/
+include: /terms-and-conditions/
 include: /llms.txt
 include: /llms-full.txt
 exclude: /404.html
