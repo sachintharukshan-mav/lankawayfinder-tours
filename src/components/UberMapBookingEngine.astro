@@ -489,7 +489,7 @@ const { lang = defaultLang } = Astro.props;
         <div class="uber-vehicles-col">
           <div class="uber-section-title-wrap">
             <h3 class="uber-section-title">Select Your Private Vehicle</h3>
-            <span class="uber-section-sub">Includes fuel, driver's food &amp; accommodation, tolls &amp; vehicle parking charges</span>
+            <span class="uber-section-sub" id="uber-section-sub">Fixed all-inclusive transfer fare: AC vehicle, licensed driver, fuel, expressway tolls &amp; airport parking</span>
           </div>
 
           <!-- Capacity Warning / Guard Notice -->
@@ -568,12 +568,31 @@ const { lang = defaultLang } = Astro.props;
             </label>
           </div>
 
-          <!-- Clear Plain-English Price Inclusions & Exclusions -->
-          <div class="uber-inclusions-card" id="uber-inclusions-card" aria-label="What is included and not included in the price">
+          <!-- Clear Plain-English Price Inclusions & Exclusions: Point-to-Point Transfer Mode -->
+          <div class="uber-inclusions-card" id="uber-inc-panel-transfer" aria-label="Point-to-point transfer inclusions and exclusions">
             <div class="uber-inc-col uber-inc-col--yes">
               <strong class="uber-inc-heading">Included in the price</strong>
-              <ul class="uber-inc-list">
-                <li><strong>Fuel</strong> (<span id="uber-inc-fuel-note">for your full trip route</span>)</li>
+              <ul class="uber-inc-list" role="list">
+                <li><strong>Fuel</strong> (for your full transfer route)</li>
+                <li><strong>Expressway &amp; highway tolls</strong></li>
+                <li><strong>Airport &amp; vehicle parking charges</strong></li>
+                <li><strong>CMB Meet &amp; Greet</strong> (90-min flight wait / 30-min hotels)</li>
+              </ul>
+            </div>
+            <div class="uber-inc-col uber-inc-col--no">
+              <strong class="uber-inc-heading uber-inc-heading--no">Not included</strong>
+              <p class="uber-inc-excluded-copy">
+                Additional unbooked sightseeing stops or detours outside your route, optional child/booster seats unless requested, and optional tips. This is a direct private transport transfer only.
+              </p>
+            </div>
+          </div>
+
+          <!-- Clear Plain-English Price Inclusions & Exclusions: Multi-Day Chauffeur Mode (3–14 Days) -->
+          <div class="uber-inclusions-card" id="uber-inc-panel-multiday" hidden aria-label="Multi-day chauffeur charter inclusions and exclusions">
+            <div class="uber-inc-col uber-inc-col--yes">
+              <strong class="uber-inc-heading">Included in the price</strong>
+              <ul class="uber-inc-list" role="list">
+                <li><strong>Fuel</strong> (<span id="uber-inc-fuel-note">125 km/day average included</span>)</li>
                 <li><strong>Driver's food &amp; accommodation</strong></li>
                 <li><strong>Expressway &amp; highway tolls</strong></li>
                 <li><strong>Vehicle parking charges</strong></li>
@@ -991,14 +1010,14 @@ const { lang = defaultLang } = Astro.props;
           <div class="lwf-prepaid-guarantee__top">
             <div class="lwf-prepaid-guarantee__copy">
               <strong>100% Full Fare Online (Zero Cash Owed to Driver)</strong>
-              <span>Includes fuel, driver's food &amp; accommodation, tolls, and vehicle parking charges. Anything else is not included (hotels, entry tickets, safaris, your meals).</span>
+              <span id="lwf-prepaid-copy">Fixed point-to-point fare: includes private AC vehicle, licensed driver, route fuel, expressway tolls, and airport/vehicle parking. Unbooked off-route detours and optional tips are excluded.</span>
             </div>
             <strong class="lwf-pay-badge" id="pay-full-badge">$70 / LKR 23,282</strong>
           </div>
           <div class="lwf-prepaid-trust-grid">
             <span>✈️ 90-Min CMB / 30-Min Hotel Free Wait</span>
             <span>🪧 Name Paging Sign at CMB Arrivals</span>
-            <span>🛣️ Fuel, Driver Stay/Food, Tolls &amp; Parking</span>
+            <span id="lwf-trust-inclusions-pill">🛣️ Fuel, Expressway Tolls &amp; Airport Parking</span>
             <span id="lwf-cancel-trust-pill">🔄 100% Refundable &ge;24h Before Pickup</span>
           </div>
         </div>
@@ -1437,7 +1456,39 @@ const { lang = defaultLang } = Astro.props;
     const multidayReturnRow = document.getElementById("uber-multiday-return-row");
     const multidayApiStatusEl = document.getElementById("uber-multiday-api-status");
     const multidayIncFuelNote = document.getElementById("uber-inc-fuel-note");
+    const sectionSubEl = document.getElementById("uber-section-sub");
+    const incPanelTransfer = document.getElementById("uber-inc-panel-transfer");
+    const incPanelMultiday = document.getElementById("uber-inc-panel-multiday");
+    const prepaidCopyEl = document.getElementById("lwf-prepaid-copy");
+    const trustInclusionsPillEl = document.getElementById("lwf-trust-inclusions-pill");
+    const cancelTrustPillEl = document.getElementById("lwf-cancel-trust-pill");
     let multidayServerSyncedKm: number | null = null;
+
+    function syncModeInclusionCopy(mode: "transfer" | "multiday") {
+      const isMultiday = mode === "multiday";
+      if (sectionSubEl) {
+        sectionSubEl.textContent = isMultiday
+          ? "Includes fuel, driver's food & accommodation, tolls & vehicle parking charges"
+          : "Fixed all-inclusive transfer fare: AC vehicle, licensed driver, fuel, expressway tolls & airport parking";
+      }
+      if (incPanelTransfer) incPanelTransfer.hidden = isMultiday;
+      if (incPanelMultiday) incPanelMultiday.hidden = !isMultiday;
+      if (prepaidCopyEl) {
+        prepaidCopyEl.textContent = isMultiday
+          ? "Includes fuel, driver's food & accommodation, tolls, and vehicle parking charges. Anything else is not included (hotels, entry tickets, safaris, your meals)."
+          : "Fixed point-to-point fare: includes private AC vehicle, licensed driver, route fuel, expressway tolls, and airport/vehicle parking. Unbooked off-route detours and optional tips are excluded.";
+      }
+      if (trustInclusionsPillEl) {
+        trustInclusionsPillEl.textContent = isMultiday
+          ? "🛣️ Fuel, Driver Stay/Food, Tolls & Parking"
+          : "🛣️ Fuel, Expressway Tolls & Airport Parking";
+      }
+      if (cancelTrustPillEl) {
+        cancelTrustPillEl.textContent = isMultiday
+          ? "🔄 100% Refund ≥72h • 50% 24–72h (Day 1)"
+          : "🔄 100% Refundable ≥24h Before Pickup";
+      }
+    }
 
     // Search Bar Elements
     const fromInput = document.getElementById("bar-from-input") as HTMLInputElement;
@@ -3745,10 +3796,7 @@ const { lang = defaultLang } = Astro.props;
         if (pMdBtn) pMdBtn.hidden = false;
         (window as any).__lwfCancelMapPickMode?.();
 
-        const cancelTrustPill = document.getElementById("lwf-cancel-trust-pill");
-        if (cancelTrustPill) {
-          cancelTrustPill.textContent = "🔄 100% Refund ≥72h • 50% 24–72h (Day 1)";
-        }
+        syncModeInclusionCopy("multiday");
 
         syncClearControlsVisibility();
         multidayController.activate();
@@ -3812,10 +3860,7 @@ const { lang = defaultLang } = Astro.props;
           syncDateDisplay();
         }
 
-        const cancelTrustPill = document.getElementById("lwf-cancel-trust-pill");
-        if (cancelTrustPill) {
-          cancelTrustPill.textContent = "🔄 100% Refundable ≥24h Before Pickup";
-        }
+        syncModeInclusionCopy("transfer");
 
         if (returnSeg) returnSeg.hidden = false;
         if (returnDivider) returnDivider.hidden = false;
@@ -8657,6 +8702,10 @@ const { lang = defaultLang } = Astro.props;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 0.75rem;
     margin: 0.85rem 0;
+  }
+
+  .uber-inclusions-card[hidden] {
+    display: none !important;
   }
 
   .uber-inc-col {

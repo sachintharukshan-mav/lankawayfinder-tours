@@ -228,8 +228,8 @@ import BaseLayout from "../layouts/BaseLayout.astro";
                   <div class="invoice-subtext" id="inv-waypoint-desc">
                     Stopover: —
                   </div>
-                  <div class="invoice-subtext" style="color:#0E6A3B;font-weight:600;margin-top:0.2rem;">
-                    ✓ Included: Fuel, Driver's Food &amp; Accommodation, Expressway Tolls &amp; Vehicle Parking Charges (Anything else is not included)
+                  <div class="invoice-subtext" id="inv-line-inclusions" style="color:#0E6A3B;font-weight:600;margin-top:0.2rem;">
+                    ✓ Included: Private AC Vehicle, Licensed Driver, Route Fuel, Expressway Tolls &amp; Airport/Vehicle Parking Charges
                   </div>
                 </td>
                 <td style="text-align:right;vertical-align:top;">
@@ -250,9 +250,9 @@ import BaseLayout from "../layouts/BaseLayout.astro";
         <!-- Financial Totals Summary -->
         <div class="invoice-totals-grid">
           <div class="invoice-charter-guarantee">
-            <strong>Strictly Vehicle &amp; Driver Only Charter Guarantee:</strong>
-            <p>
-              This official voucher includes only your private air-conditioned vehicle, licensed driver, fuel for your booked itinerary, driver's food &amp; accommodation, expressway tolls, and vehicle parking charges. Anything other than these items is not included (such as your hotels, meals, sightseeing tickets, safaris, or tips). Zero forced shopping detours guaranteed.
+            <strong id="inv-guarantee-title">Direct Private Transfer &amp; Vehicle Charter Guarantee:</strong>
+            <p id="inv-guarantee-body">
+              This official voucher covers your private air-conditioned vehicle, licensed driver, route fuel, expressway tolls, and airport/vehicle parking charges (or driver's food &amp; accommodation for multi-day charters). Anything other than transport is not included (such as hotels, meals, sightseeing tickets, safaris, or tips). Zero forced shopping detours guaranteed.
             </p>
             <strong style="display:block;margin-top:0.65rem;">Cancellation, Waiting &amp; Dialog Genie IPG Refund Policy:</strong>
             <p>
@@ -753,11 +753,27 @@ import BaseLayout from "../layouts/BaseLayout.astro";
       );
       setText(
         "inv-service-mode",
-        state.tripMode === "multiday"
+        isMultiDayMode
           ? `${state.tourDays}-Day Private Chauffeur Circuit (Strictly Vehicle & Driver Only)`
           : returnInfo
-          ? "Round-Trip Point-to-Point Highway Transfer (Strictly Vehicle & Driver Only)"
-          : "Point-to-Point Private Highway Transfer (Strictly Vehicle & Driver Only)"
+          ? "Round-Trip Point-to-Point Highway Transfer (Private Vehicle & Driver)"
+          : "Point-to-Point Private Highway Transfer (Private Vehicle & Driver)"
+      );
+      setText(
+        "inv-line-inclusions",
+        isMultiDayMode
+          ? "✓ Included: Fuel, Driver's Food & Accommodation, Expressway Tolls & Vehicle Parking Charges (Anything else is not included)"
+          : "✓ Included: Private AC Vehicle, Licensed Driver, Route Fuel, Expressway Tolls & Airport/Vehicle Parking Charges"
+      );
+      setText(
+        "inv-guarantee-title",
+        isMultiDayMode ? "Strictly Vehicle & Driver Only Charter Guarantee:" : "Direct Point-to-Point Transfer Guarantee:"
+      );
+      setText(
+        "inv-guarantee-body",
+        isMultiDayMode
+          ? "This official voucher includes only your private air-conditioned vehicle, licensed driver, fuel for your booked itinerary, driver's food & accommodation, expressway tolls, and vehicle parking charges. Anything other than these items is not included (such as your hotels, meals, sightseeing tickets, safaris, or tips). Zero forced shopping detours guaranteed."
+          : "This official transfer voucher covers your private air-conditioned vehicle, licensed English-speaking driver, route fuel, expressway tolls, airport/vehicle parking charges, and complimentary wait time (90 min CMB / 30 min hotels). Unbooked off-route sightseeing detours and optional tips are excluded."
       );
       setText("inv-route-desc", `${state.originName} → ${state.destName} (${state.distanceKm} km • ${state.durationText})`);
       setText(

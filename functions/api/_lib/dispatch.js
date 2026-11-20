@@ -641,9 +641,17 @@ function buildCustomerInvoiceEmailHtml(b, siteOrigin, invoiceSig, hasD1) {
                   : "")
               : ""
           }
-          <tr><td style="padding:5px 0;color:#5C6B73;">Vehicle Category:</td><td style="padding:5px 0;font-weight:700;">${escapeHtml(b.vehicleLabel)} (Strictly Vehicle + Driver Only)</td></tr>
-          <tr><td style="padding:5px 0;color:#5C6B73;">Included in Price:</td><td style="padding:5px 0;color:#0E6A3B;font-weight:600;">Fuel, Driver's Food &amp; Accommodation, Expressway Tolls, and Vehicle Parking Charges</td></tr>
-          <tr><td style="padding:5px 0;color:#5C6B73;">Not Included:</td><td style="padding:5px 0;color:#5C6B73;">Anything else (your hotels, meals, entry tickets, safaris, train tickets, or tips)</td></tr>
+          <tr><td style="padding:5px 0;color:#5C6B73;">Vehicle Category:</td><td style="padding:5px 0;font-weight:700;">${escapeHtml(b.vehicleLabel)} (${isMultiDay ? "Strictly Vehicle + Driver Only" : "Private Point-to-Point Transfer"})</td></tr>
+          <tr><td style="padding:5px 0;color:#5C6B73;">Included in Price:</td><td style="padding:5px 0;color:#0E6A3B;font-weight:600;">${
+            isMultiDay
+              ? "Fuel, Driver's Food &amp; Accommodation, Expressway Tolls, and Vehicle Parking Charges"
+              : "Private AC Vehicle, Licensed Chauffeur, Route Fuel, Expressway Tolls &amp; Airport/Vehicle Parking"
+          }</td></tr>
+          <tr><td style="padding:5px 0;color:#5C6B73;">Not Included:</td><td style="padding:5px 0;color:#5C6B73;">${
+            isMultiDay
+              ? "Anything else (your hotels, meals, entry tickets, safaris, train tickets, or tips)"
+              : "Unbooked off-route sightseeing detours or optional tips"
+          }</td></tr>
         </table>
       </div>
 
