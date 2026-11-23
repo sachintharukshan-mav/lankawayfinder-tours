@@ -17,6 +17,15 @@ export function resolveAdminEmail(env) {
 }
 
 const PAID_GENIE_STATES = new Set(["CONFIRMED", "COMPLETED", "PAID", "CAPTURED", "SETTLED"]);
+const FAILED_OR_CANCELLED_GENIE_STATES = new Set([
+  "CANCELLED",
+  "CANCELLED_BY_CUSTOMER",
+  "REFUNDED",
+  "FAILED",
+  "VOIDED",
+  "DECLINED",
+  "EXPIRED"
+]);
 
 export function escapeHtml(str) {
   return String(str || "")
@@ -33,6 +42,22 @@ export function isValidEmail(email) {
 
 export function isConfirmedPaymentState(rawState) {
   return PAID_GENIE_STATES.has(String(rawState || "").toUpperCase().trim());
+}
+
+export function isFailedOrCancelledPaymentState(rawState) {
+  return FAILED_OR_CANCELLED_GENIE_STATES.has(String(rawState || "").toUpperCase().trim());
+}
+
+/**
+ * Returns true for any non-terminal unpaid booking or gateway state
+ * (e.g., PENDING_PAYMENT, VERIFYING, QR_CODE_GENERATED, INITIATED, PENDING, PROCESSING).
+ */
+export function isAwaitingPaymentState(rawState) {
+  const upper = String(rawState || "").toUpperCase().trim();
+  if (!upper) return true;
+  if (isConfirmedPaymentState(upper) || upper === "CONFIRMED_VOUCHER") return false;
+  if (isFailedOrCancelledPaymentState(upper)) return false;
+  return true;
 }
 
 /**

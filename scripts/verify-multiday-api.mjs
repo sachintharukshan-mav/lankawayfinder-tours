@@ -10,6 +10,7 @@
  */
 
 import assert from "node:assert/strict";
+import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import process from "node:process";
@@ -20,6 +21,7 @@ import * as routeDirectionsHandler from "../functions/api/route-directions.js";
 import * as createPaymentHandler from "../functions/api/create-payment.js";
 import * as cancelBookingHandler from "../functions/api/cancel-booking.js";
 import * as bookingStatusHandler from "../functions/api/booking-status.js";
+import * as genieWebhookHandler from "../functions/api/genie-webhook.js";
 import * as exchangeRateHandler from "../functions/api/exchange-rate.js";
 import { signBookingToken } from "../functions/api/_lib/booking-token.js";
 import { MultidayItineraryController, addIsoDays } from "../src/scripts/multiday-itinerary.ts";
@@ -1689,6 +1691,196 @@ async function runSuite() {
       assert.equal(resOld.json.over60Days, true);
       const adminMailOld = sentPayloads.find((e) => Array.isArray(e.to) && e.to.includes("lankawayfinder@gmail.com"));
       assert.ok(adminMailOld && adminMailOld.html.includes("60-day"), "Admin alert must flag >60 day reversal window");
+    });
+
+    await test("6. Dialog Genie intermediate states (QR_CODE_GENERATED) preserve PENDING_PAYMENT & allow live verification/confirmation", async () => {
+      const db = createInMemoryD1();
+      const genieApiKey = "test_live_genie_api_key_1234567890";
+      const nowIso = new Date().toISOString();
+
+      const insertRow = async ({ id, status, txId, chargeUsd = 59, chargeLkr = 19605 }) => {
+        const invoiceId = `INV-${id}`;
+        await db
+          .prepare(
+            `INSERT INTO bookings (
+              booking_id, invoice_id, status, payment_plan, trip_mode,
+              origin_name, dest_name, waypoint_label, tour_days,
+              vehicle_tier, vehicle_label, distance_km, duration_text,
+              total_usd, total_lkr, charge_usd, charge_lkr,
+              customer_name, customer_email, customer_phone,
+              pickup_date, pickup_time, flight_or_hotel, flight_number,
+              dropoff_detail, passengers_summary, special_notes,
+              genie_transaction_id, created_at, updated_at, is_round_trip, return_date, return_time
+            ) VALUES (?, ?, ?, 'full', 'transfer', 'CMB', 'Kandy', 'Direct Express Transfer', 1,
+              'sedan', 'Comfort Hybrid Sedan', 114, '2 hrs 45 mins', ?, ?, ?, ?,
+              'Test Guest', 'guest@example.com', '+94770000000',
+              '2026-12-07', '10:00', 'CMB Arrivals', 'UL504',
+              'Kandy', '2 Passengers', '', ?, ?, ?, 0, '', '')`
+          )
+          .bind(id, invoiceId, status, chargeUsd, chargeLkr, chargeUsd, chargeLkr, txId, nowIso, nowIso)
+          .run();
+        const sig = await signBookingToken(id, invoiceId, TEST_TOKEN_SECRET);
+        return { id, invoiceId, sig };
+      };
+
+      const signGenieHeaders = (nonce, timestamp) => {
+        const signature = crypto
+          .createHash("sha256")
+          .update(`${nonce}${timestamp}${genieApiKey}`)
+          .digest("hex");
+        return {
+          "Content-Type": "application/json",
+          "X-Signature": signature,
+          "X-Signature-Nonce": nonce,
+          "X-Signature-Timestamp": String(timestamp)
+        };
+      };
+
+      const sentEmails = [];
+      const genieTxResponses = new Map();
+      let genieLookupCount = 0;
+
+      globalThis.fetch = async (url, init) => {
+        const u = String(url);
+        if (u.includes("api.geniebiz.lk/public/v2/transactions/")) {
+          genieLookupCount += 1;
+          const txId = decodeURIComponent(u.split("/transactions/")[1] || "");
+          const mock = genieTxResponses.get(txId);
+          if (!mock) return new Response(JSON.stringify({ error: "not found" }), { status: 404 });
+          return new Response(JSON.stringify(mock), { status: 200, headers: { "Content-Type": "application/json" } });
+        }
+        if (u.includes("api.resend.com/emails")) {
+          sentEmails.push(JSON.parse(String(init?.body || "{}")));
+          return new Response(JSON.stringify({ id: `em_${sentEmails.length}` }), { status: 200 });
+        }
+        return new Response(JSON.stringify({ ok: true }), { status: 200 });
+      };
+
+      const env = {
+        DB: db,
+        GENIE_API_KEY: genieApiKey,
+        GENIE_CURRENCY: "LKR",
+        BOOKING_TOKEN_SECRET: TEST_TOKEN_SECRET,
+        RESEND_API_KEY: "re_test_key",
+        FORMSUBMIT_ENDPOINT: "disabled"
+      };
+
+      // Case 1: Signed QR_CODE_GENERATED webhook on PENDING_PAYMENT row keeps status = PENDING_PAYMENT (never corrupts D1)
+      const b1 = await insertRow({ id: "LWF-QR-1", status: "PENDING_PAYMENT", txId: "6b0405403394eccd98068401" });
+      genieTxResponses.set("6b0405403394eccd98068401", {
+        id: "6b0405403394eccd98068401",
+        localId: b1.id,
+        state: "QR_CODE_GENERATED",
+        currency: "LKR",
+        amount: 1960500
+      });
+      const whQrRes = await genieWebhookHandler.onRequestPost({
+        request: new Request(`${ORIGIN}/api/genie-webhook`, {
+          method: "POST",
+          headers: signGenieHeaders("nonce-qr-1", Date.now()),
+          body: JSON.stringify({
+            transactionId: "6b0405403394eccd98068401",
+            localId: b1.id,
+            state: "QR_CODE_GENERATED"
+          })
+        }),
+        env
+      });
+      assert.equal(whQrRes.status, 200);
+      const whQrJson = await whQrRes.json();
+      assert.equal(whQrJson.status, "PENDING_PAYMENT");
+      assert.equal(whQrJson.gatewayState, "QR_CODE_GENERATED");
+      assert.equal(whQrJson.emailChannel, "skipped-unpaid");
+      const b1AfterQr = await db.prepare("SELECT status FROM bookings WHERE booking_id = ?").bind(b1.id).first();
+      assert.equal(b1AfterQr.status, "PENDING_PAYMENT", "Intermediate QR_CODE_GENERATED must keep D1 status PENDING_PAYMENT");
+      assert.equal(sentEmails.length, 0, "No confirmation email may be sent for QR_CODE_GENERATED");
+
+      // Case 2: Existing legacy row stuck in QR_CODE_GENERATED -> GET /api/booking-status MUST still query live Genie API & confirm
+      const b2 = await insertRow({ id: "LWF-QR-2", status: "QR_CODE_GENERATED", txId: "6b0405403394eccd98068402" });
+      genieTxResponses.set("6b0405403394eccd98068402", {
+        id: "6b0405403394eccd98068402",
+        localId: b2.id,
+        state: "CONFIRMED",
+        currency: "LKR",
+        amount: 1960500
+      });
+      const lookupsBefore = genieLookupCount;
+      const stRes = await bookingStatusHandler.onRequestGet({
+        request: new Request(
+          `${ORIGIN}/api/booking-status?id=${encodeURIComponent(b2.id)}&sig=${encodeURIComponent(b2.sig)}`
+        ),
+        env
+      });
+      assert.equal(stRes.status, 200);
+      const stJson = await stRes.json();
+      assert.ok(genieLookupCount > lookupsBefore, "booking-status MUST query Dialog Genie live API when status is QR_CODE_GENERATED");
+      assert.equal(stJson.booking.status, "CONFIRMED");
+      const b2AfterSync = await db.prepare("SELECT status, email_sent_at FROM bookings WHERE booking_id = ?").bind(b2.id).first();
+      assert.equal(b2AfterSync.status, "CONFIRMED");
+      assert.ok(b2AfterSync.email_sent_at, "Confirmation email must be dispatched when QR_CODE_GENERATED syncs to CONFIRMED");
+
+      // Case 3: Out-of-order delayed signed QR_CODE_GENERATED webhook on already-CONFIRMED row must NOT downgrade status
+      // (simulate unreachable optional cross-check so raw webhook state QR_CODE_GENERATED reaches DB update guard)
+      genieTxResponses.delete("6b0405403394eccd98068402");
+      const whLateRes = await genieWebhookHandler.onRequestPost({
+        request: new Request(`${ORIGIN}/api/genie-webhook`, {
+          method: "POST",
+          headers: signGenieHeaders("nonce-late-2", Date.now()),
+          body: JSON.stringify({
+            transactionId: "6b0405403394eccd98068402",
+            localId: b2.id,
+            state: "QR_CODE_GENERATED"
+          })
+        }),
+        env
+      });
+      assert.equal(whLateRes.status, 200);
+      const b2AfterLate = await db.prepare("SELECT status FROM bookings WHERE booking_id = ?").bind(b2.id).first();
+      assert.equal(b2AfterLate.status, "CONFIRMED", "Late QR_CODE_GENERATED must never downgrade CONFIRMED");
+
+      // Case 4: Unsigned webhook with strict live Genie API confirmation on legacy QR_CODE_GENERATED row MUST upgrade to CONFIRMED
+      const b3 = await insertRow({ id: "LWF-QR-3", status: "QR_CODE_GENERATED", txId: "6b0405403394eccd98068403" });
+      genieTxResponses.set("6b0405403394eccd98068403", {
+        id: "6b0405403394eccd98068403",
+        localId: b3.id,
+        state: "CONFIRMED",
+        currency: "LKR",
+        amount: 1960500
+      });
+      const whUnsignedRes = await genieWebhookHandler.onRequestPost({
+        request: new Request(`${ORIGIN}/api/genie-webhook`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            transactionId: "6b0405403394eccd98068403",
+            localId: b3.id,
+            state: "CONFIRMED"
+          })
+        }),
+        env
+      });
+      assert.equal(whUnsignedRes.status, 200);
+      const b3AfterConfirm = await db.prepare("SELECT status FROM bookings WHERE booking_id = ?").bind(b3.id).first();
+      assert.equal(b3AfterConfirm.status, "CONFIRMED", "Strict live-verified webhook must confirm legacy QR_CODE_GENERATED row");
+
+      // Case 5: Legacy QR_CODE_GENERATED row syncing to DECLINED via booking-status updates D1 to DECLINED
+      const b4 = await insertRow({ id: "LWF-QR-4", status: "QR_CODE_GENERATED", txId: "6b0405403394eccd98068404" });
+      genieTxResponses.set("6b0405403394eccd98068404", {
+        id: "6b0405403394eccd98068404",
+        localId: b4.id,
+        state: "DECLINED",
+        currency: "LKR",
+        amount: 1960500
+      });
+      const stDeclinedRes = await bookingStatusHandler.onRequestGet({
+        request: new Request(
+          `${ORIGIN}/api/booking-status?id=${encodeURIComponent(b4.id)}&sig=${encodeURIComponent(b4.sig)}`
+        ),
+        env
+      });
+      assert.equal(stDeclinedRes.status, 200);
+      const stDeclinedJson = await stDeclinedRes.json();
+      assert.equal(stDeclinedJson.booking.status, "DECLINED");
     });
   } finally {
     globalThis.fetch = originalFetch;

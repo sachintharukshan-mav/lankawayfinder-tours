@@ -13,7 +13,9 @@ import {
   dispatchConfirmedBookingNotifications,
   dispatchGenericGenieAlert,
   getGenieBaseHost,
+  isAwaitingPaymentState,
   isConfirmedPaymentState,
+  isFailedOrCancelledPaymentState,
   mapD1RowToBooking,
   verifyGenieTransactionForBooking
 } from "./_lib/dispatch.js";
@@ -222,6 +224,7 @@ export async function onRequestPost(context) {
 
     const isPaid = isConfirmedPaymentState(state);
     const isTerminalCancellationState = state === "REFUNDED" || state === "CANCELLED" || state === "VOIDED";
+    const isTerminalFailureState = isFailedOrCancelledPaymentState(state);
     const isAlreadyCancelledOrRefunded =
       bookingRow &&
       (bookingRow.status === "CANCELLED" ||
@@ -232,6 +235,7 @@ export async function onRequestPost(context) {
       bookingRow &&
       (isConfirmedPaymentState(bookingRow.status) ||
         bookingRow.status === "CONFIRMED_VOUCHER");
+    const isRowAwaitingPayment = Boolean(bookingRow && isAwaitingPaymentState(bookingRow.status));
 
     if (isAlreadyCancelledOrRefunded) {
       // Only allow a signed REFUNDED webhook to upgrade CANCELLED -> REFUNDED
@@ -254,14 +258,18 @@ export async function onRequestPost(context) {
         bookingRow.status !== "REFUNDED";
       const shouldUpdate =
         canUpgradeToRefunded ||
-        ((sigCheck.valid ||
-          (!isPaid && !isRowAlreadyConfirmed) ||
-          bookingRow.status === "PENDING_PAYMENT") &&
+        ((sigCheck.valid || isRowAwaitingPayment) &&
           (isPaid ||
             (sigCheck.valid && isTerminalCancellationState) ||
-            (state && !isRowAlreadyConfirmed && !isAlreadyCancelledOrRefunded)));
+            (isRowAwaitingPayment && !isRowAlreadyConfirmed && !isAlreadyCancelledOrRefunded)));
       if (shouldUpdate) {
-        const nextStatus = isPaid ? "CONFIRMED" : state;
+        // Keep intermediate unpaid gateway states (e.g. QR_CODE_GENERATED, INITIATED) as PENDING_PAYMENT
+        // so D1 status stays canonical and live confirmation verification never skips awaiting bookings.
+        const nextStatus = isPaid
+          ? "CONFIRMED"
+          : isTerminalFailureState
+          ? state
+          : "PENDING_PAYMENT";
         await env.DB.prepare(
           `UPDATE bookings
            SET status = ?,
@@ -280,7 +288,8 @@ export async function onRequestPost(context) {
       return jsonResponse({
         ok: true,
         bookingId: bookingId || null,
-        status: state || "UNKNOWN",
+        status: bookingRow?.status || (isTerminalFailureState ? state : "PENDING_PAYMENT"),
+        gatewayState: state || "UNKNOWN",
         emailChannel: "skipped-unpaid",
         note: "Transaction state is not CONFIRMED/PAID; no confirmed dispatch email sent."
       });

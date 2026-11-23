@@ -15,7 +15,9 @@ import {
 import {
   dispatchConfirmedBookingNotifications,
   getGenieBaseHost,
+  isAwaitingPaymentState,
   isConfirmedPaymentState,
+  isFailedOrCancelledPaymentState,
   mapD1RowToBooking,
   verifyGenieTransactionForBooking
 } from "./_lib/dispatch.js";
@@ -67,7 +69,8 @@ export async function onRequestGet(context) {
     let emailDispatch = null;
 
     // Live Dialog Genie verification if redirect beat the asynchronous webhook
-    if (row.status === "PENDING_PAYMENT" && row.genie_transaction_id && env.GENIE_API_KEY) {
+    // (handles PENDING_PAYMENT as well as intermediate gateway states like QR_CODE_GENERATED)
+    if (isAwaitingPaymentState(row.status) && row.genie_transaction_id && env.GENIE_API_KEY) {
       try {
         const genieBaseHost = getGenieBaseHost(env);
         const txRes = await fetch(
@@ -89,9 +92,9 @@ export async function onRequestGet(context) {
             const check = verifyGenieTransactionForBooking(txData, bookingId, row, env, { strict: false });
             if (check.verified) {
               await env.DB.prepare(
-                `UPDATE bookings SET status = 'CONFIRMED', updated_at = ? WHERE booking_id = ? AND status = 'PENDING_PAYMENT'`
+                `UPDATE bookings SET status = 'CONFIRMED', updated_at = ? WHERE booking_id = ? AND status = ?`
               )
-                .bind(new Date().toISOString(), bookingId)
+                .bind(new Date().toISOString(), bookingId, row.status)
                 .run();
               row = (await env.DB.prepare(`SELECT * FROM bookings WHERE booking_id = ?`).bind(bookingId).first()) || row;
 
@@ -107,11 +110,11 @@ export async function onRequestGet(context) {
                 }
               }
             }
-          } else if (liveState === "CANCELLED" || liveState === "FAILED" || liveState === "VOIDED") {
+          } else if (isFailedOrCancelledPaymentState(liveState)) {
             await env.DB.prepare(
-              `UPDATE bookings SET status = ?, updated_at = ? WHERE booking_id = ? AND status = 'PENDING_PAYMENT'`
+              `UPDATE bookings SET status = ?, updated_at = ? WHERE booking_id = ? AND status = ?`
             )
-              .bind(liveState, new Date().toISOString(), bookingId)
+              .bind(liveState, new Date().toISOString(), bookingId, row.status)
               .run();
             row = (await env.DB.prepare(`SELECT * FROM bookings WHERE booking_id = ?`).bind(bookingId).first()) || row;
           }
