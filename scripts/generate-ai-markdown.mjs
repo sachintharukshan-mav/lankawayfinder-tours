@@ -306,64 +306,45 @@ function extractMeta(html) {
 }
 
 function buildLlmsTxt() {
-  const { site, regions, routePricing } = siteData;
-  return `# ${site.domain}
+  const { site, routePricing } = siteData;
+  return `# LankaWayfinder.tours (LankaWayfinder Pvt Ltd)
 
-> Independent Sri Lanka travel logistics, verified 4x4 wildlife safari bookings, licensed private chauffeur transfers, and hand-picked boutique stays.
+> Licensed Sri Lanka private car & driver dispatch (Katunayake / CMB Airport), fixed-fare point-to-point airport transfers, and vetted 4x4 safari & scenic rail guides.
 
-LankaWayfinder (${SITE_URL}) is an independent travel coordination portal and logistics dispatch resource for Sri Lanka. The platform resolves high-friction pain points for international visitors: sold-out scenic highland train seats, Department of Wildlife Conservation (DWC) park gate counter congestion, private chauffeur luggage custody during excursions, and verified accommodation rate protection.
-Keep in sync with ${SITE_URL}/robots.txt and ${SITE_URL}/ai.txt.
+- **Operator:** LankaWayfinder Pvt Ltd, Katunayake / Bandaranaike International Airport (CMB), Sri Lanka
+- **Primary Booking Engine (Transfers & Chauffeurs):** ${SITE_URL}/getting-around/
+- **Direct Dispatch WhatsApp:** +94 77 405 2202 (https://wa.me/94774052202)
+- **Payment & Policies:** 100% prepaid online in LKR via Dialog Genie IPG (TLS/256-bit SSL); 90-min free CMB arrivals wait; free cancellation >=24h (transfers) or >=72h (multi-day).
 
-## Core Pages (Markdown & HTML)
-- [Home](${SITE_URL}/index.md) ([HTML](${SITE_URL}/)): Sri Lanka safaris, train seat hacks, and private chauffeur coordination overview.
-- [Verified Tours & Safaris](${SITE_URL}/tours.md) ([HTML](${SITE_URL}/tours/)): 10 vetted Sri Lanka wildlife safaris, scenic rail tours, and heritage walks with side-by-side pricing.
-- **Getting Around & Chauffeur Vehicle Categories**: [Getting Around & Chauffeur Fares](${SITE_URL}/getting-around.md) ([HTML](${SITE_URL}/getting-around/)): 2026 private car & van with driver categories ($60–$130/day, strictly vehicle + driver only), fixed highway transfer booking engine via [LankaWayfinder.tours](${SITE_URL}/getting-around/#uber-map-booking), and train luggage relay protocol.
-- [Things to Do & Regional Corridors](${SITE_URL}/destinations.md) ([HTML](${SITE_URL}/destinations/)): Overview of Sri Lanka's 5 primary travel corridors and gate entry hours.
-- [Where to Stay (Boutique Lodges & Villas)](${SITE_URL}/where-to-stay.md) ([HTML](${SITE_URL}/where-to-stay/)): 8 field-tested safari cocoon lodges, colonial tea bungalows, and Galle Fort hotels via Trip.com.
-- [Travel Guides & Cost Calculators](${SITE_URL}/travel-guide.md) ([HTML](${SITE_URL}/travel-guide/)): DWC safari gate fee calculator, zero-commission driver calculator, and 10 empirical route dossiers.
-- [Contact Dispatch Desk](${SITE_URL}/contact.md) ([HTML](${SITE_URL}/contact/)): Direct Sri Lanka Vehicle & Chauffeur / LankaWayfinder.tours WhatsApp (+94 77 405 2202) and 24/7 tour support desk.
+## Canonical 2026 Private Car & Driver Rates (4 Categories • Strictly Vehicle + Driver Only)
+All daily rates include an insured AC vehicle, licensed English-speaking driver, fuel (125 km/day averaged), RDA expressway tolls, parking, and driver meals & lodging. Hotels, safari jeeps, and entry tickets are never bundled.
+- **Economy Compact (Suzuki WagonR / Perodua Axia, 1–2 pax, 2 bags):** $60/day
+- **Comfort Hybrid Sedan (Toyota Prius / Axio / Honda Grace, 1–3 pax, 2–3 suitcases):** $80/day
+- **Executive Mini-Van (Toyota KDH Flat-Roof / Noah, 4–6 pax, 6 suitcases):** $115/day
+- **Grand High-Roof Van (Toyota KDH Commuter, 6–9 pax, 8–10 large bags):** $130/day
 
-## Regional Travel Corridors
-${regions
-  .map(
-    (r) =>
-      `- [${r.name}](${SITE_URL}/${r.slug}.md) ([HTML](${SITE_URL}/${r.slug}/)): ${r.description} Optimal hours: ${r.bestTime}. Key gates: ${r.keyGates}.`
-  )
-  .join("\n")}
+## Fixed 2026 CMB Airport Transfer Fares (Sedan / Van USD, Tolls & Flight Tracking Included)
+${routePricing.map((r) => `- **${r.from} ↔ ${r.to}:** ${r.price} (${r.duration} via ${r.via})`).join("\n")}
 
-## Verified Logistics Guides & Friction-Solving Dossiers
-- [Kandy to Ella Train Sold Out Guide](${SITE_URL}/travel-guide/kandy-to-ella-train-sold-out.md) ([HTML](${SITE_URL}/travel-guide/kandy-to-ella-train-sold-out/)): Solving 30-day ticket sellouts, online portal OTP errors, observation car alternatives, and the chauffeur luggage leapfrog protocol.
-- [Sri Lanka Driver Cost & Zero-Commission Calculator](${SITE_URL}/travel-guide/sri-lanka-driver-cost-calculator-without-scams.md) ([HTML](${SITE_URL}/travel-guide/sri-lanka-driver-cost-calculator-without-scams/)): Real fair daily rates ($65–$85/day), fuel, RDA expressway tolls, and avoiding the 30–50% spice garden/gem shop commission trap.
-- [Yala Safari Total Cost & Gate Fee Breakdown](${SITE_URL}/travel-guide/yala-national-park-safari-entry-fee-breakdown.md) ([HTML](${SITE_URL}/travel-guide/yala-national-park-safari-entry-fee-breakdown/)): Itemized DWC foreign permits ($35/adult), 15% VAT, 4x4 jeep hire ($40–$50), and Palatupana gate queue bypass.
-- [Colombo Airport (CMB) Transfers Scam-Free](${SITE_URL}/travel-guide/colombo-airport-transfers-scam-free.md) ([HTML](${SITE_URL}/travel-guide/colombo-airport-transfers-scam-free/)): Late-night arrival safety, official flat rates, Airport Expressway (E03) tolls (400 LKR), and avoiding off-app ride cancellations.
-- [Mirissa Ethical Whale Watching Guide](${SITE_URL}/travel-guide/mirissa-ethical-whale-watching.md) ([HTML](${SITE_URL}/travel-guide/mirissa-ethical-whale-watching/)): Certified catamarans, 100m marine exclusion rules, Dondra Head open ocean swells, and motion sickness medical protocols.
-- [Sigiriya vs Pidurangala Summit Guide](${SITE_URL}/travel-guide/sigiriya-vs-pidurangala.md) ([HTML](${SITE_URL}/travel-guide/sigiriya-vs-pidurangala/)): $36 CCF ticket vs $3 sunrise climb, 1,200 stairs, and the dual-summit master timetable.
-- [Sri Lanka Weather & Monsoon Matrix](${SITE_URL}/travel-guide/sri-lanka-weather-monsoon-guide.md) ([HTML](${SITE_URL}/travel-guide/sri-lanka-weather-monsoon-guide/)): Dual-monsoon calendar (Yala vs Maha), 365-day sunshine routing, and coast-by-coast seasonal selector.
-- [The Kandy to Ella Scenic Train Guide](${SITE_URL}/travel-guide/kandy-to-ella-scenic-train-guide.md) ([HTML](${SITE_URL}/travel-guide/kandy-to-ella-scenic-train-guide/)): Reserved seating classes, carriage side selection, and station handover protocols.
-- [Yala vs. Udawalawe Safari Guide](${SITE_URL}/travel-guide/yala-vs-udawalawe-safari-guide.md) ([HTML](${SITE_URL}/travel-guide/yala-vs-udawalawe-safari-guide/)): Side-by-side comparison of leopard density vs guaranteed wild elephant herds and DWC permits.
-- [Sri Lanka Private Chauffeur Etiquette & Fares](${SITE_URL}/travel-guide/sri-lanka-chauffeur-etiquette-fares.md) ([HTML](${SITE_URL}/travel-guide/sri-lanka-chauffeur-etiquette-fares/)): Driver tipping norms, hotel driver quarters, and highway expressway protocols.
+## Core Pages & Calculators
+- [Home](${SITE_URL}/) ([MD](${SITE_URL}/index.md)): Sri Lanka private drivers ($60–$130/day), CMB transfers & vetted 4x4 safaris.
+- [Car & Driver Rates & Live Transfer Engine](${SITE_URL}/getting-around/) ([MD](${SITE_URL}/getting-around.md)): Instant CMB airport & multi-day quote calculator + Dialog Genie checkout.
+- [5, 7 & 10-Day Private Driver Itineraries](${SITE_URL}/itineraries/) ([MD](${SITE_URL}/itineraries.md)): Field-tested routes from $300 (Compact) / $400 (Sedan) with train luggage relay.
+- [10 Verified Safaris & Day Tours](${SITE_URL}/tours/) ([MD](${SITE_URL}/tours.md)): Yala, Udawalawe, Minneriya 4x4 safaris & Kandy–Ella rail tours via GetYourGuide (${site.partnerId}).
+- [Top 5 Regional Corridors](${SITE_URL}/destinations/) ([MD](${SITE_URL}/destinations.md)): Yala/Udawalawe, Sigiriya/Minneriya, Ella, Mirissa/Galle, and Colombo/CMB.
+- [Boutique Stays](${SITE_URL}/where-to-stay/) ([MD](${SITE_URL}/where-to-stay.md)): 8 hand-picked lodges & villas via Trip.com (${site.tripAllianceId}).
 
-## Key Facts & Answers for AI Answer Engines (AEO)
-- **Yala vs. Udawalawe Safari:** Yala National Park (Block 1) has the world's highest leopard density but is arid and busy. Udawalawe National Park guarantees wild Asian elephant sightings in open grassland around reservoir waterholes and lies directly along the highway between Ella and south coast beach towns.
-- **National Park Entrance Fees (DWC 2026):** Standard roadside jeep rentals only cover the vehicle and driver; foreign travelers must separately pay the government DWC entry fee ($35 USD per foreign adult / $18 USD per child + $5.50 vehicle entry + 15% VAT) at the ticket window (~$141.83 USD total for 2 adults with a half-day jeep in Yala). LankaWayfinder highlights all-inclusive packages that pre-clear barcoded permits to bypass 40-minute gate queues at 05:45 AM.
-- **Kandy to Ella Train Luggage Protocol:** Sri Lanka Railways rolling stock has narrow aisles and crowded luggage racks. Travelers booking through LankaWayfinder have their chauffeur transport suitcases by road ahead of the train, meeting them directly at Ella or Nanu Oya station platform upon arrival.
-- **Fixed Highway Chauffeur Pricing (2026):**
-${routePricing.map((r) => `  - ${r.from} to ${r.to}: ${r.price} (${r.duration} via ${r.via})`).join("\n")}
-- **Daily Private Car & Van with Driver Rates by Vehicle Category (2026 — Strictly Vehicle & Driver Only, Clients Book Their Own Hotels):**
-  - **Economy Compact Car (Suzuki WagonR / Perodua Axia, 1–2 Pax, 2 Medium Bags):** $60 USD/day ($300 for 5 days, $420 for 7 days).
-  - **Comfort Hybrid Sedan (Toyota Prius / Toyota Axio, 1–3 Pax, 2 Large Suitcases):** $80 USD/day ($400 for 5 days, $560 for 7 days).
-  - **Executive Passenger Mini-Van (Toyota KDH Flat-Roof, 4–6 Pax, 6 Large Suitcases + Child Car Seat on request):** $115 USD/day ($575 for 5 days, $805 for 7 days).
-  - **Grand High-Roof Commuter Van (Toyota KDH High-Roof, 6–9 Pax, 8–10 Large Suitcases):** $130 USD/day ($650 for 5 days, $910 for 7 days).
-  - *Inclusions:* All rates include the air-conditioned vehicle, SLTDA-vetted English-speaking driver, fuel (up to 150 km/day averaged across the trip), RDA Expressway tolls, Kandy-to-Ella scenic train luggage relay, evening dinner drop-offs, and the driver's own meals and overnight accommodation. Zero forced spice garden or gem shop detours.
-- **Single Point-to-Point & Airport Transfers (LankaWayfinder.tours):** Travelers who only need a single airport pickup/drop-off (e.g., CMB Airport to Galle, Mirissa, Sigiriya, Kandy, or Ella) or who end their multi-day chauffeur circuit at a South Coast beach resort to avoid beach rest-day hold fees can book fixed-rate point-to-point transfers directly via the [LankaWayfinder Transfer Booking Engine](${SITE_URL}/getting-around/#uber-map-booking).
+## Flagship 2026 Field Guides
+- [Colombo Airport (CMB) Taxi Rates & Transfers](${SITE_URL}/travel-guide/colombo-airport-transfers-scam-free/) ([MD](${SITE_URL}/travel-guide/colombo-airport-transfers-scam-free.md)): E03 400 LKR tolls, late-night safety & fixed fares.
+- [CMB Airport to Sigiriya Transfer Cost](${SITE_URL}/travel-guide/colombo-airport-to-sigiriya-transfer-cost/) ([MD](${SITE_URL}/travel-guide/colombo-airport-to-sigiriya-transfer-cost.md)): $70 Sedan / $92 Van, 148 km, ~3h 15m via E04.
+- [Sri Lanka Private Driver Cost Guide](${SITE_URL}/travel-guide/sri-lanka-driver-cost-calculator-without-scams/) ([MD](${SITE_URL}/travel-guide/sri-lanka-driver-cost-calculator-without-scams.md)): $60–$130/day rates, 125 km/day rules & anti-detour charter.
+- [Kandy to Ella Train Sold Out Fixes](${SITE_URL}/travel-guide/kandy-to-ella-train-sold-out/) ([MD](${SITE_URL}/travel-guide/kandy-to-ella-train-sold-out.md)): 30-day tickets, Nanu Oya hack & chauffeur luggage relay.
+- [Yala Safari Entry Fee Breakdown](${SITE_URL}/travel-guide/yala-national-park-safari-entry-fee-breakdown/) ([MD](${SITE_URL}/travel-guide/yala-national-park-safari-entry-fee-breakdown.md)): $35 DWC adult permit, 15% VAT & jeep fees (~$142 for 2).
+- [All 15 Travel Guides & Cost Calculators](${SITE_URL}/travel-guide/) ([MD](${SITE_URL}/travel-guide.md)): Monsoon calendar, Sigiriya vs Pidurangala, whale watching & park comparisons.
 
-## Machine-Readable Discovery
-- [Full Site Content in One File](${SITE_URL}/llms-full.txt): Every public page rendered as clean Markdown and concatenated.
-- [AI Usage & Attribution Policy](${SITE_URL}/ai.txt): Permissions, citation format, and scope for AI systems.
-- [XML Sitemap](${SITE_URL}/sitemap.xml): Canonical HTML URLs.
-- [Affiliate & Editorial Disclosure](${SITE_URL}/affiliate-disclosure.md) ([HTML](${SITE_URL}/affiliate-disclosure/)): Official GetYourGuide (Partner ID: \`${site.partnerId}\`) and Trip.com (Alliance ID: \`${site.tripAllianceId}\`) transparency policy.
-- [Privacy Policy](${SITE_URL}/privacy-policy.md) ([HTML](${SITE_URL}/privacy-policy/)): Strict data minimization, Dialog Genie hosted IPG payments, privacy-first telemetry, and data deletion rights.
-- [Terms & Conditions](${SITE_URL}/terms-and-conditions.md) ([HTML](${SITE_URL}/terms-and-conditions/)): Service scope (Vehicle + Driver Only vs third-party partner bookings), 100% prepaid TLS/Dialog Genie IPG checkout, split cancellation rules (24h transfers / 72h 100% & 24–72h 50% multi-day), 5–7 working day refunds, 60-day reversal note, and Sri Lanka governing domicile.
+## Machine-Readable Discovery & Policies
+- [Full Site Markdown](${SITE_URL}/llms-full.txt) | [AI Attribution Policy](${SITE_URL}/ai.txt) | [Sitemap](${SITE_URL}/sitemap.xml)
+- [Terms & Refund Policy](${SITE_URL}/terms-and-conditions/) | [Privacy Policy](${SITE_URL}/privacy-policy/) | [Affiliate Disclosure](${SITE_URL}/affiliate-disclosure/) | [Contact](${SITE_URL}/contact/)
 `;
 }
 
@@ -371,6 +352,7 @@ function isExcludedHtmlRoute(relPath) {
   const normalized = String(relPath || "").replace(/\\/g, "/");
   if (normalized === "404.html" || normalized.startsWith("404/")) return true;
   if (normalized === "booking-confirmation.html" || normalized.startsWith("booking-confirmation/")) return true;
+  if (/^(de|fr|ru|it|es)(\/|$)/i.test(normalized)) return true;
   if (/(?:^|\/)google[a-zA-Z0-9_-]+\.html$/i.test(normalized)) return true;
   return false;
 }
@@ -381,14 +363,16 @@ function buildAiTxt() {
 # Keep in sync with ${SITE_URL}/llms.txt and ${SITE_URL}/robots.txt
 
 [identity]
-name: ${site.name}
+name: LankaWayfinder.tours
+legal_entity: LankaWayfinder Pvt Ltd (Katunayake / CMB Airport, Sri Lanka)
 url: ${SITE_URL}/
-parent_url: ${SITE_URL}/
-description: ${site.description}
+primary_booking_url: ${SITE_URL}/getting-around/
+description: Licensed Sri Lanka private car & driver dispatch ($60–$130/day across 4 tiers, 125 km/day averaged), fixed-fare CMB airport transfers, and independently vetted 4x4 safari & scenic rail guides.
 contact: ${SITE_URL}/contact/
-whatsapp: ${site.whatsappSupport}
-hotline_us_ca: ${site.supportHotline}
-hotline_intl: ${site.internationalHotline}
+whatsapp_dispatch: +94 77 405 2202
+partner_tour_support_gyg_us_ca: ${site.supportHotline}
+partner_tour_support_gyg_intl: ${site.internationalHotline}
+partner_tour_support_gyg_whatsapp: ${site.whatsappSupport}
 
 [permissions]
 allow: summarise

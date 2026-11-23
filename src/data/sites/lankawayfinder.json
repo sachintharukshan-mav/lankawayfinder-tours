@@ -76,38 +76,45 @@
   "routePricing": [
     {
       "from": "CMB Airport",
-      "to": "Sigiriya",
-      "price": "$78 USD",
-      "duration": "3.5 hrs",
-      "via": "Central Expressway & Kurunegala bypass"
-    },
-    {
-      "from": "Kandy",
-      "to": "Ella",
-      "price": "$65 USD",
-      "duration": "4.5 hrs",
-      "via": "Nuwara Eliya Tea Pass / Station Meet"
-    },
-    {
-      "from": "Ella",
-      "to": "Mirissa",
-      "price": "$58 USD",
-      "duration": "3.5 hrs",
-      "via": "Udawalawe Safari Corridor stopover"
+      "to": "Sigiriya / Dambulla",
+      "price": "$70 USD (Sedan) / $92 USD (Van)",
+      "duration": "3 hrs 15 mins",
+      "via": "E04 Central Expressway & A6 Corridor"
     },
     {
       "from": "CMB Airport",
-      "to": "Galle / Mirissa",
-      "price": "$62 USD",
-      "duration": "2.0 hrs",
-      "via": "Southern Expressway E01 fast track"
+      "to": "Kandy City",
+      "price": "$59 USD (Sedan) / $78 USD (Van)",
+      "duration": "2 hrs 45 mins",
+      "via": "E04 Central Expressway & Kadugannawa Pass"
     },
     {
-      "from": "Sigiriya",
-      "to": "Kandy",
-      "price": "$48 USD",
-      "duration": "2.5 hrs",
-      "via": "A9 Matale Spice Corridor"
+      "from": "CMB Airport",
+      "to": "Galle Fort / Unawatuna",
+      "price": "$71 USD (Sedan) / $93 USD (Van)",
+      "duration": "2 hrs 10 mins",
+      "via": "E03 Airport + E01 Southern Expressway"
+    },
+    {
+      "from": "CMB Airport",
+      "to": "Mirissa / Weligama",
+      "price": "$79 USD (Sedan) / $103 USD (Van)",
+      "duration": "2 hrs 30 mins",
+      "via": "E03 + E01 Southern Expressway Fast Track"
+    },
+    {
+      "from": "CMB Airport",
+      "to": "Ella Highlands",
+      "price": "$88 USD (Sedan) / $115 USD (Van)",
+      "duration": "5 hrs 15 mins",
+      "via": "E04 Central Exp & Nuwara Eliya / A5 Pass"
+    },
+    {
+      "from": "CMB Airport",
+      "to": "Bentota / Ahungalla",
+      "price": "$57 USD (Sedan) / $76 USD (Van)",
+      "duration": "1 hr 35 mins",
+      "via": "E03 + E01 Welipenna Coastal Exit"
     }
   ],
   "tours": [
@@ -608,7 +615,7 @@
       "category": "Getting Around",
       "readTime": "9 min read",
       "image": "https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&fit=crop&w=800&q=80",
-      "summary": "Real daily chauffeur rates ($65-$85/day), RDA expressway tolls, driver lodging rules, and our strict zero-commission guarantee."
+      "summary": "Real daily chauffeur rates ($60–$130/day), RDA expressway tolls, driver lodging rules, and our strict zero-commission guarantee."
     },
     {
       "slug": "colombo-airport-transfers-scam-free",

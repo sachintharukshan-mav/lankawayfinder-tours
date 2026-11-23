@@ -200,7 +200,7 @@ const locationDisplay = tour.location || tour.region;
     </div>
   </div>
 
-  <!-- Machine-Readable Schema (JSON-LD) for Google Star Snippets & AI Answer Engines -->
+  <!-- Machine-Readable Schema (JSON-LD) for AI Answer Engines (third-party AggregateRating omitted per Google guidelines) -->
   <script type="application/ld+json" set:html={JSON.stringify({
     "@context": "https://schema.org",
     "@type": "Product",
@@ -224,13 +224,6 @@ const locationDisplay = tour.location || tour.region;
       "seller": {
         "@id": "https://lankawayfinder.tours/#organization"
       }
-    },
-    "aggregateRating": {
-      "@type": "AggregateRating",
-      "ratingValue": tour.ratingScore.toString(),
-      "reviewCount": tour.reviewCount,
-      "bestRating": "5",
-      "worstRating": "1"
     }
   })} />
 </article>

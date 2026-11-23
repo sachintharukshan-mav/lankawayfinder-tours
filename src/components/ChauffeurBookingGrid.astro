@@ -1,5 +1,11 @@
 ---
 import { defaultLang, type SupportedLanguage, getLocalizedUrl } from "../i18n/languages";
+import {
+  CANONICAL_KM_PER_DAY,
+  FLEET_TIER_BY_KEY,
+  calculateMultiDayTotalUsd,
+  formatUsd,
+} from "../data/fleetRates";
 
 interface Props {
   lang?: SupportedLanguage;
@@ -28,14 +34,14 @@ const uiCopy: Record<
     pill: "Vehicle & Driver Categories (2026–27 Rates)",
     title: "Hire a Private Car or Van with Driver in Sri Lanka",
     subtitle:
-      "Compare vehicle categories and approximate daily rates. Every multi-day hire includes fuel (125 km/day avg; custom routes fixed automatically), driver's food & accommodation, expressway tolls, and vehicle parking charges. Anything else is not included.",
+      `Compare vehicle categories and fixed daily rates. Every multi-day hire includes fuel (${CANONICAL_KM_PER_DAY} km/day averaged; custom routes fixed automatically), driver's food & accommodation, expressway tolls, and vehicle parking charges. Anything else is not included.`,
     policyBadge: "Strictly Vehicle & Driver Only",
     policyText:
       "We do NOT sell hotels or entry tickets. Only the vehicle, driver, fuel, driver's food & accommodation, tolls, and vehicle parking charges are included—anything other than that is not included.",
-    approxRateLabel: "Approx. All-In Rate",
-    multiDayLabel: "Multi-Day Approx.",
+    approxRateLabel: "Fixed All-In Rate",
+    multiDayLabel: "Multi-Day Total",
     planMultiDayCta: "Plan & Book",
-    bookTransferCta: "Book Transfer",
+    bookTransferCta: "Book CMB Airport Transfer Online",
     verifiedCharter: "Zero Spice-Garden Kickbacks",
     noHotelsBadge: "Vehicle + Driver Only"
   },
@@ -43,11 +49,11 @@ const uiCopy: Record<
     pill: "Fahrzeugkategorien & Chauffeur-Tarife (2026–27)",
     title: "Privates Auto oder Van mit Fahrer in Sri Lanka mieten",
     subtitle:
-      "Vergleichen Sie Fahrzeugkategorien und Tagessätze. Inklusive Kraftstoff (bis 125 km/Tag im Schnitt), Verpflegung & Unterkunft des Fahrers, Autobahnmaut und Parkgebühren. Alles Weitere ist nicht enthalten.",
+      `Vergleichen Sie Fahrzeugkategorien und Tagessätze. Inklusive Kraftstoff (${CANONICAL_KM_PER_DAY} km/Tag im Schnitt), Verpflegung & Unterkunft des Fahrers, Autobahnmaut und Parkgebühren. Alles Weitere ist nicht enthalten.`,
     policyBadge: "Nur Fahrzeug & Fahrer (Keine Hotels)",
     policyText:
       "Wir verkaufen KEINE Hotelpakete. Sie buchen Ihre Hotels oder Villen völlig frei selbst – wir stellen ausschließlich das klimatisierte Fahrzeug und den lizenzierten englischsprachigen Fahrer.",
-    approxRateLabel: "Ca. Komplettpreis",
+    approxRateLabel: "Komplettpreis",
     multiDayLabel: "Mehrtagesschätzung",
     planMultiDayCta: "Planen & Buchen",
     bookTransferCta: "Transfer buchen",
@@ -58,11 +64,11 @@ const uiCopy: Record<
     pill: "Catégories de Véhicules & Tarifs Chauffeur (2026–27)",
     title: "Louer une Voiture ou un Van avec Chauffeur au Sri Lanka",
     subtitle:
-      "Comparez nos catégories et tarifs journaliers. Carburant (125 km/jour en moyenne), repas et hébergement du chauffeur, péages d'autoroute et frais de stationnement inclus. Tout le reste n'est pas inclus.",
+      `Comparez nos catégories et tarifs journaliers. Carburant (${CANONICAL_KM_PER_DAY} km/jour en moyenne), repas et hébergement du chauffeur, péages d'autoroute et frais de stationnement inclus. Tout le reste n'est pas inclus.`,
     policyBadge: "Strictement Véhicule & Chauffeur Uniquement",
     policyText:
       "Nous ne vendons PAS d'hôtels. Vous réservez vos propres hôtels ou villas en toute liberté — nous fournissons strictement le véhicule climatisé assuré et le chauffeur anglophone agréé.",
-    approxRateLabel: "Tarif Approx. Tout Inclus",
+    approxRateLabel: "Tarif Tout Inclus",
     multiDayLabel: "Estimation Circuit",
     planMultiDayCta: "Planifier & Réserver",
     bookTransferCta: "Réserver un transfert",
@@ -73,11 +79,11 @@ const uiCopy: Record<
     pill: "Категории авто с водителем и цены (2026–27)",
     title: "Аренда авто или минивэна с водителем на Шри-Ланке",
     subtitle:
-      "Сравните классы авто и тарифы за день. Включены топливо (в среднем 125 км/день), питание и проживание водителя, платные трассы и парковка автомобиля. Всё остальное не включено.",
+      `Сравните классы авто и тарифы за день. Включены топливо (в среднем ${CANONICAL_KM_PER_DAY} км/день), питание и проживание водителя, платные трассы и парковка автомобиля. Всё остальное не включено.`,
     policyBadge: "Только Автомобиль и Водитель (Без отелей)",
     policyText:
       "Мы НЕ продаем отели. Вы бронируете любые отели или виллы самостоятельно — мы предоставляем исключительно застрахованный автомобиль с кондиционером и лицензированного водителя.",
-    approxRateLabel: "Ориентировочная цена",
+    approxRateLabel: "Фиксированная цена",
     multiDayLabel: "Оценка за тур",
     planMultiDayCta: "Маршрут и бронь",
     bookTransferCta: "Забронировать трансфер",
@@ -88,11 +94,11 @@ const uiCopy: Record<
     pill: "Categorie Veicoli e Tariffe Autista (2026–27)",
     title: "Noleggio Auto o Van con Autista Privato in Sri Lanka",
     subtitle:
-      "Confronta le categorie di veicoli e le tariffe giornaliere. Include carburante (media 125 km/giorno), vitto e alloggio dell'autista, pedaggi autostradali e parcheggi del veicolo. Tutto il resto è escluso.",
+      `Confronta le categorie di veicoli e le tariffe giornaliere. Include carburante (media ${CANONICAL_KM_PER_DAY} km/giorno), vitto e alloggio dell'autista, pedaggi autostradali e parcheggi del veicolo. Tutto il resto è escluso.`,
     policyBadge: "Solo Veicolo e Autista (Nessun Hotel)",
     policyText:
       "NON vendiamo pacchetti alberghieri. Prenoti i tuoi hotel o ville in totale libertà: noi forniamo esclusivamente il veicolo climatizzato assicurato e l'autista certificato.",
-    approxRateLabel: "Tariffa Indicativa Tutto Incluso",
+    approxRateLabel: "Tariffa Tutto Incluso",
     multiDayLabel: "Stima Più Giorni",
     planMultiDayCta: "Pianifica e Prenota",
     bookTransferCta: "Prenota transfer",
@@ -103,11 +109,11 @@ const uiCopy: Record<
     pill: "Categorías de Vehículos y Tarifas con Chófer (2026–27)",
     title: "Alquiler de Coche o Furgoneta con Conductor en Sri Lanka",
     subtitle:
-      "Compara categorías de vehículos y tarifas diarias. Incluye combustible (125 km/día de media), comidas y alojamiento del conductor, peajes de autopista y aparcamiento del vehículo. Todo lo demás no está incluido.",
+      `Compara categorías de vehículos y tarifas diarias. Incluye combustible (${CANONICAL_KM_PER_DAY} km/día de media), comidas y alojamiento del conductor, peajes de autopista y aparcamiento del vehículo. Todo lo demás no está incluido.`,
     policyBadge: "Estrictamente Vehículo y Conductor (Sin Hoteles)",
     policyText:
       "NO vendemos hoteles. Tú reservas tus propios hoteles o villas con total libertad; nosotros proporcionamos estrictamente el vehículo climatizado asegurado y el conductor oficial.",
-    approxRateLabel: "Precio Aprox. Todo Incluido",
+    approxRateLabel: "Precio Todo Incluido",
     multiDayLabel: "Estimación Circuito",
     planMultiDayCta: "Planificar y Reservar",
     bookTransferCta: "Reservar traslado",
@@ -138,22 +144,27 @@ export interface VehicleCategoryCard {
   href: string;
 }
 
+const compactTier = FLEET_TIER_BY_KEY.compact;
+const sedanTier = FLEET_TIER_BY_KEY.sedan;
+const minivanTier = FLEET_TIER_BY_KEY.minivan;
+const hiaceTier = FLEET_TIER_BY_KEY.hiace;
+
 const vehicleCards: VehicleCategoryCard[] = [
   {
     id: "vehicle-compact-economy",
     tierKey: "compact",
-    categoryBadge: "Category 1 • Budget Compact",
-    title: "Economy Hatchback + Private Driver",
-    models: "Suzuki WagonR / Perodua Axia / Alto",
-    image: "/assets/vehicles/compact-hatchback.jpg",
-    approxDailyPrice: "$60 / day",
-    multiDayEstimate: "5 Days $300 • 7 Days $420",
-    passengers: "1–2 Passengers",
-    luggage: "2 Cabin / Medium Bags",
+    categoryBadge: compactTier.badge,
+    title: compactTier.cardTitle,
+    models: compactTier.models,
+    image: compactTier.image,
+    approxDailyPrice: `$${compactTier.dailyUsd} / day`,
+    multiDayEstimate: `5 Days ${formatUsd(calculateMultiDayTotalUsd("compact", 5))} • 7 Days ${formatUsd(calculateMultiDayTotalUsd("compact", 7))}`,
+    passengers: compactTier.passengersLabel,
+    luggage: compactTier.luggageLabel,
     ratingScore: 4.86,
     reviewCount: 142,
     highlights: [
-      "Includes fuel (125 km/day avg), tolls, parking & driver's food/accommodation",
+      `Includes fuel (${CANONICAL_KM_PER_DAY} km/day averaged), tolls, parking & driver's food/accommodation`,
       "Anything else (hotels, meals, tickets, safaris) is not included"
     ],
     redditFieldNote:
@@ -164,19 +175,19 @@ const vehicleCards: VehicleCategoryCard[] = [
   {
     id: "vehicle-comfort-sedan",
     tierKey: "sedan",
-    categoryBadge: "Category 2 • Most Popular",
-    title: "Comfort Hybrid Sedan + Private Chauffeur",
-    models: "Toyota Prius / Toyota Axio / Honda Grace",
-    image: "/assets/vehicles/comfort-hybrid-sedan.jpg",
-    approxDailyPrice: "$80 / day",
-    multiDayEstimate: "5 Days $400 • 7 Days $560",
-    passengers: "1–3 Passengers",
-    luggage: "2 Large Suitcases + 2 Daypacks",
+    categoryBadge: sedanTier.badge,
+    title: sedanTier.cardTitle,
+    models: sedanTier.models,
+    image: sedanTier.image,
+    approxDailyPrice: `$${sedanTier.dailyUsd} / day`,
+    multiDayEstimate: `5 Days ${formatUsd(calculateMultiDayTotalUsd("sedan", 5))} • 7 Days ${formatUsd(calculateMultiDayTotalUsd("sedan", 7))}`,
+    passengers: sedanTier.passengersLabel,
+    luggage: sedanTier.luggageLabel,
     ratingScore: 4.96,
     reviewCount: 418,
     highlights: [
       "Includes Kandy / Nanu Oya → Ella scenic train station luggage relay",
-      "Includes fuel (125 km/day avg), tolls, parking & driver's food/accommodation"
+      `Includes fuel (${CANONICAL_KM_PER_DAY} km/day averaged), tolls, parking & driver's food/accommodation`
     ],
     redditFieldNote:
       "Book a 5- or 7-day circuit ending at your South Coast beach hotel so you never pay idle beach rest-day fees.",
@@ -186,14 +197,14 @@ const vehicleCards: VehicleCategoryCard[] = [
   {
     id: "vehicle-executive-minivan",
     tierKey: "minivan",
-    categoryBadge: "Category 3 • Family & Group Favorite",
-    title: "Executive Passenger Mini-Van + Chauffeur",
-    models: "Toyota KDH Flat-Roof / Toyota Noah",
-    image: "/assets/vehicles/executive-kdh-minivan.jpg",
-    approxDailyPrice: "$115 / day",
-    multiDayEstimate: "5 Days $575 • 7 Days $805",
-    passengers: "4–6 Passengers",
-    luggage: "6 Large Suitcases + Stroller / Surfboards",
+    categoryBadge: minivanTier.badge,
+    title: minivanTier.cardTitle,
+    models: minivanTier.models,
+    image: minivanTier.image,
+    approxDailyPrice: `$${minivanTier.dailyUsd} / day`,
+    multiDayEstimate: `5 Days ${formatUsd(calculateMultiDayTotalUsd("minivan", 5))} • 7 Days ${formatUsd(calculateMultiDayTotalUsd("minivan", 7))}`,
+    passengers: minivanTier.passengersLabel,
+    luggage: `${minivanTier.luggageLabel} + Stroller / Surfboards`,
     ratingScore: 4.97,
     reviewCount: 329,
     highlights: [
@@ -201,39 +212,39 @@ const vehicleCards: VehicleCategoryCard[] = [
       "Clean baby / toddler child safety seat pre-installed on advance request"
     ],
     redditFieldNote:
-      "Solves the #1 Reddit family travel problem: ample trunk room for 6 suitcases plus optional pre-fitted child car seats.",
+      "Solves the #1 family travel problem: ample trunk room for 6 suitcases plus optional pre-fitted child car seats.",
     trustBadges: [copy.noHotelsBadge, "Child Seat Available", "Train Luggage Relay"],
     href: "#uber-map-booking"
   },
   {
     id: "vehicle-grand-highroof-van",
     tierKey: "hiace",
-    categoryBadge: "Category 4 • Large Groups (6–9 Pax)",
-    title: "Grand High-Roof Commuter Van + Chauffeur",
-    models: "Toyota KDH High-Roof Commuter",
-    image: "/assets/vehicles/grand-highroof-van.jpg",
-    approxDailyPrice: "$130 / day",
-    multiDayEstimate: "5 Days $650 • 7 Days $910",
-    passengers: "6–9 Passengers",
-    luggage: "8–10 Large Suitcases (Dedicated Hold)",
+    categoryBadge: hiaceTier.badge,
+    title: hiaceTier.cardTitle,
+    models: hiaceTier.models,
+    image: hiaceTier.image,
+    approxDailyPrice: `$${hiaceTier.dailyUsd} / day`,
+    multiDayEstimate: `5 Days ${formatUsd(calculateMultiDayTotalUsd("hiace", 5))} • 7 Days ${formatUsd(calculateMultiDayTotalUsd("hiace", 7))}`,
+    passengers: hiaceTier.passengersLabel,
+    luggage: `${hiaceTier.luggageLabel} (Dedicated Hold)`,
     ratingScore: 4.95,
     reviewCount: 214,
     highlights: [
       "Stand-up high roof cabin with panoramic safari/mountain viewing glass",
-      "Includes fuel (125 km/day avg), tolls, parking & driver's food/accommodation"
+      `Includes fuel (${CANONICAL_KM_PER_DAY} km/day averaged), tolls, parking & driver's food/accommodation`
     ],
     redditFieldNote:
-      "Around ~$16/person per day when split across 8 travelers—cheaper and safer than booking multiple tuk-tuks or taxis.",
+      "Around ~$13/person per day when split across 8 travelers—cheaper and safer than booking multiple tuk-tuks or taxis.",
     trustBadges: [copy.noHotelsBadge, "8–10 Suitcase Hold", copy.verifiedCharter],
     href: "#uber-map-booking"
   },
   {
     id: "point-to-point-airport-transfers",
     categoryBadge: "Point-to-Point & Airport Express",
-    title: "Single Airport & City-to-City Transfers",
+    title: "Instant Map Booking — CMB Airport Transfers",
     models: "CMB Airport ↔ Galle, Mirissa, Sigiriya, Kandy, Ella",
     image: "/assets/vehicles/airport-transfer-pickup.jpg",
-    approxDailyPrice: "From ~$35 – $78",
+    approxDailyPrice: "From $57 – $88",
     multiDayEstimate: "Fixed Point-to-Point Transfer",
     passengers: "1–9 Passengers (Compact / Sedan / Van)",
     luggage: "Meet & Greet at CMB Arrivals Canopy",
@@ -288,7 +299,7 @@ const displayCards = compact ? vehicleCards.filter((card) => compactCardIds.has(
         class="btn btn--sm btn--primary"
         style="white-space:nowrap;"
       >
-        <span>Instant Airport Transfers: Book Transfer</span>
+        <span>Book CMB Airport Transfer Online</span>
         <span>↑</span>
       </a>
     </div>

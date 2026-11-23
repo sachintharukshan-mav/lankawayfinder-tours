@@ -6,6 +6,11 @@ Allow: /
 Disallow: /booking-confirmation/
 Disallow: /api/
 
+User-agent: Googlebot
+Allow: /
+Disallow: /booking-confirmation/
+Disallow: /api/
+
 # Answer Engine Optimization (AEO) Live Search & Citation Crawlers
 User-agent: OAI-SearchBot
 Allow: /

@@ -49,6 +49,7 @@ const meta = titles[lang] || titles.en;
   description={meta.desc}
   currentPath={`/${lang}/itineraries/`}
   lang={lang}
+  noindex={true}
 >
   <!-- Page Hero -->
   <section class="section section--cream" style="padding-top:clamp(4rem, 6vw, 5.5rem);padding-bottom:clamp(3rem, 5vw, 4.5rem);">
@@ -155,7 +156,7 @@ const meta = titles[lang] || titles.en;
         <span class="section-pill">{t("btn.calc_driver")}</span>
         <h2 class="section-title">Need a Custom Day Count or Vehicle?</h2>
         <p class="section-subtitle">
-          Calculate your exact vehicle category quote across all 4 vehicle tiers. Our private drivers cover up to 150 km per day averaged across your journey with zero hidden fees.
+          Calculate your exact vehicle category quote across all 4 vehicle tiers ($60–$130/day). Our private drivers cover up to 125 km per day averaged across your journey with zero hidden fees.
         </p>
       </div>
       <DriverFareCalculator lang={lang} />

@@ -1,3 +1,17 @@
+import {
+  CANONICAL_KM_PER_DAY,
+  FLEET_TIER_BY_KEY,
+  calculateMultiDayTotalUsd,
+  formatUsd,
+  type VehicleTierKey,
+} from "./fleetRates";
+
+function formatTierDaysRate(tierKey: VehicleTierKey, days: number): string {
+  const daily = FLEET_TIER_BY_KEY[tierKey].dailyUsd;
+  const total = calculateMultiDayTotalUsd(tierKey, days);
+  return `${formatUsd(total)} USD ($${daily}/day)`;
+}
+
 export interface ItineraryDay {
   day: number;
   title: string;
@@ -17,6 +31,9 @@ export interface ItineraryDay {
 export interface ItineraryData {
   slug: string;
   title: string;
+  seoTitle: string;
+  seoDescription: string;
+  updatedDate: string;
   shortTitle: string;
   durationDays: number;
   totalKm: string;
@@ -43,7 +60,10 @@ export interface ItineraryData {
 export const itinerariesData: ItineraryData[] = [
   {
     slug: "7-days-sri-lanka-car-and-driver-itinerary",
-    title: "7-Day Sri Lanka Classic Island Loop with Private Driver (2026–27)",
+    title: "7-Day Sri Lanka Classic Island Loop with Private Driver (2026)",
+    seoTitle: "7-Day Sri Lanka Car & Driver Loop (2026): Costs & Map",
+    seoDescription: "7-day Sri Lanka private driver loop: Sigiriya, Kandy, Ella, Yala & Galle. Fixed vehicle + driver fares ($420–$910), fuel, tolls & zero hotel bundling.",
+    updatedDate: "2026-11-23",
     shortTitle: "7-Day Classic Island Loop",
     durationDays: 7,
     totalKm: "~875 km",
@@ -52,10 +72,10 @@ export const itinerariesData: ItineraryData[] = [
     routeCorridor: "Colombo Airport (CMB) → Sigiriya → Kandy → Nuwara Eliya → Ella → Udawalawe Safari → Mirissa / Galle",
     image: "https://images.unsplash.com/photo-1586861635167-e5223aadc9fe?auto=format&fit=crop&w=1200&q=80",
     vehicleRates: {
-      compact: "$420 USD ($60/day)",
-      sedan: "$560 USD ($80/day)",
-      minivan: "$805 USD ($115/day)",
-      hiace: "$910 USD ($130/day)",
+      compact: formatTierDaysRate("compact", 7),
+      sedan: formatTierDaysRate("sedan", 7),
+      minivan: formatTierDaysRate("minivan", 7),
+      hiace: formatTierDaysRate("hiace", 7),
     },
     highlights: [
       "Climb Sigiriya Lion Rock at sunrise and Pidurangala for epic panoramic vistas",
@@ -164,7 +184,7 @@ export const itinerariesData: ItineraryData[] = [
     faqs: [
       {
         q: "How much does a private car and driver cost for this 7-day itinerary?",
-        a: "A comfortable air-conditioned hybrid sedan (Toyota Axio / Prius) costs $560 USD for all 7 days ($80/day). For 4–6 passengers, an executive mini-van is $805 USD total ($115/day). Fuel, expressway tolls, and the driver's own meals and lodging are completely covered."
+        a: `A comfortable air-conditioned hybrid sedan (Toyota Prius / Axio) costs $560 USD for all 7 days ($80/day). For 4–6 passengers, an executive mini-van is $805 USD total ($115/day). Fuel (${CANONICAL_KM_PER_DAY} km/day averaged), expressway tolls, and the driver's own meals and lodging are completely covered.`
       },
       {
         q: "Can we customize this itinerary or add extra beach days?",
@@ -174,7 +194,10 @@ export const itinerariesData: ItineraryData[] = [
   },
   {
     slug: "10-days-sri-lanka-classic-route-cost",
-    title: "10-Day Sri Lanka Grand Heritage & Wildlife Itinerary (2026–27)",
+    title: "10-Day Sri Lanka Grand Heritage & Wildlife Itinerary (2026)",
+    seoTitle: "10-Day Sri Lanka Private Driver Circuit (2026): Costs",
+    seoDescription: "10-day Sri Lanka grand heritage & safari chauffeur loop. Fixed 2026 vehicle + driver fares ($600–$1,300), fuel, tolls, driver lodging & zero detours.",
+    updatedDate: "2026-11-23",
     shortTitle: "10-Day Grand Circuit",
     durationDays: 10,
     totalKm: "~1,250 km",
@@ -183,10 +206,10 @@ export const itinerariesData: ItineraryData[] = [
     routeCorridor: "Negombo → Anuradhapura → Sigiriya → Kandy → Nuwara Eliya → Horton Plains → Ella → Yala → Mirissa → Galle → Colombo",
     image: "https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&fit=crop&w=1200&q=80",
     vehicleRates: {
-      compact: "$600 USD ($60/day)",
-      sedan: "$800 USD ($80/day)",
-      minivan: "$1,150 USD ($115/day)",
-      hiace: "$1,300 USD ($130/day)",
+      compact: formatTierDaysRate("compact", 10),
+      sedan: formatTierDaysRate("sedan", 10),
+      minivan: formatTierDaysRate("minivan", 10),
+      hiace: formatTierDaysRate("hiace", 10),
     },
     highlights: [
       "Sacred Bodhi Tree and towering white stupas of ancient Anuradhapura",
@@ -199,7 +222,7 @@ export const itinerariesData: ItineraryData[] = [
     roadAdvice: [
       "10 days allows a relaxed 2-night stay in Sigiriya, 2 nights in Ella, and 2 nights on the beach, reducing daily travel fatigue.",
       "Book Horton Plains early: Entry gate opens at 06:00 AM and clouds roll in over World's End by 09:30 AM.",
-      "1,250 km is included in our 10-day rate (125 km/day averaged), giving you generous headroom for dinner and excursion detours."
+      `1,250 km is included in our 10-day rate (${CANONICAL_KM_PER_DAY} km/day averaged), giving you generous headroom for dinner and excursion detours.`
     ],
     calculatorPreset: {
       itinerary: "10day",
@@ -280,7 +303,7 @@ export const itinerariesData: ItineraryData[] = [
         day: 8,
         title: "Descent to Yala National Park & Leopard Safari",
         driveTime: "3.5 Hours",
-        distance: "125 km",
+        distance: "128 km",
         route: "Ella → Ravana Falls → Wellawaya → Yala / Tissamaharama",
         morning: "Descend from Ella past Ravana Falls into the arid southern plains.",
         afternoon: "02:30 PM private 4x4 safari in Yala National Park tracking leopards, bears, and crocodiles.",
@@ -309,13 +332,16 @@ export const itinerariesData: ItineraryData[] = [
     faqs: [
       {
         q: "What is the total driver fare for this 10-day tour?",
-        a: "A comfortable Toyota hybrid sedan with driver is $800 USD ($80/day) for the entire 10 days. An executive KDH mini-van is $1,150 USD ($115/day) total. Includes fuel (up to 125 km/day avg), driver's food & accommodation, expressway tolls, and vehicle parking charges. Anything else is not included."
+        a: `A comfortable Toyota hybrid sedan with driver is $800 USD ($80/day) for the entire 10 days. An executive KDH mini-van is $1,150 USD ($115/day) total. Includes fuel (up to ${CANONICAL_KM_PER_DAY} km/day averaged), driver's food & accommodation, expressway tolls, and vehicle parking charges. Anything else is not included.`
       }
     ]
   },
   {
     slug: "5-days-sri-lanka-express-driver-route",
-    title: "5-Day Sri Lanka Highlights: Cultural Triangle & Hill Country Express (2026–27)",
+    title: "5-Day Sri Lanka Highlights: Cultural Triangle & Hill Country Express (2026)",
+    seoTitle: "5-Day Sri Lanka Private Driver Route (2026): From $300",
+    seoDescription: "5-day Sri Lanka chauffeur route: Sigiriya, Kandy, Ella train luggage relay & South Coast drop. Fixed vehicle + driver rates ($300–$650), tolls included.",
+    updatedDate: "2026-11-23",
     shortTitle: "5-Day Highlights Express",
     durationDays: 5,
     totalKm: "~625 km",
@@ -324,10 +350,10 @@ export const itinerariesData: ItineraryData[] = [
     routeCorridor: "CMB Airport → Sigiriya → Kandy → Nuwara Eliya → Colombo Airport / South Coast",
     image: "https://images.unsplash.com/photo-1566296314736-6eaac1ca0cb9?auto=format&fit=crop&w=1200&q=80",
     vehicleRates: {
-      compact: "$300 USD ($60/day)",
-      sedan: "$400 USD ($80/day)",
-      minivan: "$575 USD ($115/day)",
-      hiace: "$650 USD ($130/day)",
+      compact: formatTierDaysRate("compact", 5),
+      sedan: formatTierDaysRate("sedan", 5),
+      minivan: formatTierDaysRate("minivan", 5),
+      hiace: formatTierDaysRate("hiace", 5),
     },
     highlights: [
       "Sigiriya Lion Rock Fortress climb & Dambulla cave murals",
@@ -398,7 +424,7 @@ export const itinerariesData: ItineraryData[] = [
     faqs: [
       {
         q: "What is the cost for a 5-day car and driver?",
-        a: "A private hybrid sedan is $400 USD total ($80/day). An executive minivan is $575 USD total ($115/day). Includes all fuel, tolls, and driver lodging."
+        a: `A private hybrid sedan is $400 USD total ($80/day). An executive minivan is $575 USD total ($115/day). Includes all fuel (${CANONICAL_KM_PER_DAY} km/day averaged), tolls, and driver lodging.`
       }
     ]
   }

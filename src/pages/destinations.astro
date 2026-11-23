@@ -34,21 +34,29 @@ const regionHighlights: Record<string, string[]> = {
 ---
 
 <BaseLayout
-  title="Things to Do in Sri Lanka (2026): Top 5 Regional Corridors | LankaWayfinder"
-  description="Explore the best things to do in Sri Lanka: Yala Block 1 leopards, Sigiriya Lion Rock ($36 ticket), Ella Nine Arch Bridge, and Mirissa blue whale cruises."
+  title="Sri Lanka Things to Do (2026): Top 5 Travel Corridors"
+  description="Explore Sri Lanka top 5 travel corridors: Yala Block 1 leopards, Sigiriya Lion Rock ($36), Ella Nine Arch Bridge, Mirissa blue whales & Colombo transit."
   currentPath="/destinations/"
 >
   <!-- Page Hero -->
   <section class="section section--cream" style="padding-top:clamp(4rem, 6vw, 5.5rem);padding-bottom:clamp(3rem, 5vw, 4.5rem);">
     <div class="container">
       <div class="section-header section-header--left" style="max-width:820px;margin-bottom:0;">
+        <nav aria-label="Breadcrumb" style="font-size:0.875rem;color:var(--ink-muted);margin-bottom:1rem;display:flex;align-items:center;gap:0.5rem;" data-ui>
+          <a href="/" style="color:var(--accent-amber);font-weight:500;">Home</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page" style="color:var(--ink-primary);font-weight:600;">Things to Do</span>
+        </nav>
         <span class="section-pill">Explore Sri Lanka</span>
-        <h1 style="margin-bottom:1rem;">Things to Do &amp; Island Corridors</h1>
+        <h1 style="margin-bottom:0.65rem;">Things to Do &amp; Island Corridors</h1>
+        <p style="font-size:0.875rem;color:var(--ink-muted);margin:0 0 1.15rem 0;">
+          By <strong style="color:var(--ink-primary);">LankaWayfinder Dispatch Team</strong> • Updated <time datetime="2026-11-23">2026-11-23</time>
+        </p>
         <p class="section-subtitle">
           Sri Lanka's compact geography lets you journey from arid wildlife savannahs to mist-shrouded mountain peaks and tropical coral coastlines in just a few hours. Explore each regional corridor below.
         </p>
 
-        <!-- JSON-LD BreadcrumbList & ItemList Schema -->
+        <!-- JSON-LD BreadcrumbList, Article & ItemList Schema -->
         <script type="application/ld+json" set:html={JSON.stringify({
           "@context": "https://schema.org",
           "@graph": [
@@ -68,6 +76,25 @@ const regionHighlights: Record<string, string[]> = {
                   "item": "https://lankawayfinder.tours/destinations/"
                 }
               ]
+            },
+            {
+              "@type": "Article",
+              "headline": "Sri Lanka Things to Do (2026): Top 5 Travel Corridors",
+              "description": "Explore Sri Lanka top 5 travel corridors: Yala Block 1 leopards, Sigiriya Lion Rock ($36), Ella Nine Arch Bridge, Mirissa blue whales & Colombo transit.",
+              "datePublished": "2026-01-15",
+              "dateModified": "2026-11-23",
+              "author": {
+                "@type": "Organization",
+                "name": "LankaWayfinder Dispatch Team",
+                "url": "https://lankawayfinder.tours/"
+              },
+              "publisher": {
+                "@id": "https://lankawayfinder.tours/#organization"
+              },
+              "mainEntityOfPage": {
+                "@type": "WebPage",
+                "@id": "https://lankawayfinder.tours/destinations/"
+              }
             },
             {
               "@type": "ItemList",

@@ -1042,7 +1042,7 @@ const { lang = defaultLang } = Astro.props;
 </section>
 
 <script>
-  import L from "leaflet";
+  import type * as LeafletNS from "leaflet";
   import "leaflet/dist/leaflet.css";
   import {
     MultidayItineraryController,
@@ -5975,8 +5975,14 @@ const { lang = defaultLang } = Astro.props;
       }
     });
 
-    // Interactive Sri Lanka Map (Leaflet + Google Maps Tiles + Realtime Google Routes API v2 Sync)
-    function initInteractiveSriLankaMap() {
+    // Interactive Sri Lanka Map (Deferred Leaflet + Google Maps Tiles + Realtime Google Routes API v2 Sync)
+    let mapInitPromise: Promise<void> | null = null;
+    let realUpdateMapRoute: ((opts?: { isInitialBootstrap?: boolean; isBackgroundPrefetch?: boolean }) => Promise<void>) | null = null;
+    let realUpdateMultidayMap: ((snap?: MultidayStateSnapshot) => void) | null = null;
+    let realStartMultidayMapPick: ((dayIndex: number) => void) | null = null;
+    let realCancelMapPickMode: (() => void) | null = null;
+
+    function initInteractiveSriLankaMap(L: typeof LeafletNS) {
       const canvas = document.getElementById("lwf-google-map-canvas") as HTMLElement | null;
       const mapStage = document.getElementById("uber-map-stage");
       const roadBtn = document.getElementById("map-layer-road-btn");
@@ -6022,7 +6028,7 @@ const { lang = defaultLang } = Astro.props;
 
       let roadFellBackToCarto = false;
 
-      function attachTileFallback(primaryLayer: L.TileLayer, isSatelliteLayer = false) {
+      function attachTileFallback(primaryLayer: LeafletNS.TileLayer, isSatelliteLayer = false) {
         primaryLayer.on("tileerror", (ev: any) => {
           const tileEl = ev?.tile as HTMLImageElement | undefined;
           if (tileEl && tileEl.dataset.lwfRetried !== "1") {
@@ -6190,13 +6196,15 @@ const { lang = defaultLang } = Astro.props;
         syncPickHintText();
       }
 
-      (window as any).__lwfStartMultidayMapPick = (dayIndex: number) => {
+      realStartMultidayMapPick = (dayIndex: number) => {
         setMultidayMapPickDay(dayIndex);
       };
-      (window as any).__lwfCancelMapPickMode = () => {
+      realCancelMapPickMode = () => {
         setMapPickMode(null);
         setMultidayMapPickDay(null);
       };
+      (window as any).__lwfStartMultidayMapPick = realStartMultidayMapPick;
+      (window as any).__lwfCancelMapPickMode = realCancelMapPickMode;
 
       pickFromBtn?.addEventListener("click", (e) => {
         e.stopPropagation();
@@ -6226,7 +6234,7 @@ const { lang = defaultLang } = Astro.props;
         }
       });
 
-      map.on("click", async (ev: L.LeafletMouseEvent) => {
+      map.on("click", async (ev: LeafletNS.LeafletMouseEvent) => {
         if (currentTripMode === "multiday" && activeMultidayPickDayIndex !== null) {
           const targetDayIdx = activeMultidayPickDayIndex;
           setMultidayMapPickDay(null);
@@ -6511,9 +6519,10 @@ const { lang = defaultLang } = Astro.props;
         }
       }
 
-      (window as any).__lwfUpdateMultidayMap = (snap?: MultidayStateSnapshot) => {
+      realUpdateMultidayMap = (snap?: MultidayStateSnapshot) => {
         updateMultidayMapLayer(snap);
       };
+      (window as any).__lwfUpdateMultidayMap = realUpdateMultidayMap;
 
       const updateMapRoute = async (opts?: { isInitialBootstrap?: boolean; isBackgroundPrefetch?: boolean }) => {
         if (currentTripMode === "multiday") {
@@ -6742,6 +6751,7 @@ const { lang = defaultLang } = Astro.props;
         }
       };
 
+      realUpdateMapRoute = updateMapRoute;
       (window as any).__lwfUpdateGoogleMapRoute = updateMapRoute;
 
       if (!isMapNearViewport && typeof IntersectionObserver !== "undefined") {
@@ -6764,8 +6774,68 @@ const { lang = defaultLang } = Astro.props;
       updateMapRoute({ isInitialBootstrap: true });
     }
 
+    function ensureMapInitialized(): Promise<void> {
+      if (mapInitPromise) return mapInitPromise;
+      mapInitPromise = (async () => {
+        const leafletMod = await import("leaflet");
+        const L = ((leafletMod as any).default || leafletMod) as typeof LeafletNS;
+        initInteractiveSriLankaMap(L);
+      })().catch((err) => {
+        mapInitPromise = null;
+        console.warn("Deferred Leaflet map initialization failed:", err);
+      });
+      return mapInitPromise;
+    }
+
+    // Synchronous deferred hooks so any user interaction or route load before viewport entry hydrates Leaflet cleanly
+    (window as any).__lwfUpdateGoogleMapRoute = async (opts?: { isInitialBootstrap?: boolean; isBackgroundPrefetch?: boolean }) => {
+      await ensureMapInitialized();
+      if (realUpdateMapRoute) {
+        return realUpdateMapRoute(opts);
+      }
+    };
+    (window as any).__lwfUpdateMultidayMap = (snap?: MultidayStateSnapshot) => {
+      ensureMapInitialized().then(() => realUpdateMultidayMap?.(snap));
+    };
+    (window as any).__lwfStartMultidayMapPick = (dayIndex: number) => {
+      ensureMapInitialized().then(() => realStartMultidayMapPick?.(dayIndex));
+    };
+    (window as any).__lwfCancelMapPickMode = () => {
+      realCancelMapPickMode?.();
+    };
+
+    function scheduleDeferredMapLoad() {
+      const mapStageEl = document.getElementById("uber-map-stage");
+      const engineRoot = document.getElementById("uber-map-booking");
+      if (!mapStageEl) return;
+
+      const triggerLoad = () => {
+        ensureMapInitialized();
+      };
+
+      // Hydrate on first real interaction inside the booking widget (search input, tab switch, or map button click)
+      engineRoot?.addEventListener("pointerdown", triggerLoad, { once: true, capture: true, passive: true });
+      engineRoot?.addEventListener("focusin", triggerLoad, { once: true, capture: true });
+
+      // Hydrate automatically once the map stage enters (or is within 100px of) the viewport
+      if (typeof IntersectionObserver !== "undefined") {
+        const stageObserver = new IntersectionObserver(
+          (entries) => {
+            if (entries.some((entry) => entry.isIntersecting)) {
+              stageObserver.disconnect();
+              triggerLoad();
+            }
+          },
+          { rootMargin: "100px" }
+        );
+        stageObserver.observe(mapStageEl);
+      } else {
+        triggerLoad();
+      }
+    }
+
     updateBookingState(true);
-    initInteractiveSriLankaMap();
+    scheduleDeferredMapLoad();
     getLiveUsdToLkrRate().then((fx) => {
       syncStaticUsdLkrElements(fx.rate);
       if (Math.abs(fx.rate - usdToLkr) > 0.001) {
@@ -8855,6 +8925,7 @@ const { lang = defaultLang } = Astro.props;
   .uber-map-stage {
     position: relative;
     isolation: isolate;
+    contain: layout style paint;
     z-index: 1;
     border-radius: 16px;
     overflow: hidden;
@@ -8869,6 +8940,22 @@ const { lang = defaultLang } = Astro.props;
     height: 100%;
     border: none;
     display: block;
+    position: relative;
+  }
+
+  .lwf-google-map-canvas:empty::after {
+    content: "Interactive Sri Lanka route map ready — scroll or interact to load";
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem;
+    text-align: center;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: rgba(253, 249, 242, 0.72);
+    background: radial-gradient(circle at 50% 45%, rgba(36, 59, 69, 0.75) 0%, #16252B 100%);
   }
 
   .uber-map-overlay-card {

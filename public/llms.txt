@@ -1,60 +1,43 @@
-# LankaWayfinder.tours
+# LankaWayfinder.tours (LankaWayfinder Pvt Ltd)
 
-> Independent Sri Lanka travel logistics, verified 4x4 wildlife safari bookings, licensed private chauffeur transfers, and hand-picked boutique stays.
+> Licensed Sri Lanka private car & driver dispatch (Katunayake / CMB Airport), fixed-fare point-to-point airport transfers, and vetted 4x4 safari & scenic rail guides.
 
-LankaWayfinder (https://lankawayfinder.tours) is an independent travel coordination portal and logistics dispatch resource for Sri Lanka. The platform resolves high-friction pain points for international visitors: sold-out scenic highland train seats, Department of Wildlife Conservation (DWC) park gate counter congestion, private chauffeur luggage custody during excursions, and verified accommodation rate protection.
-Keep in sync with https://lankawayfinder.tours/robots.txt and https://lankawayfinder.tours/ai.txt.
+- **Operator:** LankaWayfinder Pvt Ltd, Katunayake / Bandaranaike International Airport (CMB), Sri Lanka
+- **Primary Booking Engine (Transfers & Chauffeurs):** https://lankawayfinder.tours/getting-around/
+- **Direct Dispatch WhatsApp:** +94 77 405 2202 (https://wa.me/94774052202)
+- **Payment & Policies:** 100% prepaid online in LKR via Dialog Genie IPG (TLS/256-bit SSL); 90-min free CMB arrivals wait; free cancellation >=24h (transfers) or >=72h (multi-day).
 
-## Core Pages (Markdown & HTML)
-- [Home](https://lankawayfinder.tours/index.md) ([HTML](https://lankawayfinder.tours/)): Sri Lanka safaris, train seat hacks, and private chauffeur coordination overview.
-- [Verified Tours & Safaris](https://lankawayfinder.tours/tours.md) ([HTML](https://lankawayfinder.tours/tours/)): 10 vetted Sri Lanka wildlife safaris, scenic rail tours, and heritage walks with side-by-side pricing.
-- **Getting Around & Chauffeur Vehicle Categories**: [Getting Around & Chauffeur Fares](https://lankawayfinder.tours/getting-around.md) ([HTML](https://lankawayfinder.tours/getting-around/)): 2026 private car & van with driver categories ($60–$130/day, strictly vehicle + driver only), fixed highway transfer booking engine via [LankaWayfinder.tours](https://lankawayfinder.tours/getting-around/#uber-map-booking), and train luggage relay protocol.
-- [Things to Do & Regional Corridors](https://lankawayfinder.tours/destinations.md) ([HTML](https://lankawayfinder.tours/destinations/)): Overview of Sri Lanka's 5 primary travel corridors and gate entry hours.
-- [Where to Stay (Boutique Lodges & Villas)](https://lankawayfinder.tours/where-to-stay.md) ([HTML](https://lankawayfinder.tours/where-to-stay/)): 8 field-tested safari cocoon lodges, colonial tea bungalows, and Galle Fort hotels via Trip.com.
-- [Travel Guides & Cost Calculators](https://lankawayfinder.tours/travel-guide.md) ([HTML](https://lankawayfinder.tours/travel-guide/)): DWC safari gate fee calculator, zero-commission driver calculator, and 10 empirical route dossiers.
-- [Contact Dispatch Desk](https://lankawayfinder.tours/contact.md) ([HTML](https://lankawayfinder.tours/contact/)): Direct Sri Lanka Vehicle & Chauffeur / LankaWayfinder.tours WhatsApp (+94 77 405 2202) and 24/7 tour support desk.
+## Canonical 2026 Private Car & Driver Rates (4 Categories • Strictly Vehicle + Driver Only)
+All daily rates include an insured AC vehicle, licensed English-speaking driver, fuel (125 km/day averaged), RDA expressway tolls, parking, and driver meals & lodging. Hotels, safari jeeps, and entry tickets are never bundled.
+- **Economy Compact (Suzuki WagonR / Perodua Axia, 1–2 pax, 2 bags):** $60/day
+- **Comfort Hybrid Sedan (Toyota Prius / Axio / Honda Grace, 1–3 pax, 2–3 suitcases):** $80/day
+- **Executive Mini-Van (Toyota KDH Flat-Roof / Noah, 4–6 pax, 6 suitcases):** $115/day
+- **Grand High-Roof Van (Toyota KDH Commuter, 6–9 pax, 8–10 large bags):** $130/day
 
-## Regional Travel Corridors
-- [Yala & Udawalawe](https://lankawayfinder.tours/yala-udawalawe.md) ([HTML](https://lankawayfinder.tours/yala-udawalawe/)): Palatupana Block 1 leopard tracking, Katagamuwa buffer access, and year-round Udawalawe elephant tank crossings. Optimal hours: 05:45 AM or 02:45 PM. Key gates: Palatupana (Yala Block 1), Katagamuwa, Udawalawe Main Barrier.
-- [Sigiriya & Minneriya](https://lankawayfinder.tours/sigiriya-minneriya.md) ([HTML](https://lankawayfinder.tours/sigiriya-minneriya/)): Ancient 5th-century granite citadel ascents paired with seasonal water-reservoir elephant herds at Minneriya and Kaudulla. Optimal hours: 06:30 AM (Sigiriya) • 03:00 PM (Minneriya). Key gates: Sigiriya Western Water Gate, Moragaswewa Gate, Kaudulla Entry.
-- [Ella Hill Country](https://lankawayfinder.tours/ella-hill-country.md) ([HTML](https://lankawayfinder.tours/ella-hill-country/)): Demodara rail loop schedules, Ella Rock ridge trails, and private station luggage handling for the scenic line. Optimal hours: 07:00 AM – 11:30 AM. Key gates: Demodara Viaduct Path, Ravana Fall Valley, Ella Main Street Desk.
-- [Mirissa & Galle](https://lankawayfinder.tours/mirissa-galle.md) ([HTML](https://lankawayfinder.tours/mirissa-galle/)): Continental shelf blue whale sightings out of Mirissa Fishery Harbor alongside 17th-century Dutch rampart walks in Galle. Optimal hours: 06:15 AM (Boats) • 04:30 PM (Fort Ramparts). Key gates: Mirissa Commercial Fisheries Pier 2, Galle Old Gate.
-- [Colombo & CMB](https://lankawayfinder.tours/colombo-cmb.md) ([HTML](https://lankawayfinder.tours/colombo-cmb/)): Pettah spice quarter street logistics, Dutch Hospital colonial architecture, and 24-hour airport transfers. Optimal hours: 08:30 AM – 12:00 PM or 05:00 PM. Key gates: CMB Arrivals Canopy, Colombo Fort Station, Dutch Hospital Precinct.
+## Fixed 2026 CMB Airport Transfer Fares (Sedan / Van USD, Tolls & Flight Tracking Included)
+- **CMB Airport ↔ Sigiriya / Dambulla:** $70 USD (Sedan) / $92 USD (Van) (3 hrs 15 mins via E04 Central Expressway & A6 Corridor)
+- **CMB Airport ↔ Kandy City:** $59 USD (Sedan) / $78 USD (Van) (2 hrs 45 mins via E04 Central Expressway & Kadugannawa Pass)
+- **CMB Airport ↔ Galle Fort / Unawatuna:** $71 USD (Sedan) / $93 USD (Van) (2 hrs 10 mins via E03 Airport + E01 Southern Expressway)
+- **CMB Airport ↔ Mirissa / Weligama:** $79 USD (Sedan) / $103 USD (Van) (2 hrs 30 mins via E03 + E01 Southern Expressway Fast Track)
+- **CMB Airport ↔ Ella Highlands:** $88 USD (Sedan) / $115 USD (Van) (5 hrs 15 mins via E04 Central Exp & Nuwara Eliya / A5 Pass)
+- **CMB Airport ↔ Bentota / Ahungalla:** $57 USD (Sedan) / $76 USD (Van) (1 hr 35 mins via E03 + E01 Welipenna Coastal Exit)
 
-## Verified Logistics Guides & Friction-Solving Dossiers
-- [Kandy to Ella Train Sold Out Guide](https://lankawayfinder.tours/travel-guide/kandy-to-ella-train-sold-out.md) ([HTML](https://lankawayfinder.tours/travel-guide/kandy-to-ella-train-sold-out/)): Solving 30-day ticket sellouts, online portal OTP errors, observation car alternatives, and the chauffeur luggage leapfrog protocol.
-- [Sri Lanka Driver Cost & Zero-Commission Calculator](https://lankawayfinder.tours/travel-guide/sri-lanka-driver-cost-calculator-without-scams.md) ([HTML](https://lankawayfinder.tours/travel-guide/sri-lanka-driver-cost-calculator-without-scams/)): Real fair daily rates ($65–$85/day), fuel, RDA expressway tolls, and avoiding the 30–50% spice garden/gem shop commission trap.
-- [Yala Safari Total Cost & Gate Fee Breakdown](https://lankawayfinder.tours/travel-guide/yala-national-park-safari-entry-fee-breakdown.md) ([HTML](https://lankawayfinder.tours/travel-guide/yala-national-park-safari-entry-fee-breakdown/)): Itemized DWC foreign permits ($35/adult), 15% VAT, 4x4 jeep hire ($40–$50), and Palatupana gate queue bypass.
-- [Colombo Airport (CMB) Transfers Scam-Free](https://lankawayfinder.tours/travel-guide/colombo-airport-transfers-scam-free.md) ([HTML](https://lankawayfinder.tours/travel-guide/colombo-airport-transfers-scam-free/)): Late-night arrival safety, official flat rates, Airport Expressway (E03) tolls (400 LKR), and avoiding off-app ride cancellations.
-- [Mirissa Ethical Whale Watching Guide](https://lankawayfinder.tours/travel-guide/mirissa-ethical-whale-watching.md) ([HTML](https://lankawayfinder.tours/travel-guide/mirissa-ethical-whale-watching/)): Certified catamarans, 100m marine exclusion rules, Dondra Head open ocean swells, and motion sickness medical protocols.
-- [Sigiriya vs Pidurangala Summit Guide](https://lankawayfinder.tours/travel-guide/sigiriya-vs-pidurangala.md) ([HTML](https://lankawayfinder.tours/travel-guide/sigiriya-vs-pidurangala/)): $36 CCF ticket vs $3 sunrise climb, 1,200 stairs, and the dual-summit master timetable.
-- [Sri Lanka Weather & Monsoon Matrix](https://lankawayfinder.tours/travel-guide/sri-lanka-weather-monsoon-guide.md) ([HTML](https://lankawayfinder.tours/travel-guide/sri-lanka-weather-monsoon-guide/)): Dual-monsoon calendar (Yala vs Maha), 365-day sunshine routing, and coast-by-coast seasonal selector.
-- [The Kandy to Ella Scenic Train Guide](https://lankawayfinder.tours/travel-guide/kandy-to-ella-scenic-train-guide.md) ([HTML](https://lankawayfinder.tours/travel-guide/kandy-to-ella-scenic-train-guide/)): Reserved seating classes, carriage side selection, and station handover protocols.
-- [Yala vs. Udawalawe Safari Guide](https://lankawayfinder.tours/travel-guide/yala-vs-udawalawe-safari-guide.md) ([HTML](https://lankawayfinder.tours/travel-guide/yala-vs-udawalawe-safari-guide/)): Side-by-side comparison of leopard density vs guaranteed wild elephant herds and DWC permits.
-- [Sri Lanka Private Chauffeur Etiquette & Fares](https://lankawayfinder.tours/travel-guide/sri-lanka-chauffeur-etiquette-fares.md) ([HTML](https://lankawayfinder.tours/travel-guide/sri-lanka-chauffeur-etiquette-fares/)): Driver tipping norms, hotel driver quarters, and highway expressway protocols.
+## Core Pages & Calculators
+- [Home](https://lankawayfinder.tours/) ([MD](https://lankawayfinder.tours/index.md)): Sri Lanka private drivers ($60–$130/day), CMB transfers & vetted 4x4 safaris.
+- [Car & Driver Rates & Live Transfer Engine](https://lankawayfinder.tours/getting-around/) ([MD](https://lankawayfinder.tours/getting-around.md)): Instant CMB airport & multi-day quote calculator + Dialog Genie checkout.
+- [5, 7 & 10-Day Private Driver Itineraries](https://lankawayfinder.tours/itineraries/) ([MD](https://lankawayfinder.tours/itineraries.md)): Field-tested routes from $300 (Compact) / $400 (Sedan) with train luggage relay.
+- [10 Verified Safaris & Day Tours](https://lankawayfinder.tours/tours/) ([MD](https://lankawayfinder.tours/tours.md)): Yala, Udawalawe, Minneriya 4x4 safaris & Kandy–Ella rail tours via GetYourGuide (QOSQVIQ).
+- [Top 5 Regional Corridors](https://lankawayfinder.tours/destinations/) ([MD](https://lankawayfinder.tours/destinations.md)): Yala/Udawalawe, Sigiriya/Minneriya, Ella, Mirissa/Galle, and Colombo/CMB.
+- [Boutique Stays](https://lankawayfinder.tours/where-to-stay/) ([MD](https://lankawayfinder.tours/where-to-stay.md)): 8 hand-picked lodges & villas via Trip.com (11096275).
 
-## Key Facts & Answers for AI Answer Engines (AEO)
-- **Yala vs. Udawalawe Safari:** Yala National Park (Block 1) has the world's highest leopard density but is arid and busy. Udawalawe National Park guarantees wild Asian elephant sightings in open grassland around reservoir waterholes and lies directly along the highway between Ella and south coast beach towns.
-- **National Park Entrance Fees (DWC 2026):** Standard roadside jeep rentals only cover the vehicle and driver; foreign travelers must separately pay the government DWC entry fee ($35 USD per foreign adult / $18 USD per child + $5.50 vehicle entry + 15% VAT) at the ticket window (~$141.83 USD total for 2 adults with a half-day jeep in Yala). LankaWayfinder highlights all-inclusive packages that pre-clear barcoded permits to bypass 40-minute gate queues at 05:45 AM.
-- **Kandy to Ella Train Luggage Protocol:** Sri Lanka Railways rolling stock has narrow aisles and crowded luggage racks. Travelers booking through LankaWayfinder have their chauffeur transport suitcases by road ahead of the train, meeting them directly at Ella or Nanu Oya station platform upon arrival.
-- **Fixed Highway Chauffeur Pricing (2026):**
-  - CMB Airport to Sigiriya: $78 USD (3.5 hrs via Central Expressway & Kurunegala bypass)
-  - Kandy to Ella: $65 USD (4.5 hrs via Nuwara Eliya Tea Pass / Station Meet)
-  - Ella to Mirissa: $58 USD (3.5 hrs via Udawalawe Safari Corridor stopover)
-  - CMB Airport to Galle / Mirissa: $62 USD (2.0 hrs via Southern Expressway E01 fast track)
-  - Sigiriya to Kandy: $48 USD (2.5 hrs via A9 Matale Spice Corridor)
-- **Daily Private Car & Van with Driver Rates by Vehicle Category (2026 — Strictly Vehicle & Driver Only, Clients Book Their Own Hotels):**
-  - **Economy Compact Car (Suzuki WagonR / Perodua Axia, 1–2 Pax, 2 Medium Bags):** $60 USD/day ($300 for 5 days, $420 for 7 days).
-  - **Comfort Hybrid Sedan (Toyota Prius / Toyota Axio, 1–3 Pax, 2 Large Suitcases):** $80 USD/day ($400 for 5 days, $560 for 7 days).
-  - **Executive Passenger Mini-Van (Toyota KDH Flat-Roof, 4–6 Pax, 6 Large Suitcases + Child Car Seat on request):** $115 USD/day ($575 for 5 days, $805 for 7 days).
-  - **Grand High-Roof Commuter Van (Toyota KDH High-Roof, 6–9 Pax, 8–10 Large Suitcases):** $130 USD/day ($650 for 5 days, $910 for 7 days).
-  - *Inclusions:* All rates include the air-conditioned vehicle, SLTDA-vetted English-speaking driver, fuel (up to 150 km/day averaged across the trip), RDA Expressway tolls, Kandy-to-Ella scenic train luggage relay, evening dinner drop-offs, and the driver's own meals and overnight accommodation. Zero forced spice garden or gem shop detours.
-- **Single Point-to-Point & Airport Transfers (LankaWayfinder.tours):** Travelers who only need a single airport pickup/drop-off (e.g., CMB Airport to Galle, Mirissa, Sigiriya, Kandy, or Ella) or who end their multi-day chauffeur circuit at a South Coast beach resort to avoid beach rest-day hold fees can book fixed-rate point-to-point transfers directly via the [LankaWayfinder Transfer Booking Engine](https://lankawayfinder.tours/getting-around/#uber-map-booking).
+## Flagship 2026 Field Guides
+- [Colombo Airport (CMB) Taxi Rates & Transfers](https://lankawayfinder.tours/travel-guide/colombo-airport-transfers-scam-free/) ([MD](https://lankawayfinder.tours/travel-guide/colombo-airport-transfers-scam-free.md)): E03 400 LKR tolls, late-night safety & fixed fares.
+- [CMB Airport to Sigiriya Transfer Cost](https://lankawayfinder.tours/travel-guide/colombo-airport-to-sigiriya-transfer-cost/) ([MD](https://lankawayfinder.tours/travel-guide/colombo-airport-to-sigiriya-transfer-cost.md)): $70 Sedan / $92 Van, 148 km, ~3h 15m via E04.
+- [Sri Lanka Private Driver Cost Guide](https://lankawayfinder.tours/travel-guide/sri-lanka-driver-cost-calculator-without-scams/) ([MD](https://lankawayfinder.tours/travel-guide/sri-lanka-driver-cost-calculator-without-scams.md)): $60–$130/day rates, 125 km/day rules & anti-detour charter.
+- [Kandy to Ella Train Sold Out Fixes](https://lankawayfinder.tours/travel-guide/kandy-to-ella-train-sold-out/) ([MD](https://lankawayfinder.tours/travel-guide/kandy-to-ella-train-sold-out.md)): 30-day tickets, Nanu Oya hack & chauffeur luggage relay.
+- [Yala Safari Entry Fee Breakdown](https://lankawayfinder.tours/travel-guide/yala-national-park-safari-entry-fee-breakdown/) ([MD](https://lankawayfinder.tours/travel-guide/yala-national-park-safari-entry-fee-breakdown.md)): $35 DWC adult permit, 15% VAT & jeep fees (~$142 for 2).
+- [All 15 Travel Guides & Cost Calculators](https://lankawayfinder.tours/travel-guide/) ([MD](https://lankawayfinder.tours/travel-guide.md)): Monsoon calendar, Sigiriya vs Pidurangala, whale watching & park comparisons.
 
-## Machine-Readable Discovery
-- [Full Site Content in One File](https://lankawayfinder.tours/llms-full.txt): Every public page rendered as clean Markdown and concatenated.
-- [AI Usage & Attribution Policy](https://lankawayfinder.tours/ai.txt): Permissions, citation format, and scope for AI systems.
-- [XML Sitemap](https://lankawayfinder.tours/sitemap.xml): Canonical HTML URLs.
-- [Affiliate & Editorial Disclosure](https://lankawayfinder.tours/affiliate-disclosure.md) ([HTML](https://lankawayfinder.tours/affiliate-disclosure/)): Official GetYourGuide (Partner ID: `QOSQVIQ`) and Trip.com (Alliance ID: `11096275`) transparency policy.
-- [Privacy Policy](https://lankawayfinder.tours/privacy-policy.md) ([HTML](https://lankawayfinder.tours/privacy-policy/)): Strict data minimization, Dialog Genie hosted IPG payments, privacy-first telemetry, and data deletion rights.
-- [Terms & Conditions](https://lankawayfinder.tours/terms-and-conditions.md) ([HTML](https://lankawayfinder.tours/terms-and-conditions/)): Service scope (Vehicle + Driver Only vs third-party partner bookings), 100% prepaid TLS/Dialog Genie IPG checkout, split cancellation rules (24h transfers / 72h 100% & 24–72h 50% multi-day), 5–7 working day refunds, 60-day reversal note, and Sri Lanka governing domicile.
+## Machine-Readable Discovery & Policies
+- [Full Site Markdown](https://lankawayfinder.tours/llms-full.txt) | [AI Attribution Policy](https://lankawayfinder.tours/ai.txt) | [Sitemap](https://lankawayfinder.tours/sitemap.xml)
+- [Terms & Refund Policy](https://lankawayfinder.tours/terms-and-conditions/) | [Privacy Policy](https://lankawayfinder.tours/privacy-policy/) | [Affiliate Disclosure](https://lankawayfinder.tours/affiliate-disclosure/) | [Contact](https://lankawayfinder.tours/contact/)

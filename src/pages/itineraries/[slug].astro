@@ -24,8 +24,8 @@ const waBookingUrl = `https://wa.me/94774052202?text=${encodeURIComponent(
 ---
 
 <BaseLayout
-  title={`${itinerary.title} | LankaWayfinder`}
-  description={`${itinerary.title}: ${itinerary.routeCorridor}. Estimated chauffeur cost: ${itinerary.vehicleRates.sedan}. Realistic driving times, day-by-day stops, and zero hotel lock-in.`}
+  title={itinerary.seoTitle || `${itinerary.title} | LankaWayfinder`}
+  description={itinerary.seoDescription || `${itinerary.title}: ${itinerary.routeCorridor}. Estimated chauffeur cost: ${itinerary.vehicleRates.sedan}.`}
   currentPath={`/itineraries/${itinerary.slug}/`}
   ogImage={itinerary.image}
   ogType="article"
@@ -53,7 +53,7 @@ const waBookingUrl = `https://wa.me/94774052202?text=${encodeURIComponent(
           {
             "@type": "ListItem",
             "position": 3,
-            "name": itinerary.title,
+            "name": itinerary.shortTitle,
             "item": `https://lankawayfinder.tours/itineraries/${itinerary.slug}/`
           }
         ]
@@ -63,18 +63,15 @@ const waBookingUrl = `https://wa.me/94774052202?text=${encodeURIComponent(
         "headline": itinerary.title,
         "description": itinerary.overview,
         "image": itinerary.image,
+        "datePublished": "2026-01-15",
+        "dateModified": itinerary.updatedDate || "2026-11-23",
         "author": {
           "@type": "Organization",
-          "name": "LankaWayfinder Route Intelligence Desk",
+          "name": "LankaWayfinder Dispatch Team",
           "url": "https://lankawayfinder.tours/"
         },
         "publisher": {
-          "@type": "Organization",
-          "name": "LankaWayfinder",
-          "logo": {
-            "@type": "ImageObject",
-            "url": "https://lankawayfinder.tours/favicon.svg"
-          }
+          "@id": "https://lankawayfinder.tours/#organization"
         },
         "mainEntityOfPage": {
           "@type": "WebPage",
@@ -110,9 +107,12 @@ const waBookingUrl = `https://wa.me/94774052202?text=${encodeURIComponent(
         <div style="display:inline-flex;gap:0.5rem;align-items:center;background:#EAF6EE;color:#0E6A3B;padding:0.35rem 0.85rem;border-radius:9999px;font-size:0.8125rem;font-weight:700;margin-bottom:0.75rem;">
           <span>Strictly Vehicle + Driver Only • You Book Your Own Hotels</span>
         </div>
-        <h1 style="font-size:clamp(1.85rem, 3.2vw, 2.75rem);color:var(--ink-primary);margin-bottom:1rem;">
+        <h1 style="font-size:clamp(1.85rem, 3.2vw, 2.75rem);color:var(--ink-primary);margin-bottom:0.65rem;">
           {itinerary.title}
         </h1>
+        <p style="font-size:0.875rem;color:var(--ink-muted);margin:0 0 1.15rem 0;">
+          By <strong style="color:var(--ink-primary);">LankaWayfinder Dispatch Team</strong> • Updated <time datetime={itinerary.updatedDate || "2026-11-23"}>{itinerary.updatedDate || "2026-11-23"}</time>
+        </p>
         <p style="font-size:1.125rem;color:var(--ink-muted);line-height:1.6;margin-bottom:1.5rem;">
           {itinerary.overview}
         </p>

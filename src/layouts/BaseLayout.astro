@@ -2,7 +2,16 @@
 import Navigation from "../components/Navigation.astro";
 import Footer from "../components/Footer.astro";
 import { languages, allLanguages, defaultLang, getPathWithoutLang, type SupportedLanguage } from "../i18n/languages";
+import { BRAND_ENTITY } from "../data/fleetRates";
 import "../styles/global.css";
+
+// Add verified external profile URLs once claimed/published (Google Business Profile, Viator, GetYourGuide Supplier, TripAdvisor).
+// Kept empty until live URLs exist so JSON-LD never emits invalid placeholder links.
+const BRAND_SAME_AS: string[] = [
+  // "https://maps.google.com/?cid=YOUR_GOOGLE_BUSINESS_PROFILE_ID",
+  // "https://www.getyourguide.com/...",
+  // "https://www.viator.com/...",
+];
 
 interface Props {
   title?: string;
@@ -56,18 +65,7 @@ const markdownUrl = `https://lankawayfinder.tours${markdownPath}`;
     {!noindex && <link rel="canonical" href={canonicalUrl} />}
     {!noindex && <link rel="alternate" type="text/markdown" href={markdownUrl} title={`${title} (Markdown)`} />}
 
-    <!-- Multilingual Alternates (hreflang) for Google & Bing -->
-    {!noindex && (
-      <>
-        <link rel="alternate" hreflang="en" href={`https://lankawayfinder.tours${cleanPath}`} />
-        <link rel="alternate" hreflang="de" href={`https://lankawayfinder.tours/de${cleanPath}`} />
-        <link rel="alternate" hreflang="fr" href={`https://lankawayfinder.tours/fr${cleanPath}`} />
-        <link rel="alternate" hreflang="ru" href={`https://lankawayfinder.tours/ru${cleanPath}`} />
-        <link rel="alternate" hreflang="it" href={`https://lankawayfinder.tours/it${cleanPath}`} />
-        <link rel="alternate" hreflang="es" href={`https://lankawayfinder.tours/es${cleanPath}`} />
-        <link rel="alternate" hreflang="x-default" href={`https://lankawayfinder.tours${cleanPath}`} />
-      </>
-    )}
+    <!-- Note: Non-English locales (/de/, /fr/, /ru/, /it/, /es/) are intentionally noindex, follow until full body translation is complete; omit hreflang links to noindex alternates so English canonicals remain clean and self-referencing. -->
 
     <!-- Google Fonts: Playfair Display + Inter (matching giliair.com aesthetic) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -120,20 +118,39 @@ const markdownUrl = `https://lankawayfinder.tours${markdownPath}`;
           }
         },
         {
-          "@type": ["Organization", "TravelAgency"],
+          "@type": ["Organization", "TravelAgency", "LocalBusiness"],
           "@id": "https://lankawayfinder.tours/#organization",
-          "name": "LankaWayfinder",
-          "url": "https://lankawayfinder.tours/",
+          "name": BRAND_ENTITY.legalName,
+          "alternateName": BRAND_ENTITY.brandName,
+          "url": `${BRAND_ENTITY.url}/`,
+          "telephone": BRAND_ENTITY.whatsappE164,
+          "priceRange": "$60-$130/day",
           "logo": {
             "@type": "ImageObject",
             "url": "https://lankawayfinder.tours/favicon.svg"
           },
-          "description": "Independent route intelligence, verified 4x4 safari jeeps, and private transfer logistics across Sri Lanka. Curated by licensed transport dispatchers.",
-          "areaServed": {
-            "@type": "Country",
-            "name": "Sri Lanka",
-            "sameAs": "https://en.wikipedia.org/wiki/Sri_Lanka"
+          "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Katunayake",
+            "addressRegion": "Western Province",
+            "addressCountry": "LK"
           },
+          "description": "Licensed Sri Lanka private car & driver dispatch (Katunayake / CMB Airport), fixed-fare point-to-point airport transfers ($60–$130/day fleet), and independently vetted 4x4 safari & scenic rail guides.",
+          "areaServed": [
+            {
+              "@type": "Country",
+              "name": "Sri Lanka",
+              "sameAs": "https://en.wikipedia.org/wiki/Sri_Lanka"
+            },
+            {
+              "@type": "Place",
+              "name": "Bandaranaike International Airport (CMB)"
+            },
+            {
+              "@type": "Place",
+              "name": "Katunayake"
+            }
+          ],
           "knowsAbout": [
             "Yala National Park Block 1 Leopard Safaris",
             "Udawalawe National Park Wild Elephant Safaris",
@@ -147,19 +164,22 @@ const markdownUrl = `https://lankawayfinder.tours${markdownPath}`;
           "contactPoint": [
             {
               "@type": "ContactPoint",
-              "contactType": "customer support",
-              "telephone": "+1-855-957-1272",
-              "url": "https://lankawayfinder.tours/contact/",
+              "contactType": "reservations",
+              "telephone": "+94-77-405-2202",
+              "url": BRAND_ENTITY.whatsappUrl,
+              "areaServed": "LK",
               "availableLanguage": ["English"]
             },
             {
               "@type": "ContactPoint",
-              "contactType": "reservations",
-              "telephone": "+49-151-23457858",
-              "url": "https://wa.me/4915123457858",
+              "contactType": "customer support",
+              "telephone": "+94-77-405-2202",
+              "url": "https://lankawayfinder.tours/contact/",
+              "areaServed": "LK",
               "availableLanguage": ["English"]
             }
           ],
+          ...(BRAND_SAME_AS.length > 0 ? { "sameAs": BRAND_SAME_AS } : {}),
           "publishingPrinciples": "https://lankawayfinder.tours/affiliate-disclosure/"
         }
       ]

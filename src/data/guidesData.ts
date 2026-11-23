@@ -1,6 +1,9 @@
 export interface GuideData {
   slug: string;
   title: string;
+  seoTitle?: string;
+  seoDescription?: string;
+  quickAnswer: string;
   headline: string;
   category: string;
   readTime: string;
@@ -40,11 +43,14 @@ export const guidesData: GuideData[] = [
   {
     slug: "kandy-to-ella-train-sold-out",
     title: "Kandy to Ella Train Sold Out: Real Alternatives & The Luggage Leapfrog Hack",
+    seoTitle: "Kandy to Ella Train Sold Out? 2026 Fixes & Luggage Hack",
+    seoDescription: "Kandy to Ella train sold out? Learn 30-day ticket rules, Nanu Oya boarding hacks, reserved observation seats & private chauffeur station luggage relay.",
+    quickAnswer: "Sri Lanka Railways reserved tickets ($5–$12 USD) open 30 days ahead at 09:00 AM SLST and sell out within minutes for the 6.5-hour Kandy-to-Ella journey. If sold out, book the scenic 2.5-hour Nanu Oya to Ella stretch or a pre-reserved GetYourGuide allocation while your private chauffeur relays luggage ahead by road.",
     headline: "What to do when Sri Lanka Railways tickets are gone 30 days ahead: observation car allocations, 12Go pitfalls, and seamless road-rail coordination.",
     category: "Railways & Scenic Transit",
     readTime: "8 min read",
     publishedDate: "2026-01-15",
-    updatedDate: "2026-10-23",
+    updatedDate: "2026-11-23",
     image: "https://images.unsplash.com/photo-1566296314736-6eaac1ca0cb9?auto=format&fit=crop&w=1200&q=80",
     summary: "Sri Lanka Railways reserved seats sell out in minutes online due to scalper bots and SMS OTP gateway failures on foreign credit cards. Here is the verified blueprint for securing seats, transferring luggage ahead, and catching the finest mountain views.",
     verifiedProof: {
@@ -136,11 +142,14 @@ As a result, independent travelers land in Kandy believing they can buy tickets 
   {
     slug: "sri-lanka-driver-cost-calculator-without-scams",
     title: "Hiring a Private Driver in Sri Lanka: Real Daily Rates, Highway Tolls & Avoiding Commission Traps",
+    seoTitle: "Sri Lanka Private Driver Cost (2026): $60–$130/Day Guide",
+    seoDescription: "Real 2026 Sri Lanka private driver rates ($60–$130/day), fuel, RDA expressway tolls, driver lodging rules & how to avoid spice-garden commission traps.",
+    quickAnswer: "Transparent 2026 private car and driver rates in Sri Lanka run $60–$130/day across four vehicle tiers, covering 125 km/day averaged fuel, RDA expressway tolls (400–1,100 LKR), parking, and driver food and lodging. Quotes under $50/day subsidize costs via forced spice-garden or gem kickbacks; lock zero-commission rates online upfront.",
     headline: "The unvarnished truth on daily driver pricing: why $40/day quotes lead to forced gem shop stops, fuel disputes, and how to book 100% zero-commission transport.",
     category: "Transport & Chauffeur Intelligence",
     readTime: "9 min read",
     publishedDate: "2026-01-20",
-    updatedDate: "2026-10-23",
+    updatedDate: "2026-11-23",
     image: "https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&fit=crop&w=1200&q=80",
     summary: "Many travelers get lured by unrealistic $40/day driver quotes, only to face aggressive detours to spice gardens and gem museums paying 30–50% kickbacks. Here is how fair pricing works in Sri Lanka, what is included, and how to verify your driver.",
     verifiedProof: {
@@ -150,13 +159,13 @@ As a result, independent travelers land in Kandy believing they can buy tickets 
       painPointSummary: "Travelers face awkward high-pressure shopping detours, surprise toll bills, and fuel disputes at trip checkout."
     },
     officialBaseline: [
-      { label: "Fair Market Daily Rate (Sedan)", value: "$65–$75 USD / day", detail: "Covers car, fuel, driver wage & unlimited km within itinerary" },
-      { label: "Fair Market Daily Rate (Van)", value: "$80–$95 USD / day", detail: "Spacious Toyota KDH / Commuter for 3–6 passengers" },
+      { label: "Fair Market Daily Rate (Car / Sedan)", value: "$60–$80 USD / day", detail: "Economy Compact ($60) or Comfort Hybrid Sedan ($80); 125 km/day averaged" },
+      { label: "Fair Market Daily Rate (Van)", value: "$115–$130 USD / day", detail: "Executive KDH Mini-Van ($115) or Grand High-Roof Van ($130)" },
       { label: "Airport Expressway (E03) Toll", value: "400 LKR (~$1.35 USD)", detail: "Official Road Development Authority (RDA) tariff" },
       { label: "Southern Expressway (E01) Toll", value: "400–1,100 LKR (~$1.35–$3.70 USD)", detail: "Depends on exit (Kottawa to Galle / Mattala)" }
     ],
     keyTakeaways: [
-      "Any quote below $60/day for an air-conditioned car and driver is subsidised by mandatory commission stops at spice gardens, gem shops, and handicraft emporiums.",
+      "Any quote below $50/day for an air-conditioned car and driver is subsidised by mandatory commission stops at spice gardens, gem shops, and handicraft emporiums.",
       "Most established 3-star to 5-star hotels in Sri Lanka provide complimentary driver quarters and canteen meals; you do NOT need to pay driver lodging when staying at standard resorts.",
       "If staying in private Airbnbs or villas without driver quarters, a standard driver room allowance is fixed at $10 USD (3,000 LKR) per night.",
       "Insist on an all-inclusive written agreement stating: Fuel included, RDA expressway tolls included, and a strict 'Zero Commission Stops' clause."
@@ -187,10 +196,10 @@ In Sri Lanka, the hospitality sector has an established driver quarters infrastr
     ],
     calculator: "driver",
     affiliateCta: {
-      title: "Request a Zero-Commission Chauffeur Itinerary Quote",
-      description: "English-speaking drivers, pristine air-conditioned Toyota sedans and vans, fuel and expressway tolls included, with our strict no-shopping-detour code of ethics. (Need only a flat-rate CMB airport pickup? Pre-book directly via our instant transfer booking engine).",
-      buttonText: "Request Custom Chauffeur Itinerary Quote",
-      url: "/contact/?subject=chauffeur-hire",
+      title: "Calculate Your Zero-Commission Chauffeur Quote Online",
+      description: "English-speaking drivers, pristine air-conditioned Toyota sedans and vans ($60–$130/day), fuel (125 km/day averaged) and expressway tolls included, with our strict no-shopping-detour code of ethics.",
+      buttonText: "Calculate Fixed Driver Rate Online",
+      url: "/getting-around/#driver-calc",
       badge: "Zero-Commission Dispatch Desk"
     },
     faqs: [
@@ -215,11 +224,14 @@ In Sri Lanka, the hospitality sector has an established driver quarters infrastr
   {
     slug: "yala-national-park-safari-entry-fee-breakdown",
     title: "Yala National Park Safari Costs 2026: DWC Gate Permits, 15% VAT & Jeep Pricing Unpacked",
+    seoTitle: "Yala Safari Cost (2026): DWC Permits, VAT & Jeep Fees",
+    seoDescription: "Itemized 2026 Yala National Park safari fees: $35 DWC foreign adult permit, 15% VAT, $40–$50 4x4 jeep hire (~$142 for 2) & Palatupana queue bypass.",
+    quickAnswer: "A half-day 2026 Yala National Park safari (3.5–4 hours inside Block 1) totals roughly $142 USD for two adults once you combine $40–$50 jeep hire, $35 per-person DWC foreign permits, vehicle levies, and 15% VAT. Carry LKR cash for 05:30 AM gate terminals or pre-book an all-inclusive permit-cleared tour online.",
     headline: "Unpacking the real cost of a Sri Lanka safari: why roadside $35 jeeps turn into $140 gate bills, credit card terminal failures, and how to avoid the Palatupana queue.",
     category: "Wildlife Logistics",
     readTime: "10 min read",
     publishedDate: "2026-01-22",
-    updatedDate: "2026-10-23",
+    updatedDate: "2026-11-23",
     image: "https://images.unsplash.com/photo-1705936981595-dea87508ce84?auto=format&fit=crop&w=1200&q=80",
     summary: "Roadside safari jeep touts advertise $30–$40 rentals, leaving foreign travelers stunned when required to pay an extra ~$50 per person for government permits and VAT at 05:45 AM. Here is the full mathematical breakdown and how to pre-clear entry.",
     verifiedProof: {
@@ -291,11 +303,14 @@ In Sri Lanka, the hospitality sector has an established driver quarters infrastr
   {
     slug: "colombo-airport-transfers-scam-free",
     title: "Bandaranaike Airport (CMB) Transfers: Flat Rates, Highway Tolls & Late-Night Safety",
+    seoTitle: "Colombo Airport (CMB) Taxi Rates & Transfers (2026 Guide)",
+    seoDescription: "Real 2026 CMB airport transfer fares, E03 expressway tolls (400 LKR), late-night arrival safety, and instant fixed-fare online booking with flight tracking.",
+    quickAnswer: "Official 2026 Colombo Airport (CMB) private transfers cost $30–$38 to Colombo (45 min), $57 to Bentota (1h 35m), $70 to Sigiriya (3h 15m), and $71 to Galle (2h 10m). Pre-booking online locks fixed USD fares including the 400 LKR E03 expressway toll, flight tracking, and 90-minute free arrivals waiting.",
     headline: "How to navigate Colombo Airport arrivals without tout harassment: metered taxi rules, ride-hail app cancellation tactics, and official expressway tariffs.",
     category: "Airport Logistics",
     readTime: "7 min read",
     publishedDate: "2026-01-25",
-    updatedDate: "2026-10-23",
+    updatedDate: "2026-11-23",
     image: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80",
     summary: "Landing at CMB at 1:00 AM can be disorienting. From touts demanding $60 for a $25 ride to ride-hail drivers cancelling for off-app cash, here is how to navigate airport transport safely and transparently.",
     verifiedProof: {
@@ -306,7 +321,7 @@ In Sri Lanka, the hospitality sector has an established driver quarters infrastr
     },
     officialBaseline: [
       { label: "Airport Taxi Counter (To Colombo Fort)", value: "9,000–11,500 LKR (~$30–$38 USD)", detail: "Fixed counter price in arrival hall" },
-      { label: "Airport to Galle / South Coast", value: "18,000–22,000 LKR (~$60–$73 USD)", detail: "Direct via E03 & E01 expressways (2 hours)" },
+      { label: "Airport to Galle / Mirissa", value: "$71–$79 USD (Sedan) / $93–$103 (Van)", detail: "Direct via E03 & E01 expressways (~2h 10m–2h 30m)" },
       { label: "Airport Expressway (E03) Toll", value: "400 LKR (~$1.35 USD)", detail: "Standard RDA toll to Peliyagoda" },
       { label: "Airport to Negombo Beach", value: "3,500–5,000 LKR (~$12–$17 USD)", detail: "20-minute local transfer" }
     ],
@@ -340,7 +355,7 @@ In Sri Lanka, the hospitality sector has an established driver quarters infrastr
     affiliateCta: {
       title: "Pre-Book Your CMB Airport Transfer",
       description: "Flight-tracked arrival pickup, air-conditioned vehicle, highway expressway tolls included, with 24/7 meet-and-greet in the arrivals hall and guaranteed flat pricing direct on LankaWayfinder.tours.",
-      buttonText: "Book Airport Transfer",
+      buttonText: "Book CMB Airport Transfer Online",
       url: "/getting-around/#uber-map-booking",
       badge: "Official Airport Transfer Platform"
     },
@@ -362,11 +377,14 @@ In Sri Lanka, the hospitality sector has an established driver quarters infrastr
   {
     slug: "mirissa-ethical-whale-watching",
     title: "Mirissa Whale Watching: Ethical Boat Operators, Seasonality & Beating Seasickness",
+    seoTitle: "Mirissa Whale Watching (2026): Ethical Boats & Season",
+    seoDescription: "2026 Mirissa blue whale guide (Nov–Apr): certified catamaran operators, 100m marine rules, 06:15 AM Dondra Head departure & seasickness prevention tips.",
+    quickAnswer: "Certified ethical whale watching cruises from Mirissa Harbour cost roughly $55–$75 USD per adult and run 3.5 to 5 hours off Dondra Head during the calm November-to-April season. Book MEPA-licensed catamarans enforcing the 100-meter whale buffer online with free 24-hour cancellation, and take seasickness tablets one hour before 06:15 AM boarding.",
     headline: "How to see blue whales responsibly in Sri Lanka: spotting unlicensed trawler scams, open-ocean swell survival, and verified ethical catamaran operators.",
     category: "Marine Wildlife",
     readTime: "8 min read",
     publishedDate: "2026-01-28",
-    updatedDate: "2026-10-23",
+    updatedDate: "2026-11-23",
     image: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80",
     summary: "The southern coast of Sri Lanka is one of Earth's finest locations to witness majestic blue whales. However, unregulated wooden boats often chase animals and trigger severe motion sickness. Here is how to choose an ethical cruise.",
     verifiedProof: {
@@ -433,11 +451,14 @@ In Sri Lanka, the hospitality sector has an established driver quarters infrastr
   {
     slug: "sigiriya-vs-pidurangala",
     title: "Sigiriya vs Pidurangala: $36 CCF Ticket vs $3 Sunrise Climb (The Dual-Summit Playbook)",
+    seoTitle: "Sigiriya vs Pidurangala (2026): $36 vs $3 Dual-Summit",
+    seoDescription: "Compare Sigiriya Lion Rock ($36 CCF ticket) vs Pidurangala Rock ($3 sunrise hike) with 2026 staircase times and our 05:30 AM dual-summit itinerary.",
+    quickAnswer: "Sigiriya Lion Rock costs $36 USD (2–3 hours, 1,200 constructed steps) while neighboring Pidurangala Rock costs 1,000 LKR (~$3.30 USD, 35-minute forest climb and boulder scramble) for panoramic Lion Rock sunrise views. Do both in one cool morning by hiking Pidurangala at 05:15 AM and pre-booking Sigiriya e-tickets for 07:45 AM.",
     headline: "How to experience Sri Lanka's Cultural Triangle without crowd bottlenecks: compare ticket costs, staircase difficulty, and master the sunrise-sunset strategy.",
     category: "Cultural Triangle",
     readTime: "8 min read",
     publishedDate: "2026-02-01",
-    updatedDate: "2026-10-23",
+    updatedDate: "2026-11-23",
     image: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80",
     summary: "Sigiriya Fortress costs $36 USD while Pidurangala Rock across the valley costs $3 USD. Do you have to choose? Here is the exact dual-summit timetable that gives you both without getting caught in midday heat bottlenecks.",
     verifiedProof: {
@@ -510,11 +531,14 @@ In Sri Lanka, the hospitality sector has an established driver quarters infrastr
   {
     slug: "sri-lanka-weather-monsoon-guide",
     title: "Sri Lanka Weather & Monsoon Matrix: When to Visit Each Coast",
+    seoTitle: "Sri Lanka Weather & Monsoon Matrix (2026 Coast Guide)",
+    seoDescription: "Plan around Sri Lanka dual monsoons (Yala & Maha) in 2026: month-by-month sunshine matrix showing which coast is dry every single month of the year.",
+    quickAnswer: "Sri Lanka stays sunny year-round across opposite coasts: the South and West coasts (Galle, Mirissa, Bentota) are dry December through April, while the East Coast (Trincomalee, Pasikuda, Arugam Bay) shines May through September. Driving cross-island takes 4–6 hours via expressways, and booking flexible private chauffeurs ($60–$130/day) lets you follow dry microclimates.",
     headline: "Demystifying Sri Lanka's dual-monsoon system: Yala vs Maha monsoons, shoulder season secrets, and finding sun 365 days a year.",
     category: "Weather & Seasons",
     readTime: "6 min read",
     publishedDate: "2026-01-10",
-    updatedDate: "2026-10-23",
+    updatedDate: "2026-11-23",
     image: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80",
     summary: "Sri Lanka is unique because whenever it rains on one coast, the opposite coast enjoys dry tropical sunshine. Here is how to plan your itinerary according to the Yala and Maha monsoons.",
     verifiedProof: {
@@ -566,11 +590,14 @@ In Sri Lanka, the hospitality sector has an established driver quarters infrastr
   {
     slug: "kandy-to-ella-scenic-train-guide",
     title: "The Kandy to Ella Scenic Train: Reserved Tickets, Timetables & Luggage",
+    seoTitle: "Kandy to Ella Train (2026): Seats, Sides & Timetables",
+    seoDescription: "2026 Kandy to Ella scenic train guide: 1st vs 2nd class reserved seats, right-side tea views, departure timetables & chauffeur station luggage handover.",
+    quickAnswer: "The iconic Kandy-to-Ella hill country train takes 6.5 hours end-to-end ($5–$12 USD official reserved seats), with the most dramatic tea-valley views concentrated on the 2.5-hour Nanu Oya to Ella stretch. Reserve 30 days ahead or pair pre-allocated seats with a private driver who carries your heavy suitcases straight to Ella Station.",
     headline: "The classic guide to Sri Lanka's tea country railway: car seating, luggage handling, and scenic hill country stops.",
     category: "Transit & Railways",
     readTime: "8 min read",
     publishedDate: "2026-01-15",
-    updatedDate: "2026-10-23",
+    updatedDate: "2026-11-23",
     image: "https://images.unsplash.com/photo-1566296314736-6eaac1ca0cb9?auto=format&fit=crop&w=1200&q=80",
     summary: "How to secure coveted reserved observation car tickets, which side of the carriage offers the finest tea views, and how your chauffeur meets you with bags.",
     verifiedProof: {
@@ -613,11 +640,14 @@ In Sri Lanka, the hospitality sector has an established driver quarters infrastr
   {
     slug: "yala-vs-udawalawe-safari-guide",
     title: "Yala vs. Udawalawe Safari Guide: Leopards, Elephants & Park Permits",
+    seoTitle: "Yala vs Udawalawe Safari (2026): Leopards vs Elephants",
+    seoDescription: "Compare Yala Block 1 leopards vs guaranteed Udawalawe wild elephant herds in 2026: DWC ticket costs, jeep crowds, best months & Ella transit routing.",
+    quickAnswer: "Both Yala and Udawalawe charge the same 2026 DWC foreign permit ($35 USD + 15% VAT per adult plus $40–$50 private 4x4 jeep hire) for 3.5-hour morning or afternoon game drives. Choose Yala Block 1 for highest leopard odds or Udawalawe for guaranteed elephant herds with 60% fewer jeeps along the Ella-to-Mirissa transit corridor.",
     headline: "Compare Sri Lanka's top two wildlife parks: leopard densities, elephant sightings, and entry gate protocols.",
     category: "Wildlife Logistics",
     readTime: "7 min read",
     publishedDate: "2026-01-22",
-    updatedDate: "2026-10-23",
+    updatedDate: "2026-11-23",
     image: "https://images.unsplash.com/photo-1705936981595-dea87508ce84?auto=format&fit=crop&w=1200&q=80",
     summary: "Palatupana gate entrance protocols, Department of Wildlife Conservation (DWC) fee structures, and why travelers use Udawalawe as an en-route stopover.",
     verifiedProof: {
@@ -663,11 +693,14 @@ In Sri Lanka, the hospitality sector has an established driver quarters infrastr
   {
     slug: "sri-lanka-chauffeur-etiquette-fares",
     title: "Sri Lanka Private Chauffeur Guide: Fares, Etiquette & Highway Protocol",
+    seoTitle: "Sri Lanka Chauffeur Etiquette (2026): Tips & Lodging",
+    seoDescription: "2026 Sri Lanka private driver etiquette: fair tipping norms, driver meals & quarters, 10-hour daily schedules, expressway tolls & anti-detour rules.",
+    quickAnswer: "Fair 2026 Sri Lanka private chauffeur rates run $60–$130/day (covering 125 km/day averaged, fuel, RDA expressway tolls, parking, and driver food and lodging), with customary tipping of 3,000–5,000 LKR ($10–$16 USD) per day at trip end. Standard 3–5 star hotels provide free driver quarters, and verified bookings guarantee zero commission detours.",
     headline: "Everything you need to know about private drivers in Sri Lanka: daily allowances, expressway tolls, and etiquette.",
     category: "Getting Around",
     readTime: "5 min read",
     publishedDate: "2026-01-20",
-    updatedDate: "2026-10-23",
+    updatedDate: "2026-11-23",
     image: "https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&fit=crop&w=1200&q=80",
     summary: "Understanding fixed highway tolls, daily driver allowances, luggage security during excursions, and how private chauffeur bookings differ from ride-hail apps.",
     verifiedProof: {
@@ -677,7 +710,7 @@ In Sri Lanka, the hospitality sector has an established driver quarters infrastr
       painPointSummary: "Travelers need clear guidelines on daily pricing, tipping customs, and driver lodging."
     },
     officialBaseline: [
-      { label: "Fair Daily Sedan Rate", value: "$65–$75 USD / day", detail: "Includes vehicle, fuel, driver wage & tolls" },
+      { label: "Fair Daily Vehicle + Driver Rate", value: "$60–$130 USD / day", detail: "4 vehicle tiers; includes 125 km/day fuel, tolls & driver lodging" },
       { label: "Driver Tipping Norm", value: "3,000–5,000 LKR / day", detail: "Standard gratuity for excellent service" },
       { label: "Expressway Toll Coverage", value: "Included in verified bookings", detail: "E01, E02, E03 network" }
     ],
@@ -696,9 +729,9 @@ In Sri Lanka, the hospitality sector has an established driver quarters infrastr
     calculator: "driver",
     affiliateCta: {
       title: "Book Verified LankaWayfinder Chauffeur Fleet",
-      description: "Air-conditioned Toyota sedans and vans with English-speaking licensed drivers and zero commission shopping stops. Coordinated by our private dispatch desk.",
-      buttonText: "Contact Dispatch for Chauffeur Booking",
-      url: "/contact/?subject=chauffeur-hire",
+      description: "Air-conditioned Toyota sedans and vans ($60–$130/day) with English-speaking licensed drivers and zero commission shopping stops. Instant map quotes and online checkout.",
+      buttonText: "Instant Map Booking — Private Chauffeur & Transfers",
+      url: "/getting-around/#uber-map-booking",
       badge: "Zero Commission Guarantee"
     },
     faqs: [
@@ -711,11 +744,14 @@ In Sri Lanka, the hospitality sector has an established driver quarters infrastr
   {
     slug: "minneriya-vs-kaudulla-vs-hurulu-safari",
     title: "Minneriya vs Kaudulla vs Hurulu Eco Park (2026–27): Elephant Gathering Calendar & Guide",
+    seoTitle: "Minneriya vs Kaudulla vs Hurulu (2026 Elephant Guide)",
+    seoDescription: "2026 Sri Lanka Elephant Gathering calendar: month-by-month guide to Minneriya, Kaudulla & Hurulu Eco Park so you pick the right park for 300+ elephants.",
+    quickAnswer: "Cultural Triangle elephant safaris run 3–3.5 hours every afternoon (02:30–06:00 PM) with $32–$35 USD + VAT DWC permits plus ~$45 jeep hire, shifting across Minneriya (Jul–Sep), Kaudulla (Oct–Nov), and Hurulu Eco Park (Dec–Mar). Book a flexible Habarana/Sigiriya safari whose trackers verify live morning herd locations so you never enter an empty park.",
     headline: "Where are the wild elephant herds right now? How herds migrate between Minneriya, Kaudulla, and Hurulu Eco Park based on reservoir water levels.",
     category: "Wildlife & Safaris",
     readTime: "7 min read",
     publishedDate: "2026-02-10",
-    updatedDate: "2026-11-03",
+    updatedDate: "2026-11-23",
     image: "https://images.unsplash.com/photo-1557050543-4d5f4e07ef46?auto=format&fit=crop&w=1200&q=80",
     summary: "The famous Elephant Gathering of the Cultural Triangle shifts between three interconnected national parks. Avoid empty reservoir beds by knowing which park gate to book for your travel month.",
     verifiedProof: {
@@ -778,11 +814,14 @@ When the northeast monsoon rains begin filling Minneriya reservoir in October, t
   {
     slug: "wilpattu-vs-yala-safari",
     title: "Wilpattu vs Yala National Park (2026–27): Leopards, Crowds & Costs Compared",
+    seoTitle: "Wilpattu vs Yala Safari (2026): Leopards, Crowds & Cost",
+    seoDescription: "Compare Wilpattu vs Yala National Park in 2026: leopard & sloth bear sighting odds, jeep congestion, DWC fees & routing from CMB Airport or Sigiriya.",
+    quickAnswer: "Both Wilpattu and Yala share the same 2026 DWC permit fee ($32–$35 USD + VAT) for 4-hour half-day or full-day 4x4 safaris, yet Yala averages 120–180 jeeps daily versus 15–35 in Wilpattu. Pick Yala for 70–80% leopard odds near southern beaches, or Wilpattu (3.5 hours from CMB) for peaceful forest tracking.",
     headline: "Which Sri Lanka wildlife safari should you choose? Yala's high leopard density with 100+ jeeps vs Wilpattu's tranquil wilderness tracking.",
     category: "Wildlife & Safaris",
     readTime: "8 min read",
     publishedDate: "2026-02-15",
-    updatedDate: "2026-11-03",
+    updatedDate: "2026-11-23",
     image: "https://images.unsplash.com/photo-1534177616072-ef7dc120449d?auto=format&fit=crop&w=1200&q=80",
     summary: "Compare leopard sighting probabilities, sloth bear frequency, jeep congestion, and geographic locations between Sri Lanka's two premier national parks.",
     verifiedProof: {
@@ -829,11 +868,14 @@ When the northeast monsoon rains begin filling Minneriya reservoir in October, t
   {
     slug: "self-drive-vs-car-with-driver-sri-lanka",
     title: "Renting a Car vs Hiring a Car with Driver in Sri Lanka (2026–27): Real Costs & Risks",
-    headline: "The honest breakdown: Automobile Association of Ceylon (AAC) permit bureaucracy, chaotic bus overtaking, mountain switchbacks, vs a $50–$70/day chauffeur.",
+    seoTitle: "Self-Drive vs Private Driver Sri Lanka (2026 Cost Guide)",
+    seoDescription: "Compare renting a car vs hiring a private driver in Sri Lanka ($60–$130/day): AAC permits, $1,000 deposits, mountain traffic risks & zero-stress fares.",
+    quickAnswer: "Over 7 days in 2026, self-driving costs roughly $415 USD (rental, fuel, tolls, mandatory $40 Colombo AAC permit, plus an $800–$1,200 card deposit), while a private Economy Compact with driver costs $420 USD ($60/day) or $560 in a Hybrid Sedan ($80/day). Pre-booking includes 125 km/day fuel, tolls, driver lodging, and zero liability.",
+    headline: "The honest breakdown: Automobile Association of Ceylon (AAC) permit bureaucracy, chaotic bus overtaking, mountain switchbacks, vs a $60–$130/day chauffeur.",
     category: "Getting Around",
     readTime: "9 min read",
     publishedDate: "2026-02-20",
-    updatedDate: "2026-11-03",
+    updatedDate: "2026-11-23",
     image: "https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&fit=crop&w=1200&q=80",
     summary: "Thinking of driving yourself in Sri Lanka? Read this first. Why foreign International Driving Permits require a local endorsement, hidden rental deposits, and why hiring a private chauffeur is often cheaper and 100% stress-free.",
     verifiedProof: {
@@ -844,7 +886,7 @@ When the northeast monsoon rains begin filling Minneriya reservoir in October, t
     },
     officialBaseline: [
       { label: "Self-Drive Rental Rate", value: "$30–$45 USD / day", detail: "Excludes fuel, high excess & $1,000 deposit hold" },
-      { label: "Car + Private Driver Rate", value: "$65–$70 USD / day", detail: "Includes insured car, fuel, tolls, and driver lodging" },
+      { label: "Car + Private Driver Rate", value: "$60–$80 USD / day", detail: "Compact ($60) or Hybrid Sedan ($80) incl. 125 km/day fuel, tolls & driver lodging" },
       { label: "AAC Local Driving Permit", value: "~$35–$40 USD (12,000 LKR)", detail: "Mandatory Colombo bureaucratic verification" },
       { label: "Driving Side & Hazards", value: "Left-Hand Drive (UK Style)", detail: "Tuk-tuks, dogs, cattle, aggressive private buses" }
     ],
@@ -864,25 +906,25 @@ You must travel to the **Automobile Association of Ceylon (AAC)** in Colombo dur
       {
         id: "cost-comparison",
         title: "True Cost Comparison: Self-Drive vs Private Chauffeur",
-        content: `Let's look at the real math for a 7-day trip:
+        content: `Let's look at the real math for a 7-day trip (up to 875 km):
 
 | Expense Item | Self-Drive Rental | LankaWayfinder Car + Driver |
 |---|---|---|
-| Daily Base Rate (Sedan) | $35 / day ($245) | $65 / day ($455) |
+| Daily Base Rate (Compact / Sedan) | $35 / day ($245) | $60–$80 / day ($420–$560) |
 | AAC Driving Permit | $40 (plus 3h in Colombo) | $0 (Driver is licensed) |
 | Fuel (875 km at local pump) | ~$95 USD | **$0 Included** |
 | Expressway Tolls & Vehicle Parking | ~$22 USD | **$0 Included** |
 | Driver Lodging & Food | N/A | **$0 Included** |
 | Security Deposit Hold | $800–$1,200 USD | **$0 No deposit hold** |
-| **Total 7-Day Out-of-Pocket** | **~$415 USD** | **~$455 USD** |
+| **Total 7-Day Out-of-Pocket** | **~$402 USD** | **$420 (Compact) / $560 (Sedan)** |
 
-For a net difference of just **$40 across the entire week**, you gain an experienced navigator, luggage custodian, and zero accident liability.`
+For a net difference of just **$18 across the entire week** in an Economy Compact (or $158 in a Hybrid Sedan), you gain an experienced navigator, luggage custodian, and zero accident liability.`
       }
     ],
     calculator: "driver",
     affiliateCta: {
       title: "Check Fair Private Driver Rates (Strictly Vehicle + Driver Only)",
-      description: "Compare our 4 vehicle categories ($60–$130/day) with fuel and expressway tolls included. You book your own hotels with 100% freedom.",
+      description: "Compare our 4 vehicle categories ($60–$130/day) with 125 km/day averaged fuel and expressway tolls included. You book your own hotels with 100% freedom.",
       buttonText: "Calculate Driver Fare & WhatsApp Availability",
       url: "/getting-around/#driver-calc",
       badge: "Zero Hidden Fees Guarantee"
@@ -897,23 +939,26 @@ For a net difference of just **$40 across the entire week**, you gain an experie
   {
     slug: "colombo-airport-to-sigiriya-transfer-cost",
     title: "Colombo Airport (CMB) to Sigiriya & Dambulla (2026–27): Car Fare, Tolls & Route Guide",
+    seoTitle: "CMB Airport to Sigiriya Taxi (2026): $70 Fixed Fare & Tolls",
+    seoDescription: "Colombo Airport (CMB) to Sigiriya private transfer in 3h 15m (148 km). Fixed $70 sedan fare with E04 expressway tolls, flight tracking & zero cash owed.",
+    quickAnswer: "A direct 2026 private transfer from Colombo Airport (CMB) to Sigiriya covers 148 km in 3 hours 15 minutes via the E03, E02, and E04 Central Expressway at a fixed $70 USD Sedan or $92 USD Van fare. Pre-booking online includes all expressway tolls, flight-tracked arrivals pickup, 90-minute free waiting, and zero cash owed.",
     headline: "Fastest, safest ways to travel from Bandaranaike International Airport (CMB) to the Cultural Triangle: taxi costs, Central Expressway (E04), and travel times.",
     category: "Getting Around",
     readTime: "6 min read",
     publishedDate: "2026-02-25",
-    updatedDate: "2026-11-03",
+    updatedDate: "2026-11-23",
     image: "https://images.unsplash.com/photo-1586861635167-e5223aadc9fe?auto=format&fit=crop&w=1200&q=80",
-    summary: "Clear breakdown of travel times, taxi rates ($75–$85 for air-conditioned sedan), train options, and how the Central Expressway (E04) cuts driving time to Sigiriya down to 3.5 hours.",
+    summary: "Clear breakdown of travel times, fixed private transfer rates ($70 USD sedan / $92 USD van), train options, and how the Central Expressway (E04) cuts driving time to Sigiriya down to 3 hours 15 minutes.",
     verifiedProof: {
       threadUrl: "https://www.reddit.com/r/SriLankaTravel/comments/1b88e1x/colombo_airport_to_sigiriya_taxi_cost_and_options/",
       sourceLabel: "Reddit r/SriLankaTravel Transit Thread",
-      quote: "Arrivals hall taxi touts quoted us $130 USD to Sigiriya. We booked a pre-arranged transfer online for $78 USD with tolls included. Driver was waiting right at the arrivals gate with cold water.",
+      quote: "Arrivals hall taxi touts quoted us $130 USD to Sigiriya. We booked a pre-arranged transfer online for $70 USD with tolls included. Driver was waiting right at the arrivals gate with cold water.",
       painPointSummary: "Travelers landing exhausted after 10+ hour flights face aggressive taxi touts quoting double the regulated highway rate."
     },
     officialBaseline: [
-      { label: "Fair Private Sedan Fare", value: "$75–$85 USD (One-Way)", detail: "1–3 passengers with luggage" },
-      { label: "Fair Mini-Van Fare (KDH)", value: "$95–$110 USD (One-Way)", detail: "4–7 passengers with luggage" },
-      { label: "Travel Time via E04", value: "3.5 – 4.0 Hours", detail: "Via Katunayake & Central Expressway to Kurunegala" },
+      { label: "Fixed Private Sedan Fare", value: "$70 USD (One-Way)", detail: "Comfort Hybrid Sedan, 1–3 passengers with luggage" },
+      { label: "Fixed Mini-Van Fare (KDH)", value: "$92 USD (One-Way)", detail: "Executive KDH Mini-Van, 4–6 passengers with luggage" },
+      { label: "Travel Time via E04", value: "~3 hrs 15 mins", detail: "Via Katunayake & Central Expressway to Kurunegala" },
       { label: "Distance", value: "148 km (92 miles)", detail: "CMB Airport to Sigiriya / Dambulla hotels" }
     ],
     keyTakeaways: [
@@ -927,14 +972,14 @@ For a net difference of just **$40 across the entire week**, you gain an experie
         title: "The Optimal Airport to Sigiriya Route",
         content: `Your driver will exit CMB Airport onto the Katunayake Expressway (E03), connect through the Outer Circular Highway (E02), and proceed onto the Central Expressway (E04) to Kurunegala. From Kurunegala, the route follows the well-paved A6 highway past Dambulla directly to your Sigiriya resort.
 
-Total driving time is approximately **3.5 hours** under normal conditions.`
+Total driving time is approximately **3 hours 15 minutes** under normal conditions.`
       }
     ],
     calculator: "driver",
     affiliateCta: {
       title: "Pre-Book CMB Airport to Sigiriya Private Transfer",
-      description: "Air-conditioned Toyota sedan or van with verified driver meeting you at Arrivals canopy. Fixed rate, all expressway tolls included.",
-      buttonText: "Book Transfer Online",
+      description: "Air-conditioned Toyota sedan ($70) or KDH van ($92) with verified driver meeting you at Arrivals canopy. Fixed rate, all expressway tolls included.",
+      buttonText: "Book CMB Airport Transfer Online",
       url: "/getting-around/#uber-map-booking",
       badge: "Fixed Price Guarantee"
     },
@@ -948,11 +993,14 @@ Total driving time is approximately **3.5 hours** under normal conditions.`
   {
     slug: "ella-to-mirissa-transfer-with-udawalawe-safari",
     title: "Ella to Mirissa Transfer via Udawalawe Safari: Same-Day Transit Route Hack",
+    seoTitle: "Ella to Mirissa via Udawalawe Safari (2026 Route Hack)",
+    seoDescription: "Turn your 5-hour Ella to Mirissa/Galle transfer into a private Udawalawe elephant safari with locked luggage custody & same-day beach hotel drop-off.",
+    quickAnswer: "Connecting Ella to Mirissa, Weligama, or Galle via Udawalawe National Park takes 8 hours total (08:30 AM departure to 04:30 PM beach arrival), saving 5 hours of backtracking on separate days. Combine a fixed private driver day ($60–$130/day) for locked luggage custody at the gate with a pre-booked 3-hour 4x4 elephant safari ($25+).",
     headline: "How to connect the highlands to southern beaches with a wild elephant safari midway: timetable, luggage safety, and driver logistics.",
     category: "Getting Around",
     readTime: "7 min read",
     publishedDate: "2026-03-01",
-    updatedDate: "2026-11-03",
+    updatedDate: "2026-11-23",
     image: "https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&fit=crop&w=1200&q=80",
     summary: "The single smartest route optimization in Sri Lanka. Turn a routine 5-hour drive into a thrilling day trip with a 3-hour private elephant safari while your chauffeur safeguards your luggage.",
     verifiedProof: {

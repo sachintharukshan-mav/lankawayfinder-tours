@@ -81,12 +81,36 @@ const localeQuery = currentLang !== defaultLang ? `&locale=${langMeta.gygLocale}
           <li><a href={getLocalizedUrl(currentLang, "/affiliate-disclosure/")}>{t("footer.disclosure")}</a></li>
           <li><a href={getLocalizedUrl(currentLang, "/privacy-policy/")}>{t("footer.privacy")}</a></li>
           <li><a href={getLocalizedUrl(currentLang, "/terms-and-conditions/")}>{t("footer.terms")}</a></li>
-          <li style="margin-top:0.75rem;">
+          <li style="margin-top:0.85rem;padding-top:0.65rem;border-top:1px solid rgba(255,255,255,0.12);font-size:0.72rem;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:#F3B755;">
+            Direct Chauffeur &amp; CMB Airport Dispatch (LankaWayfinder, Sri Lanka)
+          </li>
+          <li style="font-size:0.8125rem;">
+            <a
+              href="https://wa.me/94774052202?text=Hi%20LankaWayfinder%2C%20I%20would%20like%20to%20inquire%20about%20a%20private%20vehicle%20and%20driver%20or%20airport%20transfer."
+              target="_blank"
+              rel="noopener noreferrer"
+              style="color:#F3B755;text-decoration:underline;font-weight:600;"
+            >
+              WhatsApp Dispatch: +94 77 405 2202
+            </a>
+          </li>
+          <li style="font-size:0.8125rem;margin-top:0.2rem;">
+            <a
+              href={getLocalizedUrl(currentLang, "/getting-around/#uber-map-booking")}
+              style="color:#FFFFFF;text-decoration:underline;"
+            >
+              Instant Map Booking — CMB Airport Transfers
+            </a>
+          </li>
+          <li style="margin-top:0.85rem;padding-top:0.65rem;border-top:1px solid rgba(255,255,255,0.12);font-size:0.72rem;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:var(--ink-muted-on-dark);">
+            Partner Tour Support (GetYourGuide)
+          </li>
+          <li>
             <a
               href={`https://www.getyourguide.com/contact/?partner_id=${site.partnerId}&utm_medium=online_publisher&cmp=${site.campaignPrefix}_footer_help_${currentLang}${localeQuery}`}
               target="_blank"
               rel="noopener noreferrer"
-              style="display:inline-flex;align-items:center;gap:0.4rem;color:#F3B755;font-weight:600;"
+              style="display:inline-flex;align-items:center;gap:0.4rem;color:#FFFFFF;font-weight:600;font-size:0.8125rem;"
             >
               <span>GetYourGuide 24/7 Help Centre</span>
               <span>↗</span>
@@ -97,24 +121,6 @@ const localeQuery = currentLang !== defaultLang ? `&locale=${langMeta.gygLocale}
           </li>
           <li style="font-size:0.8125rem;color:var(--ink-muted-on-dark);">
             International: <a href="tel:+493056839445" style="color:#FFFFFF;text-decoration:underline;">+49 30 56839445</a>
-          </li>
-          <li style="font-size:0.8125rem;margin-top:0.4rem;">
-            <a
-              href="https://wa.me/94774052202?text=Hi%20LankaWayfinder%2C%20I%20would%20like%20to%20inquire%20about%20a%20private%20vehicle%20and%20driver%20or%20airport%20transfer."
-              target="_blank"
-              rel="noopener noreferrer"
-              style="color:#F3B755;text-decoration:underline;font-weight:600;"
-            >
-              Vehicle &amp; Driver WhatsApp: +94 77 405 2202
-            </a>
-          </li>
-          <li style="font-size:0.8125rem;margin-top:0.2rem;">
-            <a
-              href={getLocalizedUrl(currentLang, "/getting-around/#uber-map-booking")}
-              style="color:#FFFFFF;text-decoration:underline;"
-            >
-              Airport Transfers: Instant Map Booking
-            </a>
           </li>
           <li style="font-size:0.8125rem;margin-top:0.2rem;">
             <a
@@ -133,10 +139,10 @@ const localeQuery = currentLang !== defaultLang ? `&locale=${langMeta.gygLocale}
     <!-- Bottom Colophon -->
     <div class="footer-bottom">
       <div style="max-width:76ch;line-height:1.5;">
-        We partner with GetYourGuide for verified tours and Trip.com for hotel stays. When you book via links on this site, we may earn an affiliate commission at no additional cost to you.
+        Direct private car &amp; driver hires and CMB airport transfers are operated by LankaWayfinder Pvt Ltd (Katunayake, Sri Lanka). We partner with GetYourGuide for verified tours and Trip.com for hotel stays, and may earn an affiliate commission at no extra cost to you.
       </div>
       <div>
-        &copy; {new Date().getFullYear()} LankaWayfinder.tours. All rights reserved.
+        &copy; {new Date().getFullYear()} LankaWayfinder Pvt Ltd (LankaWayfinder.tours). All rights reserved.
       </div>
     </div>
   </div>

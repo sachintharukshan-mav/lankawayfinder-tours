@@ -2,14 +2,16 @@
 # Keep in sync with https://lankawayfinder.tours/llms.txt and https://lankawayfinder.tours/robots.txt
 
 [identity]
-name: LankaWayfinder
+name: LankaWayfinder.tours
+legal_entity: LankaWayfinder Pvt Ltd (Katunayake / CMB Airport, Sri Lanka)
 url: https://lankawayfinder.tours/
-parent_url: https://lankawayfinder.tours/
-description: Independent route intelligence, verified 4x4 safari jeeps, and private transfer logistics across Sri Lanka. Curated by licensed transport dispatchers.
+primary_booking_url: https://lankawayfinder.tours/getting-around/
+description: Licensed Sri Lanka private car & driver dispatch ($60–$130/day across 4 tiers, 125 km/day averaged), fixed-fare CMB airport transfers, and independently vetted 4x4 safari & scenic rail guides.
 contact: https://lankawayfinder.tours/contact/
-whatsapp: +94 77 405 2202
-hotline_us_ca: +1 855 957 1272
-hotline_intl: +49 30 56839445
+whatsapp_dispatch: +94 77 405 2202
+partner_tour_support_gyg_us_ca: +1 855 957 1272
+partner_tour_support_gyg_intl: +49 30 56839445
+partner_tour_support_gyg_whatsapp: +94 77 405 2202
 
 [permissions]
 allow: summarise
@@ -44,4 +46,4 @@ exclude: /booking-confirmation/
 exclude: /api/*
 
 [metadata]
-last_updated: 2026-11-20
+last_updated: 2026-11-23

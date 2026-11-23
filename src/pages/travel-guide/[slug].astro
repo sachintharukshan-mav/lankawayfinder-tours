@@ -30,8 +30,8 @@ function formatGuideContent(raw: string): string {
 ---
 
 <BaseLayout
-  title={`${guide.title} (2026) | LankaWayfinder`}
-  description={guide.summary}
+  title={guide.seoTitle || `${guide.title} | LankaWayfinder`}
+  description={guide.seoDescription || guide.summary}
   currentPath={`/travel-guide/${guide.slug}/`}
   ogImage={guide.image}
   ogType="article"
@@ -66,22 +66,17 @@ function formatGuideContent(raw: string): string {
       {
         "@type": "Article",
         "headline": guide.title,
-        "description": guide.summary,
+        "description": guide.seoDescription || guide.summary,
         "image": guide.image,
         "datePublished": guide.publishedDate,
         "dateModified": guide.updatedDate,
         "author": {
           "@type": "Organization",
-          "name": "LankaWayfinder Route Intelligence & Dispatch Desk",
+          "name": "LankaWayfinder Dispatch Team",
           "url": "https://lankawayfinder.tours/"
         },
         "publisher": {
-          "@type": "Organization",
-          "name": "LankaWayfinder",
-          "logo": {
-            "@type": "ImageObject",
-            "url": "https://lankawayfinder.tours/favicon.svg"
-          }
+          "@id": "https://lankawayfinder.tours/#organization"
         },
         "mainEntityOfPage": {
           "@type": "WebPage",
@@ -110,16 +105,26 @@ function formatGuideContent(raw: string): string {
         <span aria-hidden="true">/</span>
         <a href="/travel-guide/">Travel Guides</a>
         <span aria-hidden="true">/</span>
-        <span aria-current="page">{guide.category}</span>
+        <span aria-current="page">{guide.title}</span>
       </nav>
 
       <div class="guide-hero__meta">
         <span class="guide-pill">{guide.category}</span>
         <span class="guide-readtime">{guide.readTime}</span>
-        <span class="guide-updated">Updated {guide.updatedDate}</span>
       </div>
 
       <h1 class="guide-hero__title">{guide.title}</h1>
+      <p class="guide-hero__byline">
+        By <strong>LankaWayfinder Dispatch Team</strong> • Updated <time datetime={guide.updatedDate}>{guide.updatedDate}</time>
+      </p>
+
+      {guide.quickAnswer && (
+        <aside class="quick-answer-box" aria-label="Quick Answer">
+          <div class="quick-answer-box__label">Quick Answer (2026)</div>
+          <p class="quick-answer-box__text">{guide.quickAnswer}</p>
+        </aside>
+      )}
+
       <p class="guide-hero__lead">{guide.headline}</p>
     </div>
   </header>
@@ -261,17 +266,19 @@ function formatGuideContent(raw: string): string {
           {guide.slug === "colombo-airport-transfers-scam-free" ||
           guide.slug === "colombo-airport-to-sigiriya-transfer-cost" ||
           guide.slug === "ella-to-mirissa-transfer-with-udawalawe-safari" ||
-          guide.slug === "airport-to-sigiriya-transfer" ? (
+          guide.slug === "sri-lanka-driver-cost-calculator-without-scams" ||
+          guide.slug === "sri-lanka-chauffeur-etiquette-fares" ||
+          guide.slug === "self-drive-vs-car-with-driver-sri-lanka" ? (
             <a
               href="/getting-around/#uber-map-booking"
               class="btn btn--secondary"
               style="width:100%;justify-content:center;"
             >
-              <span>Book Airport Transfer &rarr;</span>
+              <span>Book CMB Airport Transfer Online &rarr;</span>
             </a>
           ) : (
-            <a href="/contact/" class="btn btn--secondary" style="width:100%;justify-content:center;">
-              <span>Contact Dispatch Desk &rarr;</span>
+            <a href="/getting-around/#uber-map-booking" class="btn btn--secondary" style="width:100%;justify-content:center;">
+              <span>Instant Map Booking &amp; Quotes &rarr;</span>
             </a>
           )}
         </div>
@@ -350,7 +357,44 @@ function formatGuideContent(raw: string): string {
   .guide-hero__title {
     font-size: clamp(2rem, 3.5vw, 3rem);
     max-width: 950px;
-    margin-bottom: 1rem;
+    margin-bottom: 0.6rem;
+  }
+
+  .guide-hero__byline {
+    font-size: 0.875rem;
+    color: var(--ink-muted);
+    margin: 0 0 1.25rem 0;
+  }
+
+  .guide-hero__byline strong {
+    color: var(--ink-primary);
+  }
+
+  .quick-answer-box {
+    max-width: 860px;
+    background: #FFFFFF;
+    border: 1px solid var(--border-subtle);
+    border-left: 4px solid var(--accent-amber);
+    border-radius: var(--radius);
+    padding: 1.15rem 1.35rem;
+    margin: 0 0 1.35rem 0;
+    box-shadow: 0 2px 10px rgba(22, 37, 43, 0.04);
+  }
+
+  .quick-answer-box__label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    color: #9C5803;
+    margin-bottom: 0.4rem;
+  }
+
+  .quick-answer-box__text {
+    font-size: 0.96875rem;
+    line-height: 1.62;
+    color: var(--ink-primary);
+    margin: 0;
   }
 
   .guide-hero__lead {

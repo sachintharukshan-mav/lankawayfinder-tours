@@ -49,34 +49,44 @@ for (const file of htmlFiles) {
     errors++;
   }
 
-  // 2. Check canonical link
+  // 2. Check robots + canonical rules
+  const robotsMatch = content.match(/<meta[^>]+name=["']robots["'][^>]+content=["']([^"']+)["']/i);
   const canonicalMatch = content.match(/<link[^>]+rel=["']canonical["'][^>]+href=["']([^"']+)["']/i);
-  if (!canonicalMatch) {
-    console.error(`[FAIL] ${rel}: Missing canonical tag`);
-    errors++;
+
+  if (isLocalized) {
+    // Incomplete localized routes must be noindex, follow and never render broken hotel placeholders
+    if (!robotsMatch || !/noindex\s*,\s*follow/i.test(robotsMatch[1])) {
+      console.error(`[FAIL] ${rel}: Expected robots="noindex, follow" on incomplete localized route, found "${robotsMatch ? robotsMatch[1] : "none"}"`);
+      errors++;
+    }
+    if (/★\s*\(\s*\)/.test(content) || /DÈS\s*<\/span>\s*<span[^>]*>\s*<\/span>\s*<span[^>]*>\/ night/i.test(content)) {
+      console.error(`[FAIL] ${rel}: Detected broken hotel card placeholder (★ () or empty / night)`);
+      errors++;
+    }
   } else {
-    const expectedPrefix = expectedLang === "en" ? "https://lankawayfinder.tours/" : `https://lankawayfinder.tours/${expectedLang}/`;
-    if (!canonicalMatch[1].startsWith(expectedPrefix) && canonicalMatch[1] !== "https://lankawayfinder.tours/") {
-      console.error(`[FAIL] ${rel}: Canonical mismatch: ${canonicalMatch[1]}`);
+    // Indexable English routes must have clean self-referencing canonical and index, follow
+    if (!robotsMatch || !/index\s*,\s*follow/i.test(robotsMatch[1]) || /noindex/i.test(robotsMatch[1])) {
+      console.error(`[FAIL] ${rel}: Expected indexable robots meta on English route, found "${robotsMatch ? robotsMatch[1] : "none"}"`);
+      errors++;
+    }
+    if (!canonicalMatch) {
+      console.error(`[FAIL] ${rel}: Missing self-referencing canonical tag`);
+      errors++;
+    } else {
+      const expectedPath = rel === "index.html" ? "/" : `/${rel.replace(/\/index\.html$/, "/")}`;
+      const expectedCanonical = `https://lankawayfinder.tours${expectedPath}`;
+      if (canonicalMatch[1] !== expectedCanonical) {
+        console.error(`[FAIL] ${rel}: Canonical mismatch: expected ${expectedCanonical}, got ${canonicalMatch[1]}`);
+        errors++;
+      }
+    }
+    if (/<link[^>]+hreflang=["'](de|fr|ru|it|es)["']/i.test(content)) {
+      console.error(`[FAIL] ${rel}: English route must not emit hreflang pointing to noindex locales`);
       errors++;
     }
   }
 
-  // 3. Check hreflang tags
-  for (const l of languages) {
-    const hreflangRegex = new RegExp(`<link[^>]+hreflang=["']${l}["'][^>]+href=["']([^"']+)["']`, "i");
-    if (!hreflangRegex.test(content)) {
-      console.error(`[FAIL] ${rel}: Missing hreflang="${l}"`);
-      errors++;
-    }
-  }
-  const xDefaultRegex = /<link[^>]+hreflang=["']x-default["'][^>]+href=["']([^"']+)["']/i;
-  if (!xDefaultRegex.test(content)) {
-    console.error(`[FAIL] ${rel}: Missing hreflang="x-default"`);
-    errors++;
-  }
-
-  // 4. Check GetYourGuide locale query parameter on localized pages
+  // 3. Check GetYourGuide locale query parameter on localized pages
   if (isLocalized && gygLocales[expectedLang]) {
     const gygLinks = [...content.matchAll(/href=["'](https:\/\/[^"']*getyourguide\.com[^"']*)["']/gi)];
     const expectedGygLocale = gygLocales[expectedLang];
@@ -91,7 +101,7 @@ for (const file of htmlFiles) {
 }
 
 if (errors === 0) {
-  console.log(`[PASS] All ${checkedCount} public routes verified! 100% compliant with HTML lang, canonicals, 7x hreflangs, and GetYourGuide locale localization!`);
+  console.log(`[PASS] All ${checkedCount} public routes verified! English canonicals clean, incomplete locales noindex, follow with zero broken stay placeholders, and GetYourGuide locales intact!`);
   process.exit(0);
 } else {
   console.error(`[FAILED] Found ${errors} validation errors.`);

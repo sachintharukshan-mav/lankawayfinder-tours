@@ -163,16 +163,19 @@ async function runVerification() {
   assert('Tour Schema seller -> #organization', hasSellerOrg, 'Attributed to local organization');
   assert('Tour Page ItemList Schema', hasItemList, 'Positioned ItemList rendered');
 
-  const homeHtml = fs.readFileSync(path.join(distDir, 'index.html'), 'utf8');
-  const hasTravelAgency = homeHtml.includes('"TravelAgency"');
-  const hasAreaServed = homeHtml.includes('"areaServed"') && homeHtml.includes('Sri Lanka');
-  const hasKnowsAbout = homeHtml.includes('"knowsAbout"') && homeHtml.includes('Yala National Park');
-  const hasContactPoint = homeHtml.includes('"contactPoint"') && homeHtml.includes('+1-855-957-1272');
+  const hasNoThirdPartyAggRating = !toursHtml.includes('"AggregateRating"');
+  assert('No third-party GetYourGuide AggregateRating schema', hasNoThirdPartyAggRating, 'Avoids Google structured-data manual action');
 
-  assert('Site-Wide Organization + TravelAgency', hasTravelAgency, 'Combined schema present');
-  assert('Organization areaServed: Sri Lanka', hasAreaServed, 'Wikidata / Sri Lanka country defined');
+  const homeHtml = fs.readFileSync(path.join(distDir, 'index.html'), 'utf8');
+  const hasTravelAgency = homeHtml.includes('"TravelAgency"') && homeHtml.includes('"LocalBusiness"');
+  const hasAreaServed = homeHtml.includes('"areaServed"') && homeHtml.includes('Sri Lanka') && homeHtml.includes('Katunayake');
+  const hasKnowsAbout = homeHtml.includes('"knowsAbout"') && homeHtml.includes('Yala National Park');
+  const hasContactPoint = homeHtml.includes('"contactPoint"') && homeHtml.includes('+94-77-405-2202');
+
+  assert('Site-Wide Organization + TravelAgency + LocalBusiness', hasTravelAgency, 'Combined schema present');
+  assert('Organization areaServed: Sri Lanka, CMB & Katunayake', hasAreaServed, 'Local Sri Lanka footprint defined');
   assert('Organization knowsAbout Knowledge Graph', hasKnowsAbout, '8 specific safari & logistics topics');
-  assert('Organization contactPoint', hasContactPoint, 'Support & reservation phone points included');
+  assert('Organization contactPoint (+94-77-405-2202)', hasContactPoint, 'LankaWayfinder direct dispatch phone included');
 
   // 5. Semantic HTML & Accessible Pricing Tables
   console.log('\n--- 5. SEMANTIC HTML & ACCESSIBLE PRICING TABLES ---');

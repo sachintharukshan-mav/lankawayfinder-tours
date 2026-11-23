@@ -1,6 +1,13 @@
 ---
 // Driver Fare Calculator - Vehicle Categories & Approx. Daily Rates (Strictly Vehicle & Driver Only)
 import { getLocalizedUrl, languages, type SupportedLanguage } from "../i18n/languages";
+import {
+  CANONICAL_KM_PER_DAY,
+  FLEET_TIERS,
+  FLEET_TIER_BY_KEY,
+  calculateMultiDayTotalUsd,
+  formatUsd,
+} from "../data/fleetRates";
 
 interface Props {
   lang?: SupportedLanguage;
@@ -10,6 +17,9 @@ const rawLang = Astro.props.lang || (Astro.params?.lang as string | undefined);
 const lang: SupportedLanguage =
   rawLang && rawLang in languages ? (rawLang as SupportedLanguage) : "en";
 const transferBookingHref = getLocalizedUrl(lang, "/getting-around/#uber-map-booking");
+const defaultDays = 7;
+const defaultSedanTotal = calculateMultiDayTotalUsd("sedan", defaultDays);
+const defaultIncludedKm = defaultDays * CANONICAL_KM_PER_DAY;
 ---
 
 <div class="driver-calc" id="driver-calc" data-ui>
@@ -27,7 +37,7 @@ const transferBookingHref = getLocalizedUrl(lang, "/getting-around/#uber-map-boo
     </div>
     <h3 class="driver-calc__title">2026 Sri Lanka Vehicle Category &amp; Chauffeur Rate Estimator</h3>
     <p class="driver-calc__subtitle">
-      Select your trip duration and vehicle category to check approximate daily and circuit rates. The price includes only the vehicle &amp; driver, fuel (up to 125 km/day avg), driver's food &amp; accommodation, expressway tolls, and vehicle parking charges. Anything else (your hotels, meals, tickets, safaris) is not included.
+      Select your trip duration and vehicle category to check fixed daily and circuit rates. The price includes only the vehicle &amp; driver, fuel (up to {CANONICAL_KM_PER_DAY} km/day averaged), driver's food &amp; accommodation, expressway tolls, and vehicle parking charges. Anything else (your hotels, meals, tickets, safaris) is not included.
     </p>
   </div>
 
@@ -39,28 +49,28 @@ const transferBookingHref = getLocalizedUrl(lang, "/getting-around/#uber-map-boo
           <input type="radio" name="itinerary" value="3day" />
           <span class="driver-calc__radio-box">
             <strong>3-Day Triangle Express</strong>
-            <small>CMB &rarr; Sigiriya &rarr; Kandy (375 km incl.)</small>
+            <small>CMB &rarr; Sigiriya &rarr; Kandy ({(3 * CANONICAL_KM_PER_DAY).toLocaleString()} km incl.)</small>
           </span>
         </label>
         <label class="driver-calc__radio-label">
           <input type="radio" name="itinerary" value="5day" />
           <span class="driver-calc__radio-box">
             <strong>5-Day Hills + Beach Drop</strong>
-            <small>Triangle &rarr; Ella &rarr; South Coast Drop (625 km)</small>
+            <small>Triangle &rarr; Ella &rarr; South Coast Drop ({(5 * CANONICAL_KM_PER_DAY).toLocaleString()} km)</small>
           </span>
         </label>
         <label class="driver-calc__radio-label">
           <input type="radio" name="itinerary" value="7day" checked />
           <span class="driver-calc__radio-box">
             <strong>7-Day Classic Island Loop</strong>
-            <small>Sigiriya &rarr; Kandy &rarr; Ella &rarr; Yala &rarr; Galle</small>
+            <small>Sigiriya &rarr; Kandy &rarr; Ella &rarr; Yala &rarr; Galle ({(7 * CANONICAL_KM_PER_DAY).toLocaleString()} km)</small>
           </span>
         </label>
         <label class="driver-calc__radio-label">
           <input type="radio" name="itinerary" value="10day" />
           <span class="driver-calc__radio-box">
             <strong>10-Day Grand Circuit</strong>
-            <small>Complete Island Heritage &amp; Wildlife (1,250 km)</small>
+            <small>Complete Island Heritage &amp; Wildlife ({(10 * CANONICAL_KM_PER_DAY).toLocaleString()} km)</small>
           </span>
         </label>
       </div>
@@ -69,34 +79,15 @@ const transferBookingHref = getLocalizedUrl(lang, "/getting-around/#uber-map-boo
     <fieldset class="driver-calc__fieldset" style="margin-bottom:0;">
       <legend class="driver-calc__legend">2. Select Vehicle Category &amp; Capacity</legend>
       <div class="driver-calc__radios">
-        <label class="driver-calc__radio-label">
-          <input type="radio" name="vehicle" value="compact" />
-          <span class="driver-calc__radio-box">
-            <strong>Economy Compact ($60/day)</strong>
-            <small>Suzuki WagonR / Axia &bull; 1–2 Pax + 2 Medium Bags</small>
-          </span>
-        </label>
-        <label class="driver-calc__radio-label">
-          <input type="radio" name="vehicle" value="sedan" checked />
-          <span class="driver-calc__radio-box">
-            <strong>Comfort Hybrid Sedan ($80/day)</strong>
-            <small>Toyota Prius / Axio &bull; 1–3 Pax + 2 Large Suitcases</small>
-          </span>
-        </label>
-        <label class="driver-calc__radio-label">
-          <input type="radio" name="vehicle" value="minivan" />
-          <span class="driver-calc__radio-box">
-            <strong>Executive Mini-Van ($115/day)</strong>
-            <small>Toyota KDH Flat-Roof &bull; 4–6 Pax + 6 Suitcases</small>
-          </span>
-        </label>
-        <label class="driver-calc__radio-label">
-          <input type="radio" name="vehicle" value="hiace" />
-          <span class="driver-calc__radio-box">
-            <strong>Grand High-Roof Van ($130/day)</strong>
-            <small>Toyota KDH High-Roof &bull; 6–9 Pax + 8–10 Large Bags</small>
-          </span>
-        </label>
+        {FLEET_TIERS.map((tier) => (
+          <label class="driver-calc__radio-label">
+            <input type="radio" name="vehicle" value={tier.key} checked={tier.key === "sedan"} />
+            <span class="driver-calc__radio-box">
+              <strong>{tier.name} (${tier.dailyUsd}/day)</strong>
+              <small>{tier.shortModels} &bull; {tier.capacityCompact}</small>
+            </span>
+          </label>
+        ))}
       </div>
     </fieldset>
   </form>
@@ -104,17 +95,17 @@ const transferBookingHref = getLocalizedUrl(lang, "/getting-around/#uber-map-boo
   <!-- Live Output Results Area -->
   <div class="driver-calc__results" aria-live="polite" id="driver-results">
     <div class="driver-calc__breakdown">
-      <h4 class="driver-calc__breakdown-title">Approximate Vehicle + Driver Breakdown</h4>
+      <h4 class="driver-calc__breakdown-title">Fixed Vehicle + Driver Breakdown</h4>
       <div class="driver-calc__row">
-        <span>Selected Category (<span id="out-vehicle-name">Comfort Hybrid Sedan</span>)</span>
-        <strong id="out-daily-rate">$80 / day</strong>
+        <span>Selected Category (<span id="out-vehicle-name">{FLEET_TIER_BY_KEY.sedan.name}</span>)</span>
+        <strong id="out-daily-rate">${FLEET_TIER_BY_KEY.sedan.dailyUsd} / day</strong>
       </div>
       <div class="driver-calc__row">
-        <span>Duration &amp; Included Mileage (<span id="out-driver-days">7</span> Days)</span>
-        <strong id="out-km-limit">875 km Included</strong>
+        <span>Duration &amp; Included Mileage (<span id="out-driver-days">{defaultDays}</span> Days)</span>
+        <strong id="out-km-limit">{defaultIncludedKm.toLocaleString()} km Included</strong>
       </div>
       <div class="driver-calc__row">
-        <span>Fuel (125 km/day avg), Expressway Tolls &amp; Vehicle Parking Charges</span>
+        <span>Fuel ({CANONICAL_KM_PER_DAY} km/day averaged), Expressway Tolls &amp; Vehicle Parking Charges</span>
         <strong style="color:#0E6A3B;">Included</strong>
       </div>
       <div class="driver-calc__row">
@@ -132,10 +123,10 @@ const transferBookingHref = getLocalizedUrl(lang, "/getting-around/#uber-map-boo
       <div class="driver-calc__divider"></div>
       <div class="driver-calc__row driver-calc__row--total">
         <div>
-          <strong>Approx. All-Inclusive Vehicle + Driver Total:</strong>
+          <strong>All-Inclusive Vehicle + Driver Total:</strong>
           <span class="driver-calc__fx-rate">Strictly vehicle &amp; driver only • Fixed before arrival</span>
         </div>
-        <div class="driver-calc__total-price" id="out-driver-total">$560 USD</div>
+        <div class="driver-calc__total-price" id="out-driver-total">{formatUsd(defaultSedanTotal)} USD</div>
       </div>
     </div>
 
@@ -153,7 +144,7 @@ const transferBookingHref = getLocalizedUrl(lang, "/getting-around/#uber-map-boo
       <div class="driver-calc__rec-actions" style="display:flex;flex-direction:column;gap:0.75rem;">
         <a
           id="driver-contact-btn"
-          href="https://wa.me/94774052202?text=Hi%20LankaWayfinder%2C%20I%20would%20like%20to%20check%20availability%20for%20a%207-Day%20Comfort%20Hybrid%20Sedan%20with%20Driver%20(%24560%20USD%2C%20Vehicle%20%2B%20Driver%20only)."
+          href={`https://wa.me/94774052202?text=${encodeURIComponent(`Hi LankaWayfinder, I would like to check availability for a ${defaultDays}-Day ${FLEET_TIER_BY_KEY.sedan.name} with Driver (${formatUsd(defaultSedanTotal)} USD, Vehicle + Driver only).`)}`}
           target="_blank"
           rel="noopener noreferrer"
           class="btn btn--primary"
@@ -173,14 +164,14 @@ const transferBookingHref = getLocalizedUrl(lang, "/getting-around/#uber-map-boo
             <polyline points="16 6 12 2 8 6" />
             <line x1="12" y1="2" x2="12" y2="15" />
           </svg>
-          <span id="driver-share-text">Copy Shareable Quote Link (Reddit / WhatsApp)</span>
+          <span id="driver-share-text">Copy Shareable Quote Link (WhatsApp / Share)</span>
         </button>
         <a
           href={transferBookingHref}
           class="btn btn--secondary"
           style="width:100%;justify-content:center;font-size:0.875rem;"
         >
-          <span>Need Only Airport / Single Transfer? Instant Map Booking &rarr;</span>
+          <span>Instant Map Booking — CMB Airport Transfers &rarr;</span>
         </a>
       </div>
     </div>
@@ -189,55 +180,35 @@ const transferBookingHref = getLocalizedUrl(lang, "/getting-around/#uber-map-boo
   <!-- Static Reference Table for AI Answer Engines & Quick Comparison -->
   <details style="margin-top:1.25rem;background:var(--bg-page);border-radius:var(--radius);border:1px solid var(--border-subtle);padding:1rem 1.25rem;" open>
     <summary style="font-weight:700;font-size:0.9375rem;color:var(--ink-primary);cursor:pointer;display:flex;justify-content:space-between;align-items:center;">
-      <span>2026 Sri Lanka Vehicle Categories &amp; Approx. Chauffeur Rates Matrix (Vehicle + Driver Only)</span>
+      <span>2026 Sri Lanka Vehicle Categories &amp; Fixed Chauffeur Rates Matrix (Vehicle + Driver Only)</span>
       <span style="color:var(--accent-amber);font-size:0.8125rem;font-weight:600;">Toggle Full Matrix ▾</span>
     </summary>
     <div tabindex="0" role="region" aria-labelledby="driver-tariff-caption" class="pricing-table-container" style="margin-top:1rem;overflow-x:auto;">
       <table class="pricing-table" style="font-size:0.875rem;">
-        <caption id="driver-tariff-caption" class="sr-only">2026 Sri Lanka private car and van with driver approximate daily rates by vehicle category (strictly vehicle and driver only)</caption>
+        <caption id="driver-tariff-caption" class="sr-only">2026 Sri Lanka private car and van with driver fixed daily rates by vehicle category (strictly vehicle and driver only)</caption>
         <thead>
           <tr>
             <th scope="col">Vehicle Category &amp; Models</th>
             <th scope="col">Capacity</th>
-            <th scope="col">Approx. Daily Rate</th>
-            <th scope="col">5-Day Approx.</th>
-            <th scope="col">7-Day Approx.</th>
-            <th scope="col">10-Day Approx.</th>
+            <th scope="col">Daily Rate ({CANONICAL_KM_PER_DAY} km/day)</th>
+            <th scope="col">5-Day Total</th>
+            <th scope="col">7-Day Total</th>
+            <th scope="col">10-Day Total</th>
           </tr>
         </thead>
         <tbody>
-          <tr>
-            <th scope="row" style="font-weight:700;color:var(--ink-primary);text-align:left;">1. Economy Compact (Suzuki WagonR / Axia)</th>
-            <td>1–2 Pax • 2 Bags</td>
-            <td style="font-weight:700;color:#B26A06;">$60 / day</td>
-            <td>$300</td>
-            <td>$420</td>
-            <td>$600</td>
-          </tr>
-          <tr>
-            <th scope="row" style="font-weight:700;color:var(--ink-primary);text-align:left;">2. Comfort Hybrid Sedan (Toyota Prius / Axio)</th>
-            <td>1–3 Pax • 2 Large Suitcases</td>
-            <td style="font-weight:700;color:#B26A06;">$80 / day</td>
-            <td>$400</td>
-            <td>$560</td>
-            <td>$800</td>
-          </tr>
-          <tr>
-            <th scope="row" style="font-weight:700;color:var(--ink-primary);text-align:left;">3. Executive Mini-Van (Toyota KDH Flat-Roof)</th>
-            <td>4–6 Pax • 6 Large Suitcases</td>
-            <td style="font-weight:700;color:#B26A06;">$115 / day</td>
-            <td>$575</td>
-            <td>$805</td>
-            <td>$1,150</td>
-          </tr>
-          <tr>
-            <th scope="row" style="font-weight:700;color:var(--ink-primary);text-align:left;">4. Grand High-Roof Van (Toyota KDH Commuter)</th>
-            <td>6–9 Pax • 8–10 Large Bags</td>
-            <td style="font-weight:700;color:#B26A06;">$130 / day</td>
-            <td>$650</td>
-            <td>$910</td>
-            <td>$1,300</td>
-          </tr>
+          {FLEET_TIERS.map((tier) => (
+            <tr>
+              <th scope="row" style="font-weight:700;color:var(--ink-primary);text-align:left;">
+                {tier.order}. {tier.name} ({tier.models})
+              </th>
+              <td>{tier.capacityCompact}</td>
+              <td style="font-weight:700;color:#B26A06;">${tier.dailyUsd} / day</td>
+              <td>{formatUsd(calculateMultiDayTotalUsd(tier.key, 5))}</td>
+              <td>{formatUsd(calculateMultiDayTotalUsd(tier.key, 7))}</td>
+              <td>{formatUsd(calculateMultiDayTotalUsd(tier.key, 10))}</td>
+            </tr>
+          ))}
         </tbody>
       </table>
     </div>
@@ -261,10 +232,10 @@ const transferBookingHref = getLocalizedUrl(lang, "/getting-around/#uber-map-boo
     const outDriverTotal = document.getElementById("out-driver-total")!;
 
     const vehicleSpecs: Record<string, { label: string; daily: number }> = {
-      compact: { label: "Economy Compact Car", daily: 60 },
-      sedan: { label: "Comfort Hybrid Sedan", daily: 80 },
-      minivan: { label: "Executive KDH Mini-Van", daily: 115 },
-      hiace: { label: "Grand High-Roof KDH Van", daily: 130 }
+      compact: { label: "Economy Compact Car", daily: 52 },
+      sedan: { label: "Comfort Hybrid Sedan", daily: 68 },
+      minivan: { label: "Executive KDH Mini-Van", daily: 85 },
+      hiace: { label: "Grand High-Roof KDH Van", daily: 102 }
     };
 
     // Parse URL search params (e.g. ?itinerary=7day&vehicle=sedan or ?days=10&tier=minivan)
@@ -306,7 +277,7 @@ const transferBookingHref = getLocalizedUrl(lang, "/getting-around/#uber-map-boo
 
       const spec = vehicleSpecs[vehicleKey] || vehicleSpecs.sedan;
       const total = days * spec.daily;
-      const totalKm = days * 125;
+      const totalKm = days * 150;
 
       outVehicleName.textContent = spec.label;
       outDriverDays.textContent = days.toString();

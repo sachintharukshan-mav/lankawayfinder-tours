@@ -10,8 +10,8 @@ const t = useTranslations(currentLang);
 ---
 
 <BaseLayout
-  title="Sri Lanka Multi-Day Car & Driver Itineraries (2026–27): Route Blueprints & Rates"
-  description="Explore field-tested 5, 7, and 10-day Sri Lanka private car and driver itineraries. Realistic driving hours, zero hotel lock-in, all expressway tolls included."
+  title="Sri Lanka 5, 7 & 10-Day Private Driver Itineraries (2026)"
+  description="Field-tested 5, 7, and 10-day Sri Lanka private chauffeur routes from $400. Fixed vehicle + driver rates, train luggage relay, and zero hotel bundling."
   currentPath="/itineraries/"
   lang={currentLang}
 >
@@ -19,11 +19,54 @@ const t = useTranslations(currentLang);
   <section class="section section--cream" style="padding-top:clamp(4rem, 6vw, 5.5rem);padding-bottom:clamp(3rem, 5vw, 4.5rem);">
     <div class="container">
       <div class="section-header section-header--left" style="max-width:880px;margin-bottom:0;">
+        <nav aria-label="Breadcrumb" style="font-size:0.875rem;color:var(--ink-muted);margin-bottom:1rem;display:flex;align-items:center;gap:0.5rem;" data-ui>
+          <a href="/" style="color:var(--accent-amber);font-weight:500;">Home</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page" style="color:var(--ink-primary);font-weight:600;">Itineraries</span>
+        </nav>
         <span class="section-pill">Strictly Vehicle &amp; Driver Only • You Book Your Own Hotels</span>
-        <h1 style="margin-bottom:1rem;">Sri Lanka Multi-Day Car &amp; Driver Itineraries (2026–27)</h1>
+        <h1 style="margin-bottom:0.65rem;">Sri Lanka Multi-Day Car &amp; Driver Itineraries (2026–27)</h1>
+        <p style="font-size:0.875rem;color:var(--ink-muted);margin:0 0 1.15rem 0;">
+          By <strong style="color:var(--ink-primary);">LankaWayfinder Dispatch Team</strong> • Updated <time datetime="2026-11-23">2026-11-23</time>
+        </p>
         <p class="section-subtitle" style="margin-bottom:1.75rem;">
           Compare field-tested route blueprints designed specifically for touring Sri Lanka with a private chauffeur. Every itinerary accounts for realistic mountain speeds, incorporates luggage custody during train rides and safaris, and comes with transparent, fixed vehicle rates.
         </p>
+
+        <!-- JSON-LD BreadcrumbList & ItemList Schema -->
+        <script type="application/ld+json" set:html={JSON.stringify({
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "BreadcrumbList",
+              "itemListElement": [
+                {
+                  "@type": "ListItem",
+                  "position": 1,
+                  "name": "Home",
+                  "item": "https://lankawayfinder.tours/"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 2,
+                  "name": "Itineraries",
+                  "item": "https://lankawayfinder.tours/itineraries/"
+                }
+              ]
+            },
+            {
+              "@type": "ItemList",
+              "name": "Sri Lanka 5, 7 & 10-Day Private Driver Itineraries (2026)",
+              "numberOfItems": itinerariesData.length,
+              "itemListElement": itinerariesData.map((itin, idx) => ({
+                "@type": "ListItem",
+                "position": idx + 1,
+                "url": `https://lankawayfinder.tours/itineraries/${itin.slug}/`,
+                "name": itin.title
+              }))
+            }
+          ]
+        })} />
         <div style="display:flex;flex-wrap:wrap;gap:0.85rem;align-items:center;">
           <a href="#itinerary-cards" class="btn btn--amber">
             <span>Explore Route Blueprints</span>
@@ -120,7 +163,7 @@ const t = useTranslations(currentLang);
         <span class="section-pill">Custom Route Quoting</span>
         <h2 class="section-title">Need a Custom Day Count or Vehicle?</h2>
         <p class="section-subtitle">
-          Calculate your exact vehicle category quote across all 4 vehicle tiers. Daily rates include fuel (125 km/day averaged; custom routes fixed automatically), driver's food &amp; accommodation, tolls, and vehicle parking charges—anything else is not included.
+          Calculate your exact vehicle category quote across all 4 vehicle tiers ($60–$130/day). Daily rates include fuel (125 km/day averaged; custom routes fixed automatically), driver's food &amp; accommodation, tolls, and vehicle parking charges—anything else is not included.
         </p>
       </div>
       <DriverFareCalculator />

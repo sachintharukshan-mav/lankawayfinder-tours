@@ -41,8 +41,8 @@ export interface TermsCopy {
 
 export const termsContent: Record<SupportedLanguage, TermsCopy> = {
   en: {
-    title: 'Terms & Conditions | LankaWayfinder.tours',
-    desc: 'Official Booking Terms & Conditions for LankaWayfinder.tours private chauffeur transfers and multi-day charters (Vehicle + Driver Only), TLS/Dialog Genie IPG security, 24h/72h cancellation rules, and 5–7 working day refunds.',
+    title: 'Terms, Cancellations & IPG Refunds (2026) | LankaWayfinder',
+    desc: 'Official 2026 LankaWayfinder booking terms: vehicle + driver scope, 100% Dialog Genie IPG checkout, 24h transfer & 72h multi-day cancellation refunds.',
     heading: 'Terms & Conditions',
     lead: 'Clear legal terms governing direct private chauffeur transfers and multi-day vehicle charters booked on LankaWayfinder.tours, alongside our separation from independent affiliate partners.',
     lastUpdatedLabel:

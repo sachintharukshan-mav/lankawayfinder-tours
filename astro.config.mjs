@@ -17,19 +17,11 @@ export default defineConfig({
   },
   integrations: [
     sitemap({
-      i18n: {
-        defaultLocale: 'en',
-        locales: {
-          en: 'en',
-          de: 'de',
-          fr: 'fr',
-          ru: 'ru',
-          it: 'it',
-          es: 'es',
-        },
-      },
       lastmod: new Date(),
-      filter: (page) => !page.includes('/404') && !page.includes('/booking-confirmation'),
+      filter: (page) =>
+        !page.includes('/404') &&
+        !page.includes('/booking-confirmation') &&
+        !/\/(de|fr|ru|it|es)(\/|$)/.test(page),
     }),
   ],
   vite: {

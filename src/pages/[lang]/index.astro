@@ -107,6 +107,7 @@ const faqs = [
   description={content.metaDesc}
   currentPath={`/${lang}/`}
   lang={lang}
+  noindex={true}
 >
   <!-- Hero Section -->
   <section class="hero-video-stage">
@@ -291,39 +292,58 @@ const faqs = [
         </p>
       </div>
 
-      <div class="grid-2">
-        {featuredStays.map((stay) => (
-          <article class="stay-card" data-ui>
-            <div class="stay-card__image-wrap">
-              <img src={stay.image} alt={stay.name} class="stay-card__image" loading="lazy" />
-              <span class="stay-card__badge">{stay.badge}</span>
-            </div>
-            <div class="stay-card__body">
-              <div class="stay-card__meta">
-                <span class="stay-card__location">{stay.region}</span>
-                <span class="stay-card__rating">★ {stay.ratingScore} ({stay.reviewCount})</span>
-              </div>
-              <h3 class="stay-card__title">{stay.name}</h3>
-              <p class="stay-card__desc">{stay.overview}</p>
-              <div class="stay-card__footer">
-                <div class="stay-card__price">
-                  <span class="stay-card__from">{t("tour.from")}</span>
-                  <span class="stay-card__amount">{stay.pricePerNight}</span>
-                  <span class="stay-card__unit">/ night</span>
+      <div class="grid-4" style="margin-bottom:2rem;">
+        {featuredStays.map((stay) => {
+          const tripUrl = getTripUrl(stay);
+          return (
+            <article class="stay-card" data-ui>
+              <a
+                href={tripUrl}
+                target="_blank"
+                rel="sponsored noopener noreferrer"
+                class="stay-card__media"
+                aria-label={`${stay.name} — ${t("btn.check_avail")}`}
+              >
+                <img
+                  src={stay.image}
+                  alt={stay.name}
+                  loading="lazy"
+                  width="600"
+                  height="380"
+                />
+                <span class="stay-card__tier">{stay.priceTier}</span>
+              </a>
+
+              <div class="stay-card__body">
+                <div class="stay-card__region">{stay.region} • {stay.category}</div>
+                <h3 class="stay-card__name" style="font-size:1.15rem;">
+                  <a
+                    href={tripUrl}
+                    target="_blank"
+                    rel="sponsored noopener noreferrer"
+                  >
+                    {stay.name}
+                  </a>
+                </h3>
+                <p class="stay-card__desc" style="font-size:0.875rem;line-height:1.45;margin-bottom:1rem;">
+                  {stay.description.slice(0, 110)}...
+                </p>
+                <div class="stay-card__footer">
+                  <a
+                    href={tripUrl}
+                    class="btn btn--sm btn--teal btn--block"
+                    target="_blank"
+                    rel="sponsored noopener noreferrer"
+                    aria-label={`${stay.name} — ${t("btn.check_avail")}`}
+                  >
+                    <span>{t("btn.check_avail")}</span>
+                    <span>↗</span>
+                  </a>
                 </div>
-                <a
-                  href={getTripUrl(stay)}
-                  class="btn btn--sm btn--primary"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <span>{t("btn.check_avail")}</span>
-                  <span>↗</span>
-                </a>
               </div>
-            </div>
-          </article>
-        ))}
+            </article>
+          );
+        })}
       </div>
     </div>
   </section>

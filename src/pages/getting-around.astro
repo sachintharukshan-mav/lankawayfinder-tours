@@ -6,8 +6,38 @@ import DriverFareCalculator from "../components/DriverFareCalculator.astro";
 import RedditDriverAeoSection from "../components/RedditDriverAeoSection.astro";
 import siteData from "../data/sites/lankawayfinder.json";
 import { getLocalizedUrl } from "../i18n/languages";
+import {
+  BRAND_ENTITY,
+  CANONICAL_KM_PER_DAY,
+  CMB_COORDS,
+  CMB_TRANSFER_LEDGER,
+  FLEET_RANGE_LABEL,
+  FLEET_TIERS,
+} from "../data/fleetRates";
 
 const { site } = siteData;
+
+const defaultLkrRate = 332.6;
+const formatApproxLkr = (usd: number) => Math.round(usd * defaultLkrRate).toLocaleString("en-US");
+
+const gettingAroundFaqs = [
+  {
+    q: "How much does a car or van with a private driver cost per day in Sri Lanka (2026)?",
+    a: `In 2026, fixed daily rates by vehicle category are: Economy Compact ($60/day), Comfort Hybrid Sedan ($80/day), Executive Toyota KDH Mini-Van ($115/day), and Grand High-Roof Commuter Van ($130/day). Your price includes fuel (${CANONICAL_KM_PER_DAY} km/day averaged; longer custom routes automatically quoted in your fixed total), driver's food & accommodation, expressway tolls, and vehicle parking charges. Anything other than these items is not included (such as your hotels, meals, sightseeing tickets, or safaris).`,
+  },
+  {
+    q: "Do I need to book a hotel room for my driver?",
+    a: "No. We strictly provide the private vehicle and licensed driver only—you book your own hotels, resorts, or Airbnbs with 100% freedom. Your driver's own meals and overnight staff accommodation allowance are already built into our fixed daily vehicle rates.",
+  },
+  {
+    q: "How does the Kandy / Nanu Oya to Ella scenic train luggage relay work?",
+    a: "When you hire a vehicle and driver with LankaWayfinder, your driver drops you at Kandy or Nanu Oya Railway Station so you can board the scenic mountain train carrying only a small daypack. Your heavy suitcases remain locked inside the vehicle while your driver travels ahead by road and waits for you directly on the Ella Station platform.",
+  },
+  {
+    q: "What if I only need a single airport transfer or want to avoid paying for beach rest days?",
+    a: "If you are finishing your trip with several days relaxing at a South Coast beach resort (Mirissa, Weligama, Hiriketiya, or Galle), book your multi-day driver only up to your beach drop-off so you never pay idle beach parking fees. Then book your single point-to-point return airport transfer online using our instant transfer booking engine (2h 10m via E01 Southern Expressway: fixed $71 USD Sedan / $93 USD Van from Galle, or $79 USD Sedan / $103 USD Van from Mirissa).",
+  },
+];
 
 const protocols = [
   {
@@ -29,30 +59,30 @@ const protocols = [
 
 const fleets = [
   {
-    type: "Economy Compact (Suzuki WagonR / Axia)",
+    type: "Economy Compact (Suzuki WagonR / Perodua Axia)",
     image: "/assets/vehicles/compact-hatchback.jpg",
-    capacity: "Up to 2 Passengers • 2 Medium Bags",
+    capacity: "1–2 Passengers • 2 Bags • $60/day",
     idealFor: "Solo travelers and couples with light bags seeking budget-friendly air-conditioned transport.",
     features: ["Compact & agile city handling", "Full expressway toll coverage", "USB mobile charging ports"]
   },
   {
-    type: "Comfort Hybrid Sedan (Toyota Axio / Prius)",
+    type: "Comfort Hybrid Sedan (Toyota Prius / Axio / Honda Grace)",
     image: "/assets/vehicles/comfort-hybrid-sedan.jpg",
-    capacity: "Up to 3 Passengers • 2 Large Suitcases",
+    capacity: "1–3 Passengers • 2–3 Large Suitcases • $80/day",
     idealFor: "Couples & small groups connecting between airports, hill country, and coastal resorts.",
     features: ["Dual air-conditioning", "Full expressway toll coverage", "Quiet hybrid highway ride"]
   },
   {
-    type: "Executive Mini-Van (Toyota KDH Flat-Roof)",
+    type: "Executive Mini-Van (Toyota KDH Flat-Roof / Noah)",
     image: "/assets/vehicles/executive-kdh-minivan.jpg",
-    capacity: "Up to 6 Passengers • 6 Large Suitcases",
+    capacity: "4–6 Passengers • 6 Suitcases • $115/day",
     idealFor: "Families needing generous luggage space, strollers, and optional child safety seats.",
     features: ["Dual-zone rear cabin AC", "Reclining captain seats", "Generous luggage hold"]
   },
   {
     type: "Grand High-Roof Van (Toyota KDH Commuter)",
     image: "/assets/vehicles/grand-highroof-van.jpg",
-    capacity: "Up to 9 Passengers • 8–10 Large Bags",
+    capacity: "6–9 Passengers • 8–10 Large Bags • $130/day",
     idealFor: "Larger families and small groups with surfboards, child seats, and extensive safari camera equipment.",
     features: ["Elevated panoramic windows", "Separate rear luggage hold", "Stand-up high-roof cabin"]
   }
@@ -60,18 +90,18 @@ const fleets = [
 ---
 
 <BaseLayout
-  title="Hire Car or Van with Driver Sri Lanka (2026–27): Vehicle Categories & Rates"
-  description="2026–27 Sri Lanka car and van with driver rates ($60–$130/day across 4 vehicle categories, strictly vehicle + driver only) plus instant online point-to-point airport transfers."
+  title="Sri Lanka Car & Driver Rates (2026): From $60/Day | Instant Quote"
+  description="Instant online quote for CMB airport transfers & multi-day private drivers ($60–$130/day). Fuel, expressway tolls, 90-min free wait & Dialog Genie pay included."
   currentPath="/getting-around/"
 >
   <!-- Page Hero -->
   <section class="section section--cream" style="padding-top:clamp(4rem, 6vw, 5.5rem);padding-bottom:clamp(3rem, 5vw, 4.5rem);">
     <div class="container">
       <div class="section-header section-header--left" style="max-width:860px;margin-bottom:0;">
-        <span class="section-pill">Strictly Vehicle &amp; Driver Only • Zero Hotel Bundling</span>
+        <span class="section-pill">4 Categories • $60–$130/day • Strictly Vehicle &amp; Driver Only</span>
         <h1 style="margin-bottom:1rem;">Sri Lanka Private Car &amp; Van with Driver: Vehicle Categories &amp; 2026–27 Rates</h1>
         <p class="section-subtitle" style="margin-bottom:1.75rem;">
-          Compare our 4 insured vehicle categories (from $60–$130/day including 125 km/day average fuel, driver's food &amp; accommodation, tolls, and vehicle parking charges). Anything else—such as your hotels, meals, tickets, or safaris—is not included.
+          Compare our 4 insured vehicle categories ({FLEET_RANGE_LABEL} including {CANONICAL_KM_PER_DAY} km/day averaged fuel, driver's food &amp; accommodation, tolls, and vehicle parking charges). Anything else—such as your hotels, meals, tickets, or safaris—is not included.
         </p>
         <div style="display:flex;flex-wrap:wrap;gap:0.85rem;align-items:center;" data-ui>
           <a href="#uber-map-booking" class="btn btn--amber">
@@ -174,91 +204,63 @@ const fleets = [
         </p>
       </div>
 
-      <div tabindex="0" role="region" aria-labelledby="highway-ledger-caption" class="pricing-table-container" style="max-width:1040px;margin:0 auto 2.5rem auto;" data-ui>
-        <table class="pricing-table">
-          <caption id="highway-ledger-caption" class="sr-only">2026 Sri Lanka fixed private chauffeur airport transfer rates in USD</caption>
+      <div tabindex="0" role="region" aria-labelledby="highway-ledger-caption" class="pricing-table-container" style="max-width:1180px;margin:0 auto 2.5rem auto;" data-ui>
+        <table class="pricing-table pricing-table--ledger">
+          <caption id="highway-ledger-caption" class="sr-only">2026 Sri Lanka fixed private chauffeur airport transfer rates in USD for Sedan and Van</caption>
           <thead>
             <tr>
-              <th>Airport Corridor (Both Directions)</th>
-              <th>Distance &amp; Drive Time</th>
-              <th>Primary Highway Corridor</th>
-              <th>Sedan Rate (100% Prepaid)</th>
-              <th>Quick Load into Booking Engine</th>
+              <th scope="col">Airport Corridor</th>
+              <th scope="col">Distance &amp; Time</th>
+              <th scope="col">Highway Route</th>
+              <th scope="col">Sedan (USD)</th>
+              <th scope="col">Van (USD)</th>
+              <th scope="col">Quick Load</th>
             </tr>
           </thead>
           <tbody>
-            <tr>
-              <td style="font-weight:700;color:var(--ink-primary);">CMB Airport &harr; Sigiriya / Dambulla</td>
-              <td>148 km • ~3 hrs 15 mins</td>
-              <td style="color:var(--ink-muted);font-size:0.875rem;">E04 Central Expressway &amp; A6 Corridor</td>
-              <td style="font-weight:800;color:#B26A06;font-size:1.0625rem;">$70 USD <span data-usd-lkr="70" style="font-size:0.75rem;color:var(--ink-muted);font-weight:600;">(LKR 23,282)</span></td>
-              <td>
-                <div style="display:flex;flex-wrap:wrap;gap:0.4rem;">
-                  <button type="button" class="lwf-quick-route-btn" data-load-transfer-route data-from-name="Bandaranaike International Airport (CMB)" data-from-lat="7.1808" data-from-lng="79.8841" data-to-name="Sigiriya, Sri Lanka" data-to-lat="7.9570" data-to-lng="80.7603">CMB &rarr; Sigiriya &uarr;</button>
-                  <button type="button" class="lwf-quick-route-btn lwf-quick-route-btn--alt" data-load-transfer-route data-from-name="Sigiriya, Sri Lanka" data-from-lat="7.9570" data-from-lng="80.7603" data-to-name="Bandaranaike International Airport (CMB)" data-to-lat="7.1808" data-to-lng="79.8841">Sigiriya &rarr; CMB &uarr;</button>
-                </div>
-              </td>
-            </tr>
-            <tr>
-              <td style="font-weight:700;color:var(--ink-primary);">CMB Airport &harr; Kandy City</td>
-              <td>114 km • ~2 hrs 45 mins</td>
-              <td style="color:var(--ink-muted);font-size:0.875rem;">E04 Central Expressway &amp; Kadugannawa Pass</td>
-              <td style="font-weight:800;color:#B26A06;font-size:1.0625rem;">$59 USD <span data-usd-lkr="59" style="font-size:0.75rem;color:var(--ink-muted);font-weight:600;">(LKR 19,623)</span></td>
-              <td>
-                <div style="display:flex;flex-wrap:wrap;gap:0.4rem;">
-                  <button type="button" class="lwf-quick-route-btn" data-load-transfer-route data-from-name="Bandaranaike International Airport (CMB)" data-from-lat="7.1808" data-from-lng="79.8841" data-to-name="Kandy, Sri Lanka" data-to-lat="7.2906" data-to-lng="80.6337">CMB &rarr; Kandy &uarr;</button>
-                  <button type="button" class="lwf-quick-route-btn lwf-quick-route-btn--alt" data-load-transfer-route data-from-name="Kandy, Sri Lanka" data-from-lat="7.2906" data-from-lng="80.6337" data-to-name="Bandaranaike International Airport (CMB)" data-to-lat="7.1808" data-to-lng="79.8841">Kandy &rarr; CMB &uarr;</button>
-                </div>
-              </td>
-            </tr>
-            <tr>
-              <td style="font-weight:700;color:var(--ink-primary);">CMB Airport &harr; Galle Fort / Unawatuna</td>
-              <td>152 km • ~2 hrs 10 mins</td>
-              <td style="color:var(--ink-muted);font-size:0.875rem;">E03 Airport + E01 Southern Expressway</td>
-              <td style="font-weight:800;color:#B26A06;font-size:1.0625rem;">$71 USD <span data-usd-lkr="71" style="font-size:0.75rem;color:var(--ink-muted);font-weight:600;">(LKR 23,615)</span></td>
-              <td>
-                <div style="display:flex;flex-wrap:wrap;gap:0.4rem;">
-                  <button type="button" class="lwf-quick-route-btn" data-load-transfer-route data-from-name="Bandaranaike International Airport (CMB)" data-from-lat="7.1808" data-from-lng="79.8841" data-to-name="Galle Fort, Sri Lanka" data-to-lat="6.0269" data-to-lng="80.2170">CMB &rarr; Galle &uarr;</button>
-                  <button type="button" class="lwf-quick-route-btn lwf-quick-route-btn--alt" data-load-transfer-route data-from-name="Galle Fort, Sri Lanka" data-from-lat="6.0269" data-from-lng="80.2170" data-to-name="Bandaranaike International Airport (CMB)" data-to-lat="7.1808" data-to-lng="79.8841">Galle &rarr; CMB &uarr;</button>
-                </div>
-              </td>
-            </tr>
-            <tr>
-              <td style="font-weight:700;color:var(--ink-primary);">CMB Airport &harr; Mirissa / Weligama</td>
-              <td>178 km • ~2 hrs 30 mins</td>
-              <td style="color:var(--ink-muted);font-size:0.875rem;">E03 + E01 Southern Expressway Fast Track</td>
-              <td style="font-weight:800;color:#B26A06;font-size:1.0625rem;">$79 USD <span data-usd-lkr="79" style="font-size:0.75rem;color:var(--ink-muted);font-weight:600;">(LKR 26,275)</span></td>
-              <td>
-                <div style="display:flex;flex-wrap:wrap;gap:0.4rem;">
-                  <button type="button" class="lwf-quick-route-btn" data-load-transfer-route data-from-name="Bandaranaike International Airport (CMB)" data-from-lat="7.1808" data-from-lng="79.8841" data-to-name="Mirissa, Sri Lanka" data-to-lat="5.9483" data-to-lng="80.4716">CMB &rarr; Mirissa &uarr;</button>
-                  <button type="button" class="lwf-quick-route-btn lwf-quick-route-btn--alt" data-load-transfer-route data-from-name="Mirissa, Sri Lanka" data-from-lat="5.9483" data-from-lng="80.4716" data-to-name="Bandaranaike International Airport (CMB)" data-to-lat="7.1808" data-to-lng="79.8841">Mirissa &rarr; CMB &uarr;</button>
-                </div>
-              </td>
-            </tr>
-            <tr>
-              <td style="font-weight:700;color:var(--ink-primary);">CMB Airport &harr; Ella Highlands</td>
-              <td>208 km • ~5 hrs 15 mins</td>
-              <td style="color:var(--ink-muted);font-size:0.875rem;">E04 Central Exp &amp; Nuwara Eliya / A5 Pass</td>
-              <td style="font-weight:800;color:#B26A06;font-size:1.0625rem;">$88 USD <span data-usd-lkr="88" style="font-size:0.75rem;color:var(--ink-muted);font-weight:600;">(LKR 29,269)</span></td>
-              <td>
-                <div style="display:flex;flex-wrap:wrap;gap:0.4rem;">
-                  <button type="button" class="lwf-quick-route-btn" data-load-transfer-route data-from-name="Bandaranaike International Airport (CMB)" data-from-lat="7.1808" data-from-lng="79.8841" data-to-name="Ella, Sri Lanka" data-to-lat="6.8667" data-to-lng="81.0466">CMB &rarr; Ella &uarr;</button>
-                  <button type="button" class="lwf-quick-route-btn lwf-quick-route-btn--alt" data-load-transfer-route data-from-name="Ella, Sri Lanka" data-from-lat="6.8667" data-from-lng="81.0466" data-to-name="Bandaranaike International Airport (CMB)" data-to-lat="7.1808" data-to-lng="79.8841">Ella &rarr; CMB &uarr;</button>
-                </div>
-              </td>
-            </tr>
-            <tr>
-              <td style="font-weight:700;color:var(--ink-primary);">CMB Airport &harr; Bentota / Ahungalla</td>
-              <td>108 km • ~1 hr 35 mins</td>
-              <td style="color:var(--ink-muted);font-size:0.875rem;">E03 + E01 Welipenna Coastal Exit</td>
-              <td style="font-weight:800;color:#B26A06;font-size:1.0625rem;">$57 USD <span data-usd-lkr="57" style="font-size:0.75rem;color:var(--ink-muted);font-weight:600;">(LKR 18,958)</span></td>
-              <td>
-                <div style="display:flex;flex-wrap:wrap;gap:0.4rem;">
-                  <button type="button" class="lwf-quick-route-btn" data-load-transfer-route data-from-name="Bandaranaike International Airport (CMB)" data-from-lat="7.1808" data-from-lng="79.8841" data-to-name="Bentota, Sri Lanka" data-to-lat="6.4213" data-to-lng="79.9951">CMB &rarr; Bentota &uarr;</button>
-                  <button type="button" class="lwf-quick-route-btn lwf-quick-route-btn--alt" data-load-transfer-route data-from-name="Bentota, Sri Lanka" data-from-lat="6.4213" data-from-lng="79.9951" data-to-name="Bandaranaike International Airport (CMB)" data-to-lat="7.1808" data-to-lng="79.8841">Bentota &rarr; CMB &uarr;</button>
-                </div>
-              </td>
-            </tr>
+            {CMB_TRANSFER_LEDGER.map((route) => (
+              <tr>
+                <th scope="row" style="font-weight:700;color:var(--ink-primary);text-align:left;">{route.label}</th>
+                <td>{route.distanceKm} km • {route.durationText}</td>
+                <td style="color:var(--ink-muted);font-size:0.875rem;">{route.highway}</td>
+                <td style="font-weight:800;color:#B26A06;font-size:1.03rem;white-space:nowrap;">
+                  ${route.sedanUsd} USD <span data-usd-lkr={route.sedanUsd} style="display:block;font-size:0.75rem;color:var(--ink-muted);font-weight:600;">(LKR {formatApproxLkr(route.sedanUsd)})</span>
+                </td>
+                <td style="font-weight:800;color:var(--ink-primary);font-size:1.03rem;white-space:nowrap;">
+                  ${route.vanUsd} USD <span data-usd-lkr={route.vanUsd} style="display:block;font-size:0.75rem;color:var(--ink-muted);font-weight:600;">(LKR {formatApproxLkr(route.vanUsd)})</span>
+                </td>
+                <td>
+                  <div style="display:flex;flex-wrap:wrap;gap:0.4rem;">
+                    <button
+                      type="button"
+                      class="lwf-quick-route-btn"
+                      data-load-transfer-route
+                      data-from-name={CMB_COORDS.name}
+                      data-from-lat={CMB_COORDS.lat}
+                      data-from-lng={CMB_COORDS.lng}
+                      data-to-name={route.toName}
+                      data-to-lat={route.toLat}
+                      data-to-lng={route.toLng}
+                    >
+                      CMB &rarr; {route.shortDest} &uarr;
+                    </button>
+                    <button
+                      type="button"
+                      class="lwf-quick-route-btn lwf-quick-route-btn--alt"
+                      data-load-transfer-route
+                      data-from-name={route.toName}
+                      data-from-lat={route.toLat}
+                      data-from-lng={route.toLng}
+                      data-to-name={CMB_COORDS.name}
+                      data-to-lat={CMB_COORDS.lat}
+                      data-to-lng={CMB_COORDS.lng}
+                    >
+                      {route.shortDest} &rarr; CMB &uarr;
+                    </button>
+                  </div>
+                </td>
+              </tr>
+            ))}
           </tbody>
         </table>
       </div>
@@ -468,45 +470,17 @@ const fleets = [
       </div>
 
       <div style="display:flex;flex-direction:column;gap:1.25rem;" data-ui>
-        <details style="background:var(--bg-surface-raised);border-radius:var(--radius);border:1px solid var(--border-subtle);padding:1.25rem 1.5rem;" open>
-          <summary style="font-weight:700;font-size:1.0625rem;color:var(--ink-primary);cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;">
-            <span>How much does a car or van with a private driver cost per day in Sri Lanka (2026)?</span>
-            <span style="color:var(--accent-amber);font-size:1.25rem;font-weight:bold;">+</span>
-          </summary>
-          <p style="margin-top:0.85rem;color:var(--ink-body);font-size:0.9375rem;line-height:1.65;">
-            In 2026, approximate daily rates by vehicle category are: <strong>Economy Compact ($60/day)</strong>, <strong>Comfort Hybrid Sedan ($80/day)</strong>, <strong>Executive Toyota KDH Mini-Van ($115/day)</strong>, and <strong>Grand High-Roof Commuter Van ($130/day)</strong>. Your price includes fuel (125 km/day averaged; longer custom routes automatically quoted in your fixed total), driver's food &amp; accommodation, expressway tolls, and vehicle parking charges. Anything other than these items is not included (such as your hotels, meals, sightseeing tickets, or safaris).
-          </p>
-        </details>
-
-        <details style="background:var(--bg-surface-raised);border-radius:var(--radius);border:1px solid var(--border-subtle);padding:1.25rem 1.5rem;">
-          <summary style="font-weight:700;font-size:1.0625rem;color:var(--ink-primary);cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;">
-            <span>Do I need to book a hotel room for my driver?</span>
-            <span style="color:var(--accent-amber);font-size:1.25rem;font-weight:bold;">+</span>
-          </summary>
-          <p style="margin-top:0.85rem;color:var(--ink-body);font-size:0.9375rem;line-height:1.65;">
-            No. We strictly provide the private vehicle and licensed driver only—you book your own hotels, resorts, or Airbnbs with 100% freedom. Your driver's own meals and overnight staff accommodation allowance are already built into our approximate daily vehicle rates.
-          </p>
-        </details>
-
-        <details style="background:var(--bg-surface-raised);border-radius:var(--radius);border:1px solid var(--border-subtle);padding:1.25rem 1.5rem;">
-          <summary style="font-weight:700;font-size:1.0625rem;color:var(--ink-primary);cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;">
-            <span>How does the Kandy / Nanu Oya to Ella scenic train luggage relay work?</span>
-            <span style="color:var(--accent-amber);font-size:1.25rem;font-weight:bold;">+</span>
-          </summary>
-          <p style="margin-top:0.85rem;color:var(--ink-body);font-size:0.9375rem;line-height:1.65;">
-            When you hire a vehicle and driver with LankaWayfinder, your driver drops you at Kandy or Nanu Oya Railway Station so you can board the scenic mountain train carrying only a small daypack. Your heavy suitcases remain locked inside the vehicle while your driver travels ahead by road and waits for you directly on the Ella Station platform.
-          </p>
-        </details>
-
-        <details style="background:var(--bg-surface-raised);border-radius:var(--radius);border:1px solid var(--border-subtle);padding:1.25rem 1.5rem;">
-          <summary style="font-weight:700;font-size:1.0625rem;color:var(--ink-primary);cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;">
-            <span>What if I only need a single airport transfer or want to avoid paying for beach rest days?</span>
-            <span style="color:var(--accent-amber);font-size:1.25rem;font-weight:bold;">+</span>
-          </summary>
-          <p style="margin-top:0.85rem;color:var(--ink-body);font-size:0.9375rem;line-height:1.65;">
-            If you are finishing your trip with several days relaxing at a South Coast beach resort (Mirissa, Weligama, Hiriketiya, or Galle), book your multi-day driver only up to your beach drop-off so you never pay idle beach parking fees. Then book your single point-to-point return airport transfer online using our <a href="#uber-map-booking" style="color:var(--accent-amber);text-decoration:underline;font-weight:600;">instant transfer booking engine</a> (2.0 hours via the E01 Southern Expressway, flat fare from $62 USD).
-          </p>
-        </details>
+        {gettingAroundFaqs.map((faq, idx) => (
+          <details style="background:var(--bg-surface-raised);border-radius:var(--radius);border:1px solid var(--border-subtle);padding:1.25rem 1.5rem;" open={idx === 0}>
+            <summary style="font-weight:700;font-size:1.0625rem;color:var(--ink-primary);cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;">
+              <span>{faq.q}</span>
+              <span style="color:var(--accent-amber);font-size:1.25rem;font-weight:bold;">+</span>
+            </summary>
+            <p style="margin-top:0.85rem;color:var(--ink-body);font-size:0.9375rem;line-height:1.65;">
+              {faq.a}
+            </p>
+          </details>
+        ))}
       </div>
 
       <!-- JSON-LD BreadcrumbList, Service/OfferCatalog & FAQPage Schema -->
@@ -532,88 +506,49 @@ const fleets = [
           },
           {
             "@type": "Service",
-            "name": "Sri Lanka Private Car & Van with Driver (Strictly Vehicle & Driver Only)",
-            "serviceType": "Private Chauffeur & Vehicle Hire",
+            "name": "Sri Lanka Private Car & Van with Driver & CMB Airport Transfers",
+            "serviceType": "Private Chauffeur & Airport Transfer Service",
             "provider": {
-              "@type": "Organization",
-              "name": "LankaWayfinder",
-              "url": "https://lankawayfinder.tours/"
+              "@id": "https://lankawayfinder.tours/#organization"
             },
-            "areaServed": {
-              "@type": "Country",
-              "name": "Sri Lanka"
-            },
+            "areaServed": [
+              { "@type": "Country", "name": "Sri Lanka" },
+              { "@type": "Place", "name": "Bandaranaike International Airport (CMB)" },
+              { "@type": "Place", "name": "Katunayake" }
+            ],
             "hasOfferCatalog": {
               "@type": "OfferCatalog",
-              "name": "2026 Sri Lanka Chauffeur Vehicle Categories",
+              "name": "2026 Sri Lanka Chauffeur Vehicle Categories & CMB Airport Transfers",
               "itemListElement": [
+                ...FLEET_TIERS.map((tier) => ({
+                  "@type": "Offer",
+                  "name": `${tier.name} with Driver (${tier.models}, ${tier.passengersLabel})`,
+                  "price": tier.dailyUsd.toFixed(2),
+                  "priceCurrency": "USD",
+                  "url": "https://lankawayfinder.tours/getting-around/#vehicle-categories",
+                  "description": `$${tier.dailyUsd}/day strictly vehicle + driver only (${tier.passengersLabel}, ${tier.luggageLabel}). Includes ${CANONICAL_KM_PER_DAY} km/day averaged fuel, driver's food & accommodation, expressway tolls, and vehicle parking charges. Hotels, meals, tickets, and safaris are not included.`
+                })),
                 {
                   "@type": "Offer",
-                  "name": "Economy Compact Car with Driver (Suzuki WagonR / Axia, 1–2 Pax)",
-                  "price": "60.00",
+                  "name": "Colombo Airport (CMB) Point-to-Point Private Transfers",
+                  "price": "57.00",
                   "priceCurrency": "USD",
-                  "description": "$60/day including vehicle, driver, fuel (125km/day), driver's food & accommodation, tolls, and vehicle parking charges. Anything else is not included."
-                },
-                {
-                  "@type": "Offer",
-                  "name": "Comfort Hybrid Sedan with Driver (Toyota Prius / Axio, 1–3 Pax)",
-                  "price": "80.00",
-                  "priceCurrency": "USD",
-                  "description": "$80/day including vehicle, driver, fuel (125km/day), driver's food & accommodation, expressway tolls, and vehicle parking charges. Anything else is not included."
-                },
-                {
-                  "@type": "Offer",
-                  "name": "Executive Family Mini-Van with Driver (Toyota KDH Flat-Roof, 4–6 Pax)",
-                  "price": "115.00",
-                  "priceCurrency": "USD",
-                  "description": "$115/day family van with driver, fuel (125km/day), driver's food & accommodation, tolls, and vehicle parking charges. Anything else is not included."
-                },
-                {
-                  "@type": "Offer",
-                  "name": "Grand High-Roof Commuter Van with Driver (Toyota KDH High-Roof, 6–9 Pax)",
-                  "price": "130.00",
-                  "priceCurrency": "USD",
-                  "description": "$130/day high-roof group van with driver, fuel (125km/day), driver's food & accommodation, tolls, and vehicle parking charges. Anything else is not included."
+                  "url": "https://lankawayfinder.tours/getting-around/#uber-map-booking",
+                  "description": "Fixed-fare 24/7 point-to-point CMB airport transfers (e.g. Bentota $57 Sedan / $76 Van, Kandy $59 / $78, Sigiriya $70 / $92, Galle $71 / $93, Mirissa $79 / $103, Ella $88 / $115) including flight tracking, 90-minute free arrivals wait, fuel, expressway tolls, and online Dialog Genie IPG checkout."
                 }
               ]
             }
           },
           {
             "@type": "FAQPage",
-            "mainEntity": [
-              {
-                "@type": "Question",
-                "name": "How much does a car or van with a private driver cost per day in Sri Lanka (2026)?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "In 2026, approximate daily rates by vehicle category are: Economy Compact ($60/day), Comfort Hybrid Sedan ($80/day), Executive Toyota KDH Mini-Van ($115/day), and Grand High-Roof Commuter Van ($130/day). The price includes fuel (up to 125 km/day averaged; custom routes fixed automatically), driver's food and accommodation, expressway tolls, and vehicle parking charges. Anything other than these items is not included."
-                }
-              },
-              {
-                "@type": "Question",
-                "name": "Do I need to book a hotel room for my driver?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "No. We strictly provide the private vehicle and licensed driver only—you book your own hotels, resorts, or Airbnbs with 100% freedom. Your driver's own meals and overnight staff accommodation allowance are already built into our approximate daily vehicle rates."
-                }
-              },
-              {
-                "@type": "Question",
-                "name": "How does the Kandy / Nanu Oya to Ella scenic train luggage relay work?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "When you hire a vehicle and driver with LankaWayfinder, your driver drops you at Kandy or Nanu Oya Railway Station so you can board the scenic mountain train carrying only a small daypack. Your heavy suitcases remain locked inside the vehicle while your driver travels ahead by road and waits for you directly on the Ella Station platform."
-                }
-              },
-              {
-                "@type": "Question",
-                "name": "What if I only need a single airport transfer or want to avoid paying for beach rest days?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "If you are finishing your trip with several days relaxing at a South Coast beach resort, book your multi-day driver only up to your beach drop-off so you never pay idle beach parking fees. Then book your single point-to-point return airport transfer online with our instant transfer booking engine on LankaWayfinder.tours."
-                }
+            "mainEntity": gettingAroundFaqs.map((faq) => ({
+              "@type": "Question",
+              "name": faq.q,
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": faq.a
               }
-            ]
+            }))
           }
         ]
       })} />
@@ -628,7 +563,7 @@ const fleets = [
         Lock in Your Vehicle Category or Airport Transfer
       </h2>
       <p style="font-size:1.125rem;color:var(--ink-muted-on-dark);line-height:1.6;margin-bottom:2rem;">
-        Message our dispatch desk on WhatsApp to reserve a multi-day vehicle &amp; driver ($60–$130/day with zero spice-garden detours), or calculate fares and book a point-to-point airport transfer using our instant booking engine above.
+        Message our dispatch desk on WhatsApp to reserve a multi-day vehicle &amp; driver ({FLEET_RANGE_LABEL} with zero spice-garden detours), or calculate fares and book a point-to-point airport transfer using our instant booking engine above.
       </p>
       <div style="display:flex;flex-wrap:wrap;gap:1rem;justify-content:center;" data-ui>
         <a

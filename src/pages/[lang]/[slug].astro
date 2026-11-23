@@ -117,7 +117,7 @@ const regionalFaqs: Record<string, Array<{ q: string; a: string }>> = {
   "colombo-cmb": [
     {
       q: "How much is a private taxi from Colombo Airport (CMB) to Galle or Sigiriya?",
-      a: "Fixed private chauffeur rates with LankaWayfinder are $62 USD to Galle/Mirissa (2.0 hours via Southern Expressway E01) and $78 USD to Sigiriya/Dambulla (3.5 hours via Central Expressway). Rates include airport arrivals greeting canopy meet, vehicle fuel, expressway tolls, and air conditioning."
+      a: "Fixed 2026 private sedan fares with LankaWayfinder are $71 USD to Galle ($93 Van, ~2h 15m via E03/E01), $79 USD to Mirissa ($103 Van, ~2h 30m), and $70 USD to Sigiriya ($92 Van, ~3h 15m via E04). Rates include flight-tracked arrivals meet-and-greet, 90-min free wait, fuel, and expressway tolls."
     },
     {
       q: "Is Colombo street food safe for foreign travelers?",
@@ -135,6 +135,7 @@ const currentFaqs = regionalFaqs[region.slug] || [];
   currentPath={`/${lang}/${region.slug}/`}
   ogImage={region.image}
   lang={lang}
+  noindex={true}
 >
   <!-- Subpage Hero Header -->
   <section class="section section--cream" style="padding-top:clamp(3.5rem, 6vw, 5rem);padding-bottom:clamp(3rem, 5vw, 4.5rem);">
@@ -270,7 +271,7 @@ const currentFaqs = regionalFaqs[region.slug] || [];
             class="btn btn--secondary"
             style="white-space:nowrap;"
           >
-            <span>Instant Transfer Booking</span>
+            <span>Book CMB Airport Transfer Online</span>
             <span>→</span>
           </a>
         </div>

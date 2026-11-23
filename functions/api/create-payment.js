@@ -640,7 +640,7 @@ export async function onRequestPost(context) {
     const requestedTier = String(body.vehicleTier || "sedan").toLowerCase().trim();
     if (requestedTier === "suv") {
       return jsonError(
-        "The Crossover SUV category is currently disabled in the booking engine. Please select Economy Compact, Comfort Hybrid Sedan, Executive KDH Mini-Van, or Grand High-Roof KDH Van.",
+        "This vehicle category is not available in the booking engine. Please select Economy Compact, Comfort Hybrid Sedan, Executive KDH Mini-Van, or Grand High-Roof KDH Van.",
         400,
         allowedOrigin
       );
