@@ -164,8 +164,8 @@ const { lang = defaultLang } = Astro.props;
                 type="text"
                 id="bar-to-input"
                 class="bar-input"
-                placeholder="Address, airport, hotel, ..."
-                value="Sigiriya, Sri Lanka"
+                placeholder="Enter your exact hotel, villa, or address..."
+                value=""
                 autocomplete="off"
                 spellcheck="false"
                 required
@@ -176,6 +176,7 @@ const { lang = defaultLang } = Astro.props;
                 class="bar-clear-btn"
                 aria-label="Clear drop-off destination"
                 title="Clear To location"
+                hidden
               >
                 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true">
                   <line x1="18" y1="6" x2="6" y2="18" />
@@ -467,19 +468,19 @@ const { lang = defaultLang } = Astro.props;
       <div class="uber-telemetry-hud" aria-live="polite">
         <div class="uber-hud-item">
           <span class="uber-hud-label">Pickup &rarr; Drop-off</span>
-          <strong class="uber-hud-val" id="hud-route-title">CMB Airport &rarr; Sigiriya</strong>
+          <strong class="uber-hud-val" id="hud-route-title">CMB Airport &rarr; Enter destination</strong>
         </div>
         <div class="uber-hud-item">
           <span class="uber-hud-label">Highway Route</span>
-          <strong class="uber-hud-val" id="uber-out-corridor">Google Maps Highway Directions</strong>
+          <strong class="uber-hud-val" id="uber-out-corridor">Enter your exact drop-off hotel or address above</strong>
         </div>
         <div class="uber-hud-item">
           <span class="uber-hud-label">Est. Distance</span>
-          <strong class="uber-hud-val" id="uber-out-distance">148 km</strong>
+          <strong class="uber-hud-val" id="uber-out-distance">&mdash;</strong>
         </div>
         <div class="uber-hud-item">
           <span class="uber-hud-label">Typical Drive Time</span>
-          <strong class="uber-hud-val" id="uber-out-duration">3 hrs 15 mins</strong>
+          <strong class="uber-hud-val" id="uber-out-duration">&mdash;</strong>
         </div>
       </div>
 
@@ -509,8 +510,8 @@ const { lang = defaultLang } = Astro.props;
                 <div class="uber-v-models">Suzuki WagonR / Axia • AC + Expressway Tolls</div>
               </div>
               <div class="uber-v-pricing">
-                <strong class="uber-v-usd" data-usd-for="compact">$57</strong>
-                <span class="uber-v-lkr" data-lkr-for="compact">LKR 18,958</span>
+                <strong class="uber-v-usd" data-usd-for="compact">&mdash;</strong>
+                <span class="uber-v-lkr" data-lkr-for="compact">Enter destination</span>
               </div>
             </label>
 
@@ -527,8 +528,8 @@ const { lang = defaultLang } = Astro.props;
                 <div class="uber-v-models">Toyota Prius / Axio • Smooth Highway Ride</div>
               </div>
               <div class="uber-v-pricing">
-                <strong class="uber-v-usd" data-usd-for="sedan">$70</strong>
-                <span class="uber-v-lkr" data-lkr-for="sedan">LKR 23,282</span>
+                <strong class="uber-v-usd" data-usd-for="sedan">&mdash;</strong>
+                <span class="uber-v-lkr" data-lkr-for="sedan">Enter destination</span>
               </div>
             </label>
 
@@ -545,8 +546,8 @@ const { lang = defaultLang } = Astro.props;
                 <div class="uber-v-models">Toyota KDH Flat-Roof • Dual AC + Generous Boot</div>
               </div>
               <div class="uber-v-pricing">
-                <strong class="uber-v-usd" data-usd-for="minivan">$92</strong>
-                <span class="uber-v-lkr" data-lkr-for="minivan">LKR 30,599</span>
+                <strong class="uber-v-usd" data-usd-for="minivan">&mdash;</strong>
+                <span class="uber-v-lkr" data-lkr-for="minivan">Enter destination</span>
               </div>
             </label>
 
@@ -562,8 +563,8 @@ const { lang = defaultLang } = Astro.props;
                 <div class="uber-v-models">Toyota High-Roof Commuter • Large Group Hold</div>
               </div>
               <div class="uber-v-pricing">
-                <strong class="uber-v-usd" data-usd-for="hiace">$107</strong>
-                <span class="uber-v-lkr" data-lkr-for="hiace">LKR 35,588</span>
+                <strong class="uber-v-usd" data-usd-for="hiace">&mdash;</strong>
+                <span class="uber-v-lkr" data-lkr-for="hiace">Enter destination</span>
               </div>
             </label>
           </div>
@@ -609,14 +610,14 @@ const { lang = defaultLang } = Astro.props;
           <!-- Primary CTA Box -->
           <div class="uber-primary-action">
             <div class="uber-total-block">
-              <span class="uber-total-label" id="uber-summary-label">Selected: Comfort Hybrid Sedan (One-Way Transfer)</span>
+              <span class="uber-total-label" id="uber-summary-label">Selected: Comfort Hybrid Sedan (Enter destination above)</span>
               <div class="uber-total-nums">
-                <strong class="uber-total-usd" id="uber-summary-usd">$70 USD</strong>
-                <span class="uber-total-lkr" id="uber-summary-lkr">(LKR 23,282 • 100% All-Inclusive)</span>
+                <strong class="uber-total-usd" id="uber-summary-usd">&mdash;</strong>
+                <span class="uber-total-lkr" id="uber-summary-lkr">Enter your exact hotel, villa, or address above for live fare</span>
               </div>
             </div>
             <button type="button" id="uber-open-checkout-btn" class="uber-reserve-btn">
-              <span id="uber-pay-btn-label">Book &amp; Pay 100% Online ($70 / LKR 23,282) &rarr;</span>
+              <span id="uber-pay-btn-label">Enter Drop-off Hotel / Address Above &uarr;</span>
             </button>
             <div class="uber-security-badges">
               <span>🔒 256-Bit SSL Encrypted</span>
@@ -642,7 +643,7 @@ const { lang = defaultLang } = Astro.props;
               </div>
               <div class="uber-map-overlay-row">
                 <span class="uber-dot uber-dot--red"></span>
-                <span id="map-badge-dest">Drop-off: Sigiriya</span>
+                <span id="map-badge-dest">Drop-off: Not selected</span>
               </div>
               <div class="uber-map-inclusions">
                 ✓ Live Google Routes • ✓ CMB Connected • ✓ Highway Tolls Included
@@ -1686,13 +1687,13 @@ const { lang = defaultLang } = Astro.props;
 
     // Dynamic Google Maps Coordinates & Place Labels
     let originPlaceName = "Bandaranaike International Airport (CMB)";
-    let destPlaceName = "Sigiriya, Sri Lanka";
+    let destPlaceName = "";
     let committedFromLabel = originPlaceName;
-    let committedToLabel = destPlaceName;
+    let committedToLabel = "";
     let originCoords: { lat: number; lng: number } = { lat: 7.1808, lng: 79.8841 };
     let destCoords: { lat: number; lng: number } = { lat: 7.9570, lng: 80.7603 };
     let isOriginSelected = true;
-    let isDestSelected = true;
+    let isDestSelected = false;
     let selectedVehicleTier = "sedan";
     let liveGmpRouteMetrics: { km: number; mins: number } | null = null;
 
@@ -3953,7 +3954,24 @@ const { lang = defaultLang } = Astro.props;
       const tierParam = hashParams.get("tier") || searchParams.get("tier") || undefined;
       const fromParam = (hashParams.get("from") || searchParams.get("from") || "").trim();
       const toParam = (hashParams.get("to") || searchParams.get("to") || "").trim();
-      return { isBookingHash, modeParam, tierParam, fromParam, toParam };
+      const utmTerm = (hashParams.get("utm_term") || searchParams.get("utm_term") || "").trim();
+      return { isBookingHash, modeParam, tierParam, fromParam, toParam, utmTerm };
+    }
+
+    function detectCityHintFromTarget(target: { toParam: string; utmTerm: string }): string {
+      const explicitLoc = target.toParam ? resolvePopularLocationParam(target.toParam) : null;
+      if (explicitLoc) {
+        return explicitLoc.shortLabel.split(",")[0].replace(/\s+Fort$/i, "").trim();
+      }
+      const term = target.utmTerm.toLowerCase();
+      if (!term) return "";
+      for (const loc of SRI_LANKA_POPULAR_LOCATIONS) {
+        if (loc.isAirportZone) continue;
+        if (loc.aliases.some((alias) => alias.length >= 4 && term.includes(alias.toLowerCase()))) {
+          return loc.shortLabel.split(",")[0].replace(/\s+Fort$/i, "").trim();
+        }
+      }
+      return "";
     }
 
     function resolvePopularLocationParam(rawParam: string) {
@@ -4180,7 +4198,7 @@ const { lang = defaultLang } = Astro.props;
             if (lkrEl) lkrEl.textContent = `LKR ${dailyLkr.toLocaleString()}/day`;
           } else {
             if (usdEl) usdEl.textContent = "—";
-            if (lkrEl) lkrEl.textContent = "Select route";
+            if (lkrEl) lkrEl.textContent = "Enter destination";
           }
           return;
         }
@@ -4447,14 +4465,20 @@ const { lang = defaultLang } = Astro.props;
           outDuration.textContent = "—";
           outCorridor.textContent =
             !isOriginSelected && !isDestSelected
-              ? "Select From & To via Google Maps"
+              ? "Enter pickup & exact drop-off address above"
               : !isOriginSelected
-              ? "Select From location in Sri Lanka"
-              : "Select To destination in Sri Lanka";
-          summaryLabel.textContent = `Selected: ${selectedSpec.label} (Awaiting From & To)`;
+              ? "Enter your pickup location in Sri Lanka"
+              : "Enter your exact drop-off hotel or address above";
+          summaryLabel.textContent = !isOriginSelected
+            ? `Selected: ${selectedSpec.label} (Enter pickup above)`
+            : `Selected: ${selectedSpec.label} (Enter destination above)`;
           summaryUsd.textContent = "—";
-          summaryLkr.textContent = "Select pickup & drop-off above to calculate fare";
-          payBtnLabel.textContent = "Select From & To Locations Above ↑";
+          summaryLkr.textContent = !isOriginSelected
+            ? "Select pickup & exact drop-off address above for live fare"
+            : "Type your exact hotel, villa, or address above for live fare";
+          payBtnLabel.textContent = !isOriginSelected
+            ? "Select Pickup & Destination Above ↑"
+            : "Enter Drop-off Hotel / Address Above ↑";
         }
       } else {
         if (tripMode === "multiday") {
@@ -4600,30 +4624,25 @@ const { lang = defaultLang } = Astro.props;
       }
     };
 
-    function applyTransferRouteFromUrl(shouldScroll: boolean) {
+    function applyTransferUrlHints() {
       const target = parseBookingTargetState();
       if (target.modeParam === "multiday") return;
-      if (!target.toParam && !target.fromParam) return;
-      const fromLoc = target.fromParam
-        ? resolvePopularLocationParam(target.fromParam)
-        : SRI_LANKA_POPULAR_LOCATIONS[0];
-      const toLoc = target.toParam ? resolvePopularLocationParam(target.toParam) : null;
-      if (!fromLoc || !toLoc) return;
-      (window as any).__lwfLoadTransferRoute({
-        fromName: fromLoc.shortLabel,
-        fromLat: fromLoc.lat,
-        fromLng: fromLoc.lng,
-        toName: toLoc.shortLabel,
-        toLat: toLoc.lat,
-        toLng: toLoc.lng,
-        vehicleTier: target.tierParam,
-        shouldScroll
-      });
+      if (target.tierParam && VEHICLE_TIERS[target.tierParam]) {
+        handleVehicleTierAttempt(target.tierParam);
+      }
+      // Keep the To input blank so every customer enters their exact hotel, villa, or street address,
+      // while tailoring the placeholder if they arrived via a city sitelink (?to=) or Google Ads keyword (utm_term).
+      const cityHint = detectCityHintFromTarget(target);
+      if (toInput) {
+        toInput.placeholder = cityHint
+          ? `Enter your exact hotel or address in ${cityHint}...`
+          : "Enter your exact hotel, villa, or address...";
+      }
     }
 
-    applyTransferRouteFromUrl(false);
+    applyTransferUrlHints();
     window.addEventListener("hashchange", () => {
-      applyTransferRouteFromUrl(true);
+      applyTransferUrlHints();
     });
 
     document.querySelectorAll<HTMLElement>("[data-load-transfer-route]").forEach((btn) => {
@@ -6194,14 +6213,15 @@ const { lang = defaultLang } = Astro.props;
         icon: redPinIcon,
         draggable: true,
         zIndexOffset: 200
-      })
-        .addTo(map)
-        .bindTooltip("To: Sigiriya", {
-          permanent: true,
-          direction: "top",
-          offset: [0, -14],
-          className: "lwf-map-tooltip lwf-map-tooltip--to"
-        });
+      }).bindTooltip("To: Destination", {
+        permanent: true,
+        direction: "top",
+        offset: [0, -14],
+        className: "lwf-map-tooltip lwf-map-tooltip--to"
+      });
+      if (isDestSelected) {
+        dropoffMarker.addTo(map);
+      }
 
       pickupMarker.on("dragend", async () => {
         const pos = pickupMarker.getLatLng();
@@ -6904,6 +6924,7 @@ const { lang = defaultLang } = Astro.props;
       }
     }
 
+    syncClearControlsVisibility();
     updateBookingState(true);
     scheduleDeferredMapLoad();
     getLiveUsdToLkrRate().then((fx) => {
