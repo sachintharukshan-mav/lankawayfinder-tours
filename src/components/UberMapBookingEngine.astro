@@ -3963,11 +3963,18 @@ const { lang = defaultLang } = Astro.props;
       if (explicitLoc) {
         return explicitLoc.shortLabel.split(",")[0].replace(/\s+Fort$/i, "").trim();
       }
-      const term = target.utmTerm.toLowerCase();
-      if (!term) return "";
+      const rawTerm = target.utmTerm.toLowerCase();
+      if (!rawTerm) return "";
+      const afterTo = /\bto\s+(.+)$/.exec(rawTerm)?.[1] || "";
+      const cleanedTerm = (afterTo || rawTerm)
+        .replace(/\bcolombo\s+(?:int'?l\s+|international\s+)?airport\b/g, " ")
+        .replace(/\bbandaranaike\s+(?:int'?l\s+|international\s+)?airport\b/g, " ")
+        .replace(/\bcmb\s+airport\b/g, " ")
+        .trim();
+      if (!cleanedTerm) return "";
       for (const loc of SRI_LANKA_POPULAR_LOCATIONS) {
         if (loc.isAirportZone) continue;
-        if (loc.aliases.some((alias) => alias.length >= 4 && term.includes(alias.toLowerCase()))) {
+        if (loc.aliases.some((alias) => alias.length >= 4 && cleanedTerm.includes(alias.toLowerCase()))) {
           return loc.shortLabel.split(",")[0].replace(/\s+Fort$/i, "").trim();
         }
       }
