@@ -190,6 +190,14 @@ const markdownUrl = `https://lankawayfinder.tours${markdownPath}`;
       <script async defer src="https://widget.getyourguide.com/dist/pa.umd.production.min.js"></script>
     )}
 
+    <!-- Google Ads Global Tag (AW-18596402212) — loads on landing pages & /booking-confirmation/ for verified purchase attribution -->
+    {!disableAnalytics && (
+      <>
+        <script async src="https://www.googletagmanager.com/gtag/js?id=AW-18596402212"></script>
+        <script defer src="/assets/google-ads.js"></script>
+      </>
+    )}
+
     <!-- Privacy-Respecting PostHog Analytics (disabled on sensitive/noindex & contact pages) -->
     {!noindex && !disableAnalytics && (
       <script defer src="/assets/telemetry.js"></script>

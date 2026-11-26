@@ -105,7 +105,10 @@ function buildContentSecurityPolicy(scriptHashTokens) {
     ...scriptHashTokens,
     "https://widget.getyourguide.com",
     "https://us-assets.i.posthog.com",
-    "https://static.cloudflareinsights.com"
+    "https://static.cloudflareinsights.com",
+    "https://www.googletagmanager.com",
+    "https://www.googleadservices.com",
+    "https://googleads.g.doubleclick.net"
   ];
 
   const directives = [
@@ -113,10 +116,10 @@ function buildContentSecurityPolicy(scriptHashTokens) {
     `script-src ${scriptSrcParts.join(" ")}`,
     "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
     "font-src 'self' https://fonts.gstatic.com",
-    "img-src 'self' data: https://images.unsplash.com https://*.getyourguide.com https://*.google.com https://*.basemaps.cartocdn.com https://hatscripts.github.io https://flagcdn.com",
+    "img-src 'self' data: https://images.unsplash.com https://*.getyourguide.com https://*.google.com https://google.com https://www.googletagmanager.com https://www.googleadservices.com https://googleads.g.doubleclick.net https://*.google-analytics.com https://*.basemaps.cartocdn.com https://hatscripts.github.io https://flagcdn.com",
     "media-src 'self'",
-    "connect-src 'self' https://us.i.posthog.com https://us-assets.i.posthog.com https://*.getyourguide.com https://cloudflareinsights.com",
-    "frame-src 'none'",
+    "connect-src 'self' https://us.i.posthog.com https://us-assets.i.posthog.com https://*.getyourguide.com https://cloudflareinsights.com https://www.googletagmanager.com https://www.googleadservices.com https://googleads.g.doubleclick.net https://www.google.com https://*.google-analytics.com https://*.analytics.google.com https://pagead2.googlesyndication.com",
+    "frame-src https://www.googletagmanager.com https://td.doubleclick.net",
     "object-src 'none'",
     "base-uri 'none'",
     "frame-ancestors 'none'",
@@ -188,6 +191,10 @@ function buildHeadersFile(cspValue) {
   Cache-Control: public, max-age=2592000
 
 /assets/telemetry.js
+  ! Cache-Control
+  Cache-Control: public, max-age=3600, must-revalidate
+
+/assets/google-ads.js
   ! Cache-Control
   Cache-Control: public, max-age=3600, must-revalidate
 

@@ -3951,7 +3951,35 @@ const { lang = defaultLang } = Astro.props;
       const isBookingHash = hashBase === "#uber-map-booking";
       const modeParam = hashParams.get("mode") || searchParams.get("mode");
       const tierParam = hashParams.get("tier") || searchParams.get("tier") || undefined;
-      return { isBookingHash, modeParam, tierParam };
+      const fromParam = (hashParams.get("from") || searchParams.get("from") || "").trim();
+      const toParam = (hashParams.get("to") || searchParams.get("to") || "").trim();
+      return { isBookingHash, modeParam, tierParam, fromParam, toParam };
+    }
+
+    function resolvePopularLocationParam(rawParam: string) {
+      const needle = rawParam.trim().toLowerCase().replace(/[_-]+/g, " ");
+      if (!needle) return null;
+      const anchorKey = rawParam.trim().toLowerCase();
+      const anchorMatch = CMB_CORRIDOR_ANCHORS.find((a) => a.key === anchorKey);
+      if (anchorMatch) {
+        const popByCoord = SRI_LANKA_POPULAR_LOCATIONS.find(
+          (loc) => Math.abs(loc.lat - anchorMatch.lat) < 0.02 && Math.abs(loc.lng - anchorMatch.lng) < 0.02
+        );
+        if (popByCoord) return popByCoord;
+      }
+      return (
+        SRI_LANKA_POPULAR_LOCATIONS.find(
+          (loc) =>
+            loc.aliases.some((alias) => alias.toLowerCase() === needle) ||
+            loc.shortLabel.toLowerCase().startsWith(needle)
+        ) ||
+        SRI_LANKA_POPULAR_LOCATIONS.find(
+          (loc) =>
+            loc.aliases.some((alias) => alias.toLowerCase().includes(needle) || needle.includes(alias.toLowerCase())) ||
+            loc.shortLabel.toLowerCase().includes(needle)
+        ) ||
+        null
+      );
     }
 
     // External #vehicle-categories funnel integration
@@ -4526,6 +4554,7 @@ const { lang = defaultLang } = Astro.props;
       toLat: number;
       toLng: number;
       vehicleTier?: string;
+      shouldScroll?: boolean;
     }) => {
       if (!opts) return;
       if (currentTripMode !== "transfer") {
@@ -4565,9 +4594,37 @@ const { lang = defaultLang } = Astro.props;
       syncClearControlsVisibility();
       updateBookingState(false);
 
-      const engineSection = document.getElementById("uber-map-booking");
-      engineSection?.scrollIntoView({ behavior: "smooth", block: "start" });
+      if (opts.shouldScroll !== false) {
+        const engineSection = document.getElementById("uber-map-booking");
+        engineSection?.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
     };
+
+    function applyTransferRouteFromUrl(shouldScroll: boolean) {
+      const target = parseBookingTargetState();
+      if (target.modeParam === "multiday") return;
+      if (!target.toParam && !target.fromParam) return;
+      const fromLoc = target.fromParam
+        ? resolvePopularLocationParam(target.fromParam)
+        : SRI_LANKA_POPULAR_LOCATIONS[0];
+      const toLoc = target.toParam ? resolvePopularLocationParam(target.toParam) : null;
+      if (!fromLoc || !toLoc) return;
+      (window as any).__lwfLoadTransferRoute({
+        fromName: fromLoc.shortLabel,
+        fromLat: fromLoc.lat,
+        fromLng: fromLoc.lng,
+        toName: toLoc.shortLabel,
+        toLat: toLoc.lat,
+        toLng: toLoc.lng,
+        vehicleTier: target.tierParam,
+        shouldScroll
+      });
+    }
+
+    applyTransferRouteFromUrl(false);
+    window.addEventListener("hashchange", () => {
+      applyTransferRouteFromUrl(true);
+    });
 
     document.querySelectorAll<HTMLElement>("[data-load-transfer-route]").forEach((btn) => {
       if (btn.dataset.transferBound === "true") return;
@@ -5945,7 +6002,20 @@ const { lang = defaultLang } = Astro.props;
               })
             );
           } catch {}
-          window.location.href = data.paymentUrl;
+          const redirectToGateway = () => {
+            window.location.href = data.paymentUrl;
+          };
+          const adsTracker = (window as any).lwfTrackAds;
+          if (adsTracker && typeof adsTracker.trackBeginCheckout === "function") {
+            adsTracker.trackBeginCheckout({
+              bookingId: data.bookingId || "",
+              valueUsd: Number(currentState.totalUsd || 0),
+              currency: "USD",
+              onDone: redirectToGateway
+            });
+          } else {
+            redirectToGateway();
+          }
         } else {
           throw new Error("Invalid payment gateway response. Please contact support.");
         }

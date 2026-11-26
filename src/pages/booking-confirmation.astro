@@ -714,6 +714,17 @@ import BaseLayout from "../layouts/BaseLayout.astro";
         bannerSubEl.textContent =
           "Your private vehicle and licensed chauffeur reservation is confirmed, and our dispatch team has been notified automatically. A copy of your official tax invoice and voucher has been sent to your email address, and you can download or print your PDF invoice below.";
       }
+      if (state.bookingId && state.bookingId !== "—") {
+        const adsTracker = (window as any).lwfTrackAds;
+        const confirmedValueUsd = Number(state.paidUsd || state.totalUsd || 0);
+        if (adsTracker && typeof adsTracker.trackPurchase === "function" && confirmedValueUsd > 0) {
+          adsTracker.trackPurchase({
+            bookingId: state.bookingId,
+            valueUsd: confirmedValueUsd,
+            currency: "USD"
+          });
+        }
+      }
     } else {
       setBannerStyle("#FFFBEB", "#F59E0B", "!", "#B45309", "UNVERIFIED BOOKING", "#B45309");
       if (bannerTitleEl) bannerTitleEl.textContent = "Unverified Booking — Signed Confirmation Link Required";

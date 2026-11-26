@@ -1,6 +1,6 @@
 # LankaWayfinder (LankaWayfinder.tours) — Full Site Content
 > Independent route intelligence, verified 4x4 safari jeeps, and private transfer logistics across Sri Lanka. Curated by licensed transport dispatchers.
-Generated: 2026-11-23
+Generated: 2026-11-26
 Total Pages: 34
 
 ---
@@ -11,7 +11,7 @@ Total Pages: 34
 > Book fixed-rate private car & driver hires ($60–$130/day), instant CMB airport transfers, and verified 4x4 safaris across Sri Lanka. Zero hidden fees.
 
 Canonical: https://lankawayfinder.tours/
-Last updated: 2026-11-23
+Last updated: 2026-11-26
 
 Curated 4×4 wildlife safaris, misty highland rail journeys, ancient UNESCO citadels, and private air-conditioned chauffeur transfers across the island.
 [Explore Tours](https://lankawayfinder.tours/#tours) [Hire Car & Driver](https://lankawayfinder.tours/getting-around/#vehicle-categories) 4.92 / 5.0 (16,000+ verified partner tour reviews) • GetYourGuide Partner • Free 24h Cancellation
@@ -181,7 +181,7 @@ All 4x4 safari experiences mapped on this site are private bookings for your par
 > Compare 10 vetted Sri Lanka 4x4 safaris in Yala, Udawalawe & Minneriya (from $25), scenic train rides, and Galle walks with free 24-hour cancellation.
 
 Canonical: https://lankawayfinder.tours/tours/
-Last updated: 2026-11-23
+Last updated: 2026-11-26
 
 Every experience in our collection has been independently vetted for route feasibility, tracker quality, and reliable booking. Book online with instant confirmation and 24-hour free cancellation.
 Culture & Heritage
@@ -328,7 +328,7 @@ Smoothly pair any tour with private road transfers. Your luggage stays locked sa
 > Instant online quote for CMB airport transfers & multi-day private drivers ($60–$130/day). Fuel, expressway tolls, 90-min free wait & Dialog Genie pay included.
 
 Canonical: https://lankawayfinder.tours/getting-around/
-Last updated: 2026-11-23
+Last updated: 2026-11-26
 
 Compare our 4 insured vehicle categories ($60–$130/day including 125 km/day averaged fuel, driver's food & accommodation, tolls, and vehicle parking charges). Anything else—such as your hotels, meals, tickets, or safaris—is not included.
 [Map Route & Book Chauffeur Online &darr;](https://lankawayfinder.tours/getting-around/#uber-map-booking) [Compare Vehicle Categories & Rates &darr;](https://lankawayfinder.tours/getting-around/#vehicle-categories) Live Google Maps Places & Route Engine Dialog Genie IPG • Visa / Mastercard / Amex / LankaQR Strictly Vehicle & Driver Only • Instant Tax Invoice & Voucher
@@ -652,7 +652,7 @@ Pettah spice quarter street logistics, Dutch Hospital colonial architecture, and
 > Hand-picked Sri Lanka stays: luxury Yala safari cocoon lodges, colonial Hatton & Ella tea bungalows, and Galle Fort villas with flexible Trip.com rates.
 
 Canonical: https://lankawayfinder.tours/where-to-stay/
-Last updated: 2026-11-23
+Last updated: 2026-11-26
 
 From luxury cocoon tented camps beside wild leopard territory to 150-year-old restored tea planter bungalows in the misty highlands, here are our field-tested recommendations. Book securely via our official partnership with Trip.com for best rate protection and flexible cancellation on eligible dates.
 [$$$$](https://www.trip.com/hotels/detail/?hotelId=3903637&Allianceid=11096275&SID=334154717&trip_sub1=&trip_sub3=D20421816) Yala National Park • Luxury Safari Lodge
@@ -762,7 +762,7 @@ All our private chauffeur transfer drivers have direct route coordinates and gat
 > Empirical Sri Lanka guides & live calculators: Kandy-Ella train hacks, 2026 private driver rates ($60–$130/day), Yala DWC fees & CMB airport transfers.
 
 Canonical: https://lankawayfinder.tours/travel-guide/
-Last updated: 2026-11-23
+Last updated: 2026-11-26
 
 Unvarnished logistical advice backed by empirical traveler evidence, Department of Wildlife Conservation (DWC) tariffs, and licensed transport dispatchers. No commission kickbacks, no hidden gate fees.
 ## Transparent Travel Cost Calculators
@@ -890,7 +890,7 @@ Pick up a local Dialog or Mobitel tourist SIM or activate an eSIM upon landing a
 > Contact LankaWayfinder Katunayake dispatch for private car & driver quotes, CMB airport transfers, route updates, or GetYourGuide partner tour support.
 
 Canonical: https://lankawayfinder.tours/contact/
-Last updated: 2026-11-23
+Last updated: 2026-11-26
 
 [Field Dispatch](https://lankawayfinder.tours/) / Desk / Contact
 Route corrections, gate timing questions, and partnership inquiries — we review all correspondence.
@@ -2541,7 +2541,7 @@ Connect directly with LankaWayfinder's transport coordinators for zero-commissio
 > LankaWayfinder.tours editorial independence & affiliate disclosure for GetYourGuide partner tours, Trip.com hotels, and direct Sri Lanka vehicle hires.
 
 Canonical: https://lankawayfinder.tours/affiliate-disclosure/
-Last updated: 2026-11-23
+Last updated: 2026-11-26
 
 [Field Dispatch](https://lankawayfinder.tours/) / Transparency / Affiliate Disclosure
 How this site is funded, in plain language.
@@ -2623,7 +2623,7 @@ Price per person $30 USD Check availability →
 > Field-tested 5, 7, and 10-day Sri Lanka private chauffeur routes from $400. Fixed vehicle + driver rates, train luggage relay, and zero hotel bundling.
 
 Canonical: https://lankawayfinder.tours/itineraries/
-Last updated: 2026-11-23
+Last updated: 2026-11-26
 
 By **LankaWayfinder Dispatch Team** • Updated 2026-11-23
 
@@ -2942,7 +2942,7 @@ Yes! Because LankaWayfinder provides strictly vehicle and driver service without
 > LankaWayfinder.tours privacy policy covering direct vehicle bookings, Dialog Genie encrypted IPG checkout, strict data minimization & deletion rights.
 
 Canonical: https://lankawayfinder.tours/privacy-policy/
-Last updated: 2026-11-23
+Last updated: 2026-11-26
 
 Built around strict data minimization: if we do not need a piece of data to dispatch your chauffeur or verify a payment, we do not ask for it or store it.
 Privacy at a Glance
@@ -2977,7 +2977,7 @@ Email [lankawayfinder@gmail.com](mailto:lankawayfinder@gmail.com) with your Book
 > Official 2026 LankaWayfinder booking terms: vehicle + driver scope, 100% Dialog Genie IPG checkout, 24h transfer & 72h multi-day cancellation refunds.
 
 Canonical: https://lankawayfinder.tours/terms-and-conditions/
-Last updated: 2026-11-23
+Last updated: 2026-11-26
 
 Clear legal terms governing direct private chauffeur transfers and multi-day vehicle charters booked on LankaWayfinder.tours, alongside our separation from independent affiliate partners.
 
