@@ -3960,7 +3960,7 @@ const { lang = defaultLang } = Astro.props;
       const needle = rawParam.trim().toLowerCase().replace(/[_-]+/g, " ");
       if (!needle) return null;
       const anchorKey = rawParam.trim().toLowerCase();
-      const anchorMatch = CMB_CORRIDOR_ANCHORS.find((a) => a.key === anchorKey);
+      const anchorMatch = CANONICAL_CMB_CORRIDORS.find((a) => a.key === anchorKey);
       if (anchorMatch) {
         const popByCoord = SRI_LANKA_POPULAR_LOCATIONS.find(
           (loc) => Math.abs(loc.lat - anchorMatch.lat) < 0.02 && Math.abs(loc.lng - anchorMatch.lng) < 0.02

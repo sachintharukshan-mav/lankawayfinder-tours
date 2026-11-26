@@ -108,7 +108,8 @@ function buildContentSecurityPolicy(scriptHashTokens) {
     "https://static.cloudflareinsights.com",
     "https://www.googletagmanager.com",
     "https://www.googleadservices.com",
-    "https://googleads.g.doubleclick.net"
+    "https://*.doubleclick.net",
+    "https://pagead2.googlesyndication.com"
   ];
 
   const directives = [
@@ -116,10 +117,10 @@ function buildContentSecurityPolicy(scriptHashTokens) {
     `script-src ${scriptSrcParts.join(" ")}`,
     "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
     "font-src 'self' https://fonts.gstatic.com",
-    "img-src 'self' data: https://images.unsplash.com https://*.getyourguide.com https://*.google.com https://google.com https://www.googletagmanager.com https://www.googleadservices.com https://googleads.g.doubleclick.net https://*.google-analytics.com https://*.basemaps.cartocdn.com https://hatscripts.github.io https://flagcdn.com",
+    "img-src 'self' data: https://images.unsplash.com https://*.getyourguide.com https://*.google.com https://google.com https://www.google.co.uk https://www.google.ca https://www.google.com.au https://www.google.lk https://www.google.de https://www.google.fr https://www.googletagmanager.com https://*.googleadservices.com https://*.doubleclick.net https://*.google-analytics.com https://pagead2.googlesyndication.com https://*.basemaps.cartocdn.com https://hatscripts.github.io https://flagcdn.com",
     "media-src 'self'",
-    "connect-src 'self' https://us.i.posthog.com https://us-assets.i.posthog.com https://*.getyourguide.com https://cloudflareinsights.com https://www.googletagmanager.com https://www.googleadservices.com https://googleads.g.doubleclick.net https://www.google.com https://*.google-analytics.com https://*.analytics.google.com https://pagead2.googlesyndication.com",
-    "frame-src https://www.googletagmanager.com https://td.doubleclick.net",
+    "connect-src 'self' https://us.i.posthog.com https://us-assets.i.posthog.com https://*.getyourguide.com https://cloudflareinsights.com https://www.googletagmanager.com https://*.googleadservices.com https://*.doubleclick.net https://www.google.com https://www.google.co.uk https://www.google.ca https://www.google.com.au https://www.google.lk https://*.google-analytics.com https://*.analytics.google.com https://pagead2.googlesyndication.com",
+    "frame-src https://www.googletagmanager.com https://*.doubleclick.net",
     "object-src 'none'",
     "base-uri 'none'",
     "frame-ancestors 'none'",
