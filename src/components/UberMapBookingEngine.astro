@@ -1,38 +1,52 @@
 ---
 import { defaultLang, type SupportedLanguage } from "../i18n/languages";
+import { BRAND_ENTITY, CMB_TRANSFER_LEDGER, calculateTransferFareUsd } from "../data/fleetRates";
 
 interface Props {
   lang?: SupportedLanguage;
+  variant?: "default" | "airport-transfer";
 }
 
-const { lang = defaultLang } = Astro.props;
+const { lang = defaultLang, variant = "default" } = Astro.props;
+const isAirportTransferVariant = variant === "airport-transfer";
+
+const CMB_QUICK_FARE_CHIPS = [
+  { key: "colombo-city", label: "Colombo City", usd: calculateTransferFareUsd("sedan", 34) },
+  ...[...CMB_TRANSFER_LEDGER]
+    .sort((a, b) => a.sedanUsd - b.sedanUsd)
+    .map((c) => ({ key: c.key, label: c.shortDest, usd: c.sedanUsd }))
+];
 ---
 
-<section class="uber-engine-section" id="uber-map-booking" data-ui>
+<section class={`uber-engine-section${isAirportTransferVariant ? " uber-engine-section--compact" : ""}`} id="uber-map-booking" data-ui>
   <div class="uber-engine-card">
     <!-- Header Bar -->
-    <div class="uber-engine-header">
+    <div class={`uber-engine-header${isAirportTransferVariant ? " uber-engine-header--compact" : ""}`}>
       <div class="uber-engine-badges">
         <span class="uber-badge uber-badge--amber">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true">
             <path d="M12 22s-8-4.5-8-11.8A8 8 0 0 1 12 2a8 8 0 0 1 8 8.2c0 7.3-8 11.8-8 11.8z" />
             <circle cx="12" cy="10" r="3" />
           </svg>
-          <span>Live Google Maps Places &amp; Route Engine</span>
+          <span>Live Google Maps Exact-Hotel Quote</span>
         </span>
         <span class="uber-badge uber-badge--green">
-          <span>Dialog Genie IPG • Visa / Mastercard / Amex / LankaQR</span>
+          <span>Card Online (Dialog Genie) or Reserve Free on WhatsApp</span>
         </span>
         <span class="uber-badge uber-badge--dark">
-          <span>Strictly Vehicle &amp; Driver Only • Instant Tax Invoice &amp; Voucher</span>
+          <span>90-Min Free CMB Wait • Fuel &amp; Expressway Tolls Included</span>
         </span>
       </div>
-      <h2 class="uber-engine-title">
-        Private Airport Transfers &amp; Chauffeur Hire Across Sri Lanka
-      </h2>
-      <p class="uber-engine-subtitle">
-        Type any hotel, airport terminal, villa, or city in Sri Lanka to fetch live places via Google Maps, calculate driving distance, duration, and fixed 100% all-inclusive vehicle + driver fares in <strong>USD</strong> and <strong>LKR</strong>. Point-to-point transfers start or end within <strong>25 km</strong> of Bandaranaike International Airport (CMB / Katunayake / Negombo).
-      </p>
+      {!isAirportTransferVariant && (
+        <>
+          <h2 class="uber-engine-title">
+            Private Airport Transfers &amp; Chauffeur Hire Across Sri Lanka
+          </h2>
+          <p class="uber-engine-subtitle">
+            Type any hotel, airport terminal, villa, or city in Sri Lanka to fetch live places via Google Maps, calculate driving distance, duration, and fixed 100% all-inclusive vehicle + driver fares in <strong>USD</strong> and <strong>LKR</strong>. Point-to-point transfers start or end within <strong>25 km</strong> of Bandaranaike International Airport (CMB / Katunayake / Negombo).
+          </p>
+        </>
+      )}
     </div>
 
     <!-- Service Mode Toggle Pills + Route Reset Action -->
@@ -315,6 +329,24 @@ const { lang = defaultLang } = Astro.props;
             <span>See prices</span>
             <span class="bar-cta-arrow" aria-hidden="true">&rarr;</span>
           </button>
+        </div>
+      </div>
+
+      <!-- Compact Above-the-Fold Fixed CMB Reference Fares Strip (keeps To blank for exact hotel entry) -->
+      <div id="uber-cmb-fare-strip" class="uber-cmb-fare-strip" aria-label="Typical Fixed CMB Sedan Fares">
+        <span class="uber-cmb-fare-label">Fixed CMB Sedan Fares:</span>
+        <div class="uber-cmb-fare-chips">
+          {CMB_QUICK_FARE_CHIPS.map((chip) => (
+            <button
+              type="button"
+              class="uber-cmb-fare-chip"
+              data-cmb-city-hint={chip.label}
+              title={`Typical CMB Airport to ${chip.label} fixed sedan fare: $${chip.usd} USD — tap to enter your exact hotel`}
+            >
+              <span>{chip.label}</span>
+              <strong>${chip.usd}</strong>
+            </button>
+          ))}
         </div>
       </div>
 
@@ -619,6 +651,16 @@ const { lang = defaultLang } = Astro.props;
             <button type="button" id="uber-open-checkout-btn" class="uber-reserve-btn">
               <span id="uber-pay-btn-label">Enter Drop-off Hotel / Address Above &uarr;</span>
             </button>
+            <a
+              id="uber-wa-direct-btn"
+              class="uber-wa-direct-btn"
+              href={`${BRAND_ENTITY.whatsappUrl}?text=${encodeURIComponent("Hi LankaWayfinder! I would like to reserve a Colombo Airport (CMB) private transfer (fixed fare, $0 upfront).")}`}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span aria-hidden="true">💬</span>
+              <span id="uber-wa-direct-label">Reserve via WhatsApp ($0 Upfront / Ask First)</span>
+            </a>
             <div class="uber-security-badges">
               <span>🔒 256-Bit SSL Encrypted</span>
               <span>•</span>
@@ -1033,6 +1075,16 @@ const { lang = defaultLang } = Astro.props;
             <span id="lwf-submit-pay-text">Pay 100% Full Fare — LKR 23,282 (~$70 USD) &rarr;</span>
           </button>
         </div>
+
+        <a
+          id="lwf-modal-wa-btn"
+          class="lwf-modal-wa-btn"
+          href={`${BRAND_ENTITY.whatsappUrl}?text=${encodeURIComponent("Hi LankaWayfinder! I'd like to confirm my CMB airport transfer quote on WhatsApp before paying.")}`}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <span>💬 Prefer to confirm first? Reserve this exact quote on WhatsApp ($0 upfront) &rarr;</span>
+        </a>
 
         <p class="lwf-security-note">
           🔒 TLS / 256-bit SSL encrypted checkout powered by Dialog Genie Business IPG (Dialog Finance PLC, Sri Lanka). Refunds to original card only in 5–7 working days (within 60 days of payment). Domicile: Sri Lanka • <a href="/terms-and-conditions/" target="_blank" rel="noopener noreferrer" style="color:#8A4F04;text-decoration:underline;font-weight:600;">Terms &amp; Cancellation Policy</a>.
@@ -1553,6 +1605,11 @@ const { lang = defaultLang } = Astro.props;
     const summaryLkr = document.getElementById("uber-summary-lkr")!;
     const payBtnLabel = document.getElementById("uber-pay-btn-label")!;
     const openCheckoutBtn = document.getElementById("uber-open-checkout-btn") as HTMLButtonElement;
+    const cmbFareStrip = document.getElementById("uber-cmb-fare-strip") as HTMLElement | null;
+    const toSegmentEl = document.getElementById("bar-seg-to") as HTMLElement | null;
+    const waDirectBtn = document.getElementById("uber-wa-direct-btn") as HTMLAnchorElement | null;
+    const waDirectLabel = document.getElementById("uber-wa-direct-label") as HTMLElement | null;
+    const modalWaBtn = document.getElementById("lwf-modal-wa-btn") as HTMLAnchorElement | null;
 
     // Badges on Map
     const badgeOrigin = document.getElementById("map-badge-origin")!;
@@ -3782,6 +3839,7 @@ const { lang = defaultLang } = Astro.props;
         toDropdown.hidden = true;
         closePickupPopover(false);
         geoblockAlert.hidden = true;
+        if (cmbFareStrip) cmbFareStrip.hidden = true;
         if (returnSeg) returnSeg.hidden = true;
         if (returnDivider) returnDivider.hidden = true;
         if (returnPopover) returnPopover.hidden = true;
@@ -3863,6 +3921,7 @@ const { lang = defaultLang } = Astro.props;
 
         syncModeInclusionCopy("transfer");
 
+        if (cmbFareStrip) cmbFareStrip.hidden = false;
         if (returnSeg) returnSeg.hidden = false;
         if (returnDivider) returnDivider.hidden = false;
         if (returnPopover) returnPopover.hidden = true;
@@ -4570,6 +4629,22 @@ const { lang = defaultLang } = Astro.props;
       }
       updateModalPaymentButton();
 
+      const waQuoteText = isRouteReady
+        ? tripMode === "multiday"
+          ? `Hi LankaWayfinder! I would like to reserve a ${tourDays}-Day Private Chauffeur (${selectedSpec.label}, ${currentState.waypointLabel}) starting ${nativeDateInput.value} at ${nativeTimeInput.value || "10:00"} (${passengerCount} pax) — Quoted Fare: $${totalUsd} USD / LKR ${totalLkr.toLocaleString()}.`
+          : `Hi LankaWayfinder! I would like to reserve a private airport transfer: ${safeOriginName} -> ${safeDestName} on ${nativeDateInput.value} at ${nativeTimeInput.value || "10:00"} (${selectedSpec.label}, ${passengerCount} pax${isRoundTripActive ? ", Round-Trip" : ""}) — Quoted Fare: $${totalUsd} USD / LKR ${totalLkr.toLocaleString()}.`
+        : tripMode === "multiday"
+        ? `Hi LankaWayfinder! I would like to ask about / reserve a Multi-Day Private Car + Driver in Sri Lanka (${selectedSpec.label}, ${passengerCount} pax).`
+        : `Hi LankaWayfinder! I would like to reserve a Colombo Airport (CMB) private transfer (${selectedSpec.label}, ${nativeDateInput.value} at ${nativeTimeInput.value || "10:00"}, ${passengerCount} pax).`;
+      const waHref = `https://wa.me/94774052202?text=${encodeURIComponent(waQuoteText)}`;
+      if (waDirectBtn) waDirectBtn.href = waHref;
+      if (waDirectLabel) {
+        waDirectLabel.textContent = isRouteReady
+          ? "Reserve This Quote on WhatsApp ($0 Upfront)"
+          : "Reserve via WhatsApp ($0 Upfront / Ask First)";
+      }
+      if (modalWaBtn) modalWaBtn.href = waHref;
+
       // Sync realtime Sri Lanka Map Markers & Google Routes Polyline
       if (!skipGoogleMapRefresh && typeof (window as any).__lwfUpdateGoogleMapRoute === "function") {
         activeRouteFetchPromise = Promise.resolve((window as any).__lwfUpdateGoogleMapRoute()).catch(() => {});
@@ -4650,6 +4725,53 @@ const { lang = defaultLang } = Astro.props;
     applyTransferUrlHints();
     window.addEventListener("hashchange", () => {
       applyTransferUrlHints();
+    });
+
+    let pulseTimerId: number | null = null;
+    function focusToWithCityHint(cityLabel: string, shouldScroll = true) {
+      const cleanCity = cityLabel.trim();
+      if (!cleanCity) return;
+      if (currentTripMode !== "transfer") {
+        setTripMode("transfer");
+      }
+      // Keep To blank per Option A so guests always type their exact hotel/villa/street address
+      if (!isDestSelected) {
+        toInput.value = "";
+      }
+      toInput.placeholder = `Enter your exact hotel or address in ${cleanCity}...`;
+      if (shouldScroll) {
+        searchWrapper.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+      if (toSegmentEl) {
+        toSegmentEl.classList.remove("bar-segment--pulse");
+        void toSegmentEl.offsetWidth;
+        toSegmentEl.classList.add("bar-segment--pulse");
+        if (pulseTimerId !== null) window.clearTimeout(pulseTimerId);
+        pulseTimerId = window.setTimeout(() => {
+          toSegmentEl.classList.remove("bar-segment--pulse");
+        }, 900);
+      }
+      setTimeout(() => {
+        toInput.focus();
+      }, shouldScroll ? 220 : 20);
+    }
+
+    document.addEventListener("click", (e) => {
+      const target = e.target as HTMLElement | null;
+      const chip = target?.closest<HTMLElement>("[data-cmb-city-hint], [data-cmb-table-hint]");
+      if (!chip) return;
+      e.preventDefault();
+      const city = chip.dataset.cmbCityHint || chip.dataset.cmbTableHint || "";
+      if (chip.hasAttribute("data-cmb-table-hint")) {
+        // On ledger table click, clear any unconfirmed text and scroll cleanly to the search bar
+        isDestSelected = false;
+        destPlaceName = "";
+        committedToLabel = "";
+        toInput.value = "";
+        syncClearControlsVisibility();
+        updateBookingState(true);
+      }
+      focusToWithCityHint(city, true);
     });
 
     document.querySelectorAll<HTMLElement>("[data-load-transfer-route]").forEach((btn) => {
@@ -6954,6 +7076,18 @@ const { lang = defaultLang } = Astro.props;
 <style>
   .uber-engine-section {
     margin: 2rem 0 3rem 0;
+  }
+
+  .uber-engine-section--compact {
+    margin: 0.25rem 0 2rem 0;
+  }
+
+  .uber-engine-header--compact {
+    margin-bottom: 0.9rem;
+  }
+
+  .uber-engine-header--compact .uber-engine-badges {
+    margin-bottom: 0;
   }
 
   .uber-engine-card {
@@ -10090,6 +10224,120 @@ const { lang = defaultLang } = Astro.props;
   :global(.lwf-quick-route-btn--alt:hover) {
     background: #FEF3C7;
     border-color: #DC8B19;
+  }
+
+  .uber-cmb-fare-strip {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem 0.6rem;
+    margin-top: 0.75rem;
+    padding: 0.55rem 0.75rem;
+    background: #FBF7F0;
+    border: 1px solid rgba(22, 37, 43, 0.1);
+    border-radius: 12px;
+  }
+
+  .uber-cmb-fare-strip[hidden] {
+    display: none !important;
+  }
+
+  .uber-cmb-fare-label {
+    font-size: 0.74rem;
+    font-weight: 800;
+    color: #5C6B73;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-right: 0.15rem;
+  }
+
+  .uber-cmb-fare-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .uber-cmb-fare-chip {
+    appearance: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    background: #FFFFFF;
+    border: 1px solid rgba(22, 37, 43, 0.16);
+    border-radius: 9999px;
+    padding: 0.28rem 0.65rem;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: #16252B;
+    cursor: pointer;
+    transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.12s ease;
+  }
+
+  .uber-cmb-fare-chip strong {
+    color: #9A5504;
+    font-weight: 800;
+  }
+
+  .uber-cmb-fare-chip:hover,
+  .uber-cmb-fare-chip:focus-visible {
+    background: #FEF3C7;
+    border-color: #DC8B19;
+    transform: translateY(-1px);
+  }
+
+  .bar-segment--to.bar-segment--pulse {
+    background: #FFFBEB;
+    border-radius: 10px;
+    box-shadow: 0 0 0 2px #DC8B19;
+    transition: box-shadow 0.2s ease, background-color 0.2s ease;
+  }
+
+  .uber-wa-direct-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    width: 100%;
+    min-height: 46px;
+    margin-top: 0.6rem;
+    padding: 0.7rem 1.15rem;
+    background: #EAF6EE;
+    border: 1.5px solid #15803D;
+    border-radius: 12px;
+    color: #0B5329;
+    font-size: 0.92rem;
+    font-weight: 800;
+    text-decoration: none;
+    text-align: center;
+    transition: background-color 0.15s ease, transform 0.12s ease;
+  }
+
+  .uber-wa-direct-btn:hover {
+    background: #DCFCE7;
+    transform: translateY(-1px);
+  }
+
+  .lwf-modal-wa-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 42px;
+    margin-top: 0.65rem;
+    padding: 0.55rem 0.9rem;
+    background: #EAF6EE;
+    border: 1px solid #16A34A;
+    border-radius: 10px;
+    color: #0B5329;
+    font-size: 0.84rem;
+    font-weight: 700;
+    text-decoration: none;
+    text-align: center;
+    transition: background-color 0.15s ease;
+  }
+
+  .lwf-modal-wa-btn:hover {
+    background: #DCFCE7;
   }
 
   @keyframes fadeIn {

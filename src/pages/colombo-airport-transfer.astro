@@ -1,0 +1,374 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import UberMapBookingEngine from "../components/UberMapBookingEngine.astro";
+import {
+  BRAND_ENTITY,
+  CANONICAL_KM_PER_DAY,
+  CMB_TRANSFER_LEDGER,
+  FLEET_RANGE_LABEL,
+  FLEET_TIERS,
+  calculateTransferFareUsd
+} from "../data/fleetRates";
+
+const defaultLkrRate = 332.6;
+const formatApproxLkr = (usd: number) => Math.round(usd * defaultLkrRate).toLocaleString("en-US");
+
+const colomboCityCorridor = {
+  key: "colombo-city",
+  label: "CMB Airport ↔ Colombo City / Galle Face",
+  shortDest: "Colombo City",
+  distanceKm: 34,
+  durationText: "~40 mins",
+  highway: "E03 Airport Expressway",
+  sedanUsd: calculateTransferFareUsd("sedan", 34),
+  vanUsd: calculateTransferFareUsd("minivan", 34)
+};
+
+const allAirportRoutes = [colomboCityCorridor, ...CMB_TRANSFER_LEDGER];
+
+const cmbProtocols = [
+  {
+    step: "1",
+    title: "Live Flight Tracking at CMB",
+    desc: "Share your arrival flight number at booking. Our dispatch desk monitors Bandaranaike International Airport (CMB) landings in real time—if your flight is delayed or arrives early, pickup adjusts automatically."
+  },
+  {
+    step: "2",
+    title: "90-Min Free Wait & Paging Board",
+    desc: "Your licensed English-speaking chauffeur waits at the CMB International Arrivals Canopy holding a LankaWayfinder name sign for up to 90 complimentary minutes after touchdown for immigration and baggage claim."
+  },
+  {
+    step: "3",
+    title: "Direct Highway Doorstep Drop-Off",
+    desc: "Travel in an air-conditioned private vehicle straight to your hotel, resort, or villa via Sri Lanka's expressways with fuel, tolls, and airport parking included—zero forced spice-garden or gem-shop detours."
+  }
+];
+
+const fleetDescriptions: Record<string, string> = {
+  compact: "Ideal for solo travelers or couples with light luggage seeking fixed-rate AC airport transfers.",
+  sedan: "Our most booked airport transfer choice for couples & small families—quiet hybrid ride and highway tolls covered.",
+  minivan: "Spacious dual-AC van for 4–6 passengers with generous boot space for suitcases, strollers, and dive gear.",
+  hiace: "High-roof group commuter van built for 6–9 travelers, surfboards, and long-haul airport luggage loads."
+};
+
+const cmbFaqs = [
+  {
+    q: "What happens if my flight into Colombo Airport (CMB) is delayed?",
+    a: "All CMB airport arrivals include live flight tracking and 90 minutes of complimentary waiting time starting from actual flight touchdown—not scheduled arrival time—so normal immigration, baggage, or flight delays incur zero extra waiting charges."
+  },
+  {
+    q: "What is included in the quoted airport transfer price?",
+    a: "Every fixed-fare quote includes your private air-conditioned vehicle, licensed English-speaking driver, full route fuel, Sri Lanka expressway tolls (such as E01 Southern Expressway and E03 Airport Expressway), and CMB airport/vehicle parking charges. Optional tips and unbooked off-route sightseeing detours are excluded."
+  },
+  {
+    q: "Can I pay online by card or reserve on WhatsApp first?",
+    a: "Both options are available. You can pay 100% online via Dialog Genie Business IPG (Visa, Mastercard, Amex, or LankaQR—settled in LKR with instant PDF invoice & voucher), or tap Reserve via WhatsApp ($0 upfront) to confirm logistics with our 24/7 Katunayake dispatch desk (+94 77 405 2202) before paying."
+  },
+  {
+    q: "What is the cancellation and refund policy for CMB airport transfers?",
+    a: "Point-to-point airport transfers receive a 100% full refund when cancelled at least 24 hours before scheduled pickup (using the self-service link on your confirmation page or via WhatsApp dispatch). Refunds settle strictly to the original payment card/account within 5–7 working days."
+  },
+  {
+    q: "Can I request luggage space for surfboards or a child safety seat?",
+    a: "Yes. Select Executive KDH Van (up to 6 suitcases) or Grand High-Roof Van (up to 10 suitcases / surfboards) in the booking bar, and mention child/booster seats or oversized gear in Special Requests during checkout or on WhatsApp so we assign the right vehicle."
+  },
+  {
+    q: "Do you also offer multi-day Sri Lanka private car & driver hires?",
+    a: `Yes. You can switch the booking toggle above to Multi-Day Private Chauffeur (3–14 days) or compare daily categories (${FLEET_RANGE_LABEL}, ${CANONICAL_KM_PER_DAY} km/day averaged fuel, driver food & lodging, tolls, and parking included) on our full Sri Lanka Car & Driver Rates page.`
+  }
+];
+---
+
+<BaseLayout
+  title="Colombo Airport Transfer (CMB) — Fixed Private Taxi From $35 | LankaWayfinder"
+  description="Book a fixed-fare Colombo Airport (CMB) private transfer to Kandy ($59), Sigiriya ($70), Galle ($71), Mirissa ($79) or Ella ($88). 90-min free flight wait, tolls included."
+  currentPath="/colombo-airport-transfer/"
+>
+  <!-- Compact Conversion-Focused Above-the-Fold Hero -->
+  <section class="section section--cream" style="padding-top:clamp(2.5rem, 4.5vw, 3.75rem);padding-bottom:clamp(1rem, 2vw, 1.5rem);">
+    <div class="container">
+      <div class="section-header section-header--left" style="max-width:920px;margin-bottom:0;">
+        <span class="section-pill">Bandaranaike International Airport (CMB) • 24/7 Direct Dispatch</span>
+        <h1 style="margin-bottom:0.75rem;">Colombo Airport (CMB) Private Transfers &amp; Pickup</h1>
+        <p class="section-subtitle" style="margin-bottom:1.1rem;">
+          Fixed all-inclusive private car &amp; van fares from CMB Arrivals to Colombo ($35), Kandy ($59), Sigiriya ($70), Galle ($71), Mirissa ($79), and Ella ($88)—pay online by card or reserve free on WhatsApp.
+        </p>
+        <div class="cmb-trust-pills" data-ui>
+          <span class="cmb-trust-pill">✓ Fuel, Expressway Tolls &amp; Parking Included</span>
+          <span class="cmb-trust-pill">✓ 90-Min Free Flight-Tracked Wait</span>
+          <span class="cmb-trust-pill">✓ Free 24h Cancellation &amp; 100% Refund</span>
+          <span class="cmb-trust-pill">✓ Pay Online or $0 Upfront on WhatsApp</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Live Google Maps Exact-Hotel Quote & Dialog Genie / WhatsApp Booking Engine -->
+  <section class="section section--cream" style="padding-top:0.25rem;padding-bottom:2rem;">
+    <div class="container">
+      <UberMapBookingEngine lang="en" variant="airport-transfer" />
+    </div>
+  </section>
+
+  <!-- Fixed All-Inclusive CMB Airport Transfer Price Ledger -->
+  <section class="section section--white" id="cmb-fares" style="padding-top:clamp(2.5rem, 4.5vw, 4rem);">
+    <div class="container">
+      <div class="section-header" style="margin-bottom:2rem;">
+        <span class="section-pill">2026–27 Transparent Tariffs</span>
+        <h2 class="section-title">Fixed CMB Airport Transfer Rates (All-Inclusive)</h2>
+        <p class="section-subtitle">
+          Sample fixed Comfort Hybrid Sedan &amp; Executive KDH Van fares from Bandaranaike International Airport (CMB). Tap any destination to enter your exact hotel or villa name above for a doorstep quote.
+        </p>
+      </div>
+
+      <div tabindex="0" role="region" aria-labelledby="cmb-ledger-caption" class="pricing-table-container" style="margin-bottom:1.5rem;" data-ui>
+        <table class="pricing-table pricing-table--ledger">
+          <caption id="cmb-ledger-caption" class="sr-only">Fixed all-inclusive Colombo Airport (CMB) private transfer rates by destination and vehicle category</caption>
+          <thead>
+            <tr>
+              <th scope="col">Airport Route</th>
+              <th scope="col">Est. Drive</th>
+              <th scope="col">Expressway</th>
+              <th scope="col">Sedan (USD)</th>
+              <th scope="col">Van (USD)</th>
+              <th scope="col">Exact Hotel / Reserve</th>
+            </tr>
+          </thead>
+          <tbody>
+            {allAirportRoutes.map((route) => (
+              <tr>
+                <th scope="row" style="font-weight:700;color:var(--ink-primary);text-align:left;">{route.label}</th>
+                <td>{route.distanceKm} km • {route.durationText}</td>
+                <td style="color:var(--ink-muted);font-size:0.875rem;">{route.highway}</td>
+                <td style="font-weight:800;color:#B26A06;font-size:1.03rem;white-space:nowrap;">
+                  ${route.sedanUsd} USD <span data-usd-lkr={route.sedanUsd} style="display:block;font-size:0.75rem;color:var(--ink-muted);font-weight:600;">(LKR {formatApproxLkr(route.sedanUsd)})</span>
+                </td>
+                <td style="font-weight:800;color:var(--ink-primary);font-size:1.03rem;white-space:nowrap;">
+                  ${route.vanUsd} USD <span data-usd-lkr={route.vanUsd} style="display:block;font-size:0.75rem;color:var(--ink-muted);font-weight:600;">(LKR {formatApproxLkr(route.vanUsd)})</span>
+                </td>
+                <td>
+                  <div class="cmb-row-actions">
+                    <button
+                      type="button"
+                      class="lwf-quick-route-btn"
+                      data-cmb-table-hint={route.shortDest}
+                    >
+                      Enter {route.shortDest} Hotel &uarr;
+                    </button>
+                    <a
+                      href={`${BRAND_ENTITY.whatsappUrl}?text=${encodeURIComponent(`Hi LankaWayfinder! I would like to reserve a CMB Airport transfer to ${route.shortDest} ($${route.sedanUsd} Sedan / $${route.vanUsd} Van).`)}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="cmb-row-wa-link"
+                    >
+                      WhatsApp ↗
+                    </a>
+                  </div>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3-Step CMB Arrivals Meet & Greet Protocol -->
+  <section class="section section--cream" id="arrivals-protocol">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-pill">Arrivals Canopy Pickup</span>
+        <h2 class="section-title">How Your CMB Airport Pickup Works</h2>
+        <p class="section-subtitle">
+          Zero queue confusion outside Bandaranaike International Airport arrivals.
+        </p>
+      </div>
+
+      <div class="grid-3" data-ui>
+        {cmbProtocols.map((item) => (
+          <div style="background:#FFFFFF;border:1px solid var(--border-subtle);border-radius:var(--radius-lg);padding:1.75rem;display:flex;flex-direction:column;gap:0.75rem;">
+            <span style="display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:9999px;background:#FEF3C7;color:#9A5504;font-weight:800;font-size:0.95rem;">
+              {item.step}
+            </span>
+            <h3 style="font-size:1.15rem;font-weight:700;color:var(--ink-primary);margin:0;">
+              {item.title}
+            </h3>
+            <p style="font-size:0.9375rem;color:var(--ink-body);line-height:1.6;margin:0;">
+              {item.desc}
+            </p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 Insured Private Fleet Categories -->
+  <section class="section section--white" id="fleet">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-pill">4 Vehicle Categories</span>
+        <h2 class="section-title">Insured Airport Transfer Vehicles</h2>
+        <p class="section-subtitle">
+          Licensed tourist-board vehicles with AC, expressway toll passes, and private luggage storage. Need a chauffeur for multiple days? <a href="/getting-around/" style="color:var(--accent-amber);font-weight:600;text-decoration:underline;">View multi-day car &amp; driver rates ({FLEET_RANGE_LABEL}) &rarr;</a>
+        </p>
+      </div>
+
+      <div class="grid-2" data-ui>
+        {FLEET_TIERS.map((tier) => (
+          <div style="background:#FFFDF9;border-radius:var(--radius-lg);border:1px solid var(--border-subtle);overflow:hidden;display:flex;flex-direction:column;">
+            <img
+              src={tier.image}
+              alt={`${tier.name} (${tier.models})`}
+              loading="lazy"
+              width="600"
+              height="338"
+              style="width:100%;aspect-ratio:16/9;object-fit:cover;display:block;"
+            />
+            <div style="padding:1.5rem;display:flex;flex-direction:column;flex:1;">
+              <h3 style="font-size:1.2rem;font-weight:700;margin-bottom:0.35rem;">
+                {tier.name} ({tier.models})
+              </h3>
+              <div style="font-size:0.8125rem;font-weight:700;color:#9A5504;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:0.75rem;">
+                {tier.passengersLabel} • {tier.luggageLabel} • Multi-day ${tier.dailyUsd}/day
+              </div>
+              <p style="font-size:0.9375rem;color:var(--ink-body);line-height:1.55;margin:0;">
+                {fleetDescriptions[tier.key]}
+              </p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- CMB Airport Transfer FAQs + Schema.org JSON-LD -->
+  <section class="section section--cream" id="faq">
+    <div class="container" style="max-width:880px;">
+      <div class="section-header">
+        <span class="section-pill">Transfer Questions</span>
+        <h2 class="section-title">Colombo Airport Pickup FAQs</h2>
+        <p class="section-subtitle">
+          Clear answers on flight delays, toll inclusions, WhatsApp reservations, and 24-hour free cancellation.
+        </p>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:1rem;" data-ui>
+        {cmbFaqs.map((faq, idx) => (
+          <details style="background:#FFFFFF;border-radius:var(--radius);border:1px solid var(--border-subtle);padding:1.2rem 1.4rem;" open={idx === 0}>
+            <summary style="font-weight:700;font-size:1.03rem;color:var(--ink-primary);cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:1rem;">
+              <span>{faq.q}</span>
+              <span style="color:var(--accent-amber);font-size:1.2rem;font-weight:bold;flex-shrink:0;">+</span>
+            </summary>
+            <p style="margin-top:0.8rem;color:var(--ink-body);font-size:0.9375rem;line-height:1.65;margin-bottom:0;">
+              {faq.a}
+            </p>
+          </details>
+        ))}
+      </div>
+
+      <script type="application/ld+json" set:html={JSON.stringify({
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Home",
+                "item": "https://lankawayfinder.tours/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Colombo Airport Transfer (CMB)",
+                "item": "https://lankawayfinder.tours/colombo-airport-transfer/"
+              }
+            ]
+          },
+          {
+            "@type": "Service",
+            "name": "Colombo Airport (CMB) Private Transfers & Pickup",
+            "serviceType": "Airport Transfer Service",
+            "provider": {
+              "@id": "https://lankawayfinder.tours/#organization"
+            },
+            "areaServed": [
+              { "@type": "Country", "name": "Sri Lanka" },
+              { "@type": "Place", "name": "Bandaranaike International Airport (CMB)" }
+            ],
+            "hasOfferCatalog": {
+              "@type": "OfferCatalog",
+              "name": "Fixed-Fare CMB Airport Private Transfers (Comfort Hybrid Sedan)",
+              "itemListElement": allAirportRoutes.map((route) => ({
+                "@type": "Offer",
+                "name": route.label,
+                "price": route.sedanUsd.toFixed(2),
+                "priceCurrency": "USD",
+                "url": "https://lankawayfinder.tours/colombo-airport-transfer/#uber-map-booking",
+                "description": `${route.distanceKm} km (${route.durationText} via ${route.highway}). $${route.sedanUsd} USD Sedan / $${route.vanUsd} USD Van including fuel, expressway tolls, airport parking & 90-minute free CMB Arrivals wait.`
+              }))
+            }
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": cmbFaqs.map((faq) => ({
+              "@type": "Question",
+              "name": faq.q,
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": faq.a
+              }
+            }))
+          }
+        ]
+      })} />
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .cmb-trust-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem 0.6rem;
+  }
+
+  .cmb-trust-pill {
+    display: inline-flex;
+    align-items: center;
+    background: #FFFFFF;
+    border: 1px solid rgba(22, 37, 43, 0.14);
+    border-radius: 9999px;
+    padding: 0.28rem 0.72rem;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: #16252B;
+    line-height: 1.3;
+  }
+
+  .cmb-row-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem;
+  }
+
+  .cmb-row-wa-link {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.36rem 0.65rem;
+    border-radius: 8px;
+    background: #EAF6EE;
+    border: 1px solid #16A34A;
+    color: #0B5329;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .cmb-row-wa-link:hover {
+    background: #DCFCE7;
+  }
+</style>

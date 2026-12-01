@@ -33,7 +33,10 @@
   window.gtag("js", new Date());
   var isConfirmationRoute = window.location.pathname.indexOf("/booking-confirmation") === 0;
   if (isConfirmationRoute) {
+    // Disable automatic page_view ping on /booking-confirmation/ so private HMAC `sig` query
+    // parameters are never transmitted in Google's config URL; verified Purchase events still fire cleanly.
     window.gtag("config", ADS_TAG_ID, {
+      send_page_view: false,
       page_location: getSanitizedLocation(),
       page_path: window.location.pathname
     });
