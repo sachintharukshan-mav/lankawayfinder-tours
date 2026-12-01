@@ -4,8 +4,7 @@
   var ADS_TAG_ID = "AW-18596402212";
   var SEND_TO = {
     purchase: "AW-18596402212/QL3MCOOG2b8dEKSouqNF",
-    beginCheckout: "AW-18596402212/xlsPCOaG2b8dEKSouqNF",
-    whatsappLead: "AW-18596402212/prcgCOmG2b8dEKSouqNF"
+    beginCheckout: "AW-18596402212/xlsPCOaG2b8dEKSouqNF"
   };
 
   window.dataLayer = window.dataLayer || [];
@@ -156,22 +155,9 @@
   }
 
   function trackWhatsAppLead() {
-    try {
-      window.gtag("event", "conversion", {
-        send_to: SEND_TO.whatsappLead,
-        transport_type: "beacon"
-      });
-    } catch (e) {}
+    // WhatsApp clicks are not tracked as Google Ads conversions.
+    return false;
   }
-
-  document.addEventListener("click", function (e) {
-    var target = e.target && e.target.closest ? e.target.closest("a") : null;
-    if (!target || !target.href) return;
-    var href = target.href;
-    if (href.indexOf("wa.me") !== -1 || href.indexOf("whatsapp.com") !== -1) {
-      trackWhatsAppLead();
-    }
-  });
 
   window.lwfTrackAds = {
     tagId: ADS_TAG_ID,
