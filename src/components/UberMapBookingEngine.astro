@@ -5,9 +5,10 @@ import { BRAND_ENTITY, CMB_TRANSFER_LEDGER, calculateTransferFareUsd } from "../
 interface Props {
   lang?: SupportedLanguage;
   variant?: "default" | "airport-transfer";
+  defaultDestinationKey?: "kandy" | "galle" | "sigiriya" | "";
 }
 
-const { lang = defaultLang, variant = "default" } = Astro.props;
+const { lang = defaultLang, variant = "default", defaultDestinationKey = "" } = Astro.props;
 const isAirportTransferVariant = variant === "airport-transfer";
 
 const CMB_QUICK_FARE_CHIPS = [
@@ -18,7 +19,7 @@ const CMB_QUICK_FARE_CHIPS = [
 ];
 ---
 
-<section class={`uber-engine-section${isAirportTransferVariant ? " uber-engine-section--compact" : ""}`} id="uber-map-booking" data-ui>
+<section class={`uber-engine-section${isAirportTransferVariant ? " uber-engine-section--compact" : ""}`} id="uber-map-booking" data-default-dest-key={defaultDestinationKey} data-ui>
   <div class="uber-engine-card">
     <!-- Header Bar -->
     <div class={`uber-engine-header${isAirportTransferVariant ? " uber-engine-header--compact" : ""}`}>
@@ -1753,6 +1754,21 @@ const CMB_QUICK_FARE_CHIPS = [
     let isDestSelected = false;
     let selectedVehicleTier = "sedan";
     let liveGmpRouteMetrics: { km: number; mins: number } | null = null;
+    let lastQuotedFingerprint = "";
+    let isApplyingPresetRoute = false;
+
+    function captureBookingEvent(eventName: string, props: Record<string, unknown> = {}) {
+      try {
+        const ph = (window as any).posthog;
+        if (ph && typeof ph.capture === "function") {
+          ph.capture(eventName, {
+            page: window.location.pathname,
+            trip_mode: currentTripMode,
+            ...props
+          });
+        }
+      } catch {}
+    }
 
     function isOriginWithin25km(): boolean {
       return isOriginSelected && straightLineKm(originCoords, CMB_AIRPORT_COORDS) <= 25.0;
@@ -4117,7 +4133,7 @@ const CMB_QUICK_FARE_CHIPS = [
     });
 
     // Vehicle Cards Listener (synced via selectVehicleTier + capacity guard)
-    function handleVehicleTierAttempt(tier: string | undefined, e?: Event) {
+    function handleVehicleTierAttempt(tier: string | undefined, e?: Event, fromUser = false) {
       if (!tier || !VEHICLE_TIERS[tier]) return;
       const spec = VEHICLE_TIERS[tier];
       if (passengerCount > spec.maxPax) {
@@ -4131,15 +4147,25 @@ const CMB_QUICK_FARE_CHIPS = [
       hideCapacityNotice();
       selectVehicleTier(tier);
       updateBookingState(true);
+      if (fromUser) {
+        captureBookingEvent("vehicle_selected", {
+          vehicle_tier: tier,
+          total_usd: currentState.totalUsd,
+          is_route_ready:
+            currentTripMode === "transfer"
+              ? isOriginSelected && isDestSelected
+              : Boolean(latestMultidaySnapshot?.hasDates)
+        });
+      }
     }
 
     vehicleCards.forEach((card) => {
       card.addEventListener("click", (e) => {
-        handleVehicleTierAttempt(card.dataset.tier, e);
+        handleVehicleTierAttempt(card.dataset.tier, e, true);
       });
       const radio = card.querySelector('input[type="radio"]') as HTMLInputElement | null;
       radio?.addEventListener("change", () => {
-        handleVehicleTierAttempt(card.dataset.tier);
+        handleVehicleTierAttempt(card.dataset.tier, undefined, true);
       });
     });
 
@@ -4510,6 +4536,22 @@ const CMB_QUICK_FARE_CHIPS = [
           ? safeDestName.split(",")[0].trim()
           : "Select drop-off";
 
+      if (isRouteReady && totalUsd > 0) {
+        const quoteFp = `${tripMode}|${shortOrigLabel}|${shortDestLabel}|${distanceKm}|${totalUsd}`;
+        if (quoteFp !== lastQuotedFingerprint) {
+          lastQuotedFingerprint = quoteFp;
+          captureBookingEvent("route_quoted", {
+            origin: shortOrigLabel,
+            destination: shortDestLabel,
+            distance_km: distanceKm,
+            vehicle_tier: vehicleKey,
+            total_usd: totalUsd,
+            is_round_trip: isRoundTripActive,
+            is_preset: isApplyingPresetRoute
+          });
+        }
+      }
+
       // Update Telemetry Display
       hudRouteTitle.textContent = `${shortOrigLabel} → ${shortDestLabel}`;
       if (!isRouteReady) {
@@ -4723,6 +4765,36 @@ const CMB_QUICK_FARE_CHIPS = [
     }
 
     applyTransferUrlHints();
+
+    const DEFAULT_ROUTE_PRESETS: Record<string, { toName: string; toLat: number; toLng: number }> = {
+      kandy: { toName: "Kandy, Sri Lanka", toLat: 7.2906, toLng: 80.6337 },
+      galle: { toName: "Galle Fort, Sri Lanka", toLat: 6.0269, toLng: 80.217 },
+      sigiriya: { toName: "Sigiriya, Sri Lanka", toLat: 7.957, toLng: 80.7603 }
+    };
+    const defaultDestKey = (
+      document.getElementById("uber-map-booking")?.dataset.defaultDestKey || ""
+    )
+      .trim()
+      .toLowerCase();
+    const matchedPreset = DEFAULT_ROUTE_PRESETS[defaultDestKey];
+    if (
+      matchedPreset &&
+      currentTripMode === "transfer" &&
+      !isDestSelected &&
+      parseBookingTargetState().modeParam !== "multiday" &&
+      typeof (window as any).__lwfLoadTransferRoute === "function"
+    ) {
+      isApplyingPresetRoute = true;
+      (window as any).__lwfLoadTransferRoute({
+        fromName: "Bandaranaike International Airport (CMB)",
+        fromLat: 7.1808,
+        fromLng: 79.8841,
+        ...matchedPreset,
+        shouldScroll: false
+      });
+      isApplyingPresetRoute = false;
+    }
+
     window.addEventListener("hashchange", () => {
       applyTransferUrlHints();
     });
@@ -4809,6 +4881,7 @@ const CMB_QUICK_FARE_CHIPS = [
       updateBookingState(true);
       if (currentTripMode === "transfer") {
         if (!isOriginSelected || !fromInput.value.trim()) {
+          captureBookingEvent("checkout_error", { error_stage: "missing_origin" });
           searchWrapper.scrollIntoView({ behavior: "smooth", block: "center" });
           setTimeout(() => {
             fromInput.focus();
@@ -4817,6 +4890,7 @@ const CMB_QUICK_FARE_CHIPS = [
           return;
         }
         if (!isDestSelected || !toInput.value.trim()) {
+          captureBookingEvent("checkout_error", { error_stage: "missing_destination" });
           searchWrapper.scrollIntoView({ behavior: "smooth", block: "center" });
           setTimeout(() => {
             toInput.focus();
@@ -4924,10 +4998,20 @@ const CMB_QUICK_FARE_CHIPS = [
         updateLuggageAdvisory();
       }
       if (currentTripMode === "transfer" && !isRouteAirportConnected()) {
+        captureBookingEvent("checkout_error", { error_stage: "geoblock_25km" });
         syncGeoblockAlert();
         geoblockAlert.scrollIntoView({ behavior: "smooth", block: "center" });
         return;
       }
+      captureBookingEvent("checkout_started", {
+        vehicle_tier: currentState.vehicleTier,
+        origin: currentState.originName,
+        destination: currentState.destName,
+        distance_km: currentState.distanceKm,
+        total_usd: currentState.totalUsd,
+        passengers: passengerCount,
+        is_round_trip: isRoundTripActive
+      });
       if (typeof checkoutDialog.showModal === "function") {
         checkoutDialog.showModal();
       } else {
@@ -5944,11 +6028,17 @@ const CMB_QUICK_FARE_CHIPS = [
       }
 
       if (firstInvalidEl) {
-        checkoutAlert.textContent =
+        const computedReason =
           validationMessage ||
           (isFlightRequired && !flightNumberInput.value.trim()
             ? "Please fill in all required fields (including your Arrival Flight Number or click 'No Flight / TBA')."
             : "Please fill in all required fields highlighted in red.");
+        captureBookingEvent("checkout_error", {
+          error_stage: "validation",
+          invalid_field: firstInvalidEl.id || firstInvalidEl.getAttribute("name") || "unknown",
+          reason: computedReason.slice(0, 120)
+        });
+        checkoutAlert.textContent = computedReason;
         checkoutAlert.hidden = false;
         firstInvalidEl.focus();
         return;
@@ -6169,6 +6259,11 @@ const CMB_QUICK_FARE_CHIPS = [
         }
       } catch (err: any) {
         const errMsg = err?.message || "Payment gateway connection failed. Please try again.";
+        captureBookingEvent("checkout_error", {
+          error_stage: "payment_api",
+          reason: String(errMsg).slice(0, 160),
+          total_usd: currentState.totalUsd
+        });
         const waFallbackHref = `https://wa.me/94774052202?text=${encodeURIComponent(
           `Hi LankaWayfinder, I tried to book ${payload.vehicleLabel} (${payload.originName} -> ${payload.destName} on ${payload.pickupDate}) and need checkout assistance.`
         )}`;
