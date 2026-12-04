@@ -44,7 +44,7 @@ const CMB_QUICK_FARE_CHIPS = [
             Private Airport Transfers &amp; Chauffeur Hire Across Sri Lanka
           </h2>
           <p class="uber-engine-subtitle">
-            Type any hotel, airport terminal, villa, or city in Sri Lanka to fetch live places via Google Maps, calculate driving distance, duration, and fixed 100% all-inclusive vehicle + driver fares in <strong>USD</strong> and <strong>LKR</strong>. Point-to-point transfers start or end within <strong>25 km</strong> of Bandaranaike International Airport (CMB / Katunayake / Negombo).
+            Type any hotel, airport terminal, villa, or city in Sri Lanka to fetch live places via Google Maps, calculate driving distance, duration, and fixed 100% all-inclusive vehicle + driver fares in <strong>USD</strong> and <strong>LKR</strong>. Point-to-point transfers start or end within <strong>35 km</strong> of Bandaranaike International Airport (CMB / Katunayake / Negombo / Colombo).
           </p>
         </>
       )}
@@ -104,7 +104,7 @@ const CMB_QUICK_FARE_CHIPS = [
          ========================================================================= -->
     <div class="bar-search-wrapper" id="bar-search-wrapper">
       <div class="bar-search-container" role="search" aria-label="Transfer Route & Date Search Bar">
-        <!-- SEGMENT 1: FROM (Pickup Location - Live Google Maps Search + 25km CMB Geoblock) -->
+        <!-- SEGMENT 1: FROM (Pickup Location - Live Google Maps Search + 35km CMB Geoblock) -->
         <div class="bar-segment bar-segment--from" id="bar-seg-from">
           <div class="bar-icon-wrap" aria-hidden="true">
             <svg class="bar-pin-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
@@ -351,7 +351,7 @@ const CMB_QUICK_FARE_CHIPS = [
         </div>
       </div>
 
-      <!-- Geoblock Notice Message Banner (Triggered if neither Pickup nor Drop-off is within 25km of CMB) -->
+      <!-- Geoblock Notice Message Banner (Triggered if neither Pickup nor Drop-off is within 35km of CMB) -->
       <div id="bar-geoblock-alert" class="bar-geoblock-alert" hidden role="alert">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
           <circle cx="12" cy="12" r="10" />
@@ -359,7 +359,7 @@ const CMB_QUICK_FARE_CHIPS = [
           <line x1="12" y1="16" x2="12.01" y2="16" />
         </svg>
         <div class="bar-geoblock-text">
-          <strong>25 km Airport Dispatch Rule:</strong> Point-to-Point transfers must start or end within 25 km of Bandaranaike International Airport (CMB / Katunayake / Negombo). For routes where neither Pickup nor Drop-off is in the CMB Airport zone, set Drop-off to CMB Airport or switch to <strong>Multi-Day Private Chauffeur</strong>.
+          <strong>35 km Airport Dispatch Rule:</strong> Point-to-Point transfers must start or end within 35 km of Bandaranaike International Airport (CMB / Katunayake / Negombo / Colombo). For routes where neither Pickup nor Drop-off is in the CMB Airport zone, set Drop-off to CMB Airport or switch to <strong>Multi-Day Private Chauffeur</strong>.
         </div>
         <div class="bar-geoblock-actions">
           <button type="button" id="bar-set-cmb-dropoff-btn" class="bar-set-cmb-btn">Set Drop-off to CMB Airport &rarr;</button>
@@ -1152,7 +1152,7 @@ const CMB_QUICK_FARE_CHIPS = [
     {
       shortLabel: "Bandaranaike International Airport (CMB)",
       fullLabel: "Bandaranaike International Airport (CMB), Katunayake, Sri Lanka",
-      sub: "CMB Arrivals & Departures (25 km Dispatch Hub)",
+      sub: "CMB Arrivals & Departures (35 km Dispatch Hub)",
       lat: 7.1808,
       lng: 79.8841,
       isAirportZone: true,
@@ -1161,7 +1161,7 @@ const CMB_QUICK_FARE_CHIPS = [
     {
       shortLabel: "Negombo Beach Resort Zone",
       fullLabel: "Negombo Beach Resort Zone, Negombo, Sri Lanka",
-      sub: "Within 25 km CMB Airport Zone (~14 km)",
+      sub: "Within 35 km CMB Airport Zone (~14 km)",
       lat: 7.2008,
       lng: 79.8737,
       isAirportZone: true,
@@ -1170,7 +1170,7 @@ const CMB_QUICK_FARE_CHIPS = [
     {
       shortLabel: "Katunayake Airport Transit Hotels",
       fullLabel: "Katunayake, Sri Lanka",
-      sub: "Within 25 km CMB Airport Zone (~3 km)",
+      sub: "Within 35 km CMB Airport Zone (~3 km)",
       lat: 7.1695,
       lng: 79.8884,
       isAirportZone: true,
@@ -1664,7 +1664,7 @@ const CMB_QUICK_FARE_CHIPS = [
         return { isDepartureDropoff: false, isCmbTerminal };
       }
       return {
-        isDepartureDropoff: !isOriginWithin25km() && isDestWithin25km(),
+        isDepartureDropoff: !isOriginWithin35km() && isDestWithin35km(),
         isCmbTerminal: isCmbAirportTerminalOrigin()
       };
     }
@@ -1770,8 +1770,8 @@ const CMB_QUICK_FARE_CHIPS = [
       } catch {}
     }
 
-    function isOriginWithin25km(): boolean {
-      return isOriginSelected && straightLineKm(originCoords, CMB_AIRPORT_COORDS) <= 25.0;
+    function isOriginWithin35km(): boolean {
+      return isOriginSelected && straightLineKm(originCoords, CMB_AIRPORT_COORDS) <= 35.0;
     }
 
     function isCmbAirportTerminalPlace(
@@ -1799,16 +1799,16 @@ const CMB_QUICK_FARE_CHIPS = [
       );
     }
 
-    function isDestWithin25km(): boolean {
-      return isDestSelected && straightLineKm(destCoords, CMB_AIRPORT_COORDS) <= 25.0;
+    function isDestWithin35km(): boolean {
+      return isDestSelected && straightLineKm(destCoords, CMB_AIRPORT_COORDS) <= 35.0;
     }
 
     function isRouteAirportConnected(): boolean {
       if (currentTripMode === "multiday") return true;
       if (!isOriginSelected && !isDestSelected) return true;
-      if (isOriginSelected && !isDestSelected) return isOriginWithin25km();
-      if (!isOriginSelected && isDestSelected) return isDestWithin25km();
-      return isOriginWithin25km() || isDestWithin25km();
+      if (isOriginSelected && !isDestSelected) return isOriginWithin35km();
+      if (!isOriginSelected && isDestSelected) return isDestWithin35km();
+      return isOriginWithin35km() || isDestWithin35km();
     }
 
     function syncGeoblockAlert() {
@@ -1824,8 +1824,8 @@ const CMB_QUICK_FARE_CHIPS = [
         const fromShort = (fromInput.value || originPlaceName || "Pickup").split(",")[0].trim();
         const toShort = (toInput.value || destPlaceName || "Drop-off").split(",")[0].trim();
         alertText.replaceChildren(
-          createEl("strong", {}, "25 km Airport Dispatch Rule:"),
-          " Point-to-Point transfers must start or end within 25 km of Bandaranaike International Airport (CMB / Katunayake / Negombo). Neither ",
+          createEl("strong", {}, "35 km Airport Dispatch Rule:"),
+          " Point-to-Point transfers must start or end within 35 km of Bandaranaike International Airport (CMB / Katunayake / Negombo / Colombo). Neither ",
           createEl("strong", {}, `${fromShort} (${distFrom} km)`),
           " nor ",
           createEl("strong", {}, `${toShort} (${distTo} km)`),
@@ -4414,7 +4414,7 @@ const CMB_QUICK_FARE_CHIPS = [
           ) {
             flightNumberInput.value = "";
           }
-        } else if (isOriginWithin25km()) {
+        } else if (isOriginWithin35km()) {
           if (flightNumberInput) flightNumberInput.required = false;
           if (flightReqStar) flightReqStar.hidden = true;
           flightNumberInput?.classList.remove("user-invalid-fallback");
@@ -4422,7 +4422,7 @@ const CMB_QUICK_FARE_CHIPS = [
             flightLabelText.textContent = "🏨 Pickup Hotel / Optional Flight Number";
           }
           if (flightHint) {
-            flightHint.textContent = "Optional for Negombo/Katunayake hotel pickups. Click 'Hotel Pickup (No Flight)' or leave blank.";
+            flightHint.textContent = "Optional for Colombo/Negombo/Katunayake hotel pickups. Click 'Hotel Pickup (No Flight)' or leave blank.";
           }
           if (noFlightHotelBtn) noFlightHotelBtn.textContent = "Hotel Pickup (No Flight)";
           if (
@@ -4874,7 +4874,7 @@ const CMB_QUICK_FARE_CHIPS = [
       resultsWrap.scrollIntoView({ behavior: "smooth", block: "start" });
     });
 
-    // Open Modal Checkout (enforces non-empty selections + Airport-Connected 25km rule for Transfer or all Day stops for Multi-Day)
+    // Open Modal Checkout (enforces non-empty selections + Airport-Connected 35km rule for Transfer or all Day stops for Multi-Day)
     openCheckoutBtn.addEventListener("click", () => {
       checkoutAlert.hidden = true;
       checkoutAlert.replaceChildren();
@@ -4998,7 +4998,7 @@ const CMB_QUICK_FARE_CHIPS = [
         updateLuggageAdvisory();
       }
       if (currentTripMode === "transfer" && !isRouteAirportConnected()) {
-        captureBookingEvent("checkout_error", { error_stage: "geoblock_25km" });
+        captureBookingEvent("checkout_error", { error_stage: "geoblock_35km" });
         syncGeoblockAlert();
         geoblockAlert.scrollIntoView({ behavior: "smooth", block: "center" });
         return;
@@ -6061,7 +6061,7 @@ const CMB_QUICK_FARE_CHIPS = [
           ? rawFlightVal
           : currentState.tripMode === "multiday"
           ? "Multi-Day Tour"
-          : !isOriginWithin25km() && isDestWithin25km()
+          : !isOriginWithin35km() && isDestWithin35km()
           ? "Airport Drop-off (No Flight)"
           : "Hotel Pickup (No Flight)"
       ).slice(0, 40);
@@ -6395,9 +6395,9 @@ const CMB_QUICK_FARE_CHIPS = [
         roadBtn?.classList.remove("map-layer-btn--active");
       });
 
-      // 25 km CMB Airport Dispatch Zone Ring
+      // 35 km CMB Airport Dispatch Zone Ring
       const airportZoneCircle = L.circle([CMB_AIRPORT_COORDS.lat, CMB_AIRPORT_COORDS.lng], {
-        radius: 25000,
+        radius: 35000,
         color: "#10B981",
         weight: 1.8,
         dashArray: "6, 6",
@@ -6561,7 +6561,7 @@ const CMB_QUICK_FARE_CHIPS = [
         await applyMapPinSelection(targetMode, ev.latlng.lat, ev.latlng.lng);
       });
 
-      // Dedicated Multi-Day Layer Group (kept completely isolated from transfer markers & 25km circle)
+      // Dedicated Multi-Day Layer Group (kept completely isolated from transfer markers & 35km circle)
       const multidayLayerGroup = L.layerGroup();
       let lastMultidayCameraKey: string | null = null;
 
@@ -6855,7 +6855,7 @@ const CMB_QUICK_FARE_CHIPS = [
         const showPickup = isOriginSelected;
         const showDropoff = isDestSelected;
 
-        // Toggle 25km airport zone circle based on service mode
+        // Toggle 35km airport zone circle based on service mode
         if (!map.hasLayer(airportZoneCircle)) airportZoneCircle.addTo(map);
 
         // Sync attributes for DOM observability

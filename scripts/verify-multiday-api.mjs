@@ -821,7 +821,30 @@ async function runSuite() {
         }),
         env
       });
-      assert.equal(nonCmbRes.status, 400, "25 km CMB geoblock must reject Kandy -> Galle point-to-point transfer");
+      assert.equal(nonCmbRes.status, 400, "35 km CMB geoblock must reject Kandy -> Galle point-to-point transfer");
+
+      const colomboCityRes = await createPaymentHandler.onRequestPost({
+        request: makeMapsPostRequest("/api/create-payment", {
+          tripMode: "transfer",
+          vehicleTier: "sedan",
+          passengers: 2,
+          pickupDate: getColomboDateOffset(12),
+          pickupTime: "10:00",
+          originKey: "custom",
+          originName: "Colombo City Hotel",
+          pickupLat: 6.9271,
+          pickupLng: 79.8612,
+          destName: "Kandy City",
+          destLat: 7.2906,
+          destLng: 80.6337,
+          distanceKm: 116,
+          customerName: "Colombo Guest",
+          customerEmail: "colombo@example.com",
+          customerPhone: "+94771112224"
+        }),
+        env
+      });
+      assert.equal(colomboCityRes.status, 200, "35 km CMB dispatch rule must accept Colombo City (~28.3 km from CMB) -> Kandy transfer");
 
       const transferRes = await createPaymentHandler.onRequestPost({
         request: makeMapsPostRequest("/api/create-payment", {

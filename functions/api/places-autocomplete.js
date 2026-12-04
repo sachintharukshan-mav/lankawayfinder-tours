@@ -88,7 +88,7 @@ export async function onRequest(context) {
             latitude: CMB_AIRPORT_COORDS.lat,
             longitude: CMB_AIRPORT_COORDS.lng
           },
-          radius: 25000.0
+          radius: 35000.0
         }
       };
     }

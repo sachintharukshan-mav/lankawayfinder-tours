@@ -64,8 +64,8 @@ export const termsContent: Record<SupportedLanguage, TermsCopy> = {
     s2Title: '2. Transfer Zones, Multi-Day Mileage & Upfront Fixed Pricing',
     s2Bullets: [
       {
-        label: 'Point-to-Point Airport Transfers (25 km CMB Dispatch Rule):',
-        body: 'Online point-to-point single-leg bookings must start or end within 25 km of Bandaranaike International Airport (CMB / Katunayake / Negombo). Routes located entirely outside this 25 km airport dispatch zone require a Multi-Day Chauffeur Charter or custom dispatch confirmation via WhatsApp (+94 77 405 2202).',
+        label: 'Point-to-Point Airport Transfers (35 km CMB Dispatch Rule):',
+        body: 'Online point-to-point single-leg bookings must start or end within 35 km of Bandaranaike International Airport (CMB / Katunayake / Negombo / Colombo). Routes located entirely outside this 35 km airport dispatch zone require a Multi-Day Chauffeur Charter or custom dispatch confirmation via WhatsApp (+94 77 405 2202).',
       },
       {
         label: 'Multi-Day Chauffeur Hire (3–14 Days & 125 km/Day Included Allowance):',
@@ -160,8 +160,8 @@ export const termsContent: Record<SupportedLanguage, TermsCopy> = {
     s2Title: '2. Transferzonen, Inklusivkilometer & Festpreise',
     s2Bullets: [
       {
-        label: 'Flughafen- & Punkt-zu-Punkt-Transfers (25-km-CMB-Zone):',
-        body: 'Einzelne Online-Punkt-zu-Punkt-Transfers müssen innerhalb von 25 km um den Bandaranaike International Airport (CMB / Katunayake / Negombo) beginnen oder enden. Fahrten komplett außerhalb dieser 25-km-Zone erfordern eine mehrtägige Chauffeur-Miete oder individuelle Abstimmung per WhatsApp (+94 77 405 2202).',
+        label: 'Flughafen- & Punkt-zu-Punkt-Transfers (35-km-CMB-Zone):',
+        body: 'Einzelne Online-Punkt-zu-Punkt-Transfers müssen innerhalb von 35 km um den Bandaranaike International Airport (CMB / Katunayake / Negombo / Colombo) beginnen oder enden. Fahrten komplett außerhalb dieser 35-km-Zone erfordern eine mehrtägige Chauffeur-Miete oder individuelle Abstimmung per WhatsApp (+94 77 405 2202).',
       },
       {
         label: 'Mehrtägige Rundreisen (3–14 Tage & 125 km/Tag inklusive):',
@@ -256,8 +256,8 @@ export const termsContent: Record<SupportedLanguage, TermsCopy> = {
     s2Title: '2. Zones de transfert, kilométrage inclus & prix fixes',
     s2Bullets: [
       {
-        label: 'Transferts Point à Point (Règle des 25 km autour de CMB) :',
-        body: 'Tout transfert simple réservé en ligne doit partir de ou arriver dans un rayon de 25 km autour de l’aéroport international Bandaranaike (CMB / Katunayake / Negombo). Les trajets entièrement situés hors de cette zone nécessitent une formule Multi-Jours ou une confirmation via WhatsApp (+94 77 405 2202).',
+        label: 'Transferts Point à Point (Règle des 35 km autour de CMB) :',
+        body: 'Tout transfert simple réservé en ligne doit partir de ou arriver dans un rayon de 35 km autour de l’aéroport international Bandaranaike (CMB / Katunayake / Negombo / Colombo). Les trajets entièrement situés hors de cette zone nécessitent une formule Multi-Jours ou une confirmation via WhatsApp (+94 77 405 2202).',
       },
       {
         label: 'Circuits Multi-Jours (3–14 jours & 125 km/jour inclus) :',
@@ -352,8 +352,8 @@ export const termsContent: Record<SupportedLanguage, TermsCopy> = {
     s2Title: '2. Зоны трансферов, лимит пробега и фиксированные тарифы',
     s2Bullets: [
       {
-        label: 'Трансферы из/в аэропорт (правило 25 км вокруг CMB):',
-        body: 'Разовый онлайн-трансфер должен начинаться или заканчиваться в радиусе 25 км от международного аэропорта Бандаранаике (CMB / Катунаяке / Негомбо). Поездки полностью за пределами зоны 25 км оформляются как аренда на несколько дней или по согласованию через WhatsApp (+94 77 405 2202).',
+        label: 'Трансферы из/в аэропорт (правило 35 км вокруг CMB):',
+        body: 'Разовый онлайн-трансфер должен начинаться или заканчиваться в радиусе 35 км от международного аэропорта Бандаранаике (CMB / Катунаяке / Негомбо / Коломбо). Поездки полностью за пределами зоны 35 км оформляются как аренда на несколько дней или по согласованию через WhatsApp (+94 77 405 2202).',
       },
       {
         label: 'Аренда на несколько дней (3–14 дней и 125 км/день в стоимости):',
@@ -448,8 +448,8 @@ export const termsContent: Record<SupportedLanguage, TermsCopy> = {
     s2Title: '2. Zone di trasferimento, chilometraggio e tariffe fisse',
     s2Bullets: [
       {
-        label: 'Trasferimenti Punto a Punto (Regola 25 km da CMB):',
-        body: 'I trasferimenti singoli online devono avere origine o destinazione entro 25 km dall’Aeroporto Internazionale Bandaranaike (CMB / Katunayake / Negombo). Tratte esterne a tale raggio richiedono il Noleggio Plurigiornaliero o conferma WhatsApp (+94 77 405 2202).',
+        label: 'Trasferimenti Punto a Punto (Regola 35 km da CMB):',
+        body: 'I trasferimenti singoli online devono avere origine o destinazione entro 35 km dall’Aeroporto Internazionale Bandaranaike (CMB / Katunayake / Negombo / Colombo). Tratte esterne a tale raggio richiedono il Noleggio Plurigiornaliero o conferma WhatsApp (+94 77 405 2202).',
       },
       {
         label: 'Itinerari Plurigiornalieri (3–14 giorni e 125 km/giorno inclusi):',
@@ -544,8 +544,8 @@ export const termsContent: Record<SupportedLanguage, TermsCopy> = {
     s2Title: '2. Zonas de traslado, kilometraje incluido y precios fijos',
     s2Bullets: [
       {
-        label: 'Traslados Punto a Punto (Regla de 25 km desde CMB):',
-        body: 'Los traslados individuales online deben comenzar o terminar en un radio de 25 km desde el Aeropuerto Internacional Bandaranaike (CMB / Katunayake / Negombo). Las rutas íntegramente fuera de este radio requieren alquiler multidía o coordinación vía WhatsApp (+94 77 405 2202).',
+        label: 'Traslados Punto a Punto (Regla de 35 km desde CMB):',
+        body: 'Los traslados individuales online deben comenzar o terminar en un radio de 35 km desde el Aeropuerto Internacional Bandaranaike (CMB / Katunayake / Negombo / Colombo). Las rutas íntegramente fuera de este radio requieren alquiler multidía o coordinación vía WhatsApp (+94 77 405 2202).',
       },
       {
         label: 'Alquiler Multidía (3–14 días y 125 km/día incluidos):',

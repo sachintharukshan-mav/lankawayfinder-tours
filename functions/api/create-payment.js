@@ -588,11 +588,11 @@ export async function onRequestPost(context) {
       }
     }
 
-    // Validate pickup & drop-off coordinates / Airport-Connected 25 km CMB zone geoblock
+    // Validate pickup & drop-off coordinates / Airport-Connected 35 km CMB zone geoblock
     const originKey = String(body.originKey || "cmb-airport").trim();
     const hubInfo = Object.hasOwn(ALLOWED_AIRPORT_HUBS, originKey) ? ALLOWED_AIRPORT_HUBS[originKey] : null;
     let originCoords = hubInfo ? { lat: hubInfo.lat, lng: hubInfo.lng } : { lat: CMB_LAT, lng: CMB_LNG };
-    let isPickupWithin25km = Boolean(hubInfo);
+    let isPickupWithin35km = Boolean(hubInfo);
 
     const hasPickupLat = isPresent(body.pickupLat);
     const hasPickupLng = isPresent(body.pickupLng);
@@ -608,26 +608,26 @@ export async function onRequestPost(context) {
       }
       originCoords = { lat: pLat, lng: pLng };
       const distFromCmbKm = haversineKm(CMB_LAT, CMB_LNG, pLat, pLng);
-      isPickupWithin25km = distFromCmbKm <= 25.0;
+      isPickupWithin35km = distFromCmbKm <= 35.0;
     }
 
     const destKey = String(body.destKey || "").trim();
     const destHubInfo = Object.hasOwn(ALLOWED_AIRPORT_HUBS, destKey) ? ALLOWED_AIRPORT_HUBS[destKey] : null;
-    let isDestWithin25km = Boolean(destHubInfo);
+    let isDestWithin35km = Boolean(destHubInfo);
     if (isPresent(body.destLat) && isPresent(body.destLng)) {
       const dLat = Number(body.destLat);
       const dLng = Number(body.destLng);
       if (isWithinSriLankaBounds(dLat, dLng)) {
         const destDistFromCmbKm = haversineKm(CMB_LAT, CMB_LNG, dLat, dLng);
-        isDestWithin25km = destDistFromCmbKm <= 25.0;
+        isDestWithin35km = destDistFromCmbKm <= 35.0;
       }
     }
 
-    const isAirportConnected = isPickupWithin25km || isDestWithin25km;
+    const isAirportConnected = isPickupWithin35km || isDestWithin35km;
 
     if (tripMode === "transfer" && !isAirportConnected) {
       return jsonError(
-        "Point-to-Point transfers must start or end within 25 km of Bandaranaike International Airport (CMB / Katunayake / Negombo). For transfers outside this 25km airport zone, please choose Multi-Day Chauffeur Hire or contact dispatch on WhatsApp.",
+        "Point-to-Point transfers must start or end within 35 km of Bandaranaike International Airport (CMB / Katunayake / Negombo / Colombo). For transfers outside this 35 km airport zone, please choose Multi-Day Chauffeur Hire or contact dispatch on WhatsApp.",
         400,
         allowedOrigin
       );
@@ -997,7 +997,7 @@ export async function onRequestPost(context) {
 
     const rawFlight = String(body.flightNumber || body.flightNo || "").trim();
     const defaultTransferFlightLabel =
-      !isPickupWithin25km && isDestWithin25km ? "Airport Drop-off (No Flight)" : "Hotel Pickup (No Flight)";
+      !isPickupWithin35km && isDestWithin35km ? "Airport Drop-off (No Flight)" : "Hotel Pickup (No Flight)";
     const flightNumber = (rawFlight || (tripMode === "transfer" ? defaultTransferFlightLabel : "Multi-Day Tour")).slice(
       0,
       40
