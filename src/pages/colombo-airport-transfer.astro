@@ -2,7 +2,6 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import UberMapBookingEngine from "../components/UberMapBookingEngine.astro";
 import {
-  BRAND_ENTITY,
   CANONICAL_KM_PER_DAY,
   CMB_TRANSFER_LEDGER,
   FLEET_RANGE_LABEL,
@@ -12,6 +11,17 @@ import {
 
 const defaultLkrRate = 332.6;
 const formatApproxLkr = (usd: number) => Math.round(usd * defaultLkrRate).toLocaleString("en-US");
+
+const negomboCorridor = {
+  key: "negombo",
+  label: "CMB Airport ↔ Negombo Beach / Hotels",
+  shortDest: "Negombo",
+  distanceKm: 14,
+  durationText: "~22 mins",
+  highway: "A3 Airport Approach Road",
+  sedanUsd: calculateTransferFareUsd("sedan", 14),
+  vanUsd: calculateTransferFareUsd("minivan", 14)
+};
 
 const colomboCityCorridor = {
   key: "colombo-city",
@@ -30,7 +40,7 @@ const routeDetailHref: Record<string, string> = {
   sigiriya: "/colombo-airport-to-sigiriya-transfer/"
 };
 
-const allAirportRoutes = [colomboCityCorridor, ...CMB_TRANSFER_LEDGER];
+const allAirportRoutes = [negomboCorridor, colomboCityCorridor, ...CMB_TRANSFER_LEDGER];
 
 const cmbProtocols = [
   {
@@ -67,8 +77,8 @@ const cmbFaqs = [
     a: "Every fixed-fare quote includes your private air-conditioned vehicle, licensed English-speaking driver, full route fuel, Sri Lanka expressway tolls (such as E01 Southern Expressway and E03 Airport Expressway), and CMB airport/vehicle parking charges. Optional tips and unbooked off-route sightseeing detours are excluded."
   },
   {
-    q: "Can I pay online by card or reserve on WhatsApp first?",
-    a: "Both options are available. You can pay 100% online via Dialog Genie Business IPG (Visa, Mastercard, Amex, or LankaQR—settled in LKR with instant PDF invoice & voucher), or tap Reserve via WhatsApp ($0 upfront) to confirm logistics with our 24/7 Katunayake dispatch desk (+94 77 405 2202) before paying."
+    q: "How do I pay and receive my booking confirmation?",
+    a: "Book online in under 2 minutes with Visa, Mastercard, or Amex via our 256-bit SSL encrypted checkout (Dialog Genie Business IPG, settled in LKR equivalent). Your official booking voucher, driver dispatch confirmation, and tax invoice arrive by email immediately. Have a special logistics question first? Our 24/7 Katunayake desk is available on WhatsApp (+94 77 405 2202)."
   },
   {
     q: "What is the cancellation and refund policy for CMB airport transfers?",
@@ -97,13 +107,13 @@ const cmbFaqs = [
         <span class="section-pill">Bandaranaike International Airport (CMB) • 24/7 Direct Dispatch</span>
         <h1 style="margin-bottom:0.75rem;">Colombo Airport (CMB) Private Transfers &amp; Pickup</h1>
         <p class="section-subtitle" style="margin-bottom:1.1rem;">
-          Fixed all-inclusive private car &amp; van fares from CMB Arrivals to Colombo ($35), Kandy ($59), Sigiriya ($70), Galle ($71), Mirissa ($79), and Ella ($88)—pay online by card or reserve free on WhatsApp.
+          Fixed all-inclusive private car &amp; van fares from CMB Arrivals to Negombo ($28), Colombo ($35), Kandy ($59), Sigiriya ($70), Galle ($71), Mirissa ($79), and Ella ($88)—instant online confirmation with Visa, Mastercard, or Amex.
         </p>
         <div class="cmb-trust-pills" data-ui>
           <span class="cmb-trust-pill">✓ Fuel, Expressway Tolls &amp; Parking Included</span>
           <span class="cmb-trust-pill">✓ 90-Min Free Flight-Tracked Wait</span>
           <span class="cmb-trust-pill">✓ Free 24h Cancellation &amp; 100% Refund</span>
-          <span class="cmb-trust-pill">✓ Pay Online or $0 Upfront on WhatsApp</span>
+          <span class="cmb-trust-pill">✓ Registered Katunayake Operator (LankaWayfinder Pvt Ltd)</span>
         </div>
       </div>
     </div>
@@ -137,7 +147,7 @@ const cmbFaqs = [
               <th scope="col">Expressway</th>
               <th scope="col">Sedan (USD)</th>
               <th scope="col">Van (USD)</th>
-              <th scope="col">Exact Hotel / Reserve</th>
+              <th scope="col">Instant Booking</th>
             </tr>
           </thead>
           <tbody>
@@ -168,18 +178,11 @@ const cmbFaqs = [
                     <button
                       type="button"
                       class="lwf-quick-route-btn"
+                      data-cmb-route-key={route.key}
                       data-cmb-table-hint={route.shortDest}
                     >
-                      Enter {route.shortDest} Hotel &uarr;
+                      Book {route.shortDest} (${route.sedanUsd}) &uarr;
                     </button>
-                    <a
-                      href={`${BRAND_ENTITY.whatsappUrl}?text=${encodeURIComponent(`Hi LankaWayfinder! I would like to reserve a CMB Airport transfer to ${route.shortDest} ($${route.sedanUsd} Sedan / $${route.vanUsd} Van).`)}`}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      class="cmb-row-wa-link"
-                    >
-                      WhatsApp ↗
-                    </a>
                   </div>
                 </td>
               </tr>
@@ -265,7 +268,7 @@ const cmbFaqs = [
         <span class="section-pill">Transfer Questions</span>
         <h2 class="section-title">Colombo Airport Pickup FAQs</h2>
         <p class="section-subtitle">
-          Clear answers on flight delays, toll inclusions, WhatsApp reservations, and 24-hour free cancellation.
+          Clear answers on flight delays, toll inclusions, secure online card payment, and 24-hour free cancellation.
         </p>
       </div>
 
@@ -369,23 +372,5 @@ const cmbFaqs = [
     flex-wrap: wrap;
     align-items: center;
     gap: 0.4rem;
-  }
-
-  .cmb-row-wa-link {
-    display: inline-flex;
-    align-items: center;
-    padding: 0.36rem 0.65rem;
-    border-radius: 8px;
-    background: #EAF6EE;
-    border: 1px solid #16A34A;
-    color: #0B5329;
-    font-size: 0.75rem;
-    font-weight: 700;
-    text-decoration: none;
-    white-space: nowrap;
-  }
-
-  .cmb-row-wa-link:hover {
-    background: #DCFCE7;
   }
 </style>

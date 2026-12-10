@@ -12,6 +12,7 @@ const { lang = defaultLang, variant = "default", defaultDestinationKey = "" } = 
 const isAirportTransferVariant = variant === "airport-transfer";
 
 const CMB_QUICK_FARE_CHIPS = [
+  { key: "negombo", label: "Negombo", usd: calculateTransferFareUsd("sedan", 14) },
   { key: "colombo-city", label: "Colombo City", usd: calculateTransferFareUsd("sedan", 34) },
   ...[...CMB_TRANSFER_LEDGER]
     .sort((a, b) => a.sedanUsd - b.sedanUsd)
@@ -32,7 +33,7 @@ const CMB_QUICK_FARE_CHIPS = [
           <span>Live Google Maps Exact-Hotel Quote</span>
         </span>
         <span class="uber-badge uber-badge--green">
-          <span>Card Online (Dialog Genie) or Reserve Free on WhatsApp</span>
+          <span>Visa • Mastercard • Amex • Free 24h Cancellation</span>
         </span>
         <span class="uber-badge uber-badge--dark">
           <span>90-Min Free CMB Wait • Fuel &amp; Expressway Tolls Included</span>
@@ -333,16 +334,17 @@ const CMB_QUICK_FARE_CHIPS = [
         </div>
       </div>
 
-      <!-- Compact Above-the-Fold Fixed CMB Reference Fares Strip (keeps To blank for exact hotel entry) -->
-      <div id="uber-cmb-fare-strip" class="uber-cmb-fare-strip" aria-label="Typical Fixed CMB Sedan Fares">
-        <span class="uber-cmb-fare-label">Fixed CMB Sedan Fares:</span>
+      <!-- One-Tap Popular CMB Routes Strip (Immediately loads fixed fare & live map route) -->
+      <div id="uber-cmb-fare-strip" class="uber-cmb-fare-strip" aria-label="Popular Fixed CMB Airport Routes">
+        <span class="uber-cmb-fare-label">Popular CMB Routes (Tap for Instant Fare):</span>
         <div class="uber-cmb-fare-chips">
           {CMB_QUICK_FARE_CHIPS.map((chip) => (
             <button
               type="button"
-              class="uber-cmb-fare-chip"
+              class={`uber-cmb-fare-chip${defaultDestinationKey === chip.key ? " uber-cmb-fare-chip--active" : ""}`}
+              data-cmb-route-key={chip.key}
               data-cmb-city-hint={chip.label}
-              title={`Typical CMB Airport to ${chip.label} fixed sedan fare: $${chip.usd} USD — tap to enter your exact hotel`}
+              title={`Load CMB Airport to ${chip.label} fixed fare ($${chip.usd} USD Sedan)`}
             >
               <span>{chip.label}</span>
               <strong>${chip.usd}</strong>
@@ -650,24 +652,36 @@ const CMB_QUICK_FARE_CHIPS = [
               </div>
             </div>
             <button type="button" id="uber-open-checkout-btn" class="uber-reserve-btn">
-              <span id="uber-pay-btn-label">Enter Drop-off Hotel / Address Above &uarr;</span>
+              <span id="uber-pay-btn-label">Tap a Popular Route or Enter Drop-off Above &uarr;</span>
             </button>
-            <a
-              id="uber-wa-direct-btn"
-              class="uber-wa-direct-btn"
-              href={`${BRAND_ENTITY.whatsappUrl}?text=${encodeURIComponent("Hi LankaWayfinder! I would like to reserve a Colombo Airport (CMB) private transfer (fixed fare, $0 upfront).")}`}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <span aria-hidden="true">💬</span>
-              <span id="uber-wa-direct-label">Reserve via WhatsApp ($0 Upfront / Ask First)</span>
-            </a>
-            <div class="uber-security-badges">
-              <span>🔒 256-Bit SSL Encrypted</span>
-              <span>•</span>
-              <span>💳 Dialog Genie IPG</span>
-              <span>•</span>
-              <span>⚡ 100% Refund Guarantee</span>
+            <div class="uber-card-trust-row" aria-label="Accepted cards and booking guarantees">
+              <span class="lwf-card-brand lwf-card-brand--visa" aria-label="Visa">VISA</span>
+              <span class="lwf-card-brand lwf-card-brand--mc" aria-label="Mastercard">
+                <svg width="20" height="12" viewBox="0 0 24 15" aria-hidden="true">
+                  <circle cx="9" cy="7.5" r="6.2" fill="#EB001B" />
+                  <circle cx="15" cy="7.5" r="6.2" fill="#F79E1B" fill-opacity="0.9" />
+                </svg>
+                <span>Mastercard</span>
+              </span>
+              <span class="lwf-card-brand lwf-card-brand--amex" aria-label="American Express">AMEX</span>
+              <span class="uber-card-trust-pill">🔒 256-Bit SSL</span>
+              <span class="uber-card-trust-pill">🔄 Free 24h Refund</span>
+            </div>
+            <div class="uber-operator-strip">
+              <span>🏢 <strong>LankaWayfinder Pvt Ltd</strong> • Katunayake (0 km) Direct Dispatch</span>
+              <span class="uber-operator-dot" aria-hidden="true">•</span>
+              <span class="uber-wa-subtle-wrap">
+                Questions before booking?
+                <a
+                  id="uber-wa-direct-btn"
+                  class="uber-wa-subtle-link"
+                  href={`${BRAND_ENTITY.whatsappUrl}?text=${encodeURIComponent("Hi LankaWayfinder! I have a question about a Colombo Airport (CMB) private transfer.")}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <span id="uber-wa-direct-label">Ask CMB Dispatch on WhatsApp</span>
+                </a>
+              </span>
             </div>
           </div>
         </div>
@@ -735,8 +749,8 @@ const CMB_QUICK_FARE_CHIPS = [
     <div class="lwf-dialog-inner">
       <div class="lwf-dialog-header">
         <div>
-          <span class="lwf-dialog-pill">100% All-Inclusive Prepaid Reservation &amp; Official Tax Invoice</span>
-          <h3 id="lwf-checkout-title" class="lwf-dialog-title">Confirm Passenger Details &amp; Pay Full Fare Online</h3>
+          <span class="lwf-dialog-pill">Instant Confirmation • Free 24h Cancellation</span>
+          <h3 id="lwf-checkout-title" class="lwf-dialog-title">Complete Your Transfer Details</h3>
         </div>
         <button type="button" id="lwf-dialog-close-btn" class="lwf-dialog-close" aria-label="Close checkout dialog">
           ✕
@@ -747,14 +761,14 @@ const CMB_QUICK_FARE_CHIPS = [
       <div class="lwf-dialog-recap">
         <div class="lwf-dialog-recap__route">
           <strong id="modal-recap-title">CMB Airport &rarr; Sigiriya (Comfort Hybrid Sedan)</strong>
-          <span id="modal-recap-meta">148 km • ~3 hrs 15 mins • 2 Passengers • 100% Prepaid</span>
+          <span id="modal-recap-meta">148 km • ~3 hrs 15 mins • 2 Passengers • All-Inclusive</span>
           <button type="button" id="lwf-edit-route-btn" class="lwf-edit-route-btn">
             ✎ Edit Route / Date / Time
           </button>
         </div>
         <div class="lwf-dialog-recap__price">
           <strong id="modal-recap-usd">$70 USD</strong>
-          <span id="modal-recap-lkr">LKR 23,282 • 100% Full Fare</span>
+          <span id="modal-recap-lkr">Settled as LKR 23,282 • All-Inclusive</span>
         </div>
       </div>
 
@@ -858,28 +872,27 @@ const CMB_QUICK_FARE_CHIPS = [
         <div class="lwf-field" id="lwf-flight-number-field">
           <div class="lwf-flight-head">
             <label for="flight-number" id="lwf-flight-number-label" class="lwf-label" style="margin-bottom:0;">
-              <span id="lwf-flight-label-text">✈️ Arrival Flight Number (For CMB Paging Sign &amp; Delay Tracking)</span>
-              <span class="req-star" id="flight-req-star">*</span>
+              <span id="lwf-flight-label-text">✈️ Arrival Flight Number (Optional — Add Now or Later)</span>
+              <span class="req-star" id="flight-req-star" hidden>*</span>
             </label>
             <button
               type="button"
               id="btn-no-flight-hotel"
               class="lwf-flight-pill-btn"
             >
-              Hotel Pickup (No Flight)
+              Flight TBA
             </button>
           </div>
-          <span class="lwf-hint" id="lwf-flight-hint">Crucial for real-time flight tracking &amp; 90-minute complimentary waiting from flight touchdown at CMB Arrivals (30 min at hotels).</span>
+          <span class="lwf-hint" id="lwf-flight-hint">Optional now — share your flight code for live CMB delay tracking &amp; 90-min free arrival wait, or leave blank and send it later.</span>
           <input
             type="text"
             id="flight-number"
             name="flightNumber"
             class="lwf-input"
             maxlength="40"
-            placeholder="e.g. UL 504 / EK 650 / QR 668 / FZ 547"
-            required
+            placeholder="e.g. UL 504 / EK 650 / QR 668 (leave blank if TBA)"
           />
-          <div class="lwf-error-msg" role="alert">Please enter your Flight Number (or click the button above if picking up from a hotel).</div>
+          <div class="lwf-error-msg" role="alert">Please enter a valid flight number or leave blank if TBA.</div>
         </div>
 
         <!-- Above-the-Fold Multi-Day Pickup Timing, Luggage & Safety Seat Logistics -->
@@ -1049,20 +1062,20 @@ const CMB_QUICK_FARE_CHIPS = [
           </div>
         </details>
 
-        <!-- Strictly 100% Full Payment Guarantee Box -->
+        <!-- Calm All-Inclusive Guarantee Box -->
         <div class="lwf-prepaid-guarantee" id="lwf-prepaid-guarantee">
           <div class="lwf-prepaid-guarantee__top">
             <div class="lwf-prepaid-guarantee__copy">
-              <strong>100% Full Fare Online (Zero Cash Owed to Driver)</strong>
-              <span id="lwf-prepaid-copy">Fixed point-to-point fare: includes private AC vehicle, licensed driver, route fuel, expressway tolls, and airport/vehicle parking. Unbooked off-route detours and optional tips are excluded.</span>
+              <strong>All-Inclusive Fixed Fare • Zero Cash Needed on Arrival</strong>
+              <span id="lwf-prepaid-copy">Covers private AC vehicle, licensed English-speaking driver, fuel, expressway tolls, and airport parking. Instant booking voucher &amp; invoice emailed immediately.</span>
             </div>
-            <strong class="lwf-pay-badge" id="pay-full-badge">$70 / LKR 23,282</strong>
+            <strong class="lwf-pay-badge" id="pay-full-badge">$70 USD</strong>
           </div>
           <div class="lwf-prepaid-trust-grid">
-            <span>✈️ 90-Min CMB / 30-Min Hotel Free Wait</span>
-            <span>🪧 Name Paging Sign at CMB Arrivals</span>
-            <span id="lwf-trust-inclusions-pill">🛣️ Fuel, Expressway Tolls &amp; Airport Parking</span>
-            <span id="lwf-cancel-trust-pill">🔄 100% Refundable &ge;24h Before Pickup</span>
+            <span>✈️ 90-Min Free CMB Wait</span>
+            <span>🪧 Name Sign at Arrivals</span>
+            <span id="lwf-trust-inclusions-pill">🛣️ Fuel, Tolls &amp; Parking Incl.</span>
+            <span id="lwf-cancel-trust-pill">🔄 Free 100% Refund &ge;24h Before Pickup</span>
           </div>
         </div>
 
@@ -1073,26 +1086,40 @@ const CMB_QUICK_FARE_CHIPS = [
             Cancel
           </button>
           <button type="submit" id="lwf-submit-pay-btn" class="btn btn--primary lwf-submit-pay-btn">
-            <span id="lwf-submit-pay-text">Pay 100% Full Fare — LKR 23,282 (~$70 USD) &rarr;</span>
+            <span id="lwf-submit-pay-text">Secure Booking — $70 USD &rarr;</span>
           </button>
         </div>
 
-        <a
-          id="lwf-modal-wa-btn"
-          class="lwf-modal-wa-btn"
-          href={`${BRAND_ENTITY.whatsappUrl}?text=${encodeURIComponent("Hi LankaWayfinder! I'd like to confirm my CMB airport transfer quote on WhatsApp before paying.")}`}
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <span>💬 Prefer to confirm first? Reserve this exact quote on WhatsApp ($0 upfront) &rarr;</span>
-        </a>
+        <div class="lwf-modal-card-row" aria-label="Accepted payment cards">
+          <span class="lwf-card-brand lwf-card-brand--visa">VISA</span>
+          <span class="lwf-card-brand lwf-card-brand--mc">
+            <svg width="20" height="12" viewBox="0 0 24 15" aria-hidden="true">
+              <circle cx="9" cy="7.5" r="6.2" fill="#EB001B" />
+              <circle cx="15" cy="7.5" r="6.2" fill="#F79E1B" fill-opacity="0.9" />
+            </svg>
+            <span>Mastercard</span>
+          </span>
+          <span class="lwf-card-brand lwf-card-brand--amex">AMEX</span>
+          <span class="lwf-modal-ssl-tag">🔒 256-Bit SSL • Instant Email Voucher</span>
+        </div>
 
         <p class="lwf-security-note">
-          🔒 TLS / 256-bit SSL encrypted checkout powered by Dialog Genie Business IPG (Dialog Finance PLC, Sri Lanka). Refunds to original card only in 5–7 working days (within 60 days of payment). Domicile: Sri Lanka • <a href="/terms-and-conditions/" target="_blank" rel="noopener noreferrer" style="color:#8A4F04;text-decoration:underline;font-weight:600;">Terms &amp; Cancellation Policy</a>.
+          Processed securely in LKR equivalent (<strong id="lwf-modal-lkr-note">LKR 23,282</strong>) via Dialog Genie Business IPG (Dialog Finance PLC, Sri Lanka). 100% refund to original card if cancelled &ge;24h before pickup (5–7 working days). LankaWayfinder Pvt Ltd • Domicile: Sri Lanka • <a href="/terms-and-conditions/" target="_blank" rel="noopener noreferrer" style="color:#8A4F04;text-decoration:underline;font-weight:600;">Terms &amp; Cancellation Policy</a>.
         </p>
       </form>
     </div>
   </dialog>
+
+  <!-- Mobile Sticky Bottom Booking Bar (Visible on mobile viewports when primary CTA is off-screen) -->
+  <div id="uber-mobile-sticky-bar" class="uber-mobile-sticky-bar" aria-live="polite">
+    <div class="uber-sticky-info">
+      <span id="uber-sticky-route" class="uber-sticky-route">CMB Airport Transfer</span>
+      <strong id="uber-sticky-price" class="uber-sticky-price">From $28 USD</strong>
+    </div>
+    <button type="button" id="uber-sticky-cta" class="uber-sticky-cta">
+      Choose Route &uarr;
+    </button>
+  </div>
 </section>
 
 <script>
@@ -1610,7 +1637,11 @@ const CMB_QUICK_FARE_CHIPS = [
     const toSegmentEl = document.getElementById("bar-seg-to") as HTMLElement | null;
     const waDirectBtn = document.getElementById("uber-wa-direct-btn") as HTMLAnchorElement | null;
     const waDirectLabel = document.getElementById("uber-wa-direct-label") as HTMLElement | null;
-    const modalWaBtn = document.getElementById("lwf-modal-wa-btn") as HTMLAnchorElement | null;
+    const modalLkrNote = document.getElementById("lwf-modal-lkr-note") as HTMLElement | null;
+    const mobileStickyBar = document.getElementById("uber-mobile-sticky-bar") as HTMLElement | null;
+    const mobileStickyRoute = document.getElementById("uber-sticky-route") as HTMLElement | null;
+    const mobileStickyPrice = document.getElementById("uber-sticky-price") as HTMLElement | null;
+    const mobileStickyCta = document.getElementById("uber-sticky-cta") as HTMLButtonElement | null;
 
     // Badges on Map
     const badgeOrigin = document.getElementById("map-badge-origin")!;
@@ -1873,7 +1904,10 @@ const CMB_QUICK_FARE_CHIPS = [
     function updateModalPaymentButton() {
       const chargeUsd = currentState.totalUsd;
       const chargeLkr = currentState.totalLkr;
-      submitPayText.textContent = `Pay 100% Full Fare — LKR ${chargeLkr.toLocaleString()} (~$${chargeUsd} USD) →`;
+      submitPayText.textContent = `Secure Booking — $${chargeUsd} USD →`;
+      if (modalLkrNote) {
+        modalLkrNote.textContent = `LKR ${chargeLkr.toLocaleString()}`;
+      }
     }
 
     // =========================================================================
@@ -4394,18 +4428,18 @@ const CMB_QUICK_FARE_CHIPS = [
         }
       } else {
         const isCmbTerminalOrigin = isCmbAirportTerminalOrigin();
-        const isFlightMandatory = !isOriginSelected || isCmbTerminalOrigin;
-        if (isFlightMandatory) {
-          if (flightNumberInput) flightNumberInput.required = true;
-          if (flightReqStar) flightReqStar.hidden = false;
+        if (flightNumberInput) flightNumberInput.required = false;
+        if (flightReqStar) flightReqStar.hidden = true;
+        flightNumberInput?.classList.remove("user-invalid-fallback");
+        if (!isOriginSelected || isCmbTerminalOrigin) {
           if (flightLabelText) {
-            flightLabelText.textContent = "✈️ Arrival Flight Number (For CMB Paging Sign & Delay Tracking)";
+            flightLabelText.textContent = "✈️ Arrival Flight Number (Optional — Add Now or Later)";
           }
           if (flightHint) {
-            flightHint.textContent = "Crucial for real-time flight tracking & 90-minute complimentary waiting from flight touchdown at CMB Arrivals (30 min at hotels).";
+            flightHint.textContent = "Optional now — share your flight code for live CMB delay tracking & 90-min free arrival wait, or leave blank and send it later.";
           }
           if (noFlightHotelBtn) {
-            noFlightHotelBtn.textContent = "No Flight / TBA";
+            noFlightHotelBtn.textContent = "Flight TBA";
           }
           if (
             flightNumberInput &&
@@ -4415,9 +4449,6 @@ const CMB_QUICK_FARE_CHIPS = [
             flightNumberInput.value = "";
           }
         } else if (isOriginWithin35km()) {
-          if (flightNumberInput) flightNumberInput.required = false;
-          if (flightReqStar) flightReqStar.hidden = true;
-          flightNumberInput?.classList.remove("user-invalid-fallback");
           if (flightLabelText) {
             flightLabelText.textContent = "🏨 Pickup Hotel / Optional Flight Number";
           }
@@ -4433,9 +4464,6 @@ const CMB_QUICK_FARE_CHIPS = [
             flightNumberInput.value = "";
           }
         } else {
-          if (flightNumberInput) flightNumberInput.required = false;
-          if (flightReqStar) flightReqStar.hidden = true;
-          flightNumberInput?.classList.remove("user-invalid-fallback");
           if (flightLabelText) {
             flightLabelText.textContent = "✈️ Departure Flight Number (Optional — for CMB Airport Drop-off)";
           }
@@ -4586,7 +4614,7 @@ const CMB_QUICK_FARE_CHIPS = [
             : "Type your exact hotel, villa, or address above for live fare";
           payBtnLabel.textContent = !isOriginSelected
             ? "Select Pickup & Destination Above ↑"
-            : "Enter Drop-off Hotel / Address Above ↑";
+            : "Tap a Popular Route or Enter Drop-off Above ↑";
         }
       } else {
         if (tripMode === "multiday") {
@@ -4616,9 +4644,33 @@ const CMB_QUICK_FARE_CHIPS = [
         summaryUsd.textContent = `$${totalUsd} USD`;
         summaryLkr.textContent =
           tripMode === "multiday" && hasVerifiedMultidayKm && multidayRouteKm > 0
-            ? `(LKR ${totalLkr.toLocaleString()} • Fixed Route Price)`
-            : `(LKR ${totalLkr.toLocaleString()} • All-Inclusive)`;
-        payBtnLabel.textContent = `Book & Pay 100% Online ($${totalUsd} / LKR ${totalLkr.toLocaleString()}) →`;
+            ? `All-Inclusive Fixed Fare • LKR ${totalLkr.toLocaleString()}`
+            : `All-Inclusive Fixed Fare • LKR ${totalLkr.toLocaleString()}`;
+        payBtnLabel.textContent = `Continue to Book — $${totalUsd} USD →`;
+      }
+
+      // Sync Mobile Sticky Bottom Bar
+      if (mobileStickyRoute && mobileStickyPrice && mobileStickyCta) {
+        if (isRouteReady && totalUsd > 0) {
+          const compactVeh = selectedSpec.label.replace("Comfort Hybrid ", "").replace("Executive ", "").replace("Grand ", "");
+          mobileStickyRoute.textContent =
+            tripMode === "multiday"
+              ? `${tourDays}-Day Chauffeur • ${compactVeh}`
+              : `${shortOrigLabel.replace("Bandaranaike International Airport (CMB)", "CMB")} → ${shortDestLabel} • ${compactVeh}`;
+          mobileStickyPrice.textContent = `$${totalUsd} USD`;
+          mobileStickyCta.textContent = "Book Now →";
+          mobileStickyCta.dataset.ready = "true";
+        } else if (tripMode === "multiday") {
+          mobileStickyRoute.textContent = "Multi-Day Private Chauffeur";
+          mobileStickyPrice.textContent = `From $${selectedSpec.dailyMultiDayUsd}/day`;
+          mobileStickyCta.textContent = "Pick Dates ↑";
+          mobileStickyCta.dataset.ready = "false";
+        } else {
+          mobileStickyRoute.textContent = "CMB Airport Fixed Transfers";
+          mobileStickyPrice.textContent = "From $28 USD";
+          mobileStickyCta.textContent = "Choose Route ↑";
+          mobileStickyCta.dataset.ready = "false";
+        }
       }
 
       // Update Map Overlay
@@ -4649,12 +4701,12 @@ const CMB_QUICK_FARE_CHIPS = [
         tripMode === "multiday" && !hasMdDates ? `$${selectedSpec.dailyMultiDayUsd}/day` : `$${totalUsd} USD`;
       modalRecapLkr.textContent =
         tripMode === "multiday" && !hasMdDates
-          ? `LKR ${Math.round(selectedSpec.dailyMultiDayUsd * usdToLkr).toLocaleString()}/day • 1 USD = ${usdToLkr} LKR`
-          : `LKR ${totalLkr.toLocaleString()} • 1 USD = ${usdToLkr} LKR`;
+          ? `Settled as LKR ${Math.round(selectedSpec.dailyMultiDayUsd * usdToLkr).toLocaleString()}/day`
+          : `Settled as LKR ${totalLkr.toLocaleString()} • All-Inclusive`;
       payFullBadge.textContent =
         tripMode === "multiday" && !hasMdDates
           ? `$${selectedSpec.dailyMultiDayUsd}/day`
-          : `$${totalUsd} / LKR ${totalLkr.toLocaleString()}`;
+          : `$${totalUsd} USD`;
       modalPaxInput.value = `${passengerCount} Passenger${passengerCount > 1 ? "s" : ""}`;
       modalPickupDate.value = nativeDateInput.value;
       modalPickupTime.value = nativeTimeInput.value;
@@ -4673,19 +4725,16 @@ const CMB_QUICK_FARE_CHIPS = [
 
       const waQuoteText = isRouteReady
         ? tripMode === "multiday"
-          ? `Hi LankaWayfinder! I would like to reserve a ${tourDays}-Day Private Chauffeur (${selectedSpec.label}, ${currentState.waypointLabel}) starting ${nativeDateInput.value} at ${nativeTimeInput.value || "10:00"} (${passengerCount} pax) — Quoted Fare: $${totalUsd} USD / LKR ${totalLkr.toLocaleString()}.`
-          : `Hi LankaWayfinder! I would like to reserve a private airport transfer: ${safeOriginName} -> ${safeDestName} on ${nativeDateInput.value} at ${nativeTimeInput.value || "10:00"} (${selectedSpec.label}, ${passengerCount} pax${isRoundTripActive ? ", Round-Trip" : ""}) — Quoted Fare: $${totalUsd} USD / LKR ${totalLkr.toLocaleString()}.`
+          ? `Hi LankaWayfinder! I have a question about a ${tourDays}-Day Private Chauffeur (${selectedSpec.label}, ${currentState.waypointLabel}) starting ${nativeDateInput.value} (${passengerCount} pax, quoted $${totalUsd} USD).`
+          : `Hi LankaWayfinder! I have a question about a private airport transfer: ${safeOriginName} -> ${safeDestName} on ${nativeDateInput.value} (${selectedSpec.label}, ${passengerCount} pax, quoted $${totalUsd} USD).`
         : tripMode === "multiday"
-        ? `Hi LankaWayfinder! I would like to ask about / reserve a Multi-Day Private Car + Driver in Sri Lanka (${selectedSpec.label}, ${passengerCount} pax).`
-        : `Hi LankaWayfinder! I would like to reserve a Colombo Airport (CMB) private transfer (${selectedSpec.label}, ${nativeDateInput.value} at ${nativeTimeInput.value || "10:00"}, ${passengerCount} pax).`;
+        ? `Hi LankaWayfinder! I have a question about a Multi-Day Private Car + Driver in Sri Lanka (${selectedSpec.label}, ${passengerCount} pax).`
+        : `Hi LankaWayfinder! I have a question about a Colombo Airport (CMB) private transfer (${selectedSpec.label}, ${passengerCount} pax).`;
       const waHref = `https://wa.me/94774052202?text=${encodeURIComponent(waQuoteText)}`;
       if (waDirectBtn) waDirectBtn.href = waHref;
       if (waDirectLabel) {
-        waDirectLabel.textContent = isRouteReady
-          ? "Reserve This Quote on WhatsApp ($0 Upfront)"
-          : "Reserve via WhatsApp ($0 Upfront / Ask First)";
+        waDirectLabel.textContent = "Ask CMB Dispatch on WhatsApp";
       }
-      if (modalWaBtn) modalWaBtn.href = waHref;
 
       // Sync realtime Sri Lanka Map Markers & Google Routes Polyline
       if (!skipGoogleMapRefresh && typeof (window as any).__lwfUpdateGoogleMapRoute === "function") {
@@ -4767,10 +4816,32 @@ const CMB_QUICK_FARE_CHIPS = [
     applyTransferUrlHints();
 
     const DEFAULT_ROUTE_PRESETS: Record<string, { toName: string; toLat: number; toLng: number }> = {
+      negombo: { toName: "Negombo, Sri Lanka", toLat: 7.2008, toLng: 79.8737 },
+      "colombo-city": { toName: "Colombo City, Sri Lanka", toLat: 6.9271, toLng: 79.8612 },
+      bentota: { toName: "Bentota, Sri Lanka", toLat: 6.4213, toLng: 79.9951 },
       kandy: { toName: "Kandy, Sri Lanka", toLat: 7.2906, toLng: 80.6337 },
+      sigiriya: { toName: "Sigiriya, Sri Lanka", toLat: 7.957, toLng: 80.7603 },
       galle: { toName: "Galle Fort, Sri Lanka", toLat: 6.0269, toLng: 80.217 },
-      sigiriya: { toName: "Sigiriya, Sri Lanka", toLat: 7.957, toLng: 80.7603 }
+      mirissa: { toName: "Mirissa, Sri Lanka", toLat: 5.9483, toLng: 80.4716 },
+      ella: { toName: "Ella, Sri Lanka", toLat: 6.8667, toLng: 81.0466 }
     };
+    const CMB_LABEL_TO_KEY: Record<string, string> = {
+      negombo: "negombo",
+      "colombo city": "colombo-city",
+      colombo: "colombo-city",
+      bentota: "bentota",
+      kandy: "kandy",
+      sigiriya: "sigiriya",
+      galle: "galle",
+      "galle fort": "galle",
+      mirissa: "mirissa",
+      ella: "ella"
+    };
+    function syncActiveFareChip(activeKey: string) {
+      document.querySelectorAll<HTMLElement>(".uber-cmb-fare-chip").forEach((btn) => {
+        btn.classList.toggle("uber-cmb-fare-chip--active", btn.dataset.cmbRouteKey === activeKey);
+      });
+    }
     const defaultDestKey = (
       document.getElementById("uber-map-booking")?.dataset.defaultDestKey || ""
     )
@@ -4792,6 +4863,7 @@ const CMB_QUICK_FARE_CHIPS = [
         ...matchedPreset,
         shouldScroll: false
       });
+      syncActiveFareChip(defaultDestKey);
       isApplyingPresetRoute = false;
     }
 
@@ -4806,7 +4878,6 @@ const CMB_QUICK_FARE_CHIPS = [
       if (currentTripMode !== "transfer") {
         setTripMode("transfer");
       }
-      // Keep To blank per Option A so guests always type their exact hotel/villa/street address
       if (!isDestSelected) {
         toInput.value = "";
       }
@@ -4830,12 +4901,28 @@ const CMB_QUICK_FARE_CHIPS = [
 
     document.addEventListener("click", (e) => {
       const target = e.target as HTMLElement | null;
-      const chip = target?.closest<HTMLElement>("[data-cmb-city-hint], [data-cmb-table-hint]");
+      const chip = target?.closest<HTMLElement>("[data-cmb-route-key], [data-cmb-city-hint], [data-cmb-table-hint]");
       if (!chip) return;
       e.preventDefault();
       const city = chip.dataset.cmbCityHint || chip.dataset.cmbTableHint || "";
+      const explicitKey = (chip.dataset.cmbRouteKey || CMB_LABEL_TO_KEY[city.trim().toLowerCase()] || "").toLowerCase();
+      const preset = DEFAULT_ROUTE_PRESETS[explicitKey];
+      if (preset && typeof (window as any).__lwfLoadTransferRoute === "function") {
+        const shouldScroll = chip.hasAttribute("data-cmb-table-hint");
+        (window as any).__lwfLoadTransferRoute({
+          fromName: "Bandaranaike International Airport (CMB)",
+          fromLat: 7.1808,
+          fromLng: 79.8841,
+          ...preset,
+          shouldScroll
+        });
+        syncActiveFareChip(explicitKey);
+        if (!shouldScroll) {
+          resultsWrap.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        }
+        return;
+      }
       if (chip.hasAttribute("data-cmb-table-hint")) {
-        // On ledger table click, clear any unconfirmed text and scroll cleanly to the search bar
         isDestSelected = false;
         destPlaceName = "";
         committedToLabel = "";
@@ -4844,6 +4931,38 @@ const CMB_QUICK_FARE_CHIPS = [
         updateBookingState(true);
       }
       focusToWithCityHint(city, true);
+    });
+
+    // Mobile Sticky Bottom Booking Bar interaction + visibility sync
+    let isPrimaryCtaInView = true;
+    function syncMobileStickyVisibility() {
+      if (!mobileStickyBar) return;
+      const dialogOpen = Boolean(checkoutDialog?.open);
+      const shouldShow = !isPrimaryCtaInView && !dialogOpen;
+      mobileStickyBar.classList.toggle("is-visible", shouldShow);
+    }
+    if (mobileStickyBar && openCheckoutBtn && typeof IntersectionObserver !== "undefined") {
+      const stickyObserver = new IntersectionObserver(
+        (entries) => {
+          isPrimaryCtaInView = Boolean(entries[0]?.isIntersecting);
+          syncMobileStickyVisibility();
+        },
+        { threshold: 0.15 }
+      );
+      stickyObserver.observe(openCheckoutBtn);
+      checkoutDialog?.addEventListener("close", syncMobileStickyVisibility);
+    }
+    mobileStickyCta?.addEventListener("click", () => {
+      if (mobileStickyCta.dataset.ready === "true") {
+        openCheckoutBtn.click();
+      } else if (currentTripMode === "multiday") {
+        multidayBanner.scrollIntoView({ behavior: "smooth", block: "center" });
+      } else {
+        (cmbFareStrip || searchWrapper).scrollIntoView({ behavior: "smooth", block: "center" });
+        if (toInput && !isDestSelected) {
+          setTimeout(() => toInput.focus(), 260);
+        }
+      }
     });
 
     document.querySelectorAll<HTMLElement>("[data-load-transfer-route]").forEach((btn) => {
@@ -5017,6 +5136,7 @@ const CMB_QUICK_FARE_CHIPS = [
       } else {
         checkoutDialog.setAttribute("open", "");
       }
+      syncMobileStickyVisibility();
     });
 
     editRouteBtn?.addEventListener("click", () => {
@@ -5775,8 +5895,55 @@ const CMB_QUICK_FARE_CHIPS = [
       return `${country.dial} ${cleanLocal}`.trim();
     }
 
-    // Initialize default Sri Lanka (+94) circular flag & dial trigger
-    setSelectedCountry(COUNTRY_DIAL_CODES[0], { focusPhone: false });
+    function detectDefaultPhoneCountry(): CountryDialEntry {
+      try {
+        const tz = (Intl.DateTimeFormat().resolvedOptions().timeZone || "").trim();
+        const langs = [
+          ...(Array.isArray(navigator.languages) ? navigator.languages : []),
+          navigator.language || ""
+        ]
+          .filter(Boolean)
+          .map((l) => l.toLowerCase());
+
+        let code = "";
+        if (tz === "Asia/Colombo") code = "LK";
+        else if (tz === "Europe/London") code = "UK";
+        else if (tz.startsWith("Australia/")) code = "AU";
+        else if (/^America\/(Toronto|Vancouver|Montreal|Edmonton|Winnipeg|Halifax|St_Johns|Regina|Moncton|Whitehorse)/i.test(tz)) code = "CA";
+        else if (/^America\/(New_York|Chicago|Denver|Los_Angeles|Phoenix|Anchorage|Detroit|Indiana|Kentucky|Boise|Juneau)|^Pacific\/Honolulu/i.test(tz)) code = "US";
+        else if (tz === "Europe/Paris") code = "FR";
+        else if (tz === "Europe/Berlin") code = "DE";
+        else if (tz === "Europe/Zurich") code = "CH";
+        else if (tz === "Europe/Amsterdam") code = "NL";
+        else if (tz === "Europe/Rome") code = "IT";
+        else if (tz === "Pacific/Auckland") code = "NZ";
+        else if (tz === "Asia/Singapore") code = "SG";
+        else if (tz === "Asia/Dubai") code = "AE";
+        else if (tz === "Asia/Kolkata" || tz === "Asia/Calcutta") code = "IN";
+
+        if (!code) {
+          if (langs.some((l) => l.endsWith("-gb"))) code = "UK";
+          else if (langs.some((l) => l.endsWith("-au"))) code = "AU";
+          else if (langs.some((l) => l.endsWith("-ca"))) code = "CA";
+          else if (langs.some((l) => l.endsWith("-us"))) code = "US";
+          else if (langs.some((l) => l.endsWith("-de"))) code = "DE";
+          else if (langs.some((l) => l.endsWith("-fr"))) code = "FR";
+          else if (langs.some((l) => l.endsWith("-ch"))) code = "CH";
+          else if (langs.some((l) => l.endsWith("-nl"))) code = "NL";
+          else if (langs.some((l) => l.endsWith("-it"))) code = "IT";
+        }
+        if (code) {
+          const found = COUNTRY_DIAL_CODES.find((c) => c.code === code);
+          if (found) return found;
+        }
+      } catch {
+        // fallback below
+      }
+      return COUNTRY_DIAL_CODES[0];
+    }
+
+    // Auto-select visitor's likely phone dial code (US/UK/AU/CA/EU, fallback LK +94)
+    setSelectedCountry(detectDefaultPhoneCountry(), { focusPhone: false });
 
     countryBtn?.addEventListener("click", (e) => {
       e.preventDefault();
@@ -6018,21 +6185,11 @@ const CMB_QUICK_FARE_CHIPS = [
         modalReturnTime?.classList.remove("user-invalid-fallback");
       }
 
-      const isFlightRequired =
-        currentState.tripMode === "transfer" && (!isOriginSelected || isCmbAirportTerminalOrigin());
-      if (isFlightRequired && !flightNumberInput.value.trim()) {
-        flightNumberInput.classList.add("user-invalid-fallback");
-        if (!firstInvalidEl) firstInvalidEl = flightNumberInput;
-      } else {
-        flightNumberInput?.classList.remove("user-invalid-fallback");
-      }
+      flightNumberInput?.classList.remove("user-invalid-fallback");
 
       if (firstInvalidEl) {
         const computedReason =
-          validationMessage ||
-          (isFlightRequired && !flightNumberInput.value.trim()
-            ? "Please fill in all required fields (including your Arrival Flight Number or click 'No Flight / TBA')."
-            : "Please fill in all required fields highlighted in red.");
+          validationMessage || "Please fill in all required fields highlighted in red.";
         captureBookingEvent("checkout_error", {
           error_stage: "validation",
           invalid_field: firstInvalidEl.id || firstInvalidEl.getAttribute("name") || "unknown",
@@ -6061,6 +6218,8 @@ const CMB_QUICK_FARE_CHIPS = [
           ? rawFlightVal
           : currentState.tripMode === "multiday"
           ? "Multi-Day Tour"
+          : isCmbAirportTerminalOrigin()
+          ? "Flight TBA (Meet at Arrivals)"
           : !isOriginWithin35km() && isDestWithin35km()
           ? "Airport Drop-off (No Flight)"
           : "Hotel Pickup (No Flight)"
@@ -6284,7 +6443,7 @@ const CMB_QUICK_FARE_CHIPS = [
         checkoutAlert.scrollIntoView({ behavior: "smooth", block: "nearest" });
       } finally {
         submitPayBtn.disabled = false;
-        submitPayText.textContent = `Pay 100% Full Fare — LKR ${currentState.totalLkr.toLocaleString()} (~$${currentState.totalUsd} USD) →`;
+        updateModalPaymentButton();
       }
     });
 
@@ -10374,10 +10533,15 @@ const CMB_QUICK_FARE_CHIPS = [
   }
 
   .uber-cmb-fare-chip:hover,
-  .uber-cmb-fare-chip:focus-visible {
+  .uber-cmb-fare-chip:focus-visible,
+  .uber-cmb-fare-chip--active {
     background: #FEF3C7;
     border-color: #DC8B19;
     transform: translateY(-1px);
+  }
+
+  .uber-cmb-fare-chip--active {
+    box-shadow: 0 0 0 1.5px #DC8B19;
   }
 
   .bar-segment--to.bar-segment--pulse {
@@ -10387,52 +10551,156 @@ const CMB_QUICK_FARE_CHIPS = [
     transition: box-shadow 0.2s ease, background-color 0.2s ease;
   }
 
-  .uber-wa-direct-btn {
+  .uber-card-trust-row,
+  .lwf-modal-card-row {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: center;
-    gap: 0.45rem;
-    width: 100%;
-    min-height: 46px;
-    margin-top: 0.6rem;
-    padding: 0.7rem 1.15rem;
-    background: #EAF6EE;
-    border: 1.5px solid #15803D;
-    border-radius: 12px;
-    color: #0B5329;
-    font-size: 0.92rem;
+    gap: 0.4rem 0.5rem;
+    margin-top: 0.7rem;
+  }
+
+  .lwf-card-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.28rem;
+    padding: 0.18rem 0.48rem;
+    border-radius: 6px;
+    border: 1px solid rgba(22, 37, 43, 0.15);
+    background: #FFFFFF;
+    font-size: 0.72rem;
     font-weight: 800;
-    text-decoration: none;
-    text-align: center;
-    transition: background-color 0.15s ease, transform 0.12s ease;
+    letter-spacing: 0.04em;
+    line-height: 1.25;
   }
 
-  .uber-wa-direct-btn:hover {
-    background: #DCFCE7;
-    transform: translateY(-1px);
+  .lwf-card-brand--visa {
+    color: #1A1F71;
+    font-style: italic;
   }
 
-  .lwf-modal-wa-btn {
+  .lwf-card-brand--mc {
+    color: #16252B;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+  }
+
+  .lwf-card-brand--amex {
+    background: #006FCF;
+    border-color: #006FCF;
+    color: #FFFFFF;
+  }
+
+  .uber-card-trust-pill,
+  .lwf-modal-ssl-tag {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #475569;
+  }
+
+  .uber-operator-strip {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: center;
-    width: 100%;
-    min-height: 42px;
-    margin-top: 0.65rem;
-    padding: 0.55rem 0.9rem;
-    background: #EAF6EE;
-    border: 1px solid #16A34A;
-    border-radius: 10px;
-    color: #0B5329;
-    font-size: 0.84rem;
-    font-weight: 700;
-    text-decoration: none;
+    gap: 0.25rem 0.45rem;
+    margin-top: 0.6rem;
+    padding-top: 0.55rem;
+    border-top: 1px solid rgba(22, 37, 43, 0.08);
+    font-size: 0.77rem;
+    color: #475569;
     text-align: center;
-    transition: background-color 0.15s ease;
+    line-height: 1.45;
   }
 
-  .lwf-modal-wa-btn:hover {
-    background: #DCFCE7;
+  .uber-operator-dot {
+    color: #94A3B8;
+  }
+
+  .uber-wa-subtle-link {
+    color: #0F5132;
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  .uber-wa-subtle-link:hover {
+    color: #0B5329;
+  }
+
+  .uber-mobile-sticky-bar {
+    display: none;
+  }
+
+  @media (max-width: 768px) {
+    .uber-mobile-sticky-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 950;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.65rem 1rem max(0.65rem, env(safe-area-inset-bottom));
+      background: rgba(255, 255, 255, 0.97);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid rgba(22, 37, 43, 0.14);
+      box-shadow: 0 -6px 22px rgba(15, 23, 42, 0.12);
+      transform: translateY(110%);
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 0.22s ease, opacity 0.2s ease;
+    }
+
+    .uber-mobile-sticky-bar.is-visible {
+      transform: translateY(0);
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .uber-sticky-info {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .uber-sticky-route {
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: #475569;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .uber-sticky-price {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: #16252B;
+      line-height: 1.2;
+    }
+
+    .uber-sticky-cta {
+      flex-shrink: 0;
+      min-height: 44px;
+      padding: 0.62rem 1.1rem;
+      border: none;
+      border-radius: 10px;
+      background: #B26A06;
+      color: #FFFFFF;
+      font-size: 0.9rem;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      box-shadow: 0 2px 8px rgba(178, 106, 6, 0.3);
+    }
+
+    .uber-sticky-cta:active {
+      transform: scale(0.98);
+    }
   }
 
   @keyframes fadeIn {

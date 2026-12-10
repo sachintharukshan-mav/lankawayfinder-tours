@@ -2,7 +2,6 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import UberMapBookingEngine from "./UberMapBookingEngine.astro";
 import {
-  BRAND_ENTITY,
   CANONICAL_KM_PER_DAY,
   CMB_TRANSFER_LEDGER,
   FLEET_RANGE_LABEL,
@@ -66,10 +65,7 @@ const vehicleRows = FLEET_TIERS.map((tier) => {
   return {
     ...tier,
     usd,
-    lkr: formatApproxLkr(usd),
-    waHref: `${BRAND_ENTITY.whatsappUrl}?text=${encodeURIComponent(
-      `Hi LankaWayfinder! I would like to reserve a ${tier.shortName} from CMB Airport to ${corridor.shortDest} ($${usd} USD fixed, all-inclusive).`
-    )}`
+    lkr: formatApproxLkr(usd)
   };
 });
 
@@ -139,7 +135,8 @@ const allFaqs: RouteFaq[] = [
           <span class="cmb-trust-pill">✓ Sedan ${corridor.sedanUsd} • Van ${corridor.vanUsd} (All-Inclusive)</span>
           <span class="cmb-trust-pill">✓ {corridor.distanceKm} km • {corridor.durationText}</span>
           <span class="cmb-trust-pill">✓ 90-Min Free Flight-Tracked Wait</span>
-          <span class="cmb-trust-pill">✓ Free 24h Cancel • Online Card or $0 WhatsApp</span>
+          <span class="cmb-trust-pill">✓ Free 24h Refund • Visa / Mastercard / Amex</span>
+          <span class="cmb-trust-pill">✓ Direct Katunayake Dispatch (LankaWayfinder Pvt Ltd)</span>
         </div>
       </div>
     </div>
@@ -174,7 +171,7 @@ const allFaqs: RouteFaq[] = [
               <th scope="col">Capacity &amp; Luggage</th>
               <th scope="col">Fixed Fare (USD)</th>
               <th scope="col">Approx. LKR</th>
-              <th scope="col">Book or Reserve</th>
+              <th scope="col">Select Vehicle</th>
             </tr>
           </thead>
           <tbody>
@@ -193,15 +190,7 @@ const allFaqs: RouteFaq[] = [
                       class="lwf-quick-route-btn"
                       style="text-decoration:none;"
                     >
-                      Select {v.shortName.split(" ")[0]} ↑
-                    </a>
-                    <a
-                      href={v.waHref}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      class="cmb-row-wa-link"
-                    >
-                      WhatsApp ↗
+                      Select {v.shortName.split(" ")[0]} (${v.usd}) &uarr;
                     </a>
                   </div>
                 </td>
@@ -392,23 +381,5 @@ const allFaqs: RouteFaq[] = [
     flex-wrap: wrap;
     align-items: center;
     gap: 0.4rem;
-  }
-
-  .cmb-row-wa-link {
-    display: inline-flex;
-    align-items: center;
-    padding: 0.36rem 0.65rem;
-    border-radius: 8px;
-    background: #EAF6EE;
-    border: 1px solid #16A34A;
-    color: #0B5329;
-    font-size: 0.75rem;
-    font-weight: 700;
-    text-decoration: none;
-    white-space: nowrap;
-  }
-
-  .cmb-row-wa-link:hover {
-    background: #DCFCE7;
   }
 </style>
