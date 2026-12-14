@@ -1,6 +1,6 @@
 # LankaWayfinder (LankaWayfinder.tours) — Full Site Content
 > Independent route intelligence, verified 4x4 safari jeeps, and private transfer logistics across Sri Lanka. Curated by licensed transport dispatchers.
-Generated: 2026-12-10
+Generated: 2026-12-14
 Total Pages: 38
 
 ---
@@ -11,7 +11,7 @@ Total Pages: 38
 > Book fixed-rate private car & driver hires ($60–$130/day), instant CMB airport transfers, and verified 4x4 safaris across Sri Lanka. Zero hidden fees.
 
 Canonical: https://lankawayfinder.tours/
-Last updated: 2026-12-10
+Last updated: 2026-12-14
 
 Curated 4×4 wildlife safaris, misty highland rail journeys, ancient UNESCO citadels, and private air-conditioned chauffeur transfers across the island.
 [Explore Tours](https://lankawayfinder.tours/#tours) [Hire Car & Driver](https://lankawayfinder.tours/getting-around/#vehicle-categories) 4.92 / 5.0 (16,000+ verified partner tour reviews) • GetYourGuide Partner • Free 24h Cancellation
@@ -181,7 +181,7 @@ All 4x4 safari experiences mapped on this site are private bookings for your par
 > Compare 10 vetted Sri Lanka 4x4 safaris in Yala, Udawalawe & Minneriya (from $25), scenic train rides, and Galle walks with free 24-hour cancellation.
 
 Canonical: https://lankawayfinder.tours/tours/
-Last updated: 2026-12-10
+Last updated: 2026-12-14
 
 Every experience in our collection has been independently vetted for route feasibility, tracker quality, and reliable booking. Book online with instant confirmation and 24-hour free cancellation.
 Culture & Heritage
@@ -328,7 +328,7 @@ Smoothly pair any tour with private road transfers. Your luggage stays locked sa
 > Instant online quote for CMB airport transfers & multi-day private drivers ($60–$130/day). Fuel, expressway tolls, 90-min free wait & Dialog Genie pay included.
 
 Canonical: https://lankawayfinder.tours/getting-around/
-Last updated: 2026-12-10
+Last updated: 2026-12-14
 
 Compare our 4 insured vehicle categories ($60–$130/day including 125 km/day averaged fuel, driver's food & accommodation, tolls, and vehicle parking charges). Anything else—such as your hotels, meals, tickets, or safaris—is not included.
 [Map Route & Book Chauffeur Online &darr;](https://lankawayfinder.tours/getting-around/#uber-map-booking) [Compare Vehicle Categories & Rates &darr;](https://lankawayfinder.tours/getting-around/#vehicle-categories) Live Google Maps Exact-Hotel Quote Visa • Mastercard • Amex • Free 24h Cancellation 90-Min Free CMB Wait • Fuel & Expressway Tolls Included
@@ -338,7 +338,7 @@ Type any hotel, airport terminal, villa, or city in Sri Lanka to fetch live plac
 Point-to-Point Transfer CMB Arrival / Departure Multi-Day Private Chauffeur Island-Wide (3–14 Days) Reset From & To From Google Maps Location Search CMB Connected ⇄ To Google Maps Location Search All Sri Lanka Pickup date & time Thu, Nov 12 • 10:00 AM Thu, Nov 12 • 10:00 AM Select Pickup Date & Time (Sri Lanka UTC+5:30) Pickup Date Pickup Time Today Tomorrow Done ✓ + Add return (10% off)
 Return Pickup Date & Time ✓ 10% Round-Trip Discount Applied Remove return Done ✓ Passengers
 **2**
-See prices → Popular CMB Routes (Tap for Instant Fare): Negombo **$28** Colombo City **$35** Bentota **$57** Kandy **$59** Sigiriya **$70** Galle **$71** Mirissa **$79** Ella **$88** **35 km Airport Dispatch Rule:** Point-to-Point transfers must start or end within 35 km of Bandaranaike International Airport (CMB / Katunayake / Negombo / Colombo). For routes where neither Pickup nor Drop-off is in the CMB Airport zone, set Drop-off to CMB Airport or switch to **Multi-Day Private Chauffeur**.
+See prices → Popular CMB Routes (Tap for Instant Fare): Negombo **$26** Colombo City **$34** Bentota **$65** Kandy **$68** Sigiriya **$82** Galle **$84** Mirissa **$95** Ella **$108** **35 km Airport Dispatch Rule:** Point-to-Point transfers must start or end within 35 km of Bandaranaike International Airport (CMB / Katunayake / Negombo / Colombo). For routes where neither Pickup nor Drop-off is in the CMB Airport zone, set Drop-off to CMB Airport or switch to **Multi-Day Private Chauffeur**.
 Set Drop-off to CMB Airport → Switch to Multi-Day → **Multi-Day Private Chauffeur Touring Planner (3–14 Days)** Day 1 is the date your chauffeur picks you up (CMB Airport or a Sri Lanka hotel). Enter where you stay each night below. Your price includes fuel, driver's food & accommodation, tolls, and vehicle parking charges. Start Date (Day 1) Tour End Date Select Start & End Dates (3–14 Days) Reset Tour Quick Presets: Custom Blank 5-Day Hills & Heritage 7-Day Classic Loop 10-Day Island Explorer Round-trip return to Day 1 Pickup Day 1 Pickup Point
 Where your driver meets you on **Day 1** — defaults to CMB Airport; change to a Colombo/Negombo hotel if already in Sri Lanka.
 Pickup Driver Meet ✕ Meet & Greet at CMB Arrivals Canopy • Leg to Day 1 calculated from here 📍 Map
@@ -373,7 +373,7 @@ Road Map Satellite **All-Inclusive Fixed Fare:** No hidden airport parking fees,
 ### Complete Your Transfer Details
 **CMB Airport → Sigiriya (Comfort Hybrid Sedan)** 148 km • ~3 hrs 15 mins • 2 Passengers • All-Inclusive
 ✎ Edit Route / Date / Time
-**$70 USD** Settled as LKR 23,282 • All-Inclusive CMB Airport Transfer **From $28 USD**
+**$82 USD** Settled as LKR 27,304 • All-Inclusive CMB Airport Transfer **From $26 USD**
 Choose Route &uarr;
 ## Hire a Private Car or Van with Driver in Sri Lanka
 
@@ -404,13 +404,13 @@ We do NOT sell hotels or entry tickets. Only the vehicle, driver, fuel, driver's
 
 - Stand-up high roof cabin with panoramic safari/mountain viewing glass
 - Includes fuel (125 km/day averaged), tolls, parking & driver's food/accommodation
-**Chauffeur Dispatch Note** Around ~$13/person per day when split across 8 travelers—cheaper and safer than booking multiple tuk-tuks or taxis. Vehicle + Driver Only 8–10 Suitcase Hold Zero Spice-Garden Kickbacks 5 Days $650 • 7 Days $910 $130 / day Plan & Book → Point-to-Point & Airport Express From $57 – $88 4.98 (512) • CMB Airport ↔ Galle, Mirissa, Sigiriya, Kandy, Ella
+**Chauffeur Dispatch Note** Around ~$13/person per day when split across 8 travelers—cheaper and safer than booking multiple tuk-tuks or taxis. Vehicle + Driver Only 8–10 Suitcase Hold Zero Spice-Garden Kickbacks 5 Days $650 • 7 Days $910 $130 / day Plan & Book → Point-to-Point & Airport Express From $26 – $108 4.98 (512) • CMB Airport ↔ Galle, Mirissa, Sigiriya, Kandy, Ella
 ### [Instant Map Booking — CMB Airport Transfers](https://lankawayfinder.tours/getting-around/#uber-map-booking)
 1–9 Passengers (Compact / Sedan / Van) Meet & Greet at CMB Arrivals Canopy
 
 - Skip PickMe/Uber airport cancellations & off-meter cash surcharges
 - Fixed all-inclusive highway fares calculated live on our booking engine
-**Instant Point-to-Point Booking Engine** Only need a single A-to-B drop or your final beach-to-airport return ride? Book directly via our instant map transfer engine. Instant Map Booking 24/7 Flight Tracking Fixed Toll Fare Fixed Point-to-Point Transfer From $57 – $88 Book CMB Airport Transfer Online → Strictly Vehicle & Driver Only
+**Instant Point-to-Point Booking Engine** Only need a single A-to-B drop or your final beach-to-airport return ride? Book directly via our instant map transfer engine. Instant Map Booking 24/7 Flight Tracking Fixed Toll Fare Fixed Point-to-Point Transfer From $26 – $108 Book CMB Airport Transfer Online → Strictly Vehicle & Driver Only
 You Book Your Own Hotels • Zero Agency Markups
 ### 2026 Sri Lanka Vehicle Category & Chauffeur Rate Estimator
 
@@ -489,12 +489,12 @@ Every point-to-point transfer starting or ending within 35 km of Bandaranaike In
 
 | Airport Corridor | Distance & Time | Highway Route | Sedan (USD) | Van (USD) | Quick Load |
 | --- | --- | --- | --- | --- | --- |
-| CMB Airport ↔ Sigiriya / Dambulla | 148 km • ~3 hrs 15 mins | E04 Central Expressway & A6 Corridor | $70 USD (LKR 23,282) | $92 USD (LKR 30,599) | CMB → Sigiriya &uarr; Sigiriya → CMB &uarr; |
-| CMB Airport ↔ Kandy City | 114 km • ~2 hrs 45 mins | E04 Central Expressway & Kadugannawa Pass | $59 USD (LKR 19,623) | $78 USD (LKR 25,943) | CMB → Kandy &uarr; Kandy → CMB &uarr; |
-| CMB Airport ↔ Galle Fort / Unawatuna | 152 km • ~2 hrs 10 mins | E03 Airport + E01 Southern Expressway | $71 USD (LKR 23,615) | $93 USD (LKR 30,932) | CMB → Galle &uarr; Galle → CMB &uarr; |
-| CMB Airport ↔ Mirissa / Weligama | 178 km • ~2 hrs 30 mins | E03 + E01 Southern Expressway Fast Track | $79 USD (LKR 26,275) | $103 USD (LKR 34,258) | CMB → Mirissa &uarr; Mirissa → CMB &uarr; |
-| CMB Airport ↔ Ella Highlands | 208 km • ~5 hrs 15 mins | E04 Central Exp & Nuwara Eliya / A5 Pass | $88 USD (LKR 29,269) | $115 USD (LKR 38,249) | CMB → Ella &uarr; Ella → CMB &uarr; |
-| CMB Airport ↔ Bentota / Ahungalla | 108 km • ~1 hr 35 mins | E03 + E01 Welipenna Coastal Exit | $57 USD (LKR 18,958) | $76 USD (LKR 25,278) | CMB → Bentota &uarr; Bentota → CMB &uarr; |
+| CMB Airport ↔ Sigiriya / Dambulla | 148 km • ~3 hrs 15 mins | E04 Central Expressway & A6 Corridor | $82 USD (LKR 27,273) | $93 USD (LKR 30,932) | CMB → Sigiriya &uarr; Sigiriya → CMB &uarr; |
+| CMB Airport ↔ Kandy City | 114 km • ~2 hrs 45 mins | E04 Central Expressway & Kadugannawa Pass | $68 USD (LKR 22,617) | $77 USD (LKR 25,610) | CMB → Kandy &uarr; Kandy → CMB &uarr; |
+| CMB Airport ↔ Galle Fort / Unawatuna | 152 km • ~2 hrs 10 mins | E03 Airport + E01 Southern Expressway | $84 USD (LKR 27,938) | $95 USD (LKR 31,597) | CMB → Galle &uarr; Galle → CMB &uarr; |
+| CMB Airport ↔ Mirissa / Weligama | 178 km • ~2 hrs 30 mins | E03 + E01 Southern Expressway Fast Track | $95 USD (LKR 31,597) | $107 USD (LKR 35,588) | CMB → Mirissa &uarr; Mirissa → CMB &uarr; |
+| CMB Airport ↔ Ella Highlands | 208 km • ~5 hrs 15 mins | E04 Central Exp & Nuwara Eliya / A5 Pass | $108 USD (LKR 35,921) | $122 USD (LKR 40,577) | CMB → Ella &uarr; Ella → CMB &uarr; |
+| CMB Airport ↔ Bentota / Ahungalla | 108 km • ~1 hr 35 mins | E03 + E01 Welipenna Coastal Exit | $65 USD (LKR 21,619) | $75 USD (LKR 24,945) | CMB → Bentota &uarr; Bentota → CMB &uarr; |
 
 Book any custom hotel, villa, or airport transfer directly in the live Google Maps engine above, or message our chauffeur desk on WhatsApp:
 [Open Live Point-to-Point Transfer Engine &uarr;](https://lankawayfinder.tours/getting-around/#uber-map-booking) [WhatsApp Chauffeur Desk (+94 77 405 2202)](https://wa.me/94774052202?text=Hi%20LankaWayfinder%2C%20I%20would%20like%20to%20check%20vehicle%20%2B%20driver%20availability.)
@@ -562,7 +562,7 @@ When you hire a vehicle and driver with LankaWayfinder, your driver drops you at
 
 ### What if I only need a single airport transfer or want to avoid paying for beach rest days?
 
-If you are finishing your trip with several days relaxing at a South Coast beach resort (Mirissa, Weligama, Hiriketiya, or Galle), book your multi-day driver only up to your beach drop-off so you never pay idle beach parking fees. Then book your single point-to-point return airport transfer online using our instant transfer booking engine (2h 10m via E01 Southern Expressway: fixed $71 USD Sedan / $93 USD Van from Galle, or $79 USD Sedan / $103 USD Van from Mirissa).
+If you are finishing your trip with several days relaxing at a South Coast beach resort (Mirissa, Weligama, Hiriketiya, or Galle), book your multi-day driver only up to your beach drop-off so you never pay idle beach parking fees. Then book your single point-to-point return airport transfer online using our instant transfer booking engine (2h 10m via E01 Southern Expressway: fixed $84 USD Sedan / $95 USD Van from Galle, or $95 USD Sedan / $107 USD Van from Mirissa).
 
 ## Lock in Your Vehicle Category or Airport Transfer
 
@@ -655,7 +655,7 @@ Pettah spice quarter street logistics, Dutch Hospital colonial architecture, and
 > Hand-picked Sri Lanka stays: luxury Yala safari cocoon lodges, colonial Hatton & Ella tea bungalows, and Galle Fort villas with flexible Trip.com rates.
 
 Canonical: https://lankawayfinder.tours/where-to-stay/
-Last updated: 2026-12-10
+Last updated: 2026-12-14
 
 From luxury cocoon tented camps beside wild leopard territory to 150-year-old restored tea planter bungalows in the misty highlands, here are our field-tested recommendations. Book securely via our official partnership with Trip.com for best rate protection and flexible cancellation on eligible dates.
 [$$$$](https://www.trip.com/hotels/detail/?hotelId=3903637&Allianceid=11096275&SID=334154717&trip_sub1=&trip_sub3=D20421816) Yala National Park • Luxury Safari Lodge
@@ -765,7 +765,7 @@ All our private chauffeur transfer drivers have direct route coordinates and gat
 > Empirical Sri Lanka guides & live calculators: Kandy-Ella train hacks, 2026 private driver rates ($60–$130/day), Yala DWC fees & CMB airport transfers.
 
 Canonical: https://lankawayfinder.tours/travel-guide/
-Last updated: 2026-12-10
+Last updated: 2026-12-14
 
 Unvarnished logistical advice backed by empirical traveler evidence, Department of Wildlife Conservation (DWC) tariffs, and licensed transport dispatchers. No commission kickbacks, no hidden gate fees.
 ## Transparent Travel Cost Calculators
@@ -868,7 +868,7 @@ Thinking of driving yourself in Sri Lanka? Read this first. Why foreign Internat
 [Read guide](https://lankawayfinder.tours/travel-guide/self-drive-vs-car-with-driver-sri-lanka/) Getting Around 6 min read
 ## Colombo Airport (CMB) to Sigiriya & Dambulla (2026–27): Car Fare, Tolls & Route Guide
 
-Clear breakdown of travel times, fixed private transfer rates ($70 USD sedan / $92 USD van), train options, and how the Central Expressway (E04) cuts driving time to Sigiriya down to 3 hours 15 minutes.
+Clear breakdown of travel times, fixed private transfer rates ($82 USD sedan / $93 USD van), train options, and how the Central Expressway (E04) cuts driving time to Sigiriya down to 3 hours 15 minutes.
 [Read guide](https://lankawayfinder.tours/travel-guide/colombo-airport-to-sigiriya-transfer-cost/) Getting Around 7 min read
 ## Ella to Mirissa Transfer via Udawalawe Safari: Same-Day Transit Route Hack
 
@@ -893,7 +893,7 @@ Pick up a local Dialog or Mobitel tourist SIM or activate an eSIM upon landing a
 > Contact LankaWayfinder Katunayake dispatch for private car & driver quotes, CMB airport transfers, route updates, or GetYourGuide partner tour support.
 
 Canonical: https://lankawayfinder.tours/contact/
-Last updated: 2026-12-10
+Last updated: 2026-12-14
 
 [Field Dispatch](https://lankawayfinder.tours/) / Desk / Contact
 Route corrections, gate timing questions, and partnership inquiries — we review all correspondence.
@@ -968,7 +968,7 @@ Price per person $30 USD Check availability →
 
 # Colombo & CMB
 
-> 2026 Colombo & CMB Airport transit guide: E03 expressway tolls, 24/7 fixed-fare private transfers ($57–$88), Pettah street food & Dutch Hospital tips.
+> 2026 Colombo & CMB Airport transit guide: E03 expressway tolls, 24/7 fixed-fare private transfers ($26–$108), Pettah street food & Dutch Hospital tips.
 
 Canonical: https://lankawayfinder.tours/colombo-cmb/
 Last updated: 2026-11-23
@@ -1007,7 +1007,7 @@ Price per person $38 USD Check availability →
 Essential field advice, timing recommendations, and ticketing protocols for Colombo & CMB.
 ### How much is a private taxi from Colombo Airport (CMB) to Galle or Sigiriya?
 
-Fixed 2026 private sedan fares with LankaWayfinder are $71 USD to Galle ($93 Van, ~2h 15m via E03/E01), $79 USD to Mirissa ($103 Van, ~2h 30m), and $70 USD to Sigiriya ($92 Van, ~3h 15m via E04). Rates include flight-tracked arrivals meet-and-greet, 90-min free wait, fuel, and expressway tolls.
+Fixed 2026 private sedan fares with LankaWayfinder are $84 USD to Galle ($95 Van, ~2h 15m via E03/E01), $95 USD to Mirissa ($107 Van, ~2h 30m), and $82 USD to Sigiriya ($93 Van, ~3h 15m via E04). Rates include flight-tracked arrivals meet-and-greet, 90-min free wait, fuel, and expressway tolls.
 
 ### Is Colombo street food safe for foreign travelers?
 
@@ -1095,7 +1095,7 @@ Price per person $42 USD Check availability →
 Fixed prices in US dollars including private air-conditioned vehicle, licensed chauffeur, expressway tolls, and fuel.
 Highway Transfer
 ### CMB Airport → Ella Highlands
-**$88 USD (Sedan) / $115 USD (Van)**
+**$108 USD (Sedan) / $122 USD (Van)**
 Duration: 5 hrs 15 mins • Via E04 Central Exp & Nuwara Eliya / A5 Pass
 [Book Transfer](https://lankawayfinder.tours/getting-around/#uber-map-booking) [Multi-Day Vehicle + Driver Categories](https://lankawayfinder.tours/getting-around/#vehicle-categories)
 ## Frequently Asked Questions
@@ -1195,7 +1195,7 @@ Price per person $48 USD Check availability →
 Fixed prices in US dollars including private air-conditioned vehicle, licensed chauffeur, expressway tolls, and fuel.
 Highway Transfer
 ### CMB Airport → Mirissa / Weligama
-**$79 USD (Sedan) / $103 USD (Van)**
+**$95 USD (Sedan) / $107 USD (Van)**
 Duration: 2 hrs 30 mins • Via E03 + E01 Southern Expressway Fast Track
 [Book Transfer](https://lankawayfinder.tours/getting-around/#uber-map-booking) [Multi-Day Vehicle + Driver Categories](https://lankawayfinder.tours/getting-around/#vehicle-categories)
 ## Frequently Asked Questions
@@ -1232,7 +1232,7 @@ View Guide →
 
 # Sigiriya & Minneriya
 
-> 2026 Sigiriya Lion Rock ($36 CCF) & Minneriya Elephant Gathering guide: 06:30 AM summit hours, Kaudulla parks & $70 fixed CMB airport sedan transfers.
+> 2026 Sigiriya Lion Rock ($36 CCF) & Minneriya Elephant Gathering guide: 06:30 AM summit hours, Kaudulla parks & $82 fixed CMB airport sedan transfers.
 
 Canonical: https://lankawayfinder.tours/sigiriya-minneriya/
 Last updated: 2026-11-23
@@ -1283,7 +1283,7 @@ Price per person $35 USD Check availability →
 Fixed prices in US dollars including private air-conditioned vehicle, licensed chauffeur, expressway tolls, and fuel.
 Highway Transfer
 ### CMB Airport → Sigiriya / Dambulla
-**$70 USD (Sedan) / $92 USD (Van)**
+**$82 USD (Sedan) / $93 USD (Van)**
 Duration: 3 hrs 15 mins • Via E04 Central Expressway & A6 Corridor
 [Book Transfer](https://lankawayfinder.tours/getting-around/#uber-map-booking) [Multi-Day Vehicle + Driver Categories](https://lankawayfinder.tours/getting-around/#vehicle-categories)
 ## Frequently Asked Questions
@@ -1416,7 +1416,7 @@ View Guide →
 
 # Colombo Airport (CMB) to Sigiriya & Dambulla (2026–27): Car Fare, Tolls & Route Guide
 
-> Colombo Airport (CMB) to Sigiriya private transfer in 3h 15m (148 km). Fixed $70 sedan fare with E04 expressway tolls, flight tracking & zero cash owed.
+> Colombo Airport (CMB) to Sigiriya private transfer in 3h 15m (148 km). Fixed $82 sedan fare with E04 expressway tolls, flight tracking & zero cash owed.
 
 Canonical: https://lankawayfinder.tours/travel-guide/colombo-airport-to-sigiriya-transfer-cost/
 Last updated: 2026-11-23
@@ -1424,17 +1424,17 @@ Last updated: 2026-11-23
 Getting Around 6 min read
 By **LankaWayfinder Dispatch Team** • Updated 2026-11-23
 Quick Answer (2026)
-A direct 2026 private transfer from Colombo Airport (CMB) to Sigiriya covers 148 km in 3 hours 15 minutes via the E03, E02, and E04 Central Expressway at a fixed $70 USD Sedan or $92 USD Van fare. Pre-booking online includes all expressway tolls, flight-tracked arrivals pickup, 90-minute free waiting, and zero cash owed.
+A direct 2026 private transfer from Colombo Airport (CMB) to Sigiriya covers 148 km in 3 hours 15 minutes via the E03, E02, and E04 Central Expressway at a fixed $82 USD Sedan or $93 USD Van fare. Pre-booking online includes all expressway tolls, flight-tracked arrivals pickup, 90-minute free waiting, and zero cash owed.
 Fastest, safest ways to travel from Bandaranaike International Airport (CMB) to the Cultural Triangle: taxi costs, Central Expressway (E04), and travel times.
 **Verified Community Friction & Evidence**
-> "Arrivals hall taxi touts quoted us $130 USD to Sigiriya. We booked a pre-arranged transfer online for $70 USD with tolls included. Driver was waiting right at the arrivals gate with cold water."
+> "Arrivals hall taxi touts quoted us $130 USD to Sigiriya. We booked a pre-arranged transfer online for $82 USD with tolls included. Driver was waiting right at the arrivals gate with cold water."
 Reported via: **Reddit r/SriLankaTravel Transit Thread** [View Source Thread](https://www.reddit.com/r/SriLankaTravel/comments/1b88e1x/colombo_airport_to_sigiriya_taxi_cost_and_options/)
 ## Official Public Tariffs & Regulatory Standards
 
 | Tariff / Standard | Official Value | Field Notes |
 | --- | --- | --- |
-| Fixed Private Sedan Fare | $70 USD (One-Way) | Comfort Hybrid Sedan, 1–3 passengers with luggage |
-| Fixed Mini-Van Fare (KDH) | $92 USD (One-Way) | Executive KDH Mini-Van, 4–6 passengers with luggage |
+| Fixed Private Sedan Fare | $82 USD (One-Way) | Comfort Hybrid Sedan, 1–3 passengers with luggage |
+| Fixed Mini-Van Fare (KDH) | $93 USD (One-Way) | Executive KDH Mini-Van, 4–6 passengers with luggage |
 | Travel Time via E04 | ~3 hrs 15 mins | Via Katunayake & Central Expressway to Kurunegala |
 | Distance | 148 km (92 miles) | CMB Airport to Sigiriya / Dambulla hotels |
 
@@ -1468,7 +1468,7 @@ Your driver will exit CMB Airport onto the Katunayake Expressway (E03), connect 
 Total driving time is approximately **3 hours 15 minutes** under normal conditions.
 ### Pre-Book CMB Airport to Sigiriya Private Transfer
 
-Air-conditioned Toyota sedan ($70) or KDH van ($92) with verified driver meeting you at Arrivals canopy. Fixed rate, all expressway tolls included.
+Air-conditioned Toyota sedan ($82) or KDH van ($93) with verified driver meeting you at Arrivals canopy. Fixed rate, all expressway tolls included.
 [Book CMB Airport Transfer Online](https://lankawayfinder.tours/getting-around/#uber-map-booking)
 ## Frequently Asked Questions
 ### Can the driver stop at Dambulla Cave Temple on the way to Sigiriya?
@@ -1494,7 +1494,7 @@ Last updated: 2026-11-23
 Airport Logistics 7 min read
 By **LankaWayfinder Dispatch Team** • Updated 2026-11-23
 Quick Answer (2026)
-Official 2026 Colombo Airport (CMB) private transfers cost $30–$38 to Colombo (45 min), $57 to Bentota (1h 35m), $70 to Sigiriya (3h 15m), and $71 to Galle (2h 10m). Pre-booking online locks fixed USD fares including the 400 LKR E03 expressway toll, flight tracking, and 90-minute free arrivals waiting.
+Official 2026 Colombo Airport (CMB) private transfers cost $34 to Colombo (40 min), $65 to Bentota (1h 35m), $68 to Kandy (2h 45m), $82 to Sigiriya (3h 15m), and $84 to Galle (2h 10m). Pre-booking online locks fixed USD fares including the 400 LKR E03 expressway toll, flight tracking, and 90-minute free arrivals waiting.
 How to navigate Colombo Airport arrivals without tout harassment: metered taxi rules, ride-hail app cancellation tactics, and official expressway tariffs.
 **Verified Community Friction & Evidence**
 > "Landing at CMB at 1:00 AM: the driver asked for extra cash for the highway expressway toll. App drivers accept on PickMe/Uber, then call asking to cancel and pay double cash or refuse to turn on the AC."
@@ -1504,7 +1504,7 @@ Reported via: **Reddit r/SriLankaTravel** [View Source Thread](https://www.reddi
 | Tariff / Standard | Official Value | Field Notes |
 | --- | --- | --- |
 | Airport Taxi Counter (To Colombo Fort) | 9,000–11,500 LKR (~$30–$38 USD) | Fixed counter price in arrival hall |
-| Airport to Galle / Mirissa | $71–$79 USD (Sedan) / $93–$103 (Van) | Direct via E03 & E01 expressways (~2h 10m–2h 30m) |
+| Airport to Galle / Mirissa | $84–$95 USD (Sedan) / $95–$107 (Van) | Direct via E03 & E01 expressways (~2h 10m–2h 30m) |
 | Airport Expressway (E03) Toll | 400 LKR (~$1.35 USD) | Standard RDA toll to Peliyagoda |
 | Airport to Negombo Beach | 3,500–5,000 LKR (~$12–$17 USD) | 20-minute local transfer |
 
@@ -2544,7 +2544,7 @@ Connect directly with LankaWayfinder's transport coordinators for zero-commissio
 > LankaWayfinder.tours editorial independence & affiliate disclosure for GetYourGuide partner tours, Trip.com hotels, and direct Sri Lanka vehicle hires.
 
 Canonical: https://lankawayfinder.tours/affiliate-disclosure/
-Last updated: 2026-12-10
+Last updated: 2026-12-14
 
 [Field Dispatch](https://lankawayfinder.tours/) / Transparency / Affiliate Disclosure
 How this site is funded, in plain language.
@@ -2621,18 +2621,18 @@ Price per person $30 USD Check availability →
 ---
 <!-- source: https://lankawayfinder.tours/colombo-airport-to-galle-transfer/ | markdown: https://lankawayfinder.tours/colombo-airport-to-galle-transfer.md -->
 
-# Colombo Airport (CMB) to Galle & Unawatuna Private Transfer — $71 Fixed
+# Colombo Airport (CMB) to Galle & Unawatuna Private Transfer — $84 Fixed
 
-> Direct Colombo Airport (CMB) to Galle Fort & Unawatuna private taxi: $71 Sedan or $93 KDH Van fixed all-inclusive (152 km, ~2h 10m via E01 Southern Expressway). 90-min free wait & E01 tolls included.
+> Direct Colombo Airport (CMB) to Galle Fort & Unawatuna private taxi: $84 Sedan or $95 KDH Van fixed all-inclusive (152 km, ~2h 10m via E01 Southern Expressway). 90-min free wait & E01 tolls included.
 
 Canonical: https://lankawayfinder.tours/colombo-airport-to-galle-transfer/
-Last updated: 2026-12-10
+Last updated: 2026-12-14
 
-Non-stop private car ($71 Hybrid Sedan / $58 Compact) or van ($93 Executive KDH Van) from CMB Arrivals straight down the E03 & E01 Southern Expressway to Galle Fort, Unawatuna, or Thalpe—all tolls and 90-min flight wait included.
-✓ Sedan $71 • Van $93 (All-Inclusive) ✓ 152 km • ~2 hrs 10 mins ✓ 90-Min Free Flight-Tracked Wait ✓ Free 24h Refund • Visa / Mastercard / Amex ✓ Direct Katunayake Dispatch (LankaWayfinder Pvt Ltd) Live Google Maps Exact-Hotel Quote Visa • Mastercard • Amex • Free 24h Cancellation 90-Min Free CMB Wait • Fuel & Expressway Tolls Included Point-to-Point Transfer CMB Arrival / Departure Multi-Day Private Chauffeur Island-Wide (3–14 Days) Reset From & To From Google Maps Location Search CMB Connected ⇄ To Google Maps Location Search All Sri Lanka Pickup date & time Thu, Nov 12 • 10:00 AM Thu, Nov 12 • 10:00 AM Select Pickup Date & Time (Sri Lanka UTC+5:30) Pickup Date Pickup Time Today Tomorrow Done ✓ + Add return (10% off)
+Non-stop private car ($84 Hybrid Sedan / $74 Compact) or van ($95 Executive KDH Van) from CMB Arrivals straight down the E03 & E01 Southern Expressway to Galle Fort, Unawatuna, or Thalpe—all tolls and 90-min flight wait included.
+✓ Sedan $84 • Van $95 (All-Inclusive) ✓ 152 km • ~2 hrs 10 mins ✓ 90-Min Free Flight-Tracked Wait ✓ Free 24h Refund • Visa / Mastercard / Amex ✓ Direct Katunayake Dispatch (LankaWayfinder Pvt Ltd) Live Google Maps Exact-Hotel Quote Visa • Mastercard • Amex • Free 24h Cancellation 90-Min Free CMB Wait • Fuel & Expressway Tolls Included Point-to-Point Transfer CMB Arrival / Departure Multi-Day Private Chauffeur Island-Wide (3–14 Days) Reset From & To From Google Maps Location Search CMB Connected ⇄ To Google Maps Location Search All Sri Lanka Pickup date & time Thu, Nov 12 • 10:00 AM Thu, Nov 12 • 10:00 AM Select Pickup Date & Time (Sri Lanka UTC+5:30) Pickup Date Pickup Time Today Tomorrow Done ✓ + Add return (10% off)
 Return Pickup Date & Time ✓ 10% Round-Trip Discount Applied Remove return Done ✓ Passengers
 **2**
-See prices → Popular CMB Routes (Tap for Instant Fare): Negombo **$28** Colombo City **$35** Bentota **$57** Kandy **$59** Sigiriya **$70** Galle **$71** Mirissa **$79** Ella **$88** **35 km Airport Dispatch Rule:** Point-to-Point transfers must start or end within 35 km of Bandaranaike International Airport (CMB / Katunayake / Negombo / Colombo). For routes where neither Pickup nor Drop-off is in the CMB Airport zone, set Drop-off to CMB Airport or switch to **Multi-Day Private Chauffeur**.
+See prices → Popular CMB Routes (Tap for Instant Fare): Negombo **$26** Colombo City **$34** Bentota **$65** Kandy **$68** Sigiriya **$82** Galle **$84** Mirissa **$95** Ella **$108** **35 km Airport Dispatch Rule:** Point-to-Point transfers must start or end within 35 km of Bandaranaike International Airport (CMB / Katunayake / Negombo / Colombo). For routes where neither Pickup nor Drop-off is in the CMB Airport zone, set Drop-off to CMB Airport or switch to **Multi-Day Private Chauffeur**.
 Set Drop-off to CMB Airport → Switch to Multi-Day → **Multi-Day Private Chauffeur Touring Planner (3–14 Days)** Day 1 is the date your chauffeur picks you up (CMB Airport or a Sri Lanka hotel). Enter where you stay each night below. Your price includes fuel, driver's food & accommodation, tolls, and vehicle parking charges. Start Date (Day 1) Tour End Date Select Start & End Dates (3–14 Days) Reset Tour Quick Presets: Custom Blank 5-Day Hills & Heritage 7-Day Classic Loop 10-Day Island Explorer Round-trip return to Day 1 Pickup Day 1 Pickup Point
 Where your driver meets you on **Day 1** — defaults to CMB Airport; change to a Colombo/Negombo hotel if already in Sri Lanka.
 Pickup Driver Meet ✕ Meet & Greet at CMB Arrivals Canopy • Leg to Day 1 calculated from here 📍 Map
@@ -2667,7 +2667,7 @@ Road Map Satellite **All-Inclusive Fixed Fare:** No hidden airport parking fees,
 ### Complete Your Transfer Details
 **CMB Airport → Sigiriya (Comfort Hybrid Sedan)** 148 km • ~3 hrs 15 mins • 2 Passengers • All-Inclusive
 ✎ Edit Route / Date / Time
-**$70 USD** Settled as LKR 23,282 • All-Inclusive CMB Airport Transfer **From $28 USD**
+**$82 USD** Settled as LKR 27,304 • All-Inclusive CMB Airport Transfer **From $26 USD**
 Choose Route &uarr;
 ## CMB Airport to Galle — Private Vehicle Fares
 
@@ -2675,16 +2675,16 @@ Every rate below covers your private AC vehicle, licensed chauffeur, route fuel,
 
 | Vehicle Category | Capacity & Luggage | Fixed Fare (USD) | Approx. LKR | Select Vehicle |
 | --- | --- | --- | --- | --- |
-| Economy Compact Suzuki WagonR / Perodua Axia | 1–2 Pax • 2 Bags | $58 USD | LKR 19,291 | [Select Economy ($58) &uarr;](https://lankawayfinder.tours/colombo-airport-to-galle-transfer/#uber-map-booking?tier=compact) |
-| Comfort Hybrid Sedan Toyota Prius / Axio / Honda Grace | 1–3 Pax • 2–3 Large Suitcases | $71 USD | LKR 23,615 | [Select Comfort ($71) &uarr;](https://lankawayfinder.tours/colombo-airport-to-galle-transfer/#uber-map-booking?tier=sedan) |
-| Executive Mini-Van Toyota KDH Flat-Roof / Noah | 4–6 Pax • 6 Suitcases | $93 USD | LKR 30,932 | [Select Executive ($93) &uarr;](https://lankawayfinder.tours/colombo-airport-to-galle-transfer/#uber-map-booking?tier=minivan) |
-| Grand High-Roof Van Toyota KDH Commuter | 6–9 Pax • 8–10 Large Bags | $108 USD | LKR 35,921 | [Select Grand ($108) &uarr;](https://lankawayfinder.tours/colombo-airport-to-galle-transfer/#uber-map-booking?tier=hiace) |
+| Economy Compact Suzuki WagonR / Perodua Axia | 1–2 Pax • 2 Bags | $74 USD | LKR 24,612 | [Select Economy ($74) &uarr;](https://lankawayfinder.tours/colombo-airport-to-galle-transfer/#uber-map-booking?tier=compact) |
+| Comfort Hybrid Sedan Toyota Prius / Axio / Honda Grace | 1–3 Pax • 2–3 Large Suitcases | $84 USD | LKR 27,938 | [Select Comfort ($84) &uarr;](https://lankawayfinder.tours/colombo-airport-to-galle-transfer/#uber-map-booking?tier=sedan) |
+| Executive Mini-Van Toyota KDH Flat-Roof / Noah | 4–6 Pax • 6 Suitcases | $95 USD | LKR 31,597 | [Select Executive ($95) &uarr;](https://lankawayfinder.tours/colombo-airport-to-galle-transfer/#uber-map-booking?tier=minivan) |
+| Grand High-Roof Van Toyota KDH Commuter | 6–9 Pax • 8–10 Large Bags | $110 USD | LKR 36,586 | [Select Grand ($110) &uarr;](https://lankawayfinder.tours/colombo-airport-to-galle-transfer/#uber-map-booking?tier=hiace) |
 
 ### Colombo Airport to Galle Expressway Logistics
 Fastest Coastal Route E03 + E01 Expressway
 Leaves Katunayake directly on the E03 Airport Expressway onto the E01 Southern Expressway, reaching Galle in ~2 hrs 10 mins (152 km).
-Expressway Tolls Included $71 Sedan • $93 KDH Van
-Economy Compact starts at $58 USD and High-Roof 9-seater Van is $108 USD. All E01/E03 highway toll tickets and fuel are already inside the fare.
+Expressway Tolls Included $84 Sedan • $95 KDH Van
+Economy Compact starts at $74 USD and High-Roof 9-seater Van is $110 USD. All E01/E03 highway toll tickets and fuel are already inside the fare.
 South Coast Drop-Off Galle Fort, Unawatuna & Thalpe
 Direct gate-to-gate drop-off inside Galle Fort UNESCO lanes, Unawatuna Beach, Dalawella, or Thalpe villas.
 ## How Your CMB Airport to Galle Pickup Works
@@ -2700,13 +2700,13 @@ Your licensed English-speaking chauffeur meets you at the CMB International Arri
 
 Travel direct in an AC private vehicle via E03 Airport + E01 Southern Expressway straight to your Galle hotel, villa, or guesthouse—fuel, highway tolls, and airport parking included, with zero forced tourist-shop stops.
 ## Other Direct Colombo Airport (CMB) Transfers
-[All CMB Airport Routes (From $35) → Colombo City ($35), Bentota ($57), Mirissa ($79), Ella ($88) & live hotel map quote](https://lankawayfinder.tours/colombo-airport-transfer/)[Colombo Airport to Kandy ($59) → 114 km • ~2 hrs 45 mins via E04 Central Expressway & Kadugannawa Pass](https://lankawayfinder.tours/colombo-airport-to-kandy-transfer/)[Colombo Airport to Sigiriya ($70) → 148 km • ~3 hrs 15 mins via E04 Central Expressway & A6 Corridor](https://lankawayfinder.tours/colombo-airport-to-sigiriya-transfer/)
+[All CMB Airport Routes (From $26) → Negombo ($26), Colombo City ($34), Bentota ($65), Mirissa ($95), Ella ($108) & live hotel map quote](https://lankawayfinder.tours/colombo-airport-transfer/)[Colombo Airport to Kandy ($68) → 114 km • ~2 hrs 45 mins via E04 Central Expressway & Kadugannawa Pass](https://lankawayfinder.tours/colombo-airport-to-kandy-transfer/)[Colombo Airport to Sigiriya ($82) → 148 km • ~3 hrs 15 mins via E04 Central Expressway & A6 Corridor](https://lankawayfinder.tours/colombo-airport-to-sigiriya-transfer/)
 ## CMB to Galle Transfer FAQs
 ### How much is a taxi from Colombo Airport (CMB) to Galle or Unawatuna?
 
-Our fixed all-inclusive fare from Colombo Airport (CMB) to Galle Fort / Unawatuna (152 km) is $58 USD for an Economy Compact, $71 USD for a Comfort Hybrid Sedan (1–3 passengers), $93 USD for an Executive KDH Mini-Van (up to 6 passengers), and $108 USD for a Grand High-Roof Van. Fuel, E03/E01 expressway tolls, and CMB parking are all included.
+Our fixed all-inclusive fare from Colombo Airport (CMB) to Galle Fort / Unawatuna (152 km) is $74 USD for an Economy Compact, $84 USD for a Comfort Hybrid Sedan (1–3 passengers), $95 USD for an Executive KDH Mini-Van (up to 6 passengers), and $110 USD for a Grand High-Roof Van. Fuel, E03/E01 expressway tolls, and CMB parking are all included.
 
-### Are Southern Expressway (E01) tolls included in the $71 Galle fare?
+### Are Southern Expressway (E01) tolls included in the $84 Galle fare?
 
 Yes. Both the E03 Katunayake–Colombo Airport Expressway and E01 Southern Expressway toll fees are 100% included—your driver handles every toll booth at zero extra charge.
 
@@ -2725,18 +2725,18 @@ Yes. You can switch the booking toggle above to Multi-Day Private Chauffeur (3�
 ---
 <!-- source: https://lankawayfinder.tours/colombo-airport-to-kandy-transfer/ | markdown: https://lankawayfinder.tours/colombo-airport-to-kandy-transfer.md -->
 
-# Colombo Airport (CMB) to Kandy Private Transfer — $59 Fixed
+# Colombo Airport (CMB) to Kandy Private Transfer — $68 Fixed
 
-> Direct Colombo Airport (CMB) to Kandy private taxi & van transfer: $59 Sedan or $78 KDH Van fixed all-inclusive (114 km, ~2h 45m via E04 Highway). 90-min free CMB wait, tolls included.
+> Direct Colombo Airport (CMB) to Kandy private taxi & van transfer: $68 Sedan or $77 KDH Van fixed all-inclusive (114 km, ~2h 45m via E04 Highway). 90-min free CMB wait, tolls included.
 
 Canonical: https://lankawayfinder.tours/colombo-airport-to-kandy-transfer/
-Last updated: 2026-12-10
+Last updated: 2026-12-14
 
-Private air-conditioned car ($59 Hybrid Sedan / $49 Compact) or van ($78 Executive KDH Van) straight from CMB Arrivals to your Kandy hotel or Peradeniya villa—fuel, E04 expressway tolls, and 90-min flight-tracked wait included.
-✓ Sedan $59 • Van $78 (All-Inclusive) ✓ 114 km • ~2 hrs 45 mins ✓ 90-Min Free Flight-Tracked Wait ✓ Free 24h Refund • Visa / Mastercard / Amex ✓ Direct Katunayake Dispatch (LankaWayfinder Pvt Ltd) Live Google Maps Exact-Hotel Quote Visa • Mastercard • Amex • Free 24h Cancellation 90-Min Free CMB Wait • Fuel & Expressway Tolls Included Point-to-Point Transfer CMB Arrival / Departure Multi-Day Private Chauffeur Island-Wide (3–14 Days) Reset From & To From Google Maps Location Search CMB Connected ⇄ To Google Maps Location Search All Sri Lanka Pickup date & time Thu, Nov 12 • 10:00 AM Thu, Nov 12 • 10:00 AM Select Pickup Date & Time (Sri Lanka UTC+5:30) Pickup Date Pickup Time Today Tomorrow Done ✓ + Add return (10% off)
+Private air-conditioned car ($68 Hybrid Sedan / $60 Compact) or van ($77 Executive KDH Van) straight from CMB Arrivals to your Kandy hotel or Peradeniya villa—fuel, E04 expressway tolls, and 90-min flight-tracked wait included.
+✓ Sedan $68 • Van $77 (All-Inclusive) ✓ 114 km • ~2 hrs 45 mins ✓ 90-Min Free Flight-Tracked Wait ✓ Free 24h Refund • Visa / Mastercard / Amex ✓ Direct Katunayake Dispatch (LankaWayfinder Pvt Ltd) Live Google Maps Exact-Hotel Quote Visa • Mastercard • Amex • Free 24h Cancellation 90-Min Free CMB Wait • Fuel & Expressway Tolls Included Point-to-Point Transfer CMB Arrival / Departure Multi-Day Private Chauffeur Island-Wide (3–14 Days) Reset From & To From Google Maps Location Search CMB Connected ⇄ To Google Maps Location Search All Sri Lanka Pickup date & time Thu, Nov 12 • 10:00 AM Thu, Nov 12 • 10:00 AM Select Pickup Date & Time (Sri Lanka UTC+5:30) Pickup Date Pickup Time Today Tomorrow Done ✓ + Add return (10% off)
 Return Pickup Date & Time ✓ 10% Round-Trip Discount Applied Remove return Done ✓ Passengers
 **2**
-See prices → Popular CMB Routes (Tap for Instant Fare): Negombo **$28** Colombo City **$35** Bentota **$57** Kandy **$59** Sigiriya **$70** Galle **$71** Mirissa **$79** Ella **$88** **35 km Airport Dispatch Rule:** Point-to-Point transfers must start or end within 35 km of Bandaranaike International Airport (CMB / Katunayake / Negombo / Colombo). For routes where neither Pickup nor Drop-off is in the CMB Airport zone, set Drop-off to CMB Airport or switch to **Multi-Day Private Chauffeur**.
+See prices → Popular CMB Routes (Tap for Instant Fare): Negombo **$26** Colombo City **$34** Bentota **$65** Kandy **$68** Sigiriya **$82** Galle **$84** Mirissa **$95** Ella **$108** **35 km Airport Dispatch Rule:** Point-to-Point transfers must start or end within 35 km of Bandaranaike International Airport (CMB / Katunayake / Negombo / Colombo). For routes where neither Pickup nor Drop-off is in the CMB Airport zone, set Drop-off to CMB Airport or switch to **Multi-Day Private Chauffeur**.
 Set Drop-off to CMB Airport → Switch to Multi-Day → **Multi-Day Private Chauffeur Touring Planner (3–14 Days)** Day 1 is the date your chauffeur picks you up (CMB Airport or a Sri Lanka hotel). Enter where you stay each night below. Your price includes fuel, driver's food & accommodation, tolls, and vehicle parking charges. Start Date (Day 1) Tour End Date Select Start & End Dates (3–14 Days) Reset Tour Quick Presets: Custom Blank 5-Day Hills & Heritage 7-Day Classic Loop 10-Day Island Explorer Round-trip return to Day 1 Pickup Day 1 Pickup Point
 Where your driver meets you on **Day 1** — defaults to CMB Airport; change to a Colombo/Negombo hotel if already in Sri Lanka.
 Pickup Driver Meet ✕ Meet & Greet at CMB Arrivals Canopy • Leg to Day 1 calculated from here 📍 Map
@@ -2771,7 +2771,7 @@ Road Map Satellite **All-Inclusive Fixed Fare:** No hidden airport parking fees,
 ### Complete Your Transfer Details
 **CMB Airport → Sigiriya (Comfort Hybrid Sedan)** 148 km • ~3 hrs 15 mins • 2 Passengers • All-Inclusive
 ✎ Edit Route / Date / Time
-**$70 USD** Settled as LKR 23,282 • All-Inclusive CMB Airport Transfer **From $28 USD**
+**$82 USD** Settled as LKR 27,304 • All-Inclusive CMB Airport Transfer **From $26 USD**
 Choose Route &uarr;
 ## CMB Airport to Kandy — Private Vehicle Fares
 
@@ -2779,16 +2779,16 @@ Every rate below covers your private AC vehicle, licensed chauffeur, route fuel,
 
 | Vehicle Category | Capacity & Luggage | Fixed Fare (USD) | Approx. LKR | Select Vehicle |
 | --- | --- | --- | --- | --- |
-| Economy Compact Suzuki WagonR / Perodua Axia | 1–2 Pax • 2 Bags | $49 USD | LKR 16,297 | [Select Economy ($49) &uarr;](https://lankawayfinder.tours/colombo-airport-to-kandy-transfer/#uber-map-booking?tier=compact) |
-| Comfort Hybrid Sedan Toyota Prius / Axio / Honda Grace | 1–3 Pax • 2–3 Large Suitcases | $59 USD | LKR 19,623 | [Select Comfort ($59) &uarr;](https://lankawayfinder.tours/colombo-airport-to-kandy-transfer/#uber-map-booking?tier=sedan) |
-| Executive Mini-Van Toyota KDH Flat-Roof / Noah | 4–6 Pax • 6 Suitcases | $78 USD | LKR 25,943 | [Select Executive ($78) &uarr;](https://lankawayfinder.tours/colombo-airport-to-kandy-transfer/#uber-map-booking?tier=minivan) |
-| Grand High-Roof Van Toyota KDH Commuter | 6–9 Pax • 8–10 Large Bags | $91 USD | LKR 30,267 | [Select Grand ($91) &uarr;](https://lankawayfinder.tours/colombo-airport-to-kandy-transfer/#uber-map-booking?tier=hiace) |
+| Economy Compact Suzuki WagonR / Perodua Axia | 1–2 Pax • 2 Bags | $60 USD | LKR 19,956 | [Select Economy ($60) &uarr;](https://lankawayfinder.tours/colombo-airport-to-kandy-transfer/#uber-map-booking?tier=compact) |
+| Comfort Hybrid Sedan Toyota Prius / Axio / Honda Grace | 1–3 Pax • 2–3 Large Suitcases | $68 USD | LKR 22,617 | [Select Comfort ($68) &uarr;](https://lankawayfinder.tours/colombo-airport-to-kandy-transfer/#uber-map-booking?tier=sedan) |
+| Executive Mini-Van Toyota KDH Flat-Roof / Noah | 4–6 Pax • 6 Suitcases | $77 USD | LKR 25,610 | [Select Executive ($77) &uarr;](https://lankawayfinder.tours/colombo-airport-to-kandy-transfer/#uber-map-booking?tier=minivan) |
+| Grand High-Roof Van Toyota KDH Commuter | 6–9 Pax • 8–10 Large Bags | $90 USD | LKR 29,934 | [Select Grand ($90) &uarr;](https://lankawayfinder.tours/colombo-airport-to-kandy-transfer/#uber-map-booking?tier=hiace) |
 
 ### Colombo Airport to Kandy Route Logistics
 Expressway Corridor E04 Central Exp & A1
 Uses the Kurunegala–Colombo Expressway bypass and Kadugannawa Pass for a smooth ~2 hr 45 min ascent (114 km).
-All-Inclusive Fixed Tariff $59 Sedan • $78 KDH Van
-Economy Compact starts at $49 USD and High-Roof 9-seater Van is $91 USD. Expressway tolls, fuel, and CMB parking are covered.
+All-Inclusive Fixed Tariff $68 Sedan • $77 KDH Van
+Economy Compact starts at $60 USD and High-Roof 9-seater Van is $90 USD. Expressway tolls, fuel, and CMB parking are covered.
 Kandy Doorstep Zones City, Lake & Peradeniya
 Direct drop-off to Kandy Lake hotels, Peradeniya villas, Kandy Railway Station, or Digana retreats—enter your exact hotel above for door-to-door timing.
 ## How Your CMB Airport to Kandy Pickup Works
@@ -2804,11 +2804,11 @@ Your licensed English-speaking chauffeur meets you at the CMB International Arri
 
 Travel direct in an AC private vehicle via E04 Central Expressway & Kadugannawa Pass straight to your Kandy hotel, villa, or guesthouse—fuel, highway tolls, and airport parking included, with zero forced tourist-shop stops.
 ## Other Direct Colombo Airport (CMB) Transfers
-[All CMB Airport Routes (From $35) → Colombo City ($35), Bentota ($57), Mirissa ($79), Ella ($88) & live hotel map quote](https://lankawayfinder.tours/colombo-airport-transfer/)[Colombo Airport to Galle Fort ($71) → 152 km • ~2 hrs 10 mins via E03 + E01 Southern Expressway](https://lankawayfinder.tours/colombo-airport-to-galle-transfer/)[Colombo Airport to Sigiriya ($70) → 148 km • ~3 hrs 15 mins via E04 Central Expressway & A6 Corridor](https://lankawayfinder.tours/colombo-airport-to-sigiriya-transfer/)
+[All CMB Airport Routes (From $26) → Negombo ($26), Colombo City ($34), Bentota ($65), Mirissa ($95), Ella ($108) & live hotel map quote](https://lankawayfinder.tours/colombo-airport-transfer/)[Colombo Airport to Galle Fort ($84) → 152 km • ~2 hrs 10 mins via E03 + E01 Southern Expressway](https://lankawayfinder.tours/colombo-airport-to-galle-transfer/)[Colombo Airport to Sigiriya ($82) → 148 km • ~3 hrs 15 mins via E04 Central Expressway & A6 Corridor](https://lankawayfinder.tours/colombo-airport-to-sigiriya-transfer/)
 ## CMB to Kandy Transfer FAQs
 ### How much is a private taxi from Colombo Airport (CMB) to Kandy?
 
-Our fixed all-inclusive fare from Colombo Airport (CMB) to Kandy City (114 km) is $49 USD for an Economy Compact, $59 USD for a Comfort Hybrid Sedan (1–3 passengers), $78 USD for an Executive KDH Mini-Van (up to 6 passengers), and $91 USD for a Grand High-Roof Van (up to 9 passengers). Fuel, highway tolls, and CMB parking are all included.
+Our fixed all-inclusive fare from Colombo Airport (CMB) to Kandy City (114 km) is $60 USD for an Economy Compact, $68 USD for a Comfort Hybrid Sedan (1–3 passengers), $77 USD for an Executive KDH Mini-Van (up to 6 passengers), and $90 USD for a Grand High-Roof Van (up to 9 passengers). Fuel, highway tolls, and CMB parking are all included.
 
 ### How long does the drive from Colombo Airport to Kandy take?
 
@@ -2829,18 +2829,18 @@ Yes. You can switch the booking toggle above to Multi-Day Private Chauffeur (3�
 ---
 <!-- source: https://lankawayfinder.tours/colombo-airport-to-sigiriya-transfer/ | markdown: https://lankawayfinder.tours/colombo-airport-to-sigiriya-transfer.md -->
 
-# Colombo Airport (CMB) to Sigiriya & Dambulla Private Transfer — $70 Fixed
+# Colombo Airport (CMB) to Sigiriya & Dambulla Private Transfer — $82 Fixed
 
-> Direct Colombo Airport (CMB) to Sigiriya & Dambulla private taxi: $70 Sedan or $92 KDH Van fixed all-inclusive (148 km, ~3h 15m via E04 Highway). 90-min free CMB wait & tolls included.
+> Direct Colombo Airport (CMB) to Sigiriya & Dambulla private taxi: $82 Sedan or $93 KDH Van fixed all-inclusive (148 km, ~3h 15m via E04 Highway). 90-min free CMB wait & tolls included.
 
 Canonical: https://lankawayfinder.tours/colombo-airport-to-sigiriya-transfer/
-Last updated: 2026-12-10
+Last updated: 2026-12-14
 
-Private air-conditioned car ($70 Hybrid Sedan / $57 Compact) or van ($92 Executive KDH Van) straight from CMB Arrivals to your Sigiriya, Habarana, or Dambulla hotel—fuel, E04 tolls, and 90-min flight-tracked wait included.
-✓ Sedan $70 • Van $92 (All-Inclusive) ✓ 148 km • ~3 hrs 15 mins ✓ 90-Min Free Flight-Tracked Wait ✓ Free 24h Refund • Visa / Mastercard / Amex ✓ Direct Katunayake Dispatch (LankaWayfinder Pvt Ltd) Live Google Maps Exact-Hotel Quote Visa • Mastercard • Amex • Free 24h Cancellation 90-Min Free CMB Wait • Fuel & Expressway Tolls Included Point-to-Point Transfer CMB Arrival / Departure Multi-Day Private Chauffeur Island-Wide (3–14 Days) Reset From & To From Google Maps Location Search CMB Connected ⇄ To Google Maps Location Search All Sri Lanka Pickup date & time Thu, Nov 12 • 10:00 AM Thu, Nov 12 • 10:00 AM Select Pickup Date & Time (Sri Lanka UTC+5:30) Pickup Date Pickup Time Today Tomorrow Done ✓ + Add return (10% off)
+Private air-conditioned car ($82 Hybrid Sedan / $73 Compact) or van ($93 Executive KDH Van) straight from CMB Arrivals to your Sigiriya, Habarana, or Dambulla hotel—fuel, E04 tolls, and 90-min flight-tracked wait included.
+✓ Sedan $82 • Van $93 (All-Inclusive) ✓ 148 km • ~3 hrs 15 mins ✓ 90-Min Free Flight-Tracked Wait ✓ Free 24h Refund • Visa / Mastercard / Amex ✓ Direct Katunayake Dispatch (LankaWayfinder Pvt Ltd) Live Google Maps Exact-Hotel Quote Visa • Mastercard • Amex • Free 24h Cancellation 90-Min Free CMB Wait • Fuel & Expressway Tolls Included Point-to-Point Transfer CMB Arrival / Departure Multi-Day Private Chauffeur Island-Wide (3–14 Days) Reset From & To From Google Maps Location Search CMB Connected ⇄ To Google Maps Location Search All Sri Lanka Pickup date & time Thu, Nov 12 • 10:00 AM Thu, Nov 12 • 10:00 AM Select Pickup Date & Time (Sri Lanka UTC+5:30) Pickup Date Pickup Time Today Tomorrow Done ✓ + Add return (10% off)
 Return Pickup Date & Time ✓ 10% Round-Trip Discount Applied Remove return Done ✓ Passengers
 **2**
-See prices → Popular CMB Routes (Tap for Instant Fare): Negombo **$28** Colombo City **$35** Bentota **$57** Kandy **$59** Sigiriya **$70** Galle **$71** Mirissa **$79** Ella **$88** **35 km Airport Dispatch Rule:** Point-to-Point transfers must start or end within 35 km of Bandaranaike International Airport (CMB / Katunayake / Negombo / Colombo). For routes where neither Pickup nor Drop-off is in the CMB Airport zone, set Drop-off to CMB Airport or switch to **Multi-Day Private Chauffeur**.
+See prices → Popular CMB Routes (Tap for Instant Fare): Negombo **$26** Colombo City **$34** Bentota **$65** Kandy **$68** Sigiriya **$82** Galle **$84** Mirissa **$95** Ella **$108** **35 km Airport Dispatch Rule:** Point-to-Point transfers must start or end within 35 km of Bandaranaike International Airport (CMB / Katunayake / Negombo / Colombo). For routes where neither Pickup nor Drop-off is in the CMB Airport zone, set Drop-off to CMB Airport or switch to **Multi-Day Private Chauffeur**.
 Set Drop-off to CMB Airport → Switch to Multi-Day → **Multi-Day Private Chauffeur Touring Planner (3–14 Days)** Day 1 is the date your chauffeur picks you up (CMB Airport or a Sri Lanka hotel). Enter where you stay each night below. Your price includes fuel, driver's food & accommodation, tolls, and vehicle parking charges. Start Date (Day 1) Tour End Date Select Start & End Dates (3–14 Days) Reset Tour Quick Presets: Custom Blank 5-Day Hills & Heritage 7-Day Classic Loop 10-Day Island Explorer Round-trip return to Day 1 Pickup Day 1 Pickup Point
 Where your driver meets you on **Day 1** — defaults to CMB Airport; change to a Colombo/Negombo hotel if already in Sri Lanka.
 Pickup Driver Meet ✕ Meet & Greet at CMB Arrivals Canopy • Leg to Day 1 calculated from here 📍 Map
@@ -2875,7 +2875,7 @@ Road Map Satellite **All-Inclusive Fixed Fare:** No hidden airport parking fees,
 ### Complete Your Transfer Details
 **CMB Airport → Sigiriya (Comfort Hybrid Sedan)** 148 km • ~3 hrs 15 mins • 2 Passengers • All-Inclusive
 ✎ Edit Route / Date / Time
-**$70 USD** Settled as LKR 23,282 • All-Inclusive CMB Airport Transfer **From $28 USD**
+**$82 USD** Settled as LKR 27,304 • All-Inclusive CMB Airport Transfer **From $26 USD**
 Choose Route &uarr;
 ## CMB Airport to Sigiriya — Private Vehicle Fares
 
@@ -2883,16 +2883,16 @@ Every rate below covers your private AC vehicle, licensed chauffeur, route fuel,
 
 | Vehicle Category | Capacity & Luggage | Fixed Fare (USD) | Approx. LKR | Select Vehicle |
 | --- | --- | --- | --- | --- |
-| Economy Compact Suzuki WagonR / Perodua Axia | 1–2 Pax • 2 Bags | $57 USD | LKR 18,958 | [Select Economy ($57) &uarr;](https://lankawayfinder.tours/colombo-airport-to-sigiriya-transfer/#uber-map-booking?tier=compact) |
-| Comfort Hybrid Sedan Toyota Prius / Axio / Honda Grace | 1–3 Pax • 2–3 Large Suitcases | $70 USD | LKR 23,282 | [Select Comfort ($70) &uarr;](https://lankawayfinder.tours/colombo-airport-to-sigiriya-transfer/#uber-map-booking?tier=sedan) |
-| Executive Mini-Van Toyota KDH Flat-Roof / Noah | 4–6 Pax • 6 Suitcases | $92 USD | LKR 30,599 | [Select Executive ($92) &uarr;](https://lankawayfinder.tours/colombo-airport-to-sigiriya-transfer/#uber-map-booking?tier=minivan) |
-| Grand High-Roof Van Toyota KDH Commuter | 6–9 Pax • 8–10 Large Bags | $107 USD | LKR 35,588 | [Select Grand ($107) &uarr;](https://lankawayfinder.tours/colombo-airport-to-sigiriya-transfer/#uber-map-booking?tier=hiace) |
+| Economy Compact Suzuki WagonR / Perodua Axia | 1–2 Pax • 2 Bags | $73 USD | LKR 24,280 | [Select Economy ($73) &uarr;](https://lankawayfinder.tours/colombo-airport-to-sigiriya-transfer/#uber-map-booking?tier=compact) |
+| Comfort Hybrid Sedan Toyota Prius / Axio / Honda Grace | 1–3 Pax • 2–3 Large Suitcases | $82 USD | LKR 27,273 | [Select Comfort ($82) &uarr;](https://lankawayfinder.tours/colombo-airport-to-sigiriya-transfer/#uber-map-booking?tier=sedan) |
+| Executive Mini-Van Toyota KDH Flat-Roof / Noah | 4–6 Pax • 6 Suitcases | $93 USD | LKR 30,932 | [Select Executive ($93) &uarr;](https://lankawayfinder.tours/colombo-airport-to-sigiriya-transfer/#uber-map-booking?tier=minivan) |
+| Grand High-Roof Van Toyota KDH Commuter | 6–9 Pax • 8–10 Large Bags | $108 USD | LKR 35,921 | [Select Grand ($108) &uarr;](https://lankawayfinder.tours/colombo-airport-to-sigiriya-transfer/#uber-map-booking?tier=hiace) |
 
 ### Colombo Airport to Sigiriya Route Logistics
 Cultural Triangle Route E04 Central Exp & A6
 Heads northeast from CMB via Kurunegala and Dambulla directly to Sigiriya Rock hotels in ~3 hrs 15 mins (148 km).
-Fixed Vehicle Tariffs $70 Sedan • $92 KDH Van
-Economy Compact starts at $57 USD and High-Roof 9-seater Van is $107 USD. Fuel, expressway tolls, and CMB parking included.
+Fixed Vehicle Tariffs $82 Sedan • $93 KDH Van
+Economy Compact starts at $73 USD and High-Roof 9-seater Van is $108 USD. Fuel, expressway tolls, and CMB parking included.
 Direct Resort Drop-Off Sigiriya, Dambulla & Habarana
 Covers resorts around Lion Rock, Pidurangala, Dambulla Cave Temple, and Habarana eco-lodges with zero forced tourist-shop detours.
 ## How Your CMB Airport to Sigiriya Pickup Works
@@ -2908,11 +2908,11 @@ Your licensed English-speaking chauffeur meets you at the CMB International Arri
 
 Travel direct in an AC private vehicle via E04 Central Expressway & A6 Corridor straight to your Sigiriya hotel, villa, or guesthouse—fuel, highway tolls, and airport parking included, with zero forced tourist-shop stops.
 ## Other Direct Colombo Airport (CMB) Transfers
-[All CMB Airport Routes (From $35) → Colombo City ($35), Bentota ($57), Mirissa ($79), Ella ($88) & live hotel map quote](https://lankawayfinder.tours/colombo-airport-transfer/)[Colombo Airport to Kandy ($59) → 114 km • ~2 hrs 45 mins via E04 Central Expressway & Kadugannawa Pass](https://lankawayfinder.tours/colombo-airport-to-kandy-transfer/)[Colombo Airport to Galle Fort ($71) → 152 km • ~2 hrs 10 mins via E03 + E01 Southern Expressway](https://lankawayfinder.tours/colombo-airport-to-galle-transfer/)
+[All CMB Airport Routes (From $26) → Negombo ($26), Colombo City ($34), Bentota ($65), Mirissa ($95), Ella ($108) & live hotel map quote](https://lankawayfinder.tours/colombo-airport-transfer/)[Colombo Airport to Kandy ($68) → 114 km • ~2 hrs 45 mins via E04 Central Expressway & Kadugannawa Pass](https://lankawayfinder.tours/colombo-airport-to-kandy-transfer/)[Colombo Airport to Galle Fort ($84) → 152 km • ~2 hrs 10 mins via E03 + E01 Southern Expressway](https://lankawayfinder.tours/colombo-airport-to-galle-transfer/)
 ## CMB to Sigiriya Transfer FAQs
 ### How much is a private transfer from Colombo Airport (CMB) to Sigiriya?
 
-Our fixed all-inclusive fare from Colombo Airport (CMB) to Sigiriya / Dambulla (148 km) is $57 USD for an Economy Compact, $70 USD for a Comfort Hybrid Sedan (1–3 passengers), $92 USD for an Executive KDH Mini-Van (up to 6 passengers), and $107 USD for a Grand High-Roof Van. Fuel, E04 tolls, and CMB parking are included.
+Our fixed all-inclusive fare from Colombo Airport (CMB) to Sigiriya / Dambulla (148 km) is $73 USD for an Economy Compact, $82 USD for a Comfort Hybrid Sedan (1–3 passengers), $93 USD for an Executive KDH Mini-Van (up to 6 passengers), and $108 USD for a Grand High-Roof Van. Fuel, E04 tolls, and CMB parking are included.
 
 ### How long is the drive from Colombo Airport to Sigiriya?
 
@@ -2935,16 +2935,16 @@ Yes. You can switch the booking toggle above to Multi-Day Private Chauffeur (3�
 
 # Colombo Airport (CMB) Private Transfers & Pickup
 
-> Book a fixed-fare Colombo Airport (CMB) private transfer to Kandy ($59), Sigiriya ($70), Galle ($71), Mirissa ($79) or Ella ($88). 90-min free flight wait, tolls included.
+> Book a fixed-fare Colombo Airport (CMB) private transfer to Colombo ($34), Kandy ($68), Sigiriya ($82), Galle ($84), Mirissa ($95) or Ella ($108). 90-min free flight wait, tolls included.
 
 Canonical: https://lankawayfinder.tours/colombo-airport-transfer/
-Last updated: 2026-12-10
+Last updated: 2026-12-14
 
-Fixed all-inclusive private car & van fares from CMB Arrivals to Negombo ($28), Colombo ($35), Kandy ($59), Sigiriya ($70), Galle ($71), Mirissa ($79), and Ella ($88)—instant online confirmation with Visa, Mastercard, or Amex.
+Fixed all-inclusive private car & van fares from CMB Arrivals to Negombo ($26), Colombo ($34), Kandy ($68), Sigiriya ($82), Galle ($84), Mirissa ($95), and Ella ($108)—instant online confirmation with Visa, Mastercard, or Amex.
 ✓ Fuel, Expressway Tolls & Parking Included ✓ 90-Min Free Flight-Tracked Wait ✓ Free 24h Cancellation & 100% Refund ✓ Registered Katunayake Operator (LankaWayfinder Pvt Ltd) Live Google Maps Exact-Hotel Quote Visa • Mastercard • Amex • Free 24h Cancellation 90-Min Free CMB Wait • Fuel & Expressway Tolls Included Point-to-Point Transfer CMB Arrival / Departure Multi-Day Private Chauffeur Island-Wide (3–14 Days) Reset From & To From Google Maps Location Search CMB Connected ⇄ To Google Maps Location Search All Sri Lanka Pickup date & time Thu, Nov 12 • 10:00 AM Thu, Nov 12 • 10:00 AM Select Pickup Date & Time (Sri Lanka UTC+5:30) Pickup Date Pickup Time Today Tomorrow Done ✓ + Add return (10% off)
 Return Pickup Date & Time ✓ 10% Round-Trip Discount Applied Remove return Done ✓ Passengers
 **2**
-See prices → Popular CMB Routes (Tap for Instant Fare): Negombo **$28** Colombo City **$35** Bentota **$57** Kandy **$59** Sigiriya **$70** Galle **$71** Mirissa **$79** Ella **$88** **35 km Airport Dispatch Rule:** Point-to-Point transfers must start or end within 35 km of Bandaranaike International Airport (CMB / Katunayake / Negombo / Colombo). For routes where neither Pickup nor Drop-off is in the CMB Airport zone, set Drop-off to CMB Airport or switch to **Multi-Day Private Chauffeur**.
+See prices → Popular CMB Routes (Tap for Instant Fare): Negombo **$26** Colombo City **$34** Bentota **$65** Kandy **$68** Sigiriya **$82** Galle **$84** Mirissa **$95** Ella **$108** **35 km Airport Dispatch Rule:** Point-to-Point transfers must start or end within 35 km of Bandaranaike International Airport (CMB / Katunayake / Negombo / Colombo). For routes where neither Pickup nor Drop-off is in the CMB Airport zone, set Drop-off to CMB Airport or switch to **Multi-Day Private Chauffeur**.
 Set Drop-off to CMB Airport → Switch to Multi-Day → **Multi-Day Private Chauffeur Touring Planner (3–14 Days)** Day 1 is the date your chauffeur picks you up (CMB Airport or a Sri Lanka hotel). Enter where you stay each night below. Your price includes fuel, driver's food & accommodation, tolls, and vehicle parking charges. Start Date (Day 1) Tour End Date Select Start & End Dates (3–14 Days) Reset Tour Quick Presets: Custom Blank 5-Day Hills & Heritage 7-Day Classic Loop 10-Day Island Explorer Round-trip return to Day 1 Pickup Day 1 Pickup Point
 Where your driver meets you on **Day 1** — defaults to CMB Airport; change to a Colombo/Negombo hotel if already in Sri Lanka.
 Pickup Driver Meet ✕ Meet & Greet at CMB Arrivals Canopy • Leg to Day 1 calculated from here 📍 Map
@@ -2979,7 +2979,7 @@ Road Map Satellite **All-Inclusive Fixed Fare:** No hidden airport parking fees,
 ### Complete Your Transfer Details
 **CMB Airport → Sigiriya (Comfort Hybrid Sedan)** 148 km • ~3 hrs 15 mins • 2 Passengers • All-Inclusive
 ✎ Edit Route / Date / Time
-**$70 USD** Settled as LKR 23,282 • All-Inclusive CMB Airport Transfer **From $28 USD**
+**$82 USD** Settled as LKR 27,304 • All-Inclusive CMB Airport Transfer **From $26 USD**
 Choose Route &uarr;
 ## Fixed CMB Airport Transfer Rates (All-Inclusive)
 
@@ -2987,14 +2987,14 @@ Sample fixed Comfort Hybrid Sedan & Executive KDH Van fares from Bandaranaike In
 
 | Airport Route | Est. Drive | Expressway | Sedan (USD) | Van (USD) | Instant Booking |
 | --- | --- | --- | --- | --- | --- |
-| CMB Airport ↔ Negombo Beach / Hotels | 14 km • ~22 mins | A3 Airport Approach Road | $28 USD (LKR 9,313) | $39 USD (LKR 12,971) | Book Negombo ($28) &uarr; |
-| CMB Airport ↔ Colombo City / Galle Face | 34 km • ~40 mins | E03 Airport Expressway | $35 USD (LKR 11,641) | $47 USD (LKR 15,632) | Book Colombo City ($35) &uarr; |
-| [CMB Airport ↔ Sigiriya / Dambulla](https://lankawayfinder.tours/colombo-airport-to-sigiriya-transfer/) | 148 km • ~3 hrs 15 mins | E04 Central Expressway & A6 Corridor | $70 USD (LKR 23,282) | $92 USD (LKR 30,599) | Book Sigiriya ($70) &uarr; |
-| [CMB Airport ↔ Kandy City](https://lankawayfinder.tours/colombo-airport-to-kandy-transfer/) | 114 km • ~2 hrs 45 mins | E04 Central Expressway & Kadugannawa Pass | $59 USD (LKR 19,623) | $78 USD (LKR 25,943) | Book Kandy ($59) &uarr; |
-| [CMB Airport ↔ Galle Fort / Unawatuna](https://lankawayfinder.tours/colombo-airport-to-galle-transfer/) | 152 km • ~2 hrs 10 mins | E03 Airport + E01 Southern Expressway | $71 USD (LKR 23,615) | $93 USD (LKR 30,932) | Book Galle ($71) &uarr; |
-| CMB Airport ↔ Mirissa / Weligama | 178 km • ~2 hrs 30 mins | E03 + E01 Southern Expressway Fast Track | $79 USD (LKR 26,275) | $103 USD (LKR 34,258) | Book Mirissa ($79) &uarr; |
-| CMB Airport ↔ Ella Highlands | 208 km • ~5 hrs 15 mins | E04 Central Exp & Nuwara Eliya / A5 Pass | $88 USD (LKR 29,269) | $115 USD (LKR 38,249) | Book Ella ($88) &uarr; |
-| CMB Airport ↔ Bentota / Ahungalla | 108 km • ~1 hr 35 mins | E03 + E01 Welipenna Coastal Exit | $57 USD (LKR 18,958) | $76 USD (LKR 25,278) | Book Bentota ($57) &uarr; |
+| CMB Airport ↔ Negombo Beach / Hotels | 14 km • ~22 mins | A3 Airport Approach Road | $26 USD (LKR 8,657) | $31 USD (LKR 10,322) | Book Negombo ($26) &uarr; |
+| CMB Airport ↔ Colombo City / Galle Face | 34 km • ~40 mins | E03 Airport Expressway | $34 USD (LKR 11,321) | $41 USD (LKR 13,652) | Book Colombo City ($34) &uarr; |
+| [CMB Airport ↔ Sigiriya / Dambulla](https://lankawayfinder.tours/colombo-airport-to-sigiriya-transfer/) | 148 km • ~3 hrs 15 mins | E04 Central Expressway & A6 Corridor | $82 USD (LKR 27,304) | $93 USD (LKR 30,966) | Book Sigiriya ($82) &uarr; |
+| [CMB Airport ↔ Kandy City](https://lankawayfinder.tours/colombo-airport-to-kandy-transfer/) | 114 km • ~2 hrs 45 mins | E04 Central Expressway & Kadugannawa Pass | $68 USD (LKR 22,642) | $77 USD (LKR 25,639) | Book Kandy ($68) &uarr; |
+| [CMB Airport ↔ Galle Fort / Unawatuna](https://lankawayfinder.tours/colombo-airport-to-galle-transfer/) | 152 km • ~2 hrs 10 mins | E03 Airport + E01 Southern Expressway | $84 USD (LKR 27,969) | $95 USD (LKR 31,632) | Book Galle ($84) &uarr; |
+| CMB Airport ↔ Mirissa / Weligama | 178 km • ~2 hrs 30 mins | E03 + E01 Southern Expressway Fast Track | $95 USD (LKR 31,632) | $107 USD (LKR 35,628) | Book Mirissa ($95) &uarr; |
+| CMB Airport ↔ Ella Highlands | 208 km • ~5 hrs 15 mins | E04 Central Exp & Nuwara Eliya / A5 Pass | $108 USD (LKR 35,961) | $122 USD (LKR 40,622) | Book Ella ($108) &uarr; |
+| CMB Airport ↔ Bentota / Ahungalla | 108 km • ~1 hr 35 mins | E03 + E01 Welipenna Coastal Exit | $65 USD (LKR 21,643) | $75 USD (LKR 24,973) | Book Bentota ($65) &uarr; |
 
 ## How Your CMB Airport Pickup Works
 
@@ -3058,7 +3058,7 @@ Yes. You can switch the booking toggle above to Multi-Day Private Chauffeur (3�
 > Field-tested 5, 7, and 10-day Sri Lanka private chauffeur routes from $400. Fixed vehicle + driver rates, train luggage relay, and zero hotel bundling.
 
 Canonical: https://lankawayfinder.tours/itineraries/
-Last updated: 2026-12-10
+Last updated: 2026-12-14
 
 By **LankaWayfinder Dispatch Team** • Updated 2026-11-23
 
@@ -3377,7 +3377,7 @@ Yes! Because LankaWayfinder provides strictly vehicle and driver service without
 > LankaWayfinder.tours privacy policy covering direct vehicle bookings, Dialog Genie encrypted IPG checkout, strict data minimization & deletion rights.
 
 Canonical: https://lankawayfinder.tours/privacy-policy/
-Last updated: 2026-12-10
+Last updated: 2026-12-14
 
 Built around strict data minimization: if we do not need a piece of data to dispatch your chauffeur or verify a payment, we do not ask for it or store it.
 Privacy at a Glance
@@ -3412,7 +3412,7 @@ Email [lankawayfinder@gmail.com](mailto:lankawayfinder@gmail.com) with your Book
 > Official 2026 LankaWayfinder booking terms: vehicle + driver scope, 100% Dialog Genie IPG checkout, 24h transfer & 72h multi-day cancellation refunds.
 
 Canonical: https://lankawayfinder.tours/terms-and-conditions/
-Last updated: 2026-12-10
+Last updated: 2026-12-14
 
 Clear legal terms governing direct private chauffeur transfers and multi-day vehicle charters booked on LankaWayfinder.tours, alongside our separation from independent affiliate partners.
 

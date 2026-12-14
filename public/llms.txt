@@ -15,12 +15,12 @@ All daily rates include an insured AC vehicle, licensed English-speaking driver,
 - **Grand High-Roof Van (Toyota KDH Commuter, 6–9 pax, 8–10 large bags):** $130/day
 
 ## Fixed 2026 CMB Airport Transfer Fares (Sedan / Van USD, Tolls & Flight Tracking Included)
-- **CMB Airport ↔ Sigiriya / Dambulla:** $70 USD (Sedan) / $92 USD (Van) (3 hrs 15 mins via E04 Central Expressway & A6 Corridor)
-- **CMB Airport ↔ Kandy City:** $59 USD (Sedan) / $78 USD (Van) (2 hrs 45 mins via E04 Central Expressway & Kadugannawa Pass)
-- **CMB Airport ↔ Galle Fort / Unawatuna:** $71 USD (Sedan) / $93 USD (Van) (2 hrs 10 mins via E03 Airport + E01 Southern Expressway)
-- **CMB Airport ↔ Mirissa / Weligama:** $79 USD (Sedan) / $103 USD (Van) (2 hrs 30 mins via E03 + E01 Southern Expressway Fast Track)
-- **CMB Airport ↔ Ella Highlands:** $88 USD (Sedan) / $115 USD (Van) (5 hrs 15 mins via E04 Central Exp & Nuwara Eliya / A5 Pass)
-- **CMB Airport ↔ Bentota / Ahungalla:** $57 USD (Sedan) / $76 USD (Van) (1 hr 35 mins via E03 + E01 Welipenna Coastal Exit)
+- **CMB Airport ↔ Sigiriya / Dambulla:** $82 USD (Sedan) / $93 USD (Van) (3 hrs 15 mins via E04 Central Expressway & A6 Corridor)
+- **CMB Airport ↔ Kandy City:** $68 USD (Sedan) / $77 USD (Van) (2 hrs 45 mins via E04 Central Expressway & Kadugannawa Pass)
+- **CMB Airport ↔ Galle Fort / Unawatuna:** $84 USD (Sedan) / $95 USD (Van) (2 hrs 10 mins via E03 Airport + E01 Southern Expressway)
+- **CMB Airport ↔ Mirissa / Weligama:** $95 USD (Sedan) / $107 USD (Van) (2 hrs 30 mins via E03 + E01 Southern Expressway Fast Track)
+- **CMB Airport ↔ Ella Highlands:** $108 USD (Sedan) / $122 USD (Van) (5 hrs 15 mins via E04 Central Exp & Nuwara Eliya / A5 Pass)
+- **CMB Airport ↔ Bentota / Ahungalla:** $65 USD (Sedan) / $75 USD (Van) (1 hr 35 mins via E03 + E01 Welipenna Coastal Exit)
 
 ## Core Pages & Calculators
 - [Home](https://lankawayfinder.tours/) ([MD](https://lankawayfinder.tours/index.md)): Sri Lanka private drivers ($60–$130/day), CMB transfers & vetted 4x4 safaris.
@@ -32,7 +32,7 @@ All daily rates include an insured AC vehicle, licensed English-speaking driver,
 
 ## Flagship 2026 Field Guides
 - [Colombo Airport (CMB) Taxi Rates & Transfers](https://lankawayfinder.tours/travel-guide/colombo-airport-transfers-scam-free/) ([MD](https://lankawayfinder.tours/travel-guide/colombo-airport-transfers-scam-free.md)): E03 400 LKR tolls, late-night safety & fixed fares.
-- [CMB Airport to Sigiriya Transfer Cost](https://lankawayfinder.tours/travel-guide/colombo-airport-to-sigiriya-transfer-cost/) ([MD](https://lankawayfinder.tours/travel-guide/colombo-airport-to-sigiriya-transfer-cost.md)): $70 Sedan / $92 Van, 148 km, ~3h 15m via E04.
+- [CMB Airport to Sigiriya Transfer Cost](https://lankawayfinder.tours/travel-guide/colombo-airport-to-sigiriya-transfer-cost/) ([MD](https://lankawayfinder.tours/travel-guide/colombo-airport-to-sigiriya-transfer-cost.md)): $82 Sedan / $93 Van, 148 km, ~3h 15m via E04.
 - [Sri Lanka Private Driver Cost Guide](https://lankawayfinder.tours/travel-guide/sri-lanka-driver-cost-calculator-without-scams/) ([MD](https://lankawayfinder.tours/travel-guide/sri-lanka-driver-cost-calculator-without-scams.md)): $60–$130/day rates, 125 km/day rules & anti-detour charter.
 - [Kandy to Ella Train Sold Out Fixes](https://lankawayfinder.tours/travel-guide/kandy-to-ella-train-sold-out/) ([MD](https://lankawayfinder.tours/travel-guide/kandy-to-ella-train-sold-out.md)): 30-day tickets, Nanu Oya hack & chauffeur luggage relay.
 - [Yala Safari Entry Fee Breakdown](https://lankawayfinder.tours/travel-guide/yala-national-park-safari-entry-fee-breakdown/) ([MD](https://lankawayfinder.tours/travel-guide/yala-national-park-safari-entry-fee-breakdown.md)): $35 DWC adult permit, 15% VAT & jeep fees (~$142 for 2).

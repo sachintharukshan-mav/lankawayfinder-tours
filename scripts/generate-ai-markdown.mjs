@@ -336,7 +336,7 @@ ${routePricing.map((r) => `- **${r.from} ↔ ${r.to}:** ${r.price} (${r.duration
 
 ## Flagship 2026 Field Guides
 - [Colombo Airport (CMB) Taxi Rates & Transfers](${SITE_URL}/travel-guide/colombo-airport-transfers-scam-free/) ([MD](${SITE_URL}/travel-guide/colombo-airport-transfers-scam-free.md)): E03 400 LKR tolls, late-night safety & fixed fares.
-- [CMB Airport to Sigiriya Transfer Cost](${SITE_URL}/travel-guide/colombo-airport-to-sigiriya-transfer-cost/) ([MD](${SITE_URL}/travel-guide/colombo-airport-to-sigiriya-transfer-cost.md)): $70 Sedan / $92 Van, 148 km, ~3h 15m via E04.
+- [CMB Airport to Sigiriya Transfer Cost](${SITE_URL}/travel-guide/colombo-airport-to-sigiriya-transfer-cost/) ([MD](${SITE_URL}/travel-guide/colombo-airport-to-sigiriya-transfer-cost.md)): $82 Sedan / $93 Van, 148 km, ~3h 15m via E04.
 - [Sri Lanka Private Driver Cost Guide](${SITE_URL}/travel-guide/sri-lanka-driver-cost-calculator-without-scams/) ([MD](${SITE_URL}/travel-guide/sri-lanka-driver-cost-calculator-without-scams.md)): $60–$130/day rates, 125 km/day rules & anti-detour charter.
 - [Kandy to Ella Train Sold Out Fixes](${SITE_URL}/travel-guide/kandy-to-ella-train-sold-out/) ([MD](${SITE_URL}/travel-guide/kandy-to-ella-train-sold-out.md)): 30-day tickets, Nanu Oya hack & chauffeur luggage relay.
 - [Yala Safari Entry Fee Breakdown](${SITE_URL}/travel-guide/yala-national-park-safari-entry-fee-breakdown/) ([MD](${SITE_URL}/travel-guide/yala-national-park-safari-entry-fee-breakdown.md)): $35 DWC adult permit, 15% VAT & jeep fees (~$142 for 2).

@@ -24,6 +24,8 @@ import {
 } from "./_lib/google-maps.js";
 
 const MULTIDAY_INCLUDED_KM_PER_DAY = 125;
+const TRANSFER_LONG_HAUL_BREAK_KM = 200;
+const TRANSFER_HILL_COUNTRY_MIN_MINS = 240;
 const CMB_LAT = 7.1808;
 const CMB_LNG = 79.8841;
 
@@ -35,11 +37,63 @@ const SRI_LANKA_BOUNDS = {
 };
 
 const VEHICLE_RATES = {
-  compact: { label: "Economy Compact Car", baseTransferUsd: 20, perKmUsd: 0.25, dailyMultiDayUsd: 60, extraKmUsd: 0.35, maxPax: 2, maxBags: 2 },
-  sedan: { label: "Comfort Hybrid Sedan", baseTransferUsd: 24, perKmUsd: 0.31, dailyMultiDayUsd: 80, extraKmUsd: 0.40, maxPax: 3, maxBags: 3 },
-  minivan: { label: "Executive KDH Mini-Van", baseTransferUsd: 34, perKmUsd: 0.39, dailyMultiDayUsd: 115, extraKmUsd: 0.50, maxPax: 6, maxBags: 6 },
-  hiace: { label: "Grand High-Roof KDH Van", baseTransferUsd: 40, perKmUsd: 0.45, dailyMultiDayUsd: 130, extraKmUsd: 0.55, maxPax: 9, maxBags: 10 }
+  compact: {
+    label: "Economy Compact Car",
+    baseTransferUsd: 18,
+    perKmUsd: 0.37,
+    longHaulPerKmUsd: 0.5,
+    hillCountryBufferUsd: 10,
+    dailyMultiDayUsd: 60,
+    extraKmUsd: 0.35,
+    maxPax: 2,
+    maxBags: 2
+  },
+  sedan: {
+    label: "Comfort Hybrid Sedan",
+    baseTransferUsd: 20,
+    perKmUsd: 0.42,
+    longHaulPerKmUsd: 0.56,
+    hillCountryBufferUsd: 12,
+    dailyMultiDayUsd: 80,
+    extraKmUsd: 0.4,
+    maxPax: 3,
+    maxBags: 3
+  },
+  minivan: {
+    label: "Executive KDH Mini-Van",
+    baseTransferUsd: 25,
+    perKmUsd: 0.46,
+    longHaulPerKmUsd: 0.6,
+    hillCountryBufferUsd: 15,
+    dailyMultiDayUsd: 115,
+    extraKmUsd: 0.5,
+    maxPax: 6,
+    maxBags: 6
+  },
+  hiace: {
+    label: "Grand High-Roof KDH Van",
+    baseTransferUsd: 31,
+    perKmUsd: 0.52,
+    longHaulPerKmUsd: 0.66,
+    hillCountryBufferUsd: 18,
+    dailyMultiDayUsd: 130,
+    extraKmUsd: 0.55,
+    maxPax: 9,
+    maxBags: 10
+  }
 };
+
+function calculateTransferFareUsd(vSpec, distanceKm, durationMins = 0) {
+  const band1Km = Math.min(distanceKm, TRANSFER_LONG_HAUL_BREAK_KM);
+  const band2Km = Math.max(0, distanceKm - TRANSFER_LONG_HAUL_BREAK_KM);
+  const hillBuffer =
+    distanceKm <= TRANSFER_LONG_HAUL_BREAK_KM && durationMins >= TRANSFER_HILL_COUNTRY_MIN_MINS
+      ? (vSpec.hillCountryBufferUsd || 0)
+      : 0;
+  return Math.round(
+    vSpec.baseTransferUsd + band1Km * vSpec.perKmUsd + band2Km * vSpec.longHaulPerKmUsd + hillBuffer
+  );
+}
 
 const ALLOWED_AIRPORT_HUBS = {
   "cmb-airport": { label: "Bandaranaike Int'l Airport (CMB) — Katunayake", lat: 7.1808, lng: 79.8841 },
@@ -946,7 +1000,7 @@ export async function onRequestPost(context) {
     if (tripMode === "multiday") {
       totalUsd = Math.round(tourDays * vSpec.dailyMultiDayUsd) + multidayExtraKmFeeUsd;
     } else {
-      totalUsd = Math.round(vSpec.baseTransferUsd + distanceKm * vSpec.perKmUsd);
+      totalUsd = calculateTransferFareUsd(vSpec, distanceKm, routeDurationMins);
       if (isRoundTrip) {
         totalUsd = Math.round(totalUsd * 1.9);
       }

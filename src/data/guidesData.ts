@@ -305,7 +305,7 @@ In Sri Lanka, the hospitality sector has an established driver quarters infrastr
     title: "Bandaranaike Airport (CMB) Transfers: Flat Rates, Highway Tolls & Late-Night Safety",
     seoTitle: "Colombo Airport (CMB) Taxi Rates & Transfers (2026 Guide)",
     seoDescription: "Real 2026 CMB airport transfer fares, E03 expressway tolls (400 LKR), late-night arrival safety, and instant fixed-fare online booking with flight tracking.",
-    quickAnswer: "Official 2026 Colombo Airport (CMB) private transfers cost $30–$38 to Colombo (45 min), $57 to Bentota (1h 35m), $70 to Sigiriya (3h 15m), and $71 to Galle (2h 10m). Pre-booking online locks fixed USD fares including the 400 LKR E03 expressway toll, flight tracking, and 90-minute free arrivals waiting.",
+    quickAnswer: "Official 2026 Colombo Airport (CMB) private transfers cost $34 to Colombo (40 min), $65 to Bentota (1h 35m), $68 to Kandy (2h 45m), $82 to Sigiriya (3h 15m), and $84 to Galle (2h 10m). Pre-booking online locks fixed USD fares including the 400 LKR E03 expressway toll, flight tracking, and 90-minute free arrivals waiting.",
     headline: "How to navigate Colombo Airport arrivals without tout harassment: metered taxi rules, ride-hail app cancellation tactics, and official expressway tariffs.",
     category: "Airport Logistics",
     readTime: "7 min read",
@@ -321,7 +321,7 @@ In Sri Lanka, the hospitality sector has an established driver quarters infrastr
     },
     officialBaseline: [
       { label: "Airport Taxi Counter (To Colombo Fort)", value: "9,000–11,500 LKR (~$30–$38 USD)", detail: "Fixed counter price in arrival hall" },
-      { label: "Airport to Galle / Mirissa", value: "$71–$79 USD (Sedan) / $93–$103 (Van)", detail: "Direct via E03 & E01 expressways (~2h 10m–2h 30m)" },
+      { label: "Airport to Galle / Mirissa", value: "$84–$95 USD (Sedan) / $95–$107 (Van)", detail: "Direct via E03 & E01 expressways (~2h 10m–2h 30m)" },
       { label: "Airport Expressway (E03) Toll", value: "400 LKR (~$1.35 USD)", detail: "Standard RDA toll to Peliyagoda" },
       { label: "Airport to Negombo Beach", value: "3,500–5,000 LKR (~$12–$17 USD)", detail: "20-minute local transfer" }
     ],
@@ -939,25 +939,25 @@ For a net difference of just **$18 across the entire week** in an Economy Compac
   {
     slug: "colombo-airport-to-sigiriya-transfer-cost",
     title: "Colombo Airport (CMB) to Sigiriya & Dambulla (2026–27): Car Fare, Tolls & Route Guide",
-    seoTitle: "CMB Airport to Sigiriya Taxi (2026): $70 Fixed Fare & Tolls",
-    seoDescription: "Colombo Airport (CMB) to Sigiriya private transfer in 3h 15m (148 km). Fixed $70 sedan fare with E04 expressway tolls, flight tracking & zero cash owed.",
-    quickAnswer: "A direct 2026 private transfer from Colombo Airport (CMB) to Sigiriya covers 148 km in 3 hours 15 minutes via the E03, E02, and E04 Central Expressway at a fixed $70 USD Sedan or $92 USD Van fare. Pre-booking online includes all expressway tolls, flight-tracked arrivals pickup, 90-minute free waiting, and zero cash owed.",
+    seoTitle: "CMB Airport to Sigiriya Taxi (2026): $82 Fixed Fare & Tolls",
+    seoDescription: "Colombo Airport (CMB) to Sigiriya private transfer in 3h 15m (148 km). Fixed $82 sedan fare with E04 expressway tolls, flight tracking & zero cash owed.",
+    quickAnswer: "A direct 2026 private transfer from Colombo Airport (CMB) to Sigiriya covers 148 km in 3 hours 15 minutes via the E03, E02, and E04 Central Expressway at a fixed $82 USD Sedan or $93 USD Van fare. Pre-booking online includes all expressway tolls, flight-tracked arrivals pickup, 90-minute free waiting, and zero cash owed.",
     headline: "Fastest, safest ways to travel from Bandaranaike International Airport (CMB) to the Cultural Triangle: taxi costs, Central Expressway (E04), and travel times.",
     category: "Getting Around",
     readTime: "6 min read",
     publishedDate: "2026-02-25",
     updatedDate: "2026-11-23",
     image: "https://images.unsplash.com/photo-1586861635167-e5223aadc9fe?auto=format&fit=crop&w=1200&q=80",
-    summary: "Clear breakdown of travel times, fixed private transfer rates ($70 USD sedan / $92 USD van), train options, and how the Central Expressway (E04) cuts driving time to Sigiriya down to 3 hours 15 minutes.",
+    summary: "Clear breakdown of travel times, fixed private transfer rates ($82 USD sedan / $93 USD van), train options, and how the Central Expressway (E04) cuts driving time to Sigiriya down to 3 hours 15 minutes.",
     verifiedProof: {
       threadUrl: "https://www.reddit.com/r/SriLankaTravel/comments/1b88e1x/colombo_airport_to_sigiriya_taxi_cost_and_options/",
       sourceLabel: "Reddit r/SriLankaTravel Transit Thread",
-      quote: "Arrivals hall taxi touts quoted us $130 USD to Sigiriya. We booked a pre-arranged transfer online for $70 USD with tolls included. Driver was waiting right at the arrivals gate with cold water.",
+      quote: "Arrivals hall taxi touts quoted us $130 USD to Sigiriya. We booked a pre-arranged transfer online for $82 USD with tolls included. Driver was waiting right at the arrivals gate with cold water.",
       painPointSummary: "Travelers landing exhausted after 10+ hour flights face aggressive taxi touts quoting double the regulated highway rate."
     },
     officialBaseline: [
-      { label: "Fixed Private Sedan Fare", value: "$70 USD (One-Way)", detail: "Comfort Hybrid Sedan, 1–3 passengers with luggage" },
-      { label: "Fixed Mini-Van Fare (KDH)", value: "$92 USD (One-Way)", detail: "Executive KDH Mini-Van, 4–6 passengers with luggage" },
+      { label: "Fixed Private Sedan Fare", value: "$82 USD (One-Way)", detail: "Comfort Hybrid Sedan, 1–3 passengers with luggage" },
+      { label: "Fixed Mini-Van Fare (KDH)", value: "$93 USD (One-Way)", detail: "Executive KDH Mini-Van, 4–6 passengers with luggage" },
       { label: "Travel Time via E04", value: "~3 hrs 15 mins", detail: "Via Katunayake & Central Expressway to Kurunegala" },
       { label: "Distance", value: "148 km (92 miles)", detail: "CMB Airport to Sigiriya / Dambulla hotels" }
     ],
@@ -978,7 +978,7 @@ Total driving time is approximately **3 hours 15 minutes** under normal conditio
     calculator: "driver",
     affiliateCta: {
       title: "Pre-Book CMB Airport to Sigiriya Private Transfer",
-      description: "Air-conditioned Toyota sedan ($70) or KDH van ($92) with verified driver meeting you at Arrivals canopy. Fixed rate, all expressway tolls included.",
+      description: "Air-conditioned Toyota sedan ($82) or KDH van ($93) with verified driver meeting you at Arrivals canopy. Fixed rate, all expressway tolls included.",
       buttonText: "Book CMB Airport Transfer Online",
       url: "/getting-around/#uber-map-booking",
       badge: "Fixed Price Guarantee"

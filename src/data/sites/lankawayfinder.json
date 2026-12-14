@@ -77,42 +77,42 @@
     {
       "from": "CMB Airport",
       "to": "Sigiriya / Dambulla",
-      "price": "$70 USD (Sedan) / $92 USD (Van)",
+      "price": "$82 USD (Sedan) / $93 USD (Van)",
       "duration": "3 hrs 15 mins",
       "via": "E04 Central Expressway & A6 Corridor"
     },
     {
       "from": "CMB Airport",
       "to": "Kandy City",
-      "price": "$59 USD (Sedan) / $78 USD (Van)",
+      "price": "$68 USD (Sedan) / $77 USD (Van)",
       "duration": "2 hrs 45 mins",
       "via": "E04 Central Expressway & Kadugannawa Pass"
     },
     {
       "from": "CMB Airport",
       "to": "Galle Fort / Unawatuna",
-      "price": "$71 USD (Sedan) / $93 USD (Van)",
+      "price": "$84 USD (Sedan) / $95 USD (Van)",
       "duration": "2 hrs 10 mins",
       "via": "E03 Airport + E01 Southern Expressway"
     },
     {
       "from": "CMB Airport",
       "to": "Mirissa / Weligama",
-      "price": "$79 USD (Sedan) / $103 USD (Van)",
+      "price": "$95 USD (Sedan) / $107 USD (Van)",
       "duration": "2 hrs 30 mins",
       "via": "E03 + E01 Southern Expressway Fast Track"
     },
     {
       "from": "CMB Airport",
       "to": "Ella Highlands",
-      "price": "$88 USD (Sedan) / $115 USD (Van)",
+      "price": "$108 USD (Sedan) / $122 USD (Van)",
       "duration": "5 hrs 15 mins",
       "via": "E04 Central Exp & Nuwara Eliya / A5 Pass"
     },
     {
       "from": "CMB Airport",
       "to": "Bentota / Ahungalla",
-      "price": "$57 USD (Sedan) / $76 USD (Van)",
+      "price": "$65 USD (Sedan) / $75 USD (Van)",
       "duration": "1 hr 35 mins",
       "via": "E03 + E01 Welipenna Coastal Exit"
     }

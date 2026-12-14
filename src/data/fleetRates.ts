@@ -13,6 +13,8 @@ export interface FleetTier {
   dailyUsd: number;
   baseTransferUsd: number;
   perKmUsd: number;
+  longHaulPerKmUsd: number;
+  hillCountryBufferUsd: number;
   extraKmUsd: number;
   maxPax: number;
   maxBags: number;
@@ -51,6 +53,8 @@ export const BRAND_ENTITY = {
 } as const;
 
 export const CANONICAL_KM_PER_DAY = 125;
+export const TRANSFER_LONG_HAUL_BREAK_KM = 200;
+export const TRANSFER_HILL_COUNTRY_MIN_MINS = 240;
 export const FLEET_RANGE_LABEL = "$60–$130/day";
 export const FLEET_RANGE_SUMMARY = "4 Categories • $60–$130/day • Vehicle + Driver Only";
 export const CMB_COORDS = {
@@ -71,8 +75,10 @@ export const FLEET_TIERS: readonly FleetTier[] = [
     shortModels: "Suzuki WagonR / Axia",
     image: "/assets/vehicles/compact-hatchback.jpg",
     dailyUsd: 60,
-    baseTransferUsd: 20,
-    perKmUsd: 0.25,
+    baseTransferUsd: 18,
+    perKmUsd: 0.37,
+    longHaulPerKmUsd: 0.5,
+    hillCountryBufferUsd: 10,
     extraKmUsd: 0.35,
     maxPax: 2,
     maxBags: 2,
@@ -91,8 +97,10 @@ export const FLEET_TIERS: readonly FleetTier[] = [
     shortModels: "Toyota Prius / Axio",
     image: "/assets/vehicles/comfort-hybrid-sedan.jpg",
     dailyUsd: 80,
-    baseTransferUsd: 24,
-    perKmUsd: 0.31,
+    baseTransferUsd: 20,
+    perKmUsd: 0.42,
+    longHaulPerKmUsd: 0.56,
+    hillCountryBufferUsd: 12,
     extraKmUsd: 0.4,
     maxPax: 3,
     maxBags: 3,
@@ -111,8 +119,10 @@ export const FLEET_TIERS: readonly FleetTier[] = [
     shortModels: "Toyota KDH Flat-Roof",
     image: "/assets/vehicles/executive-kdh-minivan.jpg",
     dailyUsd: 115,
-    baseTransferUsd: 34,
-    perKmUsd: 0.39,
+    baseTransferUsd: 25,
+    perKmUsd: 0.46,
+    longHaulPerKmUsd: 0.6,
+    hillCountryBufferUsd: 15,
     extraKmUsd: 0.5,
     maxPax: 6,
     maxBags: 6,
@@ -131,8 +141,10 @@ export const FLEET_TIERS: readonly FleetTier[] = [
     shortModels: "Toyota KDH Commuter",
     image: "/assets/vehicles/grand-highroof-van.jpg",
     dailyUsd: 130,
-    baseTransferUsd: 40,
-    perKmUsd: 0.45,
+    baseTransferUsd: 31,
+    perKmUsd: 0.52,
+    longHaulPerKmUsd: 0.66,
+    hillCountryBufferUsd: 18,
     extraKmUsd: 0.55,
     maxPax: 9,
     maxBags: 10,
@@ -149,9 +161,21 @@ export const FLEET_TIER_BY_KEY: Record<VehicleTierKey, FleetTier> = {
   hiace: FLEET_TIERS[3],
 };
 
-export function calculateTransferFareUsd(tierKey: VehicleTierKey, distanceKm: number): number {
+export function calculateTransferFareUsd(
+  tierKey: VehicleTierKey,
+  distanceKm: number,
+  durationMins = 0
+): number {
   const tier = FLEET_TIER_BY_KEY[tierKey];
-  return Math.round(tier.baseTransferUsd + distanceKm * tier.perKmUsd);
+  const band1Km = Math.min(distanceKm, TRANSFER_LONG_HAUL_BREAK_KM);
+  const band2Km = Math.max(0, distanceKm - TRANSFER_LONG_HAUL_BREAK_KM);
+  const hillBuffer =
+    distanceKm <= TRANSFER_LONG_HAUL_BREAK_KM && durationMins >= TRANSFER_HILL_COUNTRY_MIN_MINS
+      ? tier.hillCountryBufferUsd
+      : 0;
+  return Math.round(
+    tier.baseTransferUsd + band1Km * tier.perKmUsd + band2Km * tier.longHaulPerKmUsd + hillBuffer
+  );
 }
 
 export function calculateMultiDayTotalUsd(tierKey: VehicleTierKey, days: number): number {

@@ -767,8 +767,8 @@ const CMB_QUICK_FARE_CHIPS = [
           </button>
         </div>
         <div class="lwf-dialog-recap__price">
-          <strong id="modal-recap-usd">$70 USD</strong>
-          <span id="modal-recap-lkr">Settled as LKR 23,282 • All-Inclusive</span>
+          <strong id="modal-recap-usd">$82 USD</strong>
+          <span id="modal-recap-lkr">Settled as LKR 27,304 • All-Inclusive</span>
         </div>
       </div>
 
@@ -1069,7 +1069,7 @@ const CMB_QUICK_FARE_CHIPS = [
               <strong>All-Inclusive Fixed Fare • Zero Cash Needed on Arrival</strong>
               <span id="lwf-prepaid-copy">Covers private AC vehicle, licensed English-speaking driver, fuel, expressway tolls, and airport parking. Instant booking voucher &amp; invoice emailed immediately.</span>
             </div>
-            <strong class="lwf-pay-badge" id="pay-full-badge">$70 USD</strong>
+            <strong class="lwf-pay-badge" id="pay-full-badge">$82 USD</strong>
           </div>
           <div class="lwf-prepaid-trust-grid">
             <span>✈️ 90-Min Free CMB Wait</span>
@@ -1086,7 +1086,7 @@ const CMB_QUICK_FARE_CHIPS = [
             Cancel
           </button>
           <button type="submit" id="lwf-submit-pay-btn" class="btn btn--primary lwf-submit-pay-btn">
-            <span id="lwf-submit-pay-text">Secure Booking — $70 USD &rarr;</span>
+            <span id="lwf-submit-pay-text">Secure Booking — $82 USD &rarr;</span>
           </button>
         </div>
 
@@ -1104,7 +1104,7 @@ const CMB_QUICK_FARE_CHIPS = [
         </div>
 
         <p class="lwf-security-note">
-          Processed securely in LKR equivalent (<strong id="lwf-modal-lkr-note">LKR 23,282</strong>) via Dialog Genie Business IPG (Dialog Finance PLC, Sri Lanka). 100% refund to original card if cancelled &ge;24h before pickup (5–7 working days). LankaWayfinder Pvt Ltd • Domicile: Sri Lanka • <a href="/terms-and-conditions/" target="_blank" rel="noopener noreferrer" style="color:#8A4F04;text-decoration:underline;font-weight:600;">Terms &amp; Cancellation Policy</a>.
+          Processed securely in LKR equivalent (<strong id="lwf-modal-lkr-note">LKR 27,304</strong>) via Dialog Genie Business IPG (Dialog Finance PLC, Sri Lanka). 100% refund to original card if cancelled &ge;24h before pickup (5–7 working days). LankaWayfinder Pvt Ltd • Domicile: Sri Lanka • <a href="/terms-and-conditions/" target="_blank" rel="noopener noreferrer" style="color:#8A4F04;text-decoration:underline;font-weight:600;">Terms &amp; Cancellation Policy</a>.
         </p>
       </form>
     </div>
@@ -1114,7 +1114,7 @@ const CMB_QUICK_FARE_CHIPS = [
   <div id="uber-mobile-sticky-bar" class="uber-mobile-sticky-bar" aria-live="polite">
     <div class="uber-sticky-info">
       <span id="uber-sticky-route" class="uber-sticky-route">CMB Airport Transfer</span>
-      <strong id="uber-sticky-price" class="uber-sticky-price">From $28 USD</strong>
+      <strong id="uber-sticky-price" class="uber-sticky-price">From $26 USD</strong>
     </div>
     <button type="button" id="uber-sticky-cta" class="uber-sticky-cta">
       Choose Route &uarr;
@@ -1340,6 +1340,9 @@ const CMB_QUICK_FARE_CHIPS = [
     }
   ];
 
+  const TRANSFER_LONG_HAUL_BREAK_KM = 200;
+  const TRANSFER_HILL_COUNTRY_MIN_MINS = 240;
+
   const VEHICLE_TIERS: Record<
     string,
     {
@@ -1349,15 +1352,31 @@ const CMB_QUICK_FARE_CHIPS = [
       maxBags: number;
       baseTransferUsd: number;
       perKmUsd: number;
+      longHaulPerKmUsd: number;
+      hillCountryBufferUsd: number;
       dailyMultiDayUsd: number;
       extraKmUsd: number;
     }
   > = {
-    compact: { label: "Economy Compact Car", models: "Suzuki WagonR / Axia", maxPax: 2, maxBags: 2, baseTransferUsd: 20, perKmUsd: 0.25, dailyMultiDayUsd: 60, extraKmUsd: 0.35 },
-    sedan: { label: "Comfort Hybrid Sedan", models: "Toyota Prius / Axio", maxPax: 3, maxBags: 3, baseTransferUsd: 24, perKmUsd: 0.31, dailyMultiDayUsd: 80, extraKmUsd: 0.40 },
-    minivan: { label: "Executive KDH Mini-Van", models: "Toyota KDH Flat-Roof", maxPax: 6, maxBags: 6, baseTransferUsd: 34, perKmUsd: 0.39, dailyMultiDayUsd: 115, extraKmUsd: 0.50 },
-    hiace: { label: "Grand High-Roof KDH Van", models: "Toyota KDH High-Roof", maxPax: 9, maxBags: 10, baseTransferUsd: 40, perKmUsd: 0.45, dailyMultiDayUsd: 130, extraKmUsd: 0.55 }
+    compact: { label: "Economy Compact Car", models: "Suzuki WagonR / Axia", maxPax: 2, maxBags: 2, baseTransferUsd: 18, perKmUsd: 0.37, longHaulPerKmUsd: 0.50, hillCountryBufferUsd: 10, dailyMultiDayUsd: 60, extraKmUsd: 0.35 },
+    sedan: { label: "Comfort Hybrid Sedan", models: "Toyota Prius / Axio", maxPax: 3, maxBags: 3, baseTransferUsd: 20, perKmUsd: 0.42, longHaulPerKmUsd: 0.56, hillCountryBufferUsd: 12, dailyMultiDayUsd: 80, extraKmUsd: 0.40 },
+    minivan: { label: "Executive KDH Mini-Van", models: "Toyota KDH Flat-Roof", maxPax: 6, maxBags: 6, baseTransferUsd: 25, perKmUsd: 0.46, longHaulPerKmUsd: 0.60, hillCountryBufferUsd: 15, dailyMultiDayUsd: 115, extraKmUsd: 0.50 },
+    hiace: { label: "Grand High-Roof KDH Van", models: "Toyota KDH High-Roof", maxPax: 9, maxBags: 10, baseTransferUsd: 31, perKmUsd: 0.52, longHaulPerKmUsd: 0.66, hillCountryBufferUsd: 18, dailyMultiDayUsd: 130, extraKmUsd: 0.55 }
   };
+
+  function calculateClientTransferFareUsd(
+    spec: { baseTransferUsd: number; perKmUsd: number; longHaulPerKmUsd: number; hillCountryBufferUsd: number },
+    km: number,
+    mins = 0
+  ): number {
+    const band1Km = Math.min(km, TRANSFER_LONG_HAUL_BREAK_KM);
+    const band2Km = Math.max(0, km - TRANSFER_LONG_HAUL_BREAK_KM);
+    const hillBuffer =
+      km <= TRANSFER_LONG_HAUL_BREAK_KM && mins >= TRANSFER_HILL_COUNTRY_MIN_MINS
+        ? spec.hillCountryBufferUsd
+        : 0;
+    return Math.round(spec.baseTransferUsd + band1Km * spec.perKmUsd + band2Km * spec.longHaulPerKmUsd + hillBuffer);
+  }
 
   let usdToLkr = DEFAULT_USD_TO_LKR;
   const MULTIDAY_INCLUDED_KM_PER_DAY = 125;
@@ -4333,9 +4352,9 @@ const CMB_QUICK_FARE_CHIPS = [
           const tierExtraKmUsd = multidayExcessKm > 0 ? Math.round(multidayExcessKm * spec.extraKmUsd) : 0;
           tierUsd = Math.round(spec.dailyMultiDayUsd * tourDays) + tierExtraKmUsd;
         } else {
-          tierUsd = Math.round(spec.baseTransferUsd + distanceKm * spec.perKmUsd);
+          tierUsd = calculateClientTransferFareUsd(spec, distanceKm, durationMins);
           if (isRoundTripActive) {
-            tierUsd = Math.round(tierUsd * 1.9); // 10% round-trip discount
+            tierUsd = Math.round(tierUsd * 1.9); // 10% return-leg discount (5% off round-trip)
           }
         }
         const tierLkr = Math.round(tierUsd * usdToLkr);
@@ -4344,9 +4363,7 @@ const CMB_QUICK_FARE_CHIPS = [
       });
 
       const selectedSpec = VEHICLE_TIERS[vehicleKey] || VEHICLE_TIERS.sedan;
-      const oneWaySelectedUsd = Math.round(
-        selectedSpec.baseTransferUsd + distanceKm * selectedSpec.perKmUsd
-      );
+      const oneWaySelectedUsd = calculateClientTransferFareUsd(selectedSpec, distanceKm, durationMins);
       const multidayBaseSelectedUsd = Math.round(selectedSpec.dailyMultiDayUsd * tourDays);
       const multidayExtraSelectedUsd =
         tripMode === "multiday" && multidayExcessKm > 0 ? Math.round(multidayExcessKm * selectedSpec.extraKmUsd) : 0;
@@ -4667,7 +4684,7 @@ const CMB_QUICK_FARE_CHIPS = [
           mobileStickyCta.dataset.ready = "false";
         } else {
           mobileStickyRoute.textContent = "CMB Airport Fixed Transfers";
-          mobileStickyPrice.textContent = "From $28 USD";
+          mobileStickyPrice.textContent = "From $26 USD";
           mobileStickyCta.textContent = "Choose Route ↑";
           mobileStickyCta.dataset.ready = "false";
         }

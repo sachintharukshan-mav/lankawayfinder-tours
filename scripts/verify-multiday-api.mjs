@@ -873,9 +873,86 @@ async function runSuite() {
       assert.equal(transferRes.status, 200);
       const transferJson = await transferRes.json();
       const transferRow = await d1.prepare("SELECT * FROM bookings WHERE booking_id = ?").bind(transferJson.bookingId).first();
-      assert.equal(transferRow.total_usd, 133);
+      assert.equal(transferRow.total_usd, 156);
       assert.equal(transferRow.is_round_trip, 1);
       assert.equal(transferRow.waypoint_label, "Direct Express Transfer");
+
+      // Verify 2-band long-haul (>200 km) & >4h Hill-Country buffer transfer pricing via mocked Google Routes API
+      const prevFetchForTransfer = globalThis.fetch;
+      globalThis.fetch = async (url, init) => {
+        if (String(url).includes("routes.googleapis.com")) {
+          const reqBody = JSON.parse(init?.body || "{}");
+          const dLat = reqBody?.destination?.location?.latLng?.latitude;
+          if (Math.abs(dLat - 9.3133) < 0.05) {
+            return new Response(
+              JSON.stringify({ routes: [{ distanceMeters: 307000, duration: "20700s" }] }),
+              { status: 200, headers: { "Content-Type": "application/json" } }
+            );
+          }
+          return new Response(
+            JSON.stringify({ routes: [{ distanceMeters: 168000, duration: "17100s" }] }),
+            { status: 200, headers: { "Content-Type": "application/json" } }
+          );
+        }
+        return prevFetchForTransfer(url, init);
+      };
+      try {
+        const longHaulCompactRes = await createPaymentHandler.onRequestPost({
+          request: makeMapsPostRequest("/api/create-payment", {
+            tripMode: "transfer",
+            vehicleTier: "compact",
+            passengers: 2,
+            pickupDate: getColomboDateOffset(13),
+            pickupTime: "08:00",
+            originKey: "cmb-airport",
+            originName: "Bandaranaike Int'l Airport (CMB)",
+            pickupLat: 7.1808,
+            pickupLng: 79.8841,
+            destName: "Puthukkudiyiruppu",
+            destLat: 9.3133,
+            destLng: 80.6928,
+            distanceKm: 307,
+            chargeUsd: 146,
+            customerName: "Diaspora Guest",
+            customerEmail: "diaspora@example.com",
+            customerPhone: "+14165550199"
+          }),
+          env: { ...env, GOOGLE_MAPS_SERVER_KEY: "test_key_longhaul" }
+        });
+        assert.equal(longHaulCompactRes.status, 200, "307 km Puthukkudiyiruppu Compact must price at $146 USD");
+        const longHaulCompactJson = await longHaulCompactRes.json();
+        const longHaulCompactRow = await d1.prepare("SELECT total_usd FROM bookings WHERE booking_id = ?").bind(longHaulCompactJson.bookingId).first();
+        assert.equal(longHaulCompactRow.total_usd, 146);
+
+        const hillRes = await createPaymentHandler.onRequestPost({
+          request: makeMapsPostRequest("/api/create-payment", {
+            tripMode: "transfer",
+            vehicleTier: "sedan",
+            passengers: 2,
+            pickupDate: getColomboDateOffset(14),
+            pickupTime: "09:00",
+            originKey: "cmb-airport",
+            originName: "Bandaranaike Int'l Airport (CMB)",
+            pickupLat: 7.1808,
+            pickupLng: 79.8841,
+            destName: "Nuwara Eliya",
+            destLat: 6.9497,
+            destLng: 80.7891,
+            distanceKm: 168,
+            chargeUsd: 103,
+            customerName: "Hill Country Guest",
+            customerEmail: "hill@example.com",
+            customerPhone: "+447700900123"
+          }),
+          env: { ...env, GOOGLE_MAPS_SERVER_KEY: "test_key_hill" }
+        });
+        assert.equal(hillRes.status, 200, "Nuwara Eliya (168 km, 285 mins) must include +$12 hill-country buffer ($103 Sedan)");
+        const hillJson = await hillRes.json();
+        const hillRow = await d1.prepare("SELECT total_usd FROM bookings WHERE booking_id = ?").bind(hillJson.bookingId).first();
+        assert.equal(hillRow.total_usd, 103);
+      } finally {
+        globalThis.fetch = prevFetchForTransfer;
+      }
 
       const transferAdminEmail = sentEmails.find((e) => e.subject.includes(transferJson.bookingId));
       assert.ok(transferAdminEmail, "Transfer admin email should be dispatched");
