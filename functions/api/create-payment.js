@@ -609,7 +609,7 @@ export async function onRequestPost(context) {
     }
 
     const customerName = String(body.customerName || "").trim();
-    const customerEmail = String(body.customerEmail || "").trim();
+    const customerEmail = String(body.customerEmail || "").replace(/[\s\u00A0\u200B-\u200D\uFEFF]+/g, "");
     const customerPhone = String(body.customerPhone || "").trim();
     const pickupDate = String(body.pickupDate || "").trim();
     const pickupTime = String(body.pickupTime || "09:00").trim() || "09:00";

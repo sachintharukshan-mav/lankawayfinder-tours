@@ -809,6 +809,10 @@ const CMB_QUICK_FARE_CHIPS = [
               placeholder="e.g. david@example.com"
               required
               autocomplete="email"
+              inputmode="email"
+              autocapitalize="none"
+              autocorrect="off"
+              spellcheck="false"
             />
             <div class="lwf-error-msg" role="alert">Please enter a valid email address.</div>
           </div>
@@ -6145,11 +6149,44 @@ const CMB_QUICK_FARE_CHIPS = [
       }
     });
 
+    const sanitizeEmailValue = (raw: string) => raw.replace(/[\s\u00A0\u200B-\u200D\uFEFF]+/g, "");
+    const isValidBookingEmail = (email: string) =>
+      email.length > 0 && email.length <= 254 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+
+    const custNameInput = document.getElementById("cust-name") as HTMLInputElement | null;
+    const custEmailInput = document.getElementById("cust-email") as HTMLInputElement | null;
+
+    custNameInput?.addEventListener("input", () => {
+      if (custNameInput.value.trim()) {
+        custNameInput.classList.remove("user-invalid-fallback");
+        if (!checkoutAlert.hidden) checkoutAlert.hidden = true;
+      }
+    });
+
+    custEmailInput?.addEventListener("blur", () => {
+      const cleaned = sanitizeEmailValue(custEmailInput.value);
+      if (cleaned !== custEmailInput.value) {
+        custEmailInput.value = cleaned;
+      }
+      if (isValidBookingEmail(cleaned) && custEmailInput.checkValidity()) {
+        custEmailInput.classList.remove("user-invalid-fallback");
+      }
+    });
+
+    custEmailInput?.addEventListener("input", () => {
+      const cleaned = sanitizeEmailValue(custEmailInput.value);
+      if (isValidBookingEmail(cleaned)) {
+        custEmailInput.classList.remove("user-invalid-fallback");
+        if (!checkoutAlert.hidden) checkoutAlert.hidden = true;
+      }
+    });
+
     custPhoneInput?.addEventListener("input", () => {
       detectCountryFromPhonePrefix(custPhoneInput.value);
       if (countSubscriberPhoneDigits(custPhoneInput.value, selectedCountry) >= 6) {
         custPhoneInput.classList.remove("user-invalid-fallback");
         phoneComboEl?.classList.remove("user-invalid-fallback");
+        if (!checkoutAlert.hidden) checkoutAlert.hidden = true;
       }
     });
 
@@ -6190,15 +6227,26 @@ const CMB_QUICK_FARE_CHIPS = [
       let firstInvalidEl: HTMLElement | null = null;
       let validationMessage = "";
 
-      if (!nameEl.value.trim()) {
+      const cleanedName = nameEl.value.trim();
+      if (cleanedName !== nameEl.value) nameEl.value = cleanedName;
+      if (!cleanedName) {
         nameEl.classList.add("user-invalid-fallback");
-        if (!firstInvalidEl) firstInvalidEl = nameEl;
+        if (!firstInvalidEl) {
+          firstInvalidEl = nameEl;
+          validationMessage = "Please enter your full name for your invoice and airport paging board.";
+        }
       } else {
         nameEl.classList.remove("user-invalid-fallback");
       }
-      if (!emailEl.value.trim() || !emailEl.checkValidity()) {
+
+      const cleanedEmail = sanitizeEmailValue(emailEl.value);
+      if (cleanedEmail !== emailEl.value) emailEl.value = cleanedEmail;
+      if (!isValidBookingEmail(cleanedEmail) || !emailEl.checkValidity()) {
         emailEl.classList.add("user-invalid-fallback");
-        if (!firstInvalidEl) firstInvalidEl = emailEl;
+        if (!firstInvalidEl) {
+          firstInvalidEl = emailEl;
+          validationMessage = "Please enter a valid email address (e.g. name@gmail.com) so we can email your booking voucher.";
+        }
       } else {
         emailEl.classList.remove("user-invalid-fallback");
       }
@@ -6207,12 +6255,16 @@ const CMB_QUICK_FARE_CHIPS = [
       if (!phoneEl.value.trim() || subscriberPhoneDigits < 6) {
         phoneEl.classList.add("user-invalid-fallback");
         phoneComboEl?.classList.add("user-invalid-fallback");
+        const phoneErrText = !phoneEl.value.trim()
+          ? "Please enter your WhatsApp contact number."
+          : "Please enter a valid WhatsApp number (at least 6 subscriber digits).";
         if (custPhoneError) {
-          custPhoneError.textContent = !phoneEl.value.trim()
-            ? "Please enter your WhatsApp contact number."
-            : "Please enter a valid WhatsApp number (at least 6 subscriber digits).";
+          custPhoneError.textContent = phoneErrText;
         }
-        if (!firstInvalidEl) firstInvalidEl = phoneEl;
+        if (!firstInvalidEl) {
+          firstInvalidEl = phoneEl;
+          validationMessage = phoneErrText;
+        }
       } else {
         phoneEl.classList.remove("user-invalid-fallback");
         phoneComboEl?.classList.remove("user-invalid-fallback");
@@ -6352,7 +6404,13 @@ const CMB_QUICK_FARE_CHIPS = [
         });
         checkoutAlert.textContent = computedReason;
         checkoutAlert.hidden = false;
-        firstInvalidEl.focus();
+        const focusWrap = firstInvalidEl.closest(".lwf-field") || firstInvalidEl;
+        focusWrap.scrollIntoView({ behavior: "smooth", block: "center" });
+        try {
+          firstInvalidEl.focus({ preventScroll: true });
+        } catch {
+          firstInvalidEl.focus();
+        }
         return;
       }
 
