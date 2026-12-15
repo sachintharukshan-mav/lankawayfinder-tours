@@ -5048,9 +5048,16 @@ const CMB_QUICK_FARE_CHIPS = [
     });
 
     // Mobile Sticky Bottom Booking Bar interaction + visibility sync
+    const primaryCtaBox = (openCheckoutBtn?.closest(".uber-primary-action") as HTMLElement | null) || openCheckoutBtn;
     let isPrimaryCtaInView = true;
     function syncMobileStickyVisibility() {
       if (!mobileStickyBar) return;
+      if (primaryCtaBox) {
+        const rect = primaryCtaBox.getBoundingClientRect();
+        if (rect.height > 0) {
+          isPrimaryCtaInView = rect.top < window.innerHeight - 24 && rect.bottom > 24;
+        }
+      }
       const dialogOpen = Boolean(checkoutDialog?.open);
       const overlayOpen =
         !fromDropdown.hidden ||
@@ -5060,15 +5067,27 @@ const CMB_QUICK_FARE_CHIPS = [
       const shouldShow = !isPrimaryCtaInView && !dialogOpen && !overlayOpen;
       mobileStickyBar.classList.toggle("is-visible", shouldShow);
     }
-    if (mobileStickyBar && openCheckoutBtn && typeof IntersectionObserver !== "undefined") {
-      const stickyObserver = new IntersectionObserver(
-        (entries) => {
-          isPrimaryCtaInView = Boolean(entries[0]?.isIntersecting);
+    if (mobileStickyBar && primaryCtaBox) {
+      if (typeof IntersectionObserver !== "undefined") {
+        const stickyObserver = new IntersectionObserver(
+          (entries) => {
+            isPrimaryCtaInView = Boolean(entries[0]?.isIntersecting);
+            syncMobileStickyVisibility();
+          },
+          { threshold: 0.05 }
+        );
+        stickyObserver.observe(primaryCtaBox);
+      }
+      let stickyScrollRaf = 0;
+      const scheduleStickySync = () => {
+        if (stickyScrollRaf) return;
+        stickyScrollRaf = window.requestAnimationFrame(() => {
+          stickyScrollRaf = 0;
           syncMobileStickyVisibility();
-        },
-        { threshold: 0.15 }
-      );
-      stickyObserver.observe(openCheckoutBtn);
+        });
+      };
+      window.addEventListener("scroll", scheduleStickySync, { passive: true });
+      window.addEventListener("resize", scheduleStickySync, { passive: true });
       checkoutDialog?.addEventListener("close", syncMobileStickyVisibility);
       if (typeof MutationObserver !== "undefined") {
         const overlayObserver = new MutationObserver(syncMobileStickyVisibility);
@@ -5076,6 +5095,7 @@ const CMB_QUICK_FARE_CHIPS = [
           if (el) overlayObserver.observe(el, { attributes: true, attributeFilter: ["hidden"] });
         });
       }
+      syncMobileStickyVisibility();
     }
     mobileStickyCta?.addEventListener("click", () => {
       if (mobileStickyCta.dataset.ready === "true") {
@@ -7891,7 +7911,8 @@ const CMB_QUICK_FARE_CHIPS = [
     display: none !important;
   }
 
-  .sr-only {
+  .sr-only,
+  .visually-hidden {
     position: absolute;
     width: 1px;
     height: 1px;
@@ -7899,8 +7920,11 @@ const CMB_QUICK_FARE_CHIPS = [
     margin: -1px;
     overflow: hidden;
     clip: rect(0, 0, 0, 0);
+    clip-path: inset(50%);
     white-space: nowrap;
     border: 0;
+    opacity: 0;
+    pointer-events: none;
   }
 
   .bar-icon-wrap {
@@ -9295,6 +9319,7 @@ const CMB_QUICK_FARE_CHIPS = [
   }
 
   .uber-v-card {
+    position: relative;
     display: flex;
     align-items: center;
     gap: 0.95rem;
@@ -9304,6 +9329,11 @@ const CMB_QUICK_FARE_CHIPS = [
     border-radius: 14px;
     cursor: pointer;
     transition: all 0.15s ease;
+  }
+
+  .uber-v-card:has(input:focus-visible) {
+    outline: 2px solid #DC8B19;
+    outline-offset: 2px;
   }
 
   .uber-v-card:hover {
@@ -9371,6 +9401,7 @@ const CMB_QUICK_FARE_CHIPS = [
   }
 
   .uber-v-pricing {
+    flex-shrink: 0;
     text-align: right;
     display: flex;
     flex-direction: column;
@@ -10992,8 +11023,10 @@ const CMB_QUICK_FARE_CHIPS = [
       border-radius: 12px;
     }
     .uber-v-img {
+      display: block;
       width: 58px;
       height: 42px;
+      object-fit: cover;
       border-radius: 6px;
     }
     .uber-v-head {
