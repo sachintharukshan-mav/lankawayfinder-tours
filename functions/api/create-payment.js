@@ -1092,7 +1092,7 @@ export async function onRequestPost(context) {
       (isCmbAirportOrigin && /^bandaranaike|^cmb\b|^colombo airport/i.test(rawPickupDetail));
     const pickupDetail = isGenericOriginEcho
       ? isCmbAirportOrigin
-        ? "CMB International Arrivals Canopy (Meet & Greet)"
+        ? "BIA Arrival Lounge — Meet & Greet (Paging Area)"
         : effectiveOriginName
       : rawPickupDetail;
     const dropoffDetail =

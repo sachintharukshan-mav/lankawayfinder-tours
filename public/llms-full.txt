@@ -341,7 +341,7 @@ Return Pickup Date & Time ✓ 10% Round-Trip Discount Applied Remove return Done
 See prices → Popular CMB Routes (Tap for Instant Fare): Negombo **$26** Colombo City **$34** Bentota **$65** Kandy **$68** Sigiriya **$82** Galle **$84** Mirissa **$95** Ella **$108** **35 km Airport Dispatch Rule:** Point-to-Point transfers must start or end within 35 km of Bandaranaike International Airport (CMB / Katunayake / Negombo / Colombo). For routes where neither Pickup nor Drop-off is in the CMB Airport zone, set Drop-off to CMB Airport or switch to **Multi-Day Private Chauffeur**.
 Set Drop-off to CMB Airport → Switch to Multi-Day → **Multi-Day Private Chauffeur Touring Planner (3–14 Days)** Day 1 is the date your chauffeur picks you up (CMB Airport or a Sri Lanka hotel). Enter where you stay each night below. Your price includes fuel, driver's food & accommodation, tolls, and vehicle parking charges. Start Date (Day 1) Tour End Date Select Start & End Dates (3–14 Days) Reset Tour Quick Presets: Custom Blank 5-Day Hills & Heritage 7-Day Classic Loop 10-Day Island Explorer Round-trip return to Day 1 Pickup Day 1 Pickup Point
 Where your driver meets you on **Day 1** — defaults to CMB Airport; change to a Colombo/Negombo hotel if already in Sri Lanka.
-Pickup Driver Meet ✕ Meet & Greet at CMB Arrivals Canopy • Leg to Day 1 calculated from here 📍 Map
+Pickup Driver Meet ✕ Meet & Greet at BIA Arrival Lounge • Leg to Day 1 calculated from here 📍 Map
 Step 1: Choose your **Start Date (Day 1)** and **Tour End Date** above (3–14 days) — or click a Quick Preset to auto-fill sample stops.
 — 3 4 5 6 7 8 9 10 11 12 13 14 Pickup → Drop-off **CMB Airport → Enter destination** Highway Route **Enter your exact drop-off hotel or address above** Est. Distance **—** Typical Drive Time **—**
 ### Select Your Private Vehicle
@@ -350,7 +350,7 @@ Fixed all-inclusive transfer fare: AC vehicle, licensed driver, fuel, expressway
 - **Fuel** (for your full transfer route)
 - **Expressway & highway tolls**
 - **Airport & vehicle parking charges**
-- **CMB Meet & Greet** (90-min flight wait / 30-min hotels)
+- **BIA Arrival Lounge Meet & Greet** (name board • 90-min free wait)
 **Not included**
 Additional unbooked sightseeing stops or detours outside your route, optional child/booster seats unless requested, and optional tips. This is a direct private transport transfer only.
 **Included in the price**
@@ -361,7 +361,7 @@ Additional unbooked sightseeing stops or detours outside your route, optional ch
 - **Vehicle parking charges**
 **Not included**
 Anything other than the items listed on the left is **not included** (such as your own hotels, meals, sightseeing tickets, safari jeeps, train tickets, or tips).
-Selected: Comfort Hybrid Sedan (Enter destination above) **—** Enter your exact hotel, villa, or address above for live fare ✓ Fuel, expressway tolls, CMB parking & 90-min wait included Tap a Popular Route or Enter Drop-off Above &uarr; VISA Mastercard AMEX 🔒 256-Bit SSL 🔄 Free 24h Refund 🏢 **LankaWayfinder Pvt Ltd** • Katunayake (0 km) Direct Dispatch •
+Selected: Comfort Hybrid Sedan (Enter destination above) **—** Enter your exact hotel, villa, or address above for live fare ✓ BIA Arrival Lounge Meet & Greet • Fuel, tolls & 90-min wait included Tap a Popular Route or Enter Drop-off Above &uarr; VISA Mastercard AMEX 🔒 256-Bit SSL 🔄 Free 24h Refund 🏢 **LankaWayfinder Pvt Ltd** • Katunayake (0 km) Direct Dispatch •
 Questions before booking?
 [Ask CMB Dispatch on WhatsApp](https://wa.me/94774052202?text=Hi%20LankaWayfinder!%20I%20have%20a%20question%20about%20a%20Colombo%20Airport%20(CMB)%20private%20transfer.) Pickup: CMB Airport Drop-off: Not selected
 ✓ Live Google Routes • ✓ CMB Connected • ✓ Highway Tolls Included
@@ -373,7 +373,8 @@ Road Map Satellite **All-Inclusive Fixed Fare:** No hidden airport parking fees,
 ### Complete Your Transfer Details
 **CMB Airport → Sigiriya (Comfort Hybrid Sedan)** 148 km • ~3 hrs 15 mins • 2 Passengers • All-Inclusive
 ✎ Edit Route / Date / Time
-**$82 USD** Settled as LKR 27,304 • All-Inclusive CMB Airport Transfer **From $26 USD**
+**$82 USD** Settled as LKR 27,304 • All-Inclusive **📍 Meeting Point: BIA Arrival Lounge** — Your driver meets & greets you inside the Arrival Lounge with a LankaWayfinder paging board bearing your name (90-min free wait from touchdown).
+CMB Airport Transfer **From $26 USD**
 Choose Route &uarr;
 ## Hire a Private Car or Van with Driver in Sri Lanka
 
@@ -406,7 +407,7 @@ We do NOT sell hotels or entry tickets. Only the vehicle, driver, fuel, driver's
 - Includes fuel (125 km/day averaged), tolls, parking & driver's food/accommodation
 **Chauffeur Dispatch Note** Around ~$13/person per day when split across 8 travelers—cheaper and safer than booking multiple tuk-tuks or taxis. Vehicle + Driver Only 8–10 Suitcase Hold Zero Spice-Garden Kickbacks 5 Days $650 • 7 Days $910 $130 / day Plan & Book → Point-to-Point & Airport Express From $26 – $108 4.98 (512) • CMB Airport ↔ Galle, Mirissa, Sigiriya, Kandy, Ella
 ### [Instant Map Booking — CMB Airport Transfers](https://lankawayfinder.tours/getting-around/#uber-map-booking)
-1–9 Passengers (Compact / Sedan / Van) Meet & Greet at CMB Arrivals Canopy
+1–9 Passengers (Compact / Sedan / Van) Meet & Greet at BIA Arrival Lounge
 
 - Skip PickMe/Uber airport cancellations & off-meter cash surcharges
 - Fixed all-inclusive highway fares calculated live on our booking engine
@@ -476,7 +477,7 @@ Fixed expressway rates for CMB Airport ↔ Colombo, Galle, Mirissa, Sigiriya, Ka
 How our private chauffeur network solves luggage security during safaris and scenic train rides.
 ### Air-Conditioned Highway Dispatch
 
-Your private chauffeur meets you at CMB Bandaranaike International Airport Arrivals Canopy or your city hotel lobby in a clean, insured vehicle with cold bottled water and luggage assistance.
+Your private chauffeur meets and greets you inside the BIA Arrival Lounge (Bandaranaike International Airport) or your city hotel lobby in a clean, insured vehicle with cold bottled water and luggage assistance.
 ### Secure Gate Luggage Custody
 
 When transferring between destinations (such as Ella to Mirissa via Udawalawe Safari, or Kandy to Ella by scenic train), your heavy baggage remains safely locked in the vehicle while you enjoy the excursion.
@@ -645,7 +646,7 @@ Pettah spice quarter street logistics, Dutch Hospital colonial architecture, and
 | [Sigiriya & Minneriya](https://lankawayfinder.tours/sigiriya-minneriya/) | Cultural Triangle & Elephant Gathering Hub | 06:30 AM (Sigiriya) • 03:00 PM (Minneriya) | Sigiriya Western Water Gate, Moragaswewa Gate, Kaudulla Entry | 3.5 hours from Colombo Airport via Kurunegala highway connection. |
 | [Ella Hill Country](https://lankawayfinder.tours/ella-hill-country/) | Highland Tea Valleys & Mountain Passes | 07:00 AM – 11:30 AM | Demodara Viaduct Path, Ravana Fall Valley, Ella Main Street Desk | Chauffeurs meet you with luggage at Ella or Nanu Oya station after you take the observation car train. |
 | [Mirissa & Galle](https://lankawayfinder.tours/mirissa-galle/) | Southern Bastions & Deep-Water Pelagics | 06:15 AM (Boats) • 04:30 PM (Fort Ramparts) | Mirissa Commercial Fisheries Pier 2, Galle Old Gate | Direct 120-minute highway run from Colombo Airport via Southern Expressway (E01). |
-| [Colombo & CMB](https://lankawayfinder.tours/colombo-cmb/) | Capital Port City & Airport Transit Logistics | 08:30 AM – 12:00 PM or 05:00 PM | CMB Arrivals Canopy, Colombo Fort Station, Dutch Hospital Precinct | Highway ticket desks are integrated directly into all chauffeur dispatch bookings. |
+| [Colombo & CMB](https://lankawayfinder.tours/colombo-cmb/) | Capital Port City & Airport Transit Logistics | 08:30 AM – 12:00 PM or 05:00 PM | BIA Arrival Lounge (CMB), Colombo Fort Station, Dutch Hospital Precinct | Highway ticket desks are integrated directly into all chauffeur dispatch bookings. |
 
 ---
 <!-- source: https://lankawayfinder.tours/where-to-stay/ | markdown: https://lankawayfinder.tours/where-to-stay.md -->
@@ -976,7 +977,7 @@ Last updated: 2026-11-23
 By **LankaWayfinder Dispatch Team** • Updated 2026-11-23
 
 Pettah spice quarter street logistics, Dutch Hospital colonial architecture, and 24-hour airport transfers.
-**Optimal Hours:** 08:30 AM – 12:00 PM or 05:00 PM **Key Access Gates:** CMB Arrivals Canopy, Colombo Fort Station, Dutch Hospital Precinct **Transfer Sync:** Highway ticket desks are integrated directly into all chauffeur dispatch bookings.
+**Optimal Hours:** 08:30 AM – 12:00 PM or 05:00 PM **Key Access Gates:** BIA Arrival Lounge (CMB), Colombo Fort Station, Dutch Hospital Precinct **Transfer Sync:** Highway ticket desks are integrated directly into all chauffeur dispatch bookings.
 ## Connecting Private Road Transfers with Colombo & CMB
 
 If you are connecting this tour with a private chauffeur transfer between hotels, your luggage remains safely locked inside our vehicle at the national park gate or train station while you complete your game drive or rail segment.
@@ -1468,7 +1469,7 @@ Your driver will exit CMB Airport onto the Katunayake Expressway (E03), connect 
 Total driving time is approximately **3 hours 15 minutes** under normal conditions.
 ### Pre-Book CMB Airport to Sigiriya Private Transfer
 
-Air-conditioned Toyota sedan ($82) or KDH van ($93) with verified driver meeting you at Arrivals canopy. Fixed rate, all expressway tolls included.
+Air-conditioned Toyota sedan ($82) or KDH van ($93) with verified driver meeting and greeting you inside the BIA Arrival Lounge. Fixed rate, all expressway tolls included.
 [Book CMB Airport Transfer Online](https://lankawayfinder.tours/getting-around/#uber-map-booking)
 ## Frequently Asked Questions
 ### Can the driver stop at Dambulla Cave Temple on the way to Sigiriya?
@@ -1529,7 +1530,7 @@ Sri Lanka's expressway network has dramatically shortened travel times from the 
 - **CMB → Kandy:** 105 km • 3 to 3.5 hours via Central Expressway (E04) and A1 highway.
 ### Pre-Book Your CMB Airport Transfer
 
-Flight-tracked arrival pickup, air-conditioned vehicle, highway expressway tolls included, with 24/7 meet-and-greet in the arrivals hall and guaranteed flat pricing direct on LankaWayfinder.tours.
+Flight-tracked arrival pickup, air-conditioned vehicle, highway expressway tolls included, with 24/7 meet-and-greet inside the BIA Arrival Lounge and guaranteed flat pricing direct on LankaWayfinder.tours.
 [Book CMB Airport Transfer Online](https://lankawayfinder.tours/getting-around/#uber-map-booking)
 ## Frequently Asked Questions
 ### Is it safe to take a taxi from CMB airport late at night?
@@ -2629,13 +2630,13 @@ Canonical: https://lankawayfinder.tours/colombo-airport-to-galle-transfer/
 Last updated: 2026-12-15
 
 Non-stop private car ($84 Hybrid Sedan / $74 Compact) or van ($95 Executive KDH Van) from CMB Arrivals straight down the E03 & E01 Southern Expressway to Galle Fort, Unawatuna, or Thalpe—all tolls and 90-min flight wait included.
-✓ Sedan $84 • Van $95 (All-Inclusive) ✓ 152 km • ~2 hrs 10 mins ✓ 90-Min Free Flight-Tracked Wait ✓ Free 24h Refund • Visa / Mastercard / Amex ✓ Direct Katunayake Dispatch (LankaWayfinder Pvt Ltd) Live Google Maps Exact-Hotel Quote Visa • Mastercard • Amex • Free 24h Cancellation 90-Min Free CMB Wait • Fuel & Expressway Tolls Included Point-to-Point Transfer CMB Arrival / Departure Multi-Day Private Chauffeur Island-Wide (3–14 Days) Reset From & To From Google Maps Location Search CMB Connected ⇄ To Google Maps Location Search All Sri Lanka Pickup date & time Thu, Nov 12 • 10:00 AM Thu, Nov 12 • 10:00 AM Select Pickup Date & Time (Sri Lanka UTC+5:30) Pickup Date Pickup Time Today Tomorrow Done ✓ + Add return (10% off)
+✓ Sedan $84 • Van $95 (All-Inclusive) ✓ 152 km • ~2 hrs 10 mins ✓ Meet & Greet Inside BIA Arrival Lounge (90-Min Free Wait) ✓ Free 24h Refund • Visa / Mastercard / Amex ✓ Direct Katunayake Dispatch (LankaWayfinder Pvt Ltd) Live Google Maps Exact-Hotel Quote Visa • Mastercard • Amex • Free 24h Cancellation 90-Min Free CMB Wait • Fuel & Expressway Tolls Included Point-to-Point Transfer CMB Arrival / Departure Multi-Day Private Chauffeur Island-Wide (3–14 Days) Reset From & To From Google Maps Location Search CMB Connected ⇄ To Google Maps Location Search All Sri Lanka Pickup date & time Thu, Nov 12 • 10:00 AM Thu, Nov 12 • 10:00 AM Select Pickup Date & Time (Sri Lanka UTC+5:30) Pickup Date Pickup Time Today Tomorrow Done ✓ + Add return (10% off)
 Return Pickup Date & Time ✓ 10% Round-Trip Discount Applied Remove return Done ✓ Passengers
 **2**
 See prices → Popular CMB Routes (Tap for Instant Fare): Negombo **$26** Colombo City **$34** Bentota **$65** Kandy **$68** Sigiriya **$82** Galle **$84** Mirissa **$95** Ella **$108** **35 km Airport Dispatch Rule:** Point-to-Point transfers must start or end within 35 km of Bandaranaike International Airport (CMB / Katunayake / Negombo / Colombo). For routes where neither Pickup nor Drop-off is in the CMB Airport zone, set Drop-off to CMB Airport or switch to **Multi-Day Private Chauffeur**.
 Set Drop-off to CMB Airport → Switch to Multi-Day → **Multi-Day Private Chauffeur Touring Planner (3–14 Days)** Day 1 is the date your chauffeur picks you up (CMB Airport or a Sri Lanka hotel). Enter where you stay each night below. Your price includes fuel, driver's food & accommodation, tolls, and vehicle parking charges. Start Date (Day 1) Tour End Date Select Start & End Dates (3–14 Days) Reset Tour Quick Presets: Custom Blank 5-Day Hills & Heritage 7-Day Classic Loop 10-Day Island Explorer Round-trip return to Day 1 Pickup Day 1 Pickup Point
 Where your driver meets you on **Day 1** — defaults to CMB Airport; change to a Colombo/Negombo hotel if already in Sri Lanka.
-Pickup Driver Meet ✕ Meet & Greet at CMB Arrivals Canopy • Leg to Day 1 calculated from here 📍 Map
+Pickup Driver Meet ✕ Meet & Greet at BIA Arrival Lounge • Leg to Day 1 calculated from here 📍 Map
 Step 1: Choose your **Start Date (Day 1)** and **Tour End Date** above (3–14 days) — or click a Quick Preset to auto-fill sample stops.
 — 3 4 5 6 7 8 9 10 11 12 13 14 Pickup → Drop-off **CMB Airport → Enter destination** Highway Route **Enter your exact drop-off hotel or address above** Est. Distance **—** Typical Drive Time **—**
 ### Select Your Private Vehicle
@@ -2644,7 +2645,7 @@ Fixed all-inclusive transfer fare: AC vehicle, licensed driver, fuel, expressway
 - **Fuel** (for your full transfer route)
 - **Expressway & highway tolls**
 - **Airport & vehicle parking charges**
-- **CMB Meet & Greet** (90-min flight wait / 30-min hotels)
+- **BIA Arrival Lounge Meet & Greet** (name board • 90-min free wait)
 **Not included**
 Additional unbooked sightseeing stops or detours outside your route, optional child/booster seats unless requested, and optional tips. This is a direct private transport transfer only.
 **Included in the price**
@@ -2655,7 +2656,7 @@ Additional unbooked sightseeing stops or detours outside your route, optional ch
 - **Vehicle parking charges**
 **Not included**
 Anything other than the items listed on the left is **not included** (such as your own hotels, meals, sightseeing tickets, safari jeeps, train tickets, or tips).
-Selected: Comfort Hybrid Sedan (Enter destination above) **—** Enter your exact hotel, villa, or address above for live fare ✓ Fuel, expressway tolls, CMB parking & 90-min wait included Tap a Popular Route or Enter Drop-off Above &uarr; VISA Mastercard AMEX 🔒 256-Bit SSL 🔄 Free 24h Refund 🏢 **LankaWayfinder Pvt Ltd** • Katunayake (0 km) Direct Dispatch •
+Selected: Comfort Hybrid Sedan (Enter destination above) **—** Enter your exact hotel, villa, or address above for live fare ✓ BIA Arrival Lounge Meet & Greet • Fuel, tolls & 90-min wait included Tap a Popular Route or Enter Drop-off Above &uarr; VISA Mastercard AMEX 🔒 256-Bit SSL 🔄 Free 24h Refund 🏢 **LankaWayfinder Pvt Ltd** • Katunayake (0 km) Direct Dispatch •
 Questions before booking?
 [Ask CMB Dispatch on WhatsApp](https://wa.me/94774052202?text=Hi%20LankaWayfinder!%20I%20have%20a%20question%20about%20a%20Colombo%20Airport%20(CMB)%20private%20transfer.) Pickup: CMB Airport Drop-off: Not selected
 ✓ Live Google Routes • ✓ CMB Connected • ✓ Highway Tolls Included
@@ -2667,7 +2668,8 @@ Road Map Satellite **All-Inclusive Fixed Fare:** No hidden airport parking fees,
 ### Complete Your Transfer Details
 **CMB Airport → Sigiriya (Comfort Hybrid Sedan)** 148 km • ~3 hrs 15 mins • 2 Passengers • All-Inclusive
 ✎ Edit Route / Date / Time
-**$82 USD** Settled as LKR 27,304 • All-Inclusive CMB Airport Transfer **From $26 USD**
+**$82 USD** Settled as LKR 27,304 • All-Inclusive **📍 Meeting Point: BIA Arrival Lounge** — Your driver meets & greets you inside the Arrival Lounge with a LankaWayfinder paging board bearing your name (90-min free wait from touchdown).
+CMB Airport Transfer **From $26 USD**
 Choose Route &uarr;
 ## CMB Airport to Galle — Private Vehicle Fares
 
@@ -2689,19 +2691,23 @@ South Coast Drop-Off Galle Fort, Unawatuna & Thalpe
 Direct gate-to-gate drop-off inside Galle Fort UNESCO lanes, Unawatuna Beach, Dalawella, or Thalpe villas.
 ## How Your CMB Airport to Galle Pickup Works
 
-Direct private chauffeur dispatch outside Bandaranaike International Airport arrivals.
+Direct meet & greet inside the Bandaranaike International Airport (BIA) Arrival Lounge.
 ### Live Flight Tracking at CMB
 
 Share your arrival flight number at booking. Our Katunayake desk monitors Bandaranaike International Airport (CMB) arrivals in real time so your transfer to Galle adjusts automatically if your flight is delayed.
-### 90-Min Free Wait & Paging Board
+### Meet & Greet at the BIA Arrival Lounge
 
-Your licensed English-speaking chauffeur meets you at the CMB International Arrivals Canopy holding a LankaWayfinder name sign, with up to 90 complimentary minutes for immigration and baggage claim.
+After clearing immigration, baggage claim, and customs, walk directly into the BIA Arrival Lounge. Your licensed English-speaking chauffeur meets and greets you inside holding a LankaWayfinder paging board with your name—with up to 90 complimentary minutes from actual touchdown.
 ### Direct Highway Drive to Galle
 
 Travel direct in an AC private vehicle via E03 Airport + E01 Southern Expressway straight to your Galle hotel, villa, or guesthouse—fuel, highway tolls, and airport parking included, with zero forced tourist-shop stops.
 ## Other Direct Colombo Airport (CMB) Transfers
 [All CMB Airport Routes (From $26) → Negombo ($26), Colombo City ($34), Bentota ($65), Mirissa ($95), Ella ($108) & live hotel map quote](https://lankawayfinder.tours/colombo-airport-transfer/)[Colombo Airport to Kandy ($68) → 114 km • ~2 hrs 45 mins via E04 Central Expressway & Kadugannawa Pass](https://lankawayfinder.tours/colombo-airport-to-kandy-transfer/)[Colombo Airport to Sigiriya ($82) → 148 km • ~3 hrs 15 mins via E04 Central Expressway & A6 Corridor](https://lankawayfinder.tours/colombo-airport-to-sigiriya-transfer/)
 ## CMB to Galle Transfer FAQs
+### Where will my driver meet me at Colombo Airport (BIA / CMB)?
+
+Your licensed chauffeur meets and greets you directly inside the BIA Arrival Lounge (Bandaranaike International Airport) holding a LankaWayfinder paging board with your name. After clearing immigration, baggage claim, and customs, walk straight into the Arrival Lounge and look for your name sign. Every airport pickup includes 90 minutes of complimentary waiting time from actual flight touchdown, plus 24/7 WhatsApp support (+94 77 405 2202) over free BIA airport Wi-Fi.
+
 ### How much is a taxi from Colombo Airport (CMB) to Galle or Unawatuna?
 
 Our fixed all-inclusive fare from Colombo Airport (CMB) to Galle Fort / Unawatuna (152 km) is $74 USD for an Economy Compact, $84 USD for a Comfort Hybrid Sedan (1–3 passengers), $95 USD for an Executive KDH Mini-Van (up to 6 passengers), and $110 USD for a Grand High-Roof Van. Fuel, E03/E01 expressway tolls, and CMB parking are all included.
@@ -2733,13 +2739,13 @@ Canonical: https://lankawayfinder.tours/colombo-airport-to-kandy-transfer/
 Last updated: 2026-12-15
 
 Private air-conditioned car ($68 Hybrid Sedan / $60 Compact) or van ($77 Executive KDH Van) straight from CMB Arrivals to your Kandy hotel or Peradeniya villa—fuel, E04 expressway tolls, and 90-min flight-tracked wait included.
-✓ Sedan $68 • Van $77 (All-Inclusive) ✓ 114 km • ~2 hrs 45 mins ✓ 90-Min Free Flight-Tracked Wait ✓ Free 24h Refund • Visa / Mastercard / Amex ✓ Direct Katunayake Dispatch (LankaWayfinder Pvt Ltd) Live Google Maps Exact-Hotel Quote Visa • Mastercard • Amex • Free 24h Cancellation 90-Min Free CMB Wait • Fuel & Expressway Tolls Included Point-to-Point Transfer CMB Arrival / Departure Multi-Day Private Chauffeur Island-Wide (3–14 Days) Reset From & To From Google Maps Location Search CMB Connected ⇄ To Google Maps Location Search All Sri Lanka Pickup date & time Thu, Nov 12 • 10:00 AM Thu, Nov 12 • 10:00 AM Select Pickup Date & Time (Sri Lanka UTC+5:30) Pickup Date Pickup Time Today Tomorrow Done ✓ + Add return (10% off)
+✓ Sedan $68 • Van $77 (All-Inclusive) ✓ 114 km • ~2 hrs 45 mins ✓ Meet & Greet Inside BIA Arrival Lounge (90-Min Free Wait) ✓ Free 24h Refund • Visa / Mastercard / Amex ✓ Direct Katunayake Dispatch (LankaWayfinder Pvt Ltd) Live Google Maps Exact-Hotel Quote Visa • Mastercard • Amex • Free 24h Cancellation 90-Min Free CMB Wait • Fuel & Expressway Tolls Included Point-to-Point Transfer CMB Arrival / Departure Multi-Day Private Chauffeur Island-Wide (3–14 Days) Reset From & To From Google Maps Location Search CMB Connected ⇄ To Google Maps Location Search All Sri Lanka Pickup date & time Thu, Nov 12 • 10:00 AM Thu, Nov 12 • 10:00 AM Select Pickup Date & Time (Sri Lanka UTC+5:30) Pickup Date Pickup Time Today Tomorrow Done ✓ + Add return (10% off)
 Return Pickup Date & Time ✓ 10% Round-Trip Discount Applied Remove return Done ✓ Passengers
 **2**
 See prices → Popular CMB Routes (Tap for Instant Fare): Negombo **$26** Colombo City **$34** Bentota **$65** Kandy **$68** Sigiriya **$82** Galle **$84** Mirissa **$95** Ella **$108** **35 km Airport Dispatch Rule:** Point-to-Point transfers must start or end within 35 km of Bandaranaike International Airport (CMB / Katunayake / Negombo / Colombo). For routes where neither Pickup nor Drop-off is in the CMB Airport zone, set Drop-off to CMB Airport or switch to **Multi-Day Private Chauffeur**.
 Set Drop-off to CMB Airport → Switch to Multi-Day → **Multi-Day Private Chauffeur Touring Planner (3–14 Days)** Day 1 is the date your chauffeur picks you up (CMB Airport or a Sri Lanka hotel). Enter where you stay each night below. Your price includes fuel, driver's food & accommodation, tolls, and vehicle parking charges. Start Date (Day 1) Tour End Date Select Start & End Dates (3–14 Days) Reset Tour Quick Presets: Custom Blank 5-Day Hills & Heritage 7-Day Classic Loop 10-Day Island Explorer Round-trip return to Day 1 Pickup Day 1 Pickup Point
 Where your driver meets you on **Day 1** — defaults to CMB Airport; change to a Colombo/Negombo hotel if already in Sri Lanka.
-Pickup Driver Meet ✕ Meet & Greet at CMB Arrivals Canopy • Leg to Day 1 calculated from here 📍 Map
+Pickup Driver Meet ✕ Meet & Greet at BIA Arrival Lounge • Leg to Day 1 calculated from here 📍 Map
 Step 1: Choose your **Start Date (Day 1)** and **Tour End Date** above (3–14 days) — or click a Quick Preset to auto-fill sample stops.
 — 3 4 5 6 7 8 9 10 11 12 13 14 Pickup → Drop-off **CMB Airport → Enter destination** Highway Route **Enter your exact drop-off hotel or address above** Est. Distance **—** Typical Drive Time **—**
 ### Select Your Private Vehicle
@@ -2748,7 +2754,7 @@ Fixed all-inclusive transfer fare: AC vehicle, licensed driver, fuel, expressway
 - **Fuel** (for your full transfer route)
 - **Expressway & highway tolls**
 - **Airport & vehicle parking charges**
-- **CMB Meet & Greet** (90-min flight wait / 30-min hotels)
+- **BIA Arrival Lounge Meet & Greet** (name board • 90-min free wait)
 **Not included**
 Additional unbooked sightseeing stops or detours outside your route, optional child/booster seats unless requested, and optional tips. This is a direct private transport transfer only.
 **Included in the price**
@@ -2759,7 +2765,7 @@ Additional unbooked sightseeing stops or detours outside your route, optional ch
 - **Vehicle parking charges**
 **Not included**
 Anything other than the items listed on the left is **not included** (such as your own hotels, meals, sightseeing tickets, safari jeeps, train tickets, or tips).
-Selected: Comfort Hybrid Sedan (Enter destination above) **—** Enter your exact hotel, villa, or address above for live fare ✓ Fuel, expressway tolls, CMB parking & 90-min wait included Tap a Popular Route or Enter Drop-off Above &uarr; VISA Mastercard AMEX 🔒 256-Bit SSL 🔄 Free 24h Refund 🏢 **LankaWayfinder Pvt Ltd** • Katunayake (0 km) Direct Dispatch •
+Selected: Comfort Hybrid Sedan (Enter destination above) **—** Enter your exact hotel, villa, or address above for live fare ✓ BIA Arrival Lounge Meet & Greet • Fuel, tolls & 90-min wait included Tap a Popular Route or Enter Drop-off Above &uarr; VISA Mastercard AMEX 🔒 256-Bit SSL 🔄 Free 24h Refund 🏢 **LankaWayfinder Pvt Ltd** • Katunayake (0 km) Direct Dispatch •
 Questions before booking?
 [Ask CMB Dispatch on WhatsApp](https://wa.me/94774052202?text=Hi%20LankaWayfinder!%20I%20have%20a%20question%20about%20a%20Colombo%20Airport%20(CMB)%20private%20transfer.) Pickup: CMB Airport Drop-off: Not selected
 ✓ Live Google Routes • ✓ CMB Connected • ✓ Highway Tolls Included
@@ -2771,7 +2777,8 @@ Road Map Satellite **All-Inclusive Fixed Fare:** No hidden airport parking fees,
 ### Complete Your Transfer Details
 **CMB Airport → Sigiriya (Comfort Hybrid Sedan)** 148 km • ~3 hrs 15 mins • 2 Passengers • All-Inclusive
 ✎ Edit Route / Date / Time
-**$82 USD** Settled as LKR 27,304 • All-Inclusive CMB Airport Transfer **From $26 USD**
+**$82 USD** Settled as LKR 27,304 • All-Inclusive **📍 Meeting Point: BIA Arrival Lounge** — Your driver meets & greets you inside the Arrival Lounge with a LankaWayfinder paging board bearing your name (90-min free wait from touchdown).
+CMB Airport Transfer **From $26 USD**
 Choose Route &uarr;
 ## CMB Airport to Kandy — Private Vehicle Fares
 
@@ -2793,19 +2800,23 @@ Kandy Doorstep Zones City, Lake & Peradeniya
 Direct drop-off to Kandy Lake hotels, Peradeniya villas, Kandy Railway Station, or Digana retreats—enter your exact hotel above for door-to-door timing.
 ## How Your CMB Airport to Kandy Pickup Works
 
-Direct private chauffeur dispatch outside Bandaranaike International Airport arrivals.
+Direct meet & greet inside the Bandaranaike International Airport (BIA) Arrival Lounge.
 ### Live Flight Tracking at CMB
 
 Share your arrival flight number at booking. Our Katunayake desk monitors Bandaranaike International Airport (CMB) arrivals in real time so your transfer to Kandy adjusts automatically if your flight is delayed.
-### 90-Min Free Wait & Paging Board
+### Meet & Greet at the BIA Arrival Lounge
 
-Your licensed English-speaking chauffeur meets you at the CMB International Arrivals Canopy holding a LankaWayfinder name sign, with up to 90 complimentary minutes for immigration and baggage claim.
+After clearing immigration, baggage claim, and customs, walk directly into the BIA Arrival Lounge. Your licensed English-speaking chauffeur meets and greets you inside holding a LankaWayfinder paging board with your name—with up to 90 complimentary minutes from actual touchdown.
 ### Direct Highway Drive to Kandy
 
 Travel direct in an AC private vehicle via E04 Central Expressway & Kadugannawa Pass straight to your Kandy hotel, villa, or guesthouse—fuel, highway tolls, and airport parking included, with zero forced tourist-shop stops.
 ## Other Direct Colombo Airport (CMB) Transfers
 [All CMB Airport Routes (From $26) → Negombo ($26), Colombo City ($34), Bentota ($65), Mirissa ($95), Ella ($108) & live hotel map quote](https://lankawayfinder.tours/colombo-airport-transfer/)[Colombo Airport to Galle Fort ($84) → 152 km • ~2 hrs 10 mins via E03 + E01 Southern Expressway](https://lankawayfinder.tours/colombo-airport-to-galle-transfer/)[Colombo Airport to Sigiriya ($82) → 148 km • ~3 hrs 15 mins via E04 Central Expressway & A6 Corridor](https://lankawayfinder.tours/colombo-airport-to-sigiriya-transfer/)
 ## CMB to Kandy Transfer FAQs
+### Where will my driver meet me at Colombo Airport (BIA / CMB)?
+
+Your licensed chauffeur meets and greets you directly inside the BIA Arrival Lounge (Bandaranaike International Airport) holding a LankaWayfinder paging board with your name. After clearing immigration, baggage claim, and customs, walk straight into the Arrival Lounge and look for your name sign. Every airport pickup includes 90 minutes of complimentary waiting time from actual flight touchdown, plus 24/7 WhatsApp support (+94 77 405 2202) over free BIA airport Wi-Fi.
+
 ### How much is a private taxi from Colombo Airport (CMB) to Kandy?
 
 Our fixed all-inclusive fare from Colombo Airport (CMB) to Kandy City (114 km) is $60 USD for an Economy Compact, $68 USD for a Comfort Hybrid Sedan (1–3 passengers), $77 USD for an Executive KDH Mini-Van (up to 6 passengers), and $90 USD for a Grand High-Roof Van (up to 9 passengers). Fuel, highway tolls, and CMB parking are all included.
@@ -2837,13 +2848,13 @@ Canonical: https://lankawayfinder.tours/colombo-airport-to-sigiriya-transfer/
 Last updated: 2026-12-15
 
 Private air-conditioned car ($82 Hybrid Sedan / $73 Compact) or van ($93 Executive KDH Van) straight from CMB Arrivals to your Sigiriya, Habarana, or Dambulla hotel—fuel, E04 tolls, and 90-min flight-tracked wait included.
-✓ Sedan $82 • Van $93 (All-Inclusive) ✓ 148 km • ~3 hrs 15 mins ✓ 90-Min Free Flight-Tracked Wait ✓ Free 24h Refund • Visa / Mastercard / Amex ✓ Direct Katunayake Dispatch (LankaWayfinder Pvt Ltd) Live Google Maps Exact-Hotel Quote Visa • Mastercard • Amex • Free 24h Cancellation 90-Min Free CMB Wait • Fuel & Expressway Tolls Included Point-to-Point Transfer CMB Arrival / Departure Multi-Day Private Chauffeur Island-Wide (3–14 Days) Reset From & To From Google Maps Location Search CMB Connected ⇄ To Google Maps Location Search All Sri Lanka Pickup date & time Thu, Nov 12 • 10:00 AM Thu, Nov 12 • 10:00 AM Select Pickup Date & Time (Sri Lanka UTC+5:30) Pickup Date Pickup Time Today Tomorrow Done ✓ + Add return (10% off)
+✓ Sedan $82 • Van $93 (All-Inclusive) ✓ 148 km • ~3 hrs 15 mins ✓ Meet & Greet Inside BIA Arrival Lounge (90-Min Free Wait) ✓ Free 24h Refund • Visa / Mastercard / Amex ✓ Direct Katunayake Dispatch (LankaWayfinder Pvt Ltd) Live Google Maps Exact-Hotel Quote Visa • Mastercard • Amex • Free 24h Cancellation 90-Min Free CMB Wait • Fuel & Expressway Tolls Included Point-to-Point Transfer CMB Arrival / Departure Multi-Day Private Chauffeur Island-Wide (3–14 Days) Reset From & To From Google Maps Location Search CMB Connected ⇄ To Google Maps Location Search All Sri Lanka Pickup date & time Thu, Nov 12 • 10:00 AM Thu, Nov 12 • 10:00 AM Select Pickup Date & Time (Sri Lanka UTC+5:30) Pickup Date Pickup Time Today Tomorrow Done ✓ + Add return (10% off)
 Return Pickup Date & Time ✓ 10% Round-Trip Discount Applied Remove return Done ✓ Passengers
 **2**
 See prices → Popular CMB Routes (Tap for Instant Fare): Negombo **$26** Colombo City **$34** Bentota **$65** Kandy **$68** Sigiriya **$82** Galle **$84** Mirissa **$95** Ella **$108** **35 km Airport Dispatch Rule:** Point-to-Point transfers must start or end within 35 km of Bandaranaike International Airport (CMB / Katunayake / Negombo / Colombo). For routes where neither Pickup nor Drop-off is in the CMB Airport zone, set Drop-off to CMB Airport or switch to **Multi-Day Private Chauffeur**.
 Set Drop-off to CMB Airport → Switch to Multi-Day → **Multi-Day Private Chauffeur Touring Planner (3–14 Days)** Day 1 is the date your chauffeur picks you up (CMB Airport or a Sri Lanka hotel). Enter where you stay each night below. Your price includes fuel, driver's food & accommodation, tolls, and vehicle parking charges. Start Date (Day 1) Tour End Date Select Start & End Dates (3–14 Days) Reset Tour Quick Presets: Custom Blank 5-Day Hills & Heritage 7-Day Classic Loop 10-Day Island Explorer Round-trip return to Day 1 Pickup Day 1 Pickup Point
 Where your driver meets you on **Day 1** — defaults to CMB Airport; change to a Colombo/Negombo hotel if already in Sri Lanka.
-Pickup Driver Meet ✕ Meet & Greet at CMB Arrivals Canopy • Leg to Day 1 calculated from here 📍 Map
+Pickup Driver Meet ✕ Meet & Greet at BIA Arrival Lounge • Leg to Day 1 calculated from here 📍 Map
 Step 1: Choose your **Start Date (Day 1)** and **Tour End Date** above (3–14 days) — or click a Quick Preset to auto-fill sample stops.
 — 3 4 5 6 7 8 9 10 11 12 13 14 Pickup → Drop-off **CMB Airport → Enter destination** Highway Route **Enter your exact drop-off hotel or address above** Est. Distance **—** Typical Drive Time **—**
 ### Select Your Private Vehicle
@@ -2852,7 +2863,7 @@ Fixed all-inclusive transfer fare: AC vehicle, licensed driver, fuel, expressway
 - **Fuel** (for your full transfer route)
 - **Expressway & highway tolls**
 - **Airport & vehicle parking charges**
-- **CMB Meet & Greet** (90-min flight wait / 30-min hotels)
+- **BIA Arrival Lounge Meet & Greet** (name board • 90-min free wait)
 **Not included**
 Additional unbooked sightseeing stops or detours outside your route, optional child/booster seats unless requested, and optional tips. This is a direct private transport transfer only.
 **Included in the price**
@@ -2863,7 +2874,7 @@ Additional unbooked sightseeing stops or detours outside your route, optional ch
 - **Vehicle parking charges**
 **Not included**
 Anything other than the items listed on the left is **not included** (such as your own hotels, meals, sightseeing tickets, safari jeeps, train tickets, or tips).
-Selected: Comfort Hybrid Sedan (Enter destination above) **—** Enter your exact hotel, villa, or address above for live fare ✓ Fuel, expressway tolls, CMB parking & 90-min wait included Tap a Popular Route or Enter Drop-off Above &uarr; VISA Mastercard AMEX 🔒 256-Bit SSL 🔄 Free 24h Refund 🏢 **LankaWayfinder Pvt Ltd** • Katunayake (0 km) Direct Dispatch •
+Selected: Comfort Hybrid Sedan (Enter destination above) **—** Enter your exact hotel, villa, or address above for live fare ✓ BIA Arrival Lounge Meet & Greet • Fuel, tolls & 90-min wait included Tap a Popular Route or Enter Drop-off Above &uarr; VISA Mastercard AMEX 🔒 256-Bit SSL 🔄 Free 24h Refund 🏢 **LankaWayfinder Pvt Ltd** • Katunayake (0 km) Direct Dispatch •
 Questions before booking?
 [Ask CMB Dispatch on WhatsApp](https://wa.me/94774052202?text=Hi%20LankaWayfinder!%20I%20have%20a%20question%20about%20a%20Colombo%20Airport%20(CMB)%20private%20transfer.) Pickup: CMB Airport Drop-off: Not selected
 ✓ Live Google Routes • ✓ CMB Connected • ✓ Highway Tolls Included
@@ -2875,7 +2886,8 @@ Road Map Satellite **All-Inclusive Fixed Fare:** No hidden airport parking fees,
 ### Complete Your Transfer Details
 **CMB Airport → Sigiriya (Comfort Hybrid Sedan)** 148 km • ~3 hrs 15 mins • 2 Passengers • All-Inclusive
 ✎ Edit Route / Date / Time
-**$82 USD** Settled as LKR 27,304 • All-Inclusive CMB Airport Transfer **From $26 USD**
+**$82 USD** Settled as LKR 27,304 • All-Inclusive **📍 Meeting Point: BIA Arrival Lounge** — Your driver meets & greets you inside the Arrival Lounge with a LankaWayfinder paging board bearing your name (90-min free wait from touchdown).
+CMB Airport Transfer **From $26 USD**
 Choose Route &uarr;
 ## CMB Airport to Sigiriya — Private Vehicle Fares
 
@@ -2897,19 +2909,23 @@ Direct Resort Drop-Off Sigiriya, Dambulla & Habarana
 Covers resorts around Lion Rock, Pidurangala, Dambulla Cave Temple, and Habarana eco-lodges with zero forced tourist-shop detours.
 ## How Your CMB Airport to Sigiriya Pickup Works
 
-Direct private chauffeur dispatch outside Bandaranaike International Airport arrivals.
+Direct meet & greet inside the Bandaranaike International Airport (BIA) Arrival Lounge.
 ### Live Flight Tracking at CMB
 
 Share your arrival flight number at booking. Our Katunayake desk monitors Bandaranaike International Airport (CMB) arrivals in real time so your transfer to Sigiriya adjusts automatically if your flight is delayed.
-### 90-Min Free Wait & Paging Board
+### Meet & Greet at the BIA Arrival Lounge
 
-Your licensed English-speaking chauffeur meets you at the CMB International Arrivals Canopy holding a LankaWayfinder name sign, with up to 90 complimentary minutes for immigration and baggage claim.
+After clearing immigration, baggage claim, and customs, walk directly into the BIA Arrival Lounge. Your licensed English-speaking chauffeur meets and greets you inside holding a LankaWayfinder paging board with your name—with up to 90 complimentary minutes from actual touchdown.
 ### Direct Highway Drive to Sigiriya
 
 Travel direct in an AC private vehicle via E04 Central Expressway & A6 Corridor straight to your Sigiriya hotel, villa, or guesthouse—fuel, highway tolls, and airport parking included, with zero forced tourist-shop stops.
 ## Other Direct Colombo Airport (CMB) Transfers
 [All CMB Airport Routes (From $26) → Negombo ($26), Colombo City ($34), Bentota ($65), Mirissa ($95), Ella ($108) & live hotel map quote](https://lankawayfinder.tours/colombo-airport-transfer/)[Colombo Airport to Kandy ($68) → 114 km • ~2 hrs 45 mins via E04 Central Expressway & Kadugannawa Pass](https://lankawayfinder.tours/colombo-airport-to-kandy-transfer/)[Colombo Airport to Galle Fort ($84) → 152 km • ~2 hrs 10 mins via E03 + E01 Southern Expressway](https://lankawayfinder.tours/colombo-airport-to-galle-transfer/)
 ## CMB to Sigiriya Transfer FAQs
+### Where will my driver meet me at Colombo Airport (BIA / CMB)?
+
+Your licensed chauffeur meets and greets you directly inside the BIA Arrival Lounge (Bandaranaike International Airport) holding a LankaWayfinder paging board with your name. After clearing immigration, baggage claim, and customs, walk straight into the Arrival Lounge and look for your name sign. Every airport pickup includes 90 minutes of complimentary waiting time from actual flight touchdown, plus 24/7 WhatsApp support (+94 77 405 2202) over free BIA airport Wi-Fi.
+
 ### How much is a private transfer from Colombo Airport (CMB) to Sigiriya?
 
 Our fixed all-inclusive fare from Colombo Airport (CMB) to Sigiriya / Dambulla (148 km) is $73 USD for an Economy Compact, $82 USD for a Comfort Hybrid Sedan (1–3 passengers), $93 USD for an Executive KDH Mini-Van (up to 6 passengers), and $108 USD for a Grand High-Roof Van. Fuel, E04 tolls, and CMB parking are included.
@@ -2941,13 +2957,13 @@ Canonical: https://lankawayfinder.tours/colombo-airport-transfer/
 Last updated: 2026-12-15
 
 Fixed all-inclusive private car & van fares from CMB Arrivals to Negombo ($26), Colombo ($34), Kandy ($68), Sigiriya ($82), Galle ($84), Mirissa ($95), and Ella ($108)—instant online confirmation with Visa, Mastercard, or Amex.
-✓ Fuel, Expressway Tolls & Parking Included ✓ 90-Min Free Flight-Tracked Wait ✓ Free 24h Cancellation & 100% Refund ✓ Registered Katunayake Operator (LankaWayfinder Pvt Ltd) Live Google Maps Exact-Hotel Quote Visa • Mastercard • Amex • Free 24h Cancellation 90-Min Free CMB Wait • Fuel & Expressway Tolls Included Point-to-Point Transfer CMB Arrival / Departure Multi-Day Private Chauffeur Island-Wide (3–14 Days) Reset From & To From Google Maps Location Search CMB Connected ⇄ To Google Maps Location Search All Sri Lanka Pickup date & time Thu, Nov 12 • 10:00 AM Thu, Nov 12 • 10:00 AM Select Pickup Date & Time (Sri Lanka UTC+5:30) Pickup Date Pickup Time Today Tomorrow Done ✓ + Add return (10% off)
+✓ Fuel, Expressway Tolls & Parking Included ✓ Meet & Greet Inside BIA Arrival Lounge (90-Min Free Wait) ✓ Free 24h Cancellation & 100% Refund ✓ Registered Katunayake Operator (LankaWayfinder Pvt Ltd) Live Google Maps Exact-Hotel Quote Visa • Mastercard • Amex • Free 24h Cancellation 90-Min Free CMB Wait • Fuel & Expressway Tolls Included Point-to-Point Transfer CMB Arrival / Departure Multi-Day Private Chauffeur Island-Wide (3–14 Days) Reset From & To From Google Maps Location Search CMB Connected ⇄ To Google Maps Location Search All Sri Lanka Pickup date & time Thu, Nov 12 • 10:00 AM Thu, Nov 12 • 10:00 AM Select Pickup Date & Time (Sri Lanka UTC+5:30) Pickup Date Pickup Time Today Tomorrow Done ✓ + Add return (10% off)
 Return Pickup Date & Time ✓ 10% Round-Trip Discount Applied Remove return Done ✓ Passengers
 **2**
 See prices → Popular CMB Routes (Tap for Instant Fare): Negombo **$26** Colombo City **$34** Bentota **$65** Kandy **$68** Sigiriya **$82** Galle **$84** Mirissa **$95** Ella **$108** **35 km Airport Dispatch Rule:** Point-to-Point transfers must start or end within 35 km of Bandaranaike International Airport (CMB / Katunayake / Negombo / Colombo). For routes where neither Pickup nor Drop-off is in the CMB Airport zone, set Drop-off to CMB Airport or switch to **Multi-Day Private Chauffeur**.
 Set Drop-off to CMB Airport → Switch to Multi-Day → **Multi-Day Private Chauffeur Touring Planner (3–14 Days)** Day 1 is the date your chauffeur picks you up (CMB Airport or a Sri Lanka hotel). Enter where you stay each night below. Your price includes fuel, driver's food & accommodation, tolls, and vehicle parking charges. Start Date (Day 1) Tour End Date Select Start & End Dates (3–14 Days) Reset Tour Quick Presets: Custom Blank 5-Day Hills & Heritage 7-Day Classic Loop 10-Day Island Explorer Round-trip return to Day 1 Pickup Day 1 Pickup Point
 Where your driver meets you on **Day 1** — defaults to CMB Airport; change to a Colombo/Negombo hotel if already in Sri Lanka.
-Pickup Driver Meet ✕ Meet & Greet at CMB Arrivals Canopy • Leg to Day 1 calculated from here 📍 Map
+Pickup Driver Meet ✕ Meet & Greet at BIA Arrival Lounge • Leg to Day 1 calculated from here 📍 Map
 Step 1: Choose your **Start Date (Day 1)** and **Tour End Date** above (3–14 days) — or click a Quick Preset to auto-fill sample stops.
 — 3 4 5 6 7 8 9 10 11 12 13 14 Pickup → Drop-off **CMB Airport → Enter destination** Highway Route **Enter your exact drop-off hotel or address above** Est. Distance **—** Typical Drive Time **—**
 ### Select Your Private Vehicle
@@ -2956,7 +2972,7 @@ Fixed all-inclusive transfer fare: AC vehicle, licensed driver, fuel, expressway
 - **Fuel** (for your full transfer route)
 - **Expressway & highway tolls**
 - **Airport & vehicle parking charges**
-- **CMB Meet & Greet** (90-min flight wait / 30-min hotels)
+- **BIA Arrival Lounge Meet & Greet** (name board • 90-min free wait)
 **Not included**
 Additional unbooked sightseeing stops or detours outside your route, optional child/booster seats unless requested, and optional tips. This is a direct private transport transfer only.
 **Included in the price**
@@ -2967,7 +2983,7 @@ Additional unbooked sightseeing stops or detours outside your route, optional ch
 - **Vehicle parking charges**
 **Not included**
 Anything other than the items listed on the left is **not included** (such as your own hotels, meals, sightseeing tickets, safari jeeps, train tickets, or tips).
-Selected: Comfort Hybrid Sedan (Enter destination above) **—** Enter your exact hotel, villa, or address above for live fare ✓ Fuel, expressway tolls, CMB parking & 90-min wait included Tap a Popular Route or Enter Drop-off Above &uarr; VISA Mastercard AMEX 🔒 256-Bit SSL 🔄 Free 24h Refund 🏢 **LankaWayfinder Pvt Ltd** • Katunayake (0 km) Direct Dispatch •
+Selected: Comfort Hybrid Sedan (Enter destination above) **—** Enter your exact hotel, villa, or address above for live fare ✓ BIA Arrival Lounge Meet & Greet • Fuel, tolls & 90-min wait included Tap a Popular Route or Enter Drop-off Above &uarr; VISA Mastercard AMEX 🔒 256-Bit SSL 🔄 Free 24h Refund 🏢 **LankaWayfinder Pvt Ltd** • Katunayake (0 km) Direct Dispatch •
 Questions before booking?
 [Ask CMB Dispatch on WhatsApp](https://wa.me/94774052202?text=Hi%20LankaWayfinder!%20I%20have%20a%20question%20about%20a%20Colombo%20Airport%20(CMB)%20private%20transfer.) Pickup: CMB Airport Drop-off: Not selected
 ✓ Live Google Routes • ✓ CMB Connected • ✓ Highway Tolls Included
@@ -2979,7 +2995,8 @@ Road Map Satellite **All-Inclusive Fixed Fare:** No hidden airport parking fees,
 ### Complete Your Transfer Details
 **CMB Airport → Sigiriya (Comfort Hybrid Sedan)** 148 km • ~3 hrs 15 mins • 2 Passengers • All-Inclusive
 ✎ Edit Route / Date / Time
-**$82 USD** Settled as LKR 27,304 • All-Inclusive CMB Airport Transfer **From $26 USD**
+**$82 USD** Settled as LKR 27,304 • All-Inclusive **📍 Meeting Point: BIA Arrival Lounge** — Your driver meets & greets you inside the Arrival Lounge with a LankaWayfinder paging board bearing your name (90-min free wait from touchdown).
+CMB Airport Transfer **From $26 USD**
 Choose Route &uarr;
 ## Fixed CMB Airport Transfer Rates (All-Inclusive)
 
@@ -2998,13 +3015,13 @@ Sample fixed Comfort Hybrid Sedan & Executive KDH Van fares from Bandaranaike In
 
 ## How Your CMB Airport Pickup Works
 
-Zero queue confusion outside Bandaranaike International Airport arrivals.
+Direct meet & greet inside the Bandaranaike International Airport (BIA) Arrival Lounge—zero queue confusion.
 ### Live Flight Tracking at CMB
 
 Share your arrival flight number at booking. Our dispatch desk monitors Bandaranaike International Airport (CMB) landings in real time—if your flight is delayed or arrives early, pickup adjusts automatically.
-### 90-Min Free Wait & Paging Board
+### Meet & Greet at the BIA Arrival Lounge
 
-Your licensed English-speaking chauffeur waits at the CMB International Arrivals Canopy holding a LankaWayfinder name sign for up to 90 complimentary minutes after touchdown for immigration and baggage claim.
+After immigration, baggage claim, and customs, walk directly into the BIA Arrival Lounge. Your licensed English-speaking chauffeur meets and greets you inside holding a LankaWayfinder paging board with your name—with up to 90 complimentary minutes of waiting time from actual flight touchdown.
 ### Direct Highway Doorstep Drop-Off
 
 Travel in an air-conditioned private vehicle straight to your hotel, resort, or villa via Sri Lanka's expressways with fuel, tolls, and airport parking included—zero forced spice-garden or gem-shop detours.
@@ -3026,6 +3043,10 @@ High-roof group commuter van built for 6–9 travelers, surfboards, and long-hau
 ## Colombo Airport Pickup FAQs
 
 Clear answers on flight delays, toll inclusions, secure online card payment, and 24-hour free cancellation.
+### Where will my driver meet me at Colombo Airport (BIA / CMB)?
+
+Your licensed chauffeur meets and greets you directly inside the BIA Arrival Lounge (Bandaranaike International Airport) holding a LankaWayfinder paging board with your name. After clearing immigration, baggage claim, and customs, walk straight into the Arrival Lounge and look for your name sign. Every airport pickup includes 90 minutes of complimentary waiting time from actual flight touchdown, and you can connect to free BIA airport Wi-Fi to message our 24/7 Katunayake dispatch desk on WhatsApp (+94 77 405 2202) anytime.
+
 ### What happens if my flight into Colombo Airport (CMB) is delayed?
 
 All CMB airport arrivals include live flight tracking and 90 minutes of complimentary waiting time starting from actual flight touchdown—not scheduled arrival time—so normal immigration, baggage, or flight delays incur zero extra waiting charges.
@@ -3303,7 +3324,7 @@ Estimated driving times reflect real-world Sri Lankan road speeds (35–45 km/h 
 Day 1
 ### Airport Arrival & Central Expressway to Sigiriya
 🕒 Drive Time: 3.5 Hours 📍 148 km
-Segment: CMB Bandaranaike Airport → Kurunegala (E04) → Dambulla → Sigiriya **Morning:** Meet your private chauffeur at CMB Airport Arrivals canopy. Receive chilled bottled water and enjoy comfortable air-conditioned expressway cruising. **Afternoon:** Stop at Dambulla Cave Temples to admire ancient Buddhist cave murals while your driver safeguards all luggage in the vehicle trunk. **Evening:** Check into your Sigiriya jungle resort or treehouse villa. Relax by the pool with views of the illuminated Lion Rock. UNESCO Heritage **Dambulla Cave Temple Guided Visit** [Check Excursion](https://www.getyourguide.com/sigiriya-l104870/)
+Segment: CMB Bandaranaike Airport → Kurunegala (E04) → Dambulla → Sigiriya **Morning:** Meet and greet your private chauffeur inside the BIA Arrival Lounge (Bandaranaike International Airport). Receive chilled bottled water and enjoy comfortable air-conditioned expressway cruising. **Afternoon:** Stop at Dambulla Cave Temples to admire ancient Buddhist cave murals while your driver safeguards all luggage in the vehicle trunk. **Evening:** Check into your Sigiriya jungle resort or treehouse villa. Relax by the pool with views of the illuminated Lion Rock. UNESCO Heritage **Dambulla Cave Temple Guided Visit** [Check Excursion](https://www.getyourguide.com/sigiriya-l104870/)
 Day 2
 ### Sigiriya Lion Rock & Afternoon Elephant Gathering Safari
 🕒 Drive Time: 1.5 Hours total local transit 📍 45 km

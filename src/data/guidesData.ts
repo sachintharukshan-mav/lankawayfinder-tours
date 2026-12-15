@@ -354,7 +354,7 @@ In Sri Lanka, the hospitality sector has an established driver quarters infrastr
     ],
     affiliateCta: {
       title: "Pre-Book Your CMB Airport Transfer",
-      description: "Flight-tracked arrival pickup, air-conditioned vehicle, highway expressway tolls included, with 24/7 meet-and-greet in the arrivals hall and guaranteed flat pricing direct on LankaWayfinder.tours.",
+      description: "Flight-tracked arrival pickup, air-conditioned vehicle, highway expressway tolls included, with 24/7 meet-and-greet inside the BIA Arrival Lounge and guaranteed flat pricing direct on LankaWayfinder.tours.",
       buttonText: "Book CMB Airport Transfer Online",
       url: "/getting-around/#uber-map-booking",
       badge: "Official Airport Transfer Platform"
@@ -978,7 +978,7 @@ Total driving time is approximately **3 hours 15 minutes** under normal conditio
     calculator: "driver",
     affiliateCta: {
       title: "Pre-Book CMB Airport to Sigiriya Private Transfer",
-      description: "Air-conditioned Toyota sedan ($82) or KDH van ($93) with verified driver meeting you at Arrivals canopy. Fixed rate, all expressway tolls included.",
+      description: "Air-conditioned Toyota sedan ($82) or KDH van ($93) with verified driver meeting and greeting you inside the BIA Arrival Lounge. Fixed rate, all expressway tolls included.",
       buttonText: "Book CMB Airport Transfer Online",
       url: "/getting-around/#uber-map-booking",
       badge: "Fixed Price Guarantee"

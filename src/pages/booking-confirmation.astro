@@ -199,6 +199,20 @@ import BaseLayout from "../layouts/BaseLayout.astro";
           </div>
         </div>
 
+        <!-- Airport Meeting Point Box (Shown automatically for BIA / CMB pickups) -->
+        <div
+          id="inv-meeting-point-box"
+          hidden
+          style="background:#FFFBEB;border:1.5px solid #F59E0B;border-radius:10px;padding:0.9rem 1.1rem;margin-bottom:1.25rem;color:#78350F;font-size:0.875rem;line-height:1.55;"
+        >
+          <strong style="display:block;color:#92400E;font-size:0.92rem;margin-bottom:0.25rem;">
+            📍 Where to Meet Your Driver: BIA Arrival Lounge (Colombo Airport)
+          </strong>
+          <span id="inv-meeting-point-text">
+            After clearing immigration, baggage claim, and customs, walk directly into the <strong>BIA Arrival Lounge</strong>. Your licensed chauffeur will meet and greet you inside holding a <strong>LankaWayfinder paging board</strong> with your name. Includes 90 minutes complimentary waiting time from actual flight touchdown. Connect to free BIA Wi-Fi and WhatsApp Dispatch at <strong>+94 77 405 2202</strong> anytime if you need help.
+          </span>
+        </div>
+
         <!-- Itemized Service & Vehicle Table -->
         <div class="invoice-table-wrap">
           <table class="invoice-table">
@@ -750,13 +764,22 @@ import BaseLayout from "../layouts/BaseLayout.astro";
       );
       setText("inv-origin", state.originName);
       const rawFlightHotel = (state.flightOrHotel || "").trim();
+      const isAirportPickup = /bandaranaike|\bcmb\b|\bbia\b|airport/i.test(`${state.originName} ${rawFlightHotel}`);
       const resolvedTerminalOrHotel =
         !rawFlightHotel || rawFlightHotel.toLowerCase() === state.originName.trim().toLowerCase()
-          ? /bandaranaike|\bcmb\b/i.test(state.originName)
-            ? "CMB International Arrivals Canopy (Meet & Greet)"
+          ? isAirportPickup
+            ? "BIA Arrival Lounge — Meet & Greet (Paging Area)"
             : "Main Hotel Lobby / Designated Pickup Point"
           : rawFlightHotel;
       setText("inv-flight", resolvedTerminalOrHotel);
+      const meetingPointBox = document.getElementById("inv-meeting-point-box");
+      const meetingPointText = document.getElementById("inv-meeting-point-text");
+      if (meetingPointBox) {
+        meetingPointBox.hidden = !isAirportPickup;
+        if (isAirportPickup && meetingPointText) {
+          meetingPointText.textContent = `After clearing immigration, baggage claim, and customs, walk directly into the BIA Arrival Lounge. Your licensed chauffeur will meet and greet you inside holding a LankaWayfinder paging board bearing "${state.customerName}". Includes 90 minutes complimentary waiting time from actual flight touchdown. Connect to free BIA Wi-Fi and WhatsApp Dispatch at +94 77 405 2202 anytime if you need help.`;
+        }
+      }
       setText("inv-dest", state.destName);
       setText("inv-dropoff-detail", state.dropoffDetail || state.destName);
       setText("inv-datetime", state.pickupTime ? `${state.pickupDate} at ${state.pickupTime}` : state.pickupDate);

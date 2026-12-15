@@ -454,7 +454,7 @@ const CMB_QUICK_FARE_CHIPS = [
                   <div id="uber-md-pickup-drop-list" class="uber-md-drop-list" role="listbox" aria-label="Day 1 Pickup suggestions"></div>
                 </div>
               </div>
-              <div id="uber-md-pickup-leg-hint" class="uber-md-leg-hint">Meet &amp; Greet at CMB Arrivals Canopy • Leg to Day 1 calculated from here</div>
+              <div id="uber-md-pickup-leg-hint" class="uber-md-leg-hint">Meet &amp; Greet at BIA Arrival Lounge • Leg to Day 1 calculated from here</div>
             </div>
             <div class="uber-md-actions">
               <button
@@ -612,7 +612,7 @@ const CMB_QUICK_FARE_CHIPS = [
                 <li><strong>Fuel</strong> (for your full transfer route)</li>
                 <li><strong>Expressway &amp; highway tolls</strong></li>
                 <li><strong>Airport &amp; vehicle parking charges</strong></li>
-                <li><strong>CMB Meet &amp; Greet</strong> (90-min flight wait / 30-min hotels)</li>
+                <li><strong>BIA Arrival Lounge Meet &amp; Greet</strong> (name board • 90-min free wait)</li>
               </ul>
             </div>
             <div class="uber-inc-col uber-inc-col--no">
@@ -651,7 +651,7 @@ const CMB_QUICK_FARE_CHIPS = [
                 <span class="uber-total-lkr" id="uber-summary-lkr">Enter your exact hotel, villa, or address above for live fare</span>
               </div>
             </div>
-            <div class="uber-mobile-inc-strip">✓ Fuel, expressway tolls, CMB parking &amp; 90-min wait included</div>
+            <div class="uber-mobile-inc-strip">✓ BIA Arrival Lounge Meet &amp; Greet • Fuel, tolls &amp; 90-min wait included</div>
             <button type="button" id="uber-open-checkout-btn" class="uber-reserve-btn">
               <span id="uber-pay-btn-label">Tap a Popular Route or Enter Drop-off Above &uarr;</span>
             </button>
@@ -773,13 +773,18 @@ const CMB_QUICK_FARE_CHIPS = [
         </div>
       </div>
 
+      <!-- Airport Meeting Point Banner (Auto-shown for BIA / CMB pickups) -->
+      <div id="lwf-airport-meeting-banner" class="lwf-airport-meeting-banner">
+        <strong>📍 Meeting Point: BIA Arrival Lounge</strong> — Your driver meets &amp; greets you inside the Arrival Lounge with a LankaWayfinder paging board bearing your name (90-min free wait from touchdown).
+      </div>
+
       <!-- Checkout Form (Streamlined 4 Primary Fields Above Fold + Strictly 100% Full Payment) -->
       <form id="lwf-payment-form" action="/api/create-payment" method="POST" class="lwf-payment-form" novalidate>
         <input type="hidden" name="paymentPlan" value="full" />
 
         <div class="lwf-field">
           <label for="cust-name" class="lwf-label">Full Name (For Official Invoice &amp; Airport Paging Sign) <span class="req-star">*</span></label>
-          <span id="name-hint" class="lwf-hint">Printed on your official tax invoice and CMB Airport Arrivals paging board.</span>
+          <span id="name-hint" class="lwf-hint">Printed on your official tax invoice and BIA Arrival Lounge paging board.</span>
           <input
             type="text"
             id="cust-name"
@@ -884,7 +889,7 @@ const CMB_QUICK_FARE_CHIPS = [
               Flight TBA
             </button>
           </div>
-          <span class="lwf-hint" id="lwf-flight-hint">Optional now — share your flight code for live CMB delay tracking &amp; 90-min free arrival wait, or leave blank and send it later.</span>
+          <span class="lwf-hint" id="lwf-flight-hint">Optional now — share your flight code for live flight tracking &amp; 90-min free wait inside the BIA Arrival Lounge, or send it later.</span>
           <input
             type="text"
             id="flight-number"
@@ -2179,7 +2184,7 @@ const CMB_QUICK_FARE_CHIPS = [
         }
         const isCmbTerminal = isCmbAirportTerminalPlace(displayLabel || shortLabel, coords);
         flightHotelInput.value = isCmbTerminal
-          ? "CMB International Arrivals Canopy (Meet & Greet)"
+          ? "BIA Arrival Lounge — Meet & Greet (Paging Area)"
           : shortLabel;
         fromDropdown.hidden = true;
       } else {
@@ -2249,9 +2254,10 @@ const CMB_QUICK_FARE_CHIPS = [
       flightHotelInput.value =
         swappedOrigIsCmb &&
         (!prevDropoffHotel || isCmbAirportTerminalPlace(prevDropoffHotel, originCoords))
-          ? "CMB International Arrivals Canopy (Meet & Greet)"
+          ? "BIA Arrival Lounge — Meet & Greet (Paging Area)"
           : prevDropoffHotel || prevToVal;
       dropoffHotelInput.value =
+        prevPickupHotel === "BIA Arrival Lounge — Meet & Greet (Paging Area)" ||
         prevPickupHotel === "CMB International Arrivals Canopy (Meet & Greet)"
           ? prevFromVal || prevOrigName
           : prevPickupHotel || prevFromVal;
@@ -3710,7 +3716,7 @@ const CMB_QUICK_FARE_CHIPS = [
           if (p.source === "map-pin") {
             pickupRefs.hintEl.textContent = `Map Pin (${p.lat.toFixed(4)}, ${p.lng.toFixed(4)}) • Leg to Day 1 calculated from here`;
           } else if (isCmbAirportTerminalPlace(p.name, { lat: p.lat, lng: p.lng })) {
-            pickupRefs.hintEl.textContent = "Meet & Greet at CMB Arrivals Canopy • Leg to Day 1 calculated from here";
+            pickupRefs.hintEl.textContent = "Meet & Greet at BIA Arrival Lounge • Leg to Day 1 calculated from here";
           } else {
             pickupRefs.hintEl.textContent = "Hotel / city pickup on Day 1 morning • Leg to Day 1 calculated from here";
           }
@@ -4490,18 +4496,20 @@ const CMB_QUICK_FARE_CHIPS = [
         modalReturnTime.value = returnTimeInput.value || "12:00";
       }
 
-      // Context-aware Flight Number requirement (mandatory only for CMB terminal transfers; adaptive for multi-day pickup)
+      // Context-aware Flight Number & BIA Arrival Lounge meeting point banner
+      const airportMeetingBanner = document.getElementById("lwf-airport-meeting-banner") as HTMLElement | null;
       if (tripMode === "multiday") {
         if (flightNumberInput) flightNumberInput.required = false;
         if (flightReqStar) flightReqStar.hidden = true;
         flightNumberInput?.classList.remove("user-invalid-fallback");
         const { isCmbTerminal } = getMultidayFlightOriginState();
+        if (airportMeetingBanner) airportMeetingBanner.hidden = !isCmbTerminal;
         if (isCmbTerminal) {
           if (flightLabelText) {
-            flightLabelText.textContent = "✈️ Day 1 Arrival Flight Number (Optional — for CMB Airport Meet & Greet)";
+            flightLabelText.textContent = "✈️ Day 1 Arrival Flight Number (Optional — for BIA Arrival Lounge Meet & Greet)";
           }
           if (flightHint) {
-            flightHint.textContent = "Arriving on Tour Day 1 at CMB Airport? Share your flight for flight tracking & complimentary waiting at Arrivals.";
+            flightHint.textContent = "Arriving on Tour Day 1 at BIA/CMB? Share your flight for live tracking & 90-min free Meet & Greet inside the BIA Arrival Lounge.";
           }
           if (noFlightHotelBtn) {
             noFlightHotelBtn.textContent = "Flight TBA (Meet at Arrivals)";
@@ -4519,6 +4527,7 @@ const CMB_QUICK_FARE_CHIPS = [
         }
       } else {
         const isCmbTerminalOrigin = isCmbAirportTerminalOrigin();
+        if (airportMeetingBanner) airportMeetingBanner.hidden = Boolean(isOriginSelected && !isCmbTerminalOrigin);
         if (flightNumberInput) flightNumberInput.required = false;
         if (flightReqStar) flightReqStar.hidden = true;
         flightNumberInput?.classList.remove("user-invalid-fallback");
@@ -4527,7 +4536,7 @@ const CMB_QUICK_FARE_CHIPS = [
             flightLabelText.textContent = "✈️ Arrival Flight Number (Optional — Add Now or Later)";
           }
           if (flightHint) {
-            flightHint.textContent = "Optional now — share your flight code for live CMB delay tracking & 90-min free arrival wait, or leave blank and send it later.";
+            flightHint.textContent = "Optional now — share your flight code for live flight tracking & 90-min free wait inside the BIA Arrival Lounge, or send it later.";
           }
           if (noFlightHotelBtn) {
             noFlightHotelBtn.textContent = "Flight TBA";
@@ -4829,7 +4838,7 @@ const CMB_QUICK_FARE_CHIPS = [
       }
       if (isOriginSelected && !flightHotelInput.value) {
         flightHotelInput.value = isCmbAirportTerminalOrigin()
-          ? "CMB International Arrivals Canopy (Meet & Greet)"
+          ? "BIA Arrival Lounge — Meet & Greet (Paging Area)"
           : currentState.originName;
       }
       if ((isDestSelected || (tripMode === "multiday" && hasMdDates)) && !dropoffHotelInput.value) {
@@ -4878,7 +4887,7 @@ const CMB_QUICK_FARE_CHIPS = [
       originCoords = { lat: opts.fromLat, lng: opts.fromLng };
       isOriginSelected = true;
       flightHotelInput.value = isCmbAirportTerminalPlace(opts.fromName, originCoords)
-        ? "CMB International Arrivals Canopy (Meet & Greet)"
+        ? "BIA Arrival Lounge — Meet & Greet (Paging Area)"
         : opts.fromName;
 
       toInput.value = opts.toName;
@@ -5236,6 +5245,7 @@ const CMB_QUICK_FARE_CHIPS = [
         if (flightHotelInput) {
           const curFlightHotel = flightHotelInput.value.trim();
           const isLegacyAutoFill =
+            curFlightHotel === "BIA Arrival Lounge — Meet & Greet (Paging Area)" ||
             curFlightHotel === "CMB International Arrivals Canopy (Meet & Greet)" ||
             /^Bandaranaike Int'l Airport/i.test(curFlightHotel);
           if (!curFlightHotel || isLegacyAutoFill || mdSnap.hasPickup) {
@@ -6391,7 +6401,7 @@ const CMB_QUICK_FARE_CHIPS = [
         (isAirportPickupOrigin && /^bandaranaike|^cmb\b|^colombo airport/i.test(rawPickupInput));
       const cleanPickupDetail = isGenericPickupEcho
         ? isAirportPickupOrigin
-          ? "CMB International Arrivals Canopy (Meet & Greet)"
+          ? "BIA Arrival Lounge — Meet & Greet (Paging Area)"
           : effectiveSubmitOriginName
         : rawPickupInput;
       const cleanDropoffDetail = dropoffHotelInput.value.trim() || currentState.destName;
@@ -10027,6 +10037,25 @@ const CMB_QUICK_FARE_CHIPS = [
     font-weight: 700;
   }
 
+  .lwf-airport-meeting-banner {
+    background: #FFFBEB;
+    border: 1px solid #FDE68A;
+    border-radius: 10px;
+    padding: 0.55rem 0.8rem;
+    margin-bottom: 1rem;
+    font-size: 0.78rem;
+    line-height: 1.4;
+    color: #78350F;
+  }
+
+  .lwf-airport-meeting-banner[hidden] {
+    display: none;
+  }
+
+  .lwf-airport-meeting-banner strong {
+    color: #92400E;
+  }
+
   .lwf-field {
     margin-block-end: 1.1rem;
   }
@@ -11137,6 +11166,12 @@ const CMB_QUICK_FARE_CHIPS = [
     }
     .lwf-dialog-recap__price strong {
       font-size: 1.1rem;
+    }
+    .lwf-airport-meeting-banner {
+      padding: 0.45rem 0.7rem;
+      margin-bottom: 0.75rem;
+      font-size: 0.72rem;
+      line-height: 1.35;
     }
     .lwf-field {
       margin-block-end: 0.75rem;

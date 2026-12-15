@@ -101,7 +101,7 @@ export const itinerariesData: ItineraryData[] = [
         driveTime: "3.5 Hours",
         distance: "148 km",
         route: "CMB Bandaranaike Airport → Kurunegala (E04) → Dambulla → Sigiriya",
-        morning: "Meet your private chauffeur at CMB Airport Arrivals canopy. Receive chilled bottled water and enjoy comfortable air-conditioned expressway cruising.",
+        morning: "Meet and greet your private chauffeur inside the BIA Arrival Lounge (Bandaranaike International Airport). Receive chilled bottled water and enjoy comfortable air-conditioned expressway cruising.",
         afternoon: "Stop at Dambulla Cave Temples to admire ancient Buddhist cave murals while your driver safeguards all luggage in the vehicle trunk.",
         evening: "Check into your Sigiriya jungle resort or treehouse villa. Relax by the pool with views of the illuminated Lion Rock.",
         highlightExcursion: {

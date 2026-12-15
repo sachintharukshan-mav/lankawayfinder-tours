@@ -77,8 +77,8 @@ const cmbProtocols = [
   },
   {
     step: "2",
-    title: "90-Min Free Wait & Paging Board",
-    desc: "Your licensed English-speaking chauffeur meets you at the CMB International Arrivals Canopy holding a LankaWayfinder name sign, with up to 90 complimentary minutes for immigration and baggage claim."
+    title: "Meet & Greet at the BIA Arrival Lounge",
+    desc: "After clearing immigration, baggage claim, and customs, walk directly into the BIA Arrival Lounge. Your licensed English-speaking chauffeur meets and greets you inside holding a LankaWayfinder paging board with your name—with up to 90 complimentary minutes from actual touchdown."
   },
   {
     step: "3",
@@ -115,6 +115,10 @@ const sisterRoutes = [
 ].filter((r) => r.key !== routeKey);
 
 const allFaqs: RouteFaq[] = [
+  {
+    q: "Where will my driver meet me at Colombo Airport (BIA / CMB)?",
+    a: "Your licensed chauffeur meets and greets you directly inside the BIA Arrival Lounge (Bandaranaike International Airport) holding a LankaWayfinder paging board with your name. After clearing immigration, baggage claim, and customs, walk straight into the Arrival Lounge and look for your name sign. Every airport pickup includes 90 minutes of complimentary waiting time from actual flight touchdown, plus 24/7 WhatsApp support (+94 77 405 2202) over free BIA airport Wi-Fi."
+  },
   ...faqs,
   {
     q: "Do you also offer multi-day Sri Lanka private car & driver hires?",
@@ -134,7 +138,7 @@ const allFaqs: RouteFaq[] = [
         <div class="cmb-trust-pills" data-ui>
           <span class="cmb-trust-pill">✓ Sedan ${corridor.sedanUsd} • Van ${corridor.vanUsd} (All-Inclusive)</span>
           <span class="cmb-trust-pill">✓ {corridor.distanceKm} km • {corridor.durationText}</span>
-          <span class="cmb-trust-pill">✓ 90-Min Free Flight-Tracked Wait</span>
+          <span class="cmb-trust-pill">✓ Meet &amp; Greet Inside BIA Arrival Lounge (90-Min Free Wait)</span>
           <span class="cmb-trust-pill">✓ Free 24h Refund • Visa / Mastercard / Amex</span>
           <span class="cmb-trust-pill">✓ Direct Katunayake Dispatch (LankaWayfinder Pvt Ltd)</span>
         </div>
@@ -226,10 +230,10 @@ const allFaqs: RouteFaq[] = [
   <section class="section section--cream" id="arrivals-protocol">
     <div class="container">
       <div class="section-header">
-        <span class="section-pill">Arrivals Canopy Pickup</span>
+        <span class="section-pill">BIA Arrival Lounge Pickup</span>
         <h2 class="section-title">How Your CMB Airport to {corridor.shortDest} Pickup Works</h2>
         <p class="section-subtitle">
-          Direct private chauffeur dispatch outside Bandaranaike International Airport arrivals.
+          Direct meet &amp; greet inside the Bandaranaike International Airport (BIA) Arrival Lounge.
         </p>
       </div>
 

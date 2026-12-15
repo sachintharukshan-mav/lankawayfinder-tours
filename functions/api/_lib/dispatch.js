@@ -474,7 +474,8 @@ function buildCustomerInvoiceUrl(b, siteOrigin, invoiceSig, _hasD1) {
 function buildAdminDispatchEmailHtml(b, siteOrigin, invoiceSig) {
   const cleanPhoneDigits = String(b.customerPhone || "").replace(/[^\d]/g, "");
   const flightNo = b.flightNumber || b.flightOrHotel || "Not specified";
-  const pickupTerminalOrHotel = b.flightOrHotel || b.originName || "CMB Airport Arrivals";
+  const pickupTerminalOrHotel = b.flightOrHotel || b.originName || "BIA Arrival Lounge — Meet & Greet";
+  const isCmbAirportPickup = /bandaranaike|\bcmb\b|\bbia\b|airport/i.test(`${b.originName || ""} ${pickupTerminalOrHotel}`);
   const dropoffHotelOrAddress = b.dropoffDetail || b.destName || "Standard Drop-off";
   const isMultiDay = b.tripMode === "multiday";
   const returnInfo =
@@ -496,7 +497,9 @@ function buildAdminDispatchEmailHtml(b, siteOrigin, invoiceSig) {
       `📅 Date & Time: ${b.pickupDate} at ${b.pickupTime}\n` +
       (returnInfo ? `🔁 Return Pickup: ${returnInfo}\n` : tourEndDate ? `🏁 Tour End Date: ${tourEndDate}\n` : "") +
       `🚘 Vehicle: ${b.vehicleLabel} (${b.passengersSummary})\n\n` +
-      `Our licensed chauffeur will track your flight (${flightNo}) and meet you with a LankaWayfinder paging board bearing your name.`
+      (isCmbAirportPickup
+        ? `Our licensed chauffeur will track your flight (${flightNo}) and meet and greet you inside the BIA Arrival Lounge with a LankaWayfinder paging board bearing your name.`
+        : `Our licensed chauffeur will meet you at ${pickupTerminalOrHotel} at ${b.pickupTime}.`)
   )}`;
 
   const gmapsRouteUrl = `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(
@@ -604,7 +607,8 @@ function buildCustomerInvoiceEmailHtml(b, siteOrigin, invoiceSig, hasD1) {
   const balanceUsd = Math.max(0, Number(b.totalUsd) - Number(b.chargeUsd));
   const balanceLkr = Math.max(0, Number(b.totalLkr) - Number(b.chargeLkr));
   const flightNo = b.flightNumber || b.flightOrHotel || "Standard Pickup";
-  const pickupTerminalOrHotel = b.flightOrHotel || b.originName || "CMB Airport Arrivals";
+  const pickupTerminalOrHotel = b.flightOrHotel || b.originName || "BIA Arrival Lounge — Meet & Greet";
+  const isCmbAirportPickup = /bandaranaike|\bcmb\b|\bbia\b|airport/i.test(`${b.originName || ""} ${pickupTerminalOrHotel}`);
   const dropoffHotelOrAddress = b.dropoffDetail || b.destName || "Standard Drop-off";
   const isMultiDay = b.tripMode === "multiday";
   const returnInfo =
@@ -679,6 +683,17 @@ function buildCustomerInvoiceEmailHtml(b, siteOrigin, invoiceSig, hasD1) {
           }</td></tr>
         </table>
       </div>
+
+      ${
+        isCmbAirportPickup
+          ? `<div style="background:#FFFBEB;border:1.5px solid #F59E0B;border-radius:10px;padding:14px 16px;margin-bottom:20px;font-size:13px;line-height:1.55;color:#78350F;">
+        <div style="font-size:13px;font-weight:800;color:#92400E;margin-bottom:4px;">
+          📍 Where to Meet Your Driver: BIA Arrival Lounge (Colombo Airport)
+        </div>
+        After clearing immigration, baggage claim, and customs, walk directly into the <strong>BIA Arrival Lounge</strong>. Your licensed chauffeur will meet and greet you inside holding a <strong>LankaWayfinder paging board</strong> bearing your name (<strong>${escapeHtml(b.customerName)}</strong>). Includes <strong>90 minutes complimentary waiting time</strong> from actual flight touchdown. Connect to free BIA Wi-Fi and WhatsApp our 24/7 Dispatch Desk at <strong>+94 77 405 2202</strong> anytime if you need help locating your driver.
+      </div>`
+          : ""
+      }
 
       <table style="width:100%;font-size:14px;border-collapse:collapse;border-top:2px solid #16252B;padding-top:12px;margin-bottom:20px;">
         <tr>
