@@ -884,6 +884,42 @@ img {
   }
 }
 
+@media (max-width: 440px) {
+  .header-container {
+    height: 62px;
+    gap: 0.4rem;
+  }
+
+  .brand-link {
+    gap: 0.45rem;
+    min-width: 0;
+  }
+
+  .brand-icon {
+    width: 30px;
+    height: 30px;
+    border-radius: 7px;
+  }
+
+  .brand-icon svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .brand-text {
+    font-size: 0.98rem;
+  }
+
+  .header-actions {
+    gap: 0.35rem;
+  }
+
+  .mobile-menu-btn {
+    width: 36px;
+    height: 36px;
+  }
+}
+
 /* Mobile Drawer */
 .mobile-drawer {
   display: none;

@@ -651,6 +651,7 @@ const CMB_QUICK_FARE_CHIPS = [
                 <span class="uber-total-lkr" id="uber-summary-lkr">Enter your exact hotel, villa, or address above for live fare</span>
               </div>
             </div>
+            <div class="uber-mobile-inc-strip">✓ Fuel, expressway tolls, CMB parking &amp; 90-min wait included</div>
             <button type="button" id="uber-open-checkout-btn" class="uber-reserve-btn">
               <span id="uber-pay-btn-label">Tap a Popular Route or Enter Drop-off Above &uarr;</span>
             </button>
@@ -1804,8 +1805,35 @@ const CMB_QUICK_FARE_CHIPS = [
     let isDestSelected = false;
     let selectedVehicleTier = "sedan";
     let liveGmpRouteMetrics: { km: number; mins: number } | null = null;
+    let isFetchingLiveRoadRoute = false;
+    let liveRouteFallbackTimer: number | null = null;
+    let pendingMobileScrollToVehicles = false;
     let lastQuotedFingerprint = "";
     let isApplyingPresetRoute = false;
+
+    function clearLiveRoutePending() {
+      isFetchingLiveRoadRoute = false;
+      if (liveRouteFallbackTimer !== null) {
+        clearTimeout(liveRouteFallbackTimer);
+        liveRouteFallbackTimer = null;
+      }
+    }
+
+    function triggerMobileScrollToVehiclesIfPending() {
+      if (!pendingMobileScrollToVehicles) return;
+      pendingMobileScrollToVehicles = false;
+      if (window.innerWidth <= 768 && !checkoutDialog?.open) {
+        const target =
+          document.querySelector<HTMLElement>(".uber-section-title-wrap") ||
+          document.getElementById("uber-vehicle-cards") ||
+          resultsWrap;
+        if (target) {
+          requestAnimationFrame(() => {
+            target.scrollIntoView({ behavior: "smooth", block: "start" });
+          });
+        }
+      }
+    }
 
     function captureBookingEvent(eventName: string, props: Record<string, unknown> = {}) {
       try {
@@ -2168,6 +2196,22 @@ const CMB_QUICK_FARE_CHIPS = [
       }
 
       liveGmpRouteMetrics = null;
+      clearLiveRoutePending();
+      if (currentTripMode === "transfer" && isOriginSelected && isDestSelected) {
+        const canonical = matchCanonicalCmbCorridor(originCoords, destCoords);
+        if (!canonical) {
+          isFetchingLiveRoadRoute = true;
+          liveRouteFallbackTimer = window.setTimeout(() => {
+            if (isFetchingLiveRoadRoute) {
+              clearLiveRoutePending();
+              updateBookingState(true);
+            }
+          }, 3500);
+        }
+        if (window.innerWidth <= 768) {
+          pendingMobileScrollToVehicles = true;
+        }
+      }
       syncGeoblockAlert();
       syncClearControlsVisibility();
       updateBookingState(false);
@@ -2215,6 +2259,22 @@ const CMB_QUICK_FARE_CHIPS = [
       fromDropdown.hidden = true;
       toDropdown.hidden = true;
       liveGmpRouteMetrics = null;
+      clearLiveRoutePending();
+      if (currentTripMode === "transfer" && isOriginSelected && isDestSelected) {
+        const canonical = matchCanonicalCmbCorridor(originCoords, destCoords);
+        if (!canonical) {
+          isFetchingLiveRoadRoute = true;
+          liveRouteFallbackTimer = window.setTimeout(() => {
+            if (isFetchingLiveRoadRoute) {
+              clearLiveRoutePending();
+              updateBookingState(true);
+            }
+          }, 3500);
+        }
+        if (window.innerWidth <= 768) {
+          pendingMobileScrollToVehicles = true;
+        }
+      }
       syncGeoblockAlert();
       syncClearControlsVisibility();
       updateBookingState(false);
@@ -4198,9 +4258,10 @@ const CMB_QUICK_FARE_CHIPS = [
         return;
       }
       hideCapacityNotice();
+      const prevTier = selectedVehicleTier;
       selectVehicleTier(tier);
       updateBookingState(true);
-      if (fromUser) {
+      if (fromUser && tier !== prevTier) {
         captureBookingEvent("vehicle_selected", {
           vehicle_tier: tier,
           total_usd: currentState.totalUsd,
@@ -4288,12 +4349,20 @@ const CMB_QUICK_FARE_CHIPS = [
         } else {
           corridor = `Custom ${tourDays}-Day Circuit (${mdSnap?.filledCount ?? 1}/${tourDays} days set)`;
         }
-      } else {
-        const canonicalRoute =
-          isOriginSelected && isDestSelected
-            ? matchCanonicalCmbCorridor(originCoords, destCoords)
-            : null;
+      }
 
+      const canonicalRoute =
+        tripMode === "transfer" && isOriginSelected && isDestSelected
+          ? matchCanonicalCmbCorridor(originCoords, destCoords)
+          : null;
+      const isWaitingForLiveRoad =
+        isRouteReady &&
+        tripMode === "transfer" &&
+        !canonicalRoute &&
+        !liveGmpRouteMetrics &&
+        isFetchingLiveRoadRoute;
+
+      if (tripMode !== "multiday") {
         if (canonicalRoute) {
           distanceKm = canonicalRoute.km;
           durationMins = canonicalRoute.mins;
@@ -4345,6 +4414,11 @@ const CMB_QUICK_FARE_CHIPS = [
             if (usdEl) usdEl.textContent = "—";
             if (lkrEl) lkrEl.textContent = "Enter destination";
           }
+          return;
+        }
+        if (isWaitingForLiveRoad) {
+          if (usdEl) usdEl.textContent = "…";
+          if (lkrEl) lkrEl.textContent = "Calculating road fare…";
           return;
         }
         let tierUsd = 0;
@@ -4581,7 +4655,7 @@ const CMB_QUICK_FARE_CHIPS = [
           ? safeDestName.split(",")[0].trim()
           : "Select drop-off";
 
-      if (isRouteReady && totalUsd > 0) {
+      if (isRouteReady && !isWaitingForLiveRoad && totalUsd > 0) {
         const quoteFp = `${tripMode}|${shortOrigLabel}|${shortDestLabel}|${distanceKm}|${totalUsd}`;
         if (quoteFp !== lastQuotedFingerprint) {
           lastQuotedFingerprint = quoteFp;
@@ -4633,6 +4707,14 @@ const CMB_QUICK_FARE_CHIPS = [
             ? "Select Pickup & Destination Above ↑"
             : "Tap a Popular Route or Enter Drop-off Above ↑";
         }
+      } else if (isWaitingForLiveRoad) {
+        outDistance.textContent = "Calculating…";
+        outDuration.textContent = "…";
+        outCorridor.textContent = "Fetching live Google Maps road route…";
+        summaryLabel.textContent = `Selected: ${selectedSpec.label} (Calculating live road fare…)`;
+        summaryUsd.textContent = "…";
+        summaryLkr.textContent = "Fetching exact highway distance via Google Maps…";
+        payBtnLabel.textContent = "Calculating Live Road Fare…";
       } else {
         if (tripMode === "multiday") {
           const includedKm = tourDays * MULTIDAY_INCLUDED_KM_PER_DAY;
@@ -4668,8 +4750,19 @@ const CMB_QUICK_FARE_CHIPS = [
 
       // Sync Mobile Sticky Bottom Bar
       if (mobileStickyRoute && mobileStickyPrice && mobileStickyCta) {
-        if (isRouteReady && totalUsd > 0) {
-          const compactVeh = selectedSpec.label.replace("Comfort Hybrid ", "").replace("Executive ", "").replace("Grand ", "");
+        const compactVehMap: Record<string, string> = {
+          compact: "Compact",
+          sedan: "Sedan",
+          minivan: "KDH Van",
+          hiace: "High-Roof Van"
+        };
+        const compactVeh = compactVehMap[vehicleKey] || selectedSpec.label;
+        if (isWaitingForLiveRoad) {
+          mobileStickyRoute.textContent = `${shortOrigLabel.replace("Bandaranaike International Airport (CMB)", "CMB")} → ${shortDestLabel}`;
+          mobileStickyPrice.textContent = "Calculating…";
+          mobileStickyCta.textContent = "Loading…";
+          mobileStickyCta.dataset.ready = "false";
+        } else if (isRouteReady && totalUsd > 0) {
           mobileStickyRoute.textContent =
             tripMode === "multiday"
               ? `${tourDays}-Day Chauffeur • ${compactVeh}`
@@ -4688,6 +4781,10 @@ const CMB_QUICK_FARE_CHIPS = [
           mobileStickyCta.textContent = "Choose Route ↑";
           mobileStickyCta.dataset.ready = "false";
         }
+      }
+
+      if (isRouteReady && !isWaitingForLiveRoad && totalUsd > 0) {
+        triggerMobileScrollToVehiclesIfPending();
       }
 
       // Update Map Overlay
@@ -4955,7 +5052,12 @@ const CMB_QUICK_FARE_CHIPS = [
     function syncMobileStickyVisibility() {
       if (!mobileStickyBar) return;
       const dialogOpen = Boolean(checkoutDialog?.open);
-      const shouldShow = !isPrimaryCtaInView && !dialogOpen;
+      const overlayOpen =
+        !fromDropdown.hidden ||
+        !toDropdown.hidden ||
+        Boolean(pickupPopover && !pickupPopover.hidden) ||
+        !returnPopover.hidden;
+      const shouldShow = !isPrimaryCtaInView && !dialogOpen && !overlayOpen;
       mobileStickyBar.classList.toggle("is-visible", shouldShow);
     }
     if (mobileStickyBar && openCheckoutBtn && typeof IntersectionObserver !== "undefined") {
@@ -4968,6 +5070,12 @@ const CMB_QUICK_FARE_CHIPS = [
       );
       stickyObserver.observe(openCheckoutBtn);
       checkoutDialog?.addEventListener("close", syncMobileStickyVisibility);
+      if (typeof MutationObserver !== "undefined") {
+        const overlayObserver = new MutationObserver(syncMobileStickyVisibility);
+        [fromDropdown, toDropdown, pickupPopover, returnPopover].forEach((el) => {
+          if (el) overlayObserver.observe(el, { attributes: true, attributeFilter: ["hidden"] });
+        });
+      }
     }
     mobileStickyCta?.addEventListener("click", () => {
       if (mobileStickyCta.dataset.ready === "true") {
@@ -7122,14 +7230,19 @@ const CMB_QUICK_FARE_CHIPS = [
           if (
             cached.distanceKm > 0 &&
             cached.durationMins > 0 &&
-            (!liveGmpRouteMetrics ||
+            (isFetchingLiveRoadRoute ||
+              !liveGmpRouteMetrics ||
               liveGmpRouteMetrics.km !== cached.distanceKm ||
               liveGmpRouteMetrics.mins !== cached.durationMins)
           ) {
+            clearLiveRoutePending();
             liveGmpRouteMetrics = {
               km: cached.distanceKm,
               mins: cached.durationMins
             };
+            updateBookingState(true);
+          } else if (isFetchingLiveRoadRoute) {
+            clearLiveRoutePending();
             updateBookingState(true);
           }
           return;
@@ -7222,6 +7335,7 @@ const CMB_QUICK_FARE_CHIPS = [
           });
 
           if (typeof data.distanceKm === "number" && typeof data.durationMins === "number") {
+            clearLiveRoutePending();
             liveGmpRouteMetrics = {
               km: data.distanceKm,
               mins: data.durationMins
@@ -7237,6 +7351,10 @@ const CMB_QUICK_FARE_CHIPS = [
           }
           if (activeRouteAbortController === controller) {
             activeRouteAbortController = null;
+          }
+          if (reqId === routeRequestSeq && !controller.signal.aborted && isFetchingLiveRoadRoute) {
+            clearLiveRoutePending();
+            updateBookingState(true);
           }
         }
       };
@@ -7282,6 +7400,10 @@ const CMB_QUICK_FARE_CHIPS = [
       await ensureMapInitialized();
       if (realUpdateMapRoute) {
         return realUpdateMapRoute(opts);
+      }
+      if (isFetchingLiveRoadRoute) {
+        clearLiveRoutePending();
+        updateBookingState(true);
       }
     };
     (window as any).__lwfUpdateMultidayMap = (snap?: MultidayStateSnapshot) => {
@@ -10725,29 +10847,56 @@ const CMB_QUICK_FARE_CHIPS = [
     to { opacity: 1; transform: translateY(0); }
   }
 
+  .uber-mobile-inc-strip {
+    display: none;
+  }
+
+  :global(html:has(dialog.lwf-checkout-dialog[open])) {
+    overflow: hidden;
+  }
+
   /* Responsive Collapsing for Search Bar Mockup */
   @media (max-width: 1023px) {
     .bar-search-container {
       flex-direction: column;
       align-items: stretch;
-      padding: 0.75rem;
-      border-radius: 16px;
+      padding: 0.55rem 0.65rem;
+      border-radius: 14px;
     }
-    .bar-segment {
-      padding: 0.65rem 0.5rem;
+    .bar-segment,
+    .bar-segment--from,
+    .bar-segment--to,
+    .bar-segment--date,
+    .bar-segment--return,
+    .bar-segment--pax {
+      flex: 0 0 auto;
+      min-width: 0;
+      width: 100%;
+      padding: 0.45rem 0.3rem;
+    }
+    .bar-segment--pax {
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .bar-swap-route-btn {
+      align-self: flex-end;
+      margin: -0.4rem 0.35rem -0.4rem 0;
+      position: relative;
+      z-index: 2;
     }
     .bar-divider {
       width: 100%;
       height: 1px;
-      margin: 0.25rem 0;
+      margin: 0.18rem 0;
     }
     .bar-segment--cta {
-      padding: 0.5rem 0 0 0;
+      padding: 0.45rem 0 0 0;
     }
     .bar-cta-btn {
       width: 100%;
       justify-content: center;
-      min-height: 48px;
+      min-height: 46px;
     }
     .bar-dropdown,
     .bar-return-popover,
@@ -10757,6 +10906,235 @@ const CMB_QUICK_FARE_CHIPS = [
       transform: none;
       min-width: unset;
       width: 100%;
+    }
+    .bar-dropdown {
+      max-height: min(300px, 46vh);
+    }
+  }
+
+  @media (max-width: 768px) {
+    .uber-engine-card {
+      padding: 0.9rem 0.85rem;
+      border-radius: 16px;
+    }
+    .uber-engine-header--compact {
+      display: none;
+    }
+    .uber-mode-toolbar {
+      margin-bottom: 0.7rem;
+      gap: 0.5rem;
+    }
+    .bar-search-wrapper {
+      margin-bottom: 0.85rem;
+    }
+    .uber-cmb-fare-strip {
+      margin-top: 0.5rem;
+      padding: 0.45rem 0.6rem;
+    }
+    .uber-telemetry-hud {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      padding: 0.65rem 0.8rem;
+      gap: 0.45rem 0.75rem;
+      margin-bottom: 0.9rem;
+    }
+    .uber-telemetry-hud .uber-hud-item:first-child {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .uber-vehicles-col {
+      display: flex;
+      flex-direction: column;
+    }
+    .uber-section-title-wrap {
+      order: 0;
+      margin-bottom: 0.6rem;
+      scroll-margin-top: 76px;
+    }
+    .uber-capacity-notice {
+      order: 1;
+    }
+    .uber-vehicle-cards {
+      order: 2;
+      gap: 0.5rem;
+      margin-bottom: 0.75rem;
+      scroll-margin-top: 76px;
+    }
+    .uber-primary-action {
+      order: 3;
+      padding: 0.85rem 0.9rem;
+      margin-bottom: 0.8rem;
+    }
+    .uber-inclusions-card {
+      order: 4;
+      margin: 0 0 0.75rem 0;
+    }
+    .uber-mobile-inc-strip {
+      display: block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: #0E6A3B;
+      background: #F0FDF4;
+      border: 1px solid #BBF7D0;
+      border-radius: 8px;
+      padding: 0.42rem 0.65rem;
+      margin-bottom: 0.7rem;
+      text-align: center;
+      line-height: 1.35;
+    }
+    .uber-v-card {
+      display: grid;
+      grid-template-columns: 58px minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 0.55rem;
+      padding: 0.62rem 0.72rem;
+      border-radius: 12px;
+    }
+    .uber-v-img {
+      width: 58px;
+      height: 42px;
+      border-radius: 6px;
+    }
+    .uber-v-head {
+      gap: 0.25rem 0.4rem;
+      margin-bottom: 0.12rem;
+    }
+    .uber-v-name {
+      font-size: 0.86rem;
+      line-height: 1.2;
+    }
+    .uber-v-tag {
+      font-size: 0.6rem;
+      padding: 0.1rem 0.35rem;
+    }
+    .uber-v-capacity {
+      font-size: 0.7rem;
+    }
+    .uber-v-models {
+      font-size: 0.72rem;
+      line-height: 1.28;
+      display: -webkit-box;
+      -webkit-line-clamp: 1;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .uber-v-usd {
+      font-size: 1.05rem;
+    }
+    .uber-v-lkr {
+      font-size: 0.68rem;
+      white-space: nowrap;
+    }
+    .uber-total-block {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0.25rem;
+      margin-bottom: 0.65rem;
+    }
+    .uber-total-label {
+      flex: none;
+      font-size: 0.82rem;
+    }
+    .uber-total-nums {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+      text-align: left;
+    }
+    .uber-total-usd {
+      font-size: 1.25rem;
+    }
+    .uber-total-lkr {
+      margin-top: 0;
+      font-size: 0.74rem;
+    }
+    .uber-reserve-btn {
+      width: 100%;
+      padding: 0.82rem 1rem;
+      font-size: 0.95rem;
+    }
+
+    /* Full-Screen Mobile Checkout Sheet */
+    .lwf-checkout-dialog[open] {
+      width: 100vw;
+      max-width: 100vw;
+      height: 100dvh;
+      max-height: 100dvh;
+      margin: 0;
+      border: none;
+      border-radius: 0;
+    }
+    .lwf-dialog-inner {
+      padding: 0.9rem 1rem 1.5rem;
+    }
+    .lwf-dialog-header {
+      margin-bottom: 0.65rem;
+      gap: 0.6rem;
+    }
+    .lwf-dialog-pill {
+      font-size: 0.66rem;
+      padding: 0.18rem 0.5rem;
+    }
+    .lwf-dialog-title {
+      font-size: 1.15rem;
+    }
+    .lwf-dialog-recap {
+      padding: 0.65rem 0.8rem;
+      margin-bottom: 0.8rem;
+      gap: 0.45rem;
+    }
+    .lwf-dialog-recap__route strong {
+      font-size: 0.86rem;
+    }
+    .lwf-dialog-recap__route span {
+      font-size: 0.73rem;
+      margin-bottom: 0.25rem;
+    }
+    .lwf-dialog-recap__price {
+      width: 100%;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      text-align: left;
+      padding-top: 0.38rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+    }
+    .lwf-dialog-recap__price strong {
+      font-size: 1.1rem;
+    }
+    .lwf-field {
+      margin-block-end: 0.75rem;
+    }
+    .lwf-trip-details-summary {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.3rem;
+      padding: 0.65rem 0.8rem;
+      line-height: 1.35;
+    }
+    .lwf-prepaid-guarantee {
+      padding: 0.7rem 0.85rem;
+      margin-bottom: 0.85rem;
+    }
+    .lwf-prepaid-trust-grid {
+      grid-template-columns: 1fr 1fr;
+      font-size: 0.7rem;
+      gap: 0.28rem 0.45rem;
+    }
+    .lwf-dialog-actions {
+      flex-direction: column-reverse;
+      gap: 0.5rem;
+    }
+    .lwf-submit-pay-btn {
+      width: 100%;
+      min-width: 0;
+    }
+    #lwf-cancel-btn {
+      width: 100%;
+      min-height: 42px;
     }
   }
 </style>

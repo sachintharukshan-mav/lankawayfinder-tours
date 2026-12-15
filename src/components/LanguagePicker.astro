@@ -112,6 +112,14 @@ const current = languages[currentLang] || languages[defaultLang];
     border-color: rgba(22, 37, 43, 0.2);
   }
 
+  @media (max-width: 440px) {
+    .lang-picker__btn {
+      padding: 0.28rem 0.5rem;
+      gap: 0.25rem;
+      font-size: 0.75rem;
+    }
+  }
+
   .lang-picker__arrow {
     transition: transform 0.2s ease;
     color: #6B7280;
