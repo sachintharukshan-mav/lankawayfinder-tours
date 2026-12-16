@@ -1892,14 +1892,12 @@ const CMB_QUICK_FARE_CHIPS = [
 
     function isRouteAirportConnected(): boolean {
       if (currentTripMode === "multiday") return true;
-      if (!isOriginSelected && !isDestSelected) return true;
-      if (isOriginSelected && !isDestSelected) return isOriginWithin35km();
-      if (!isOriginSelected && isDestSelected) return isDestWithin35km();
+      if (!isOriginSelected || !isDestSelected) return true;
       return isOriginWithin35km() || isDestWithin35km();
     }
 
     function syncGeoblockAlert() {
-      if (currentTripMode !== "transfer" || isRouteAirportConnected()) {
+      if (currentTripMode !== "transfer" || !isOriginSelected || !isDestSelected || isRouteAirportConnected()) {
         geoblockAlert.hidden = true;
         return;
       }
