@@ -1819,6 +1819,8 @@ const CMB_QUICK_FARE_CHIPS = [
     let pendingMobileScrollToVehicles = false;
     let lastQuotedFingerprint = "";
     let isApplyingPresetRoute = false;
+    let activeRouteFetchPromise: Promise<void> | null = null;
+    let currentDurationMins = 195;
 
     function clearLiveRoutePending() {
       isFetchingLiveRoadRoute = false;
@@ -4309,9 +4311,6 @@ const CMB_QUICK_FARE_CHIPS = [
       }
       updateBookingState(true);
     });
-
-    let activeRouteFetchPromise: Promise<void> | null = null;
-    let currentDurationMins = 195;
 
     // Core Booking State Calculation & Refresh
     function updateBookingState(skipGoogleMapRefresh = false) {
