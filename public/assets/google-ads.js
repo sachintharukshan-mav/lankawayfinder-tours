@@ -4,7 +4,9 @@
   var ADS_TAG_ID = "AW-18596402212";
   var SEND_TO = {
     purchase: "AW-18596402212/QL3MCOOG2b8dEKSouqNF",
-    beginCheckout: "AW-18596402212/xlsPCOaG2b8dEKSouqNF"
+    beginCheckout: "AW-18596402212/xlsPCOaG2b8dEKSouqNF",
+    whatsappLead: "AW-18596402212/prcgCOmG2b8dEKSouqNF",
+    quoteFormSubmit: "AW-18596402212/BjBlCJf30s4dEKSouqNF"
   };
 
   window.dataLayer = window.dataLayer || [];
@@ -45,6 +47,8 @@
 
   var sentPurchases = {};
   var sentCheckouts = {};
+  var sentWhatsApp = false;
+  var lastQuoteFormTs = 0;
 
   function hasSentFlag(storage, key) {
     try {
@@ -155,8 +159,68 @@
   }
 
   function trackWhatsAppLead() {
-    // WhatsApp clicks are not tracked as Google Ads conversions.
-    return false;
+    // Secondary observation-only conversion (not used for automated bidding).
+    var dedupeKey = "lwf_gads_wa_sent";
+    if (sentWhatsApp || hasSentFlag(window.sessionStorage, dedupeKey)) {
+      return false;
+    }
+    sentWhatsApp = true;
+    markSentFlag(window.sessionStorage, dedupeKey);
+
+    try {
+      window.gtag("event", "conversion", {
+        send_to: SEND_TO.whatsappLead,
+        transport_type: "beacon"
+      });
+    } catch (e) {}
+
+    return true;
+  }
+
+  function trackQuoteFormSubmit(opts) {
+    // Secondary observation-only conversion; call only after a verified /api/contact success.
+    var now = Date.now();
+    if (now - lastQuoteFormTs < 5000) {
+      return false;
+    }
+    lastQuoteFormTs = now;
+
+    try {
+      window.gtag("event", "conversion", {
+        send_to: SEND_TO.quoteFormSubmit,
+        transport_type: "beacon"
+      });
+    } catch (e) {}
+
+    try {
+      if (window.posthog && typeof window.posthog.capture === "function") {
+        window.posthog.capture("quote_form_submitted", {
+          topic: opts && opts.topic ? String(opts.topic).slice(0, 80) : undefined,
+          page: window.location.pathname
+        });
+      }
+    } catch (e) {}
+
+    return true;
+  }
+
+  function isWhatsAppUrl(rawHref) {
+    try {
+      var host = new URL(rawHref, window.location.origin).hostname.toLowerCase();
+      return host === "wa.me" || host === "whatsapp.com" || host === "api.whatsapp.com" || host.slice(-13) === ".whatsapp.com";
+    } catch (e) {
+      return false;
+    }
+  }
+
+  if (typeof document !== "undefined") {
+    document.addEventListener("click", function (e) {
+      var target = e.target && e.target.closest ? e.target.closest("a[href]") : null;
+      if (!target || !target.href) return;
+      if (isWhatsAppUrl(target.href)) {
+        trackWhatsAppLead();
+      }
+    });
   }
 
   window.lwfTrackAds = {
@@ -164,6 +228,7 @@
     sendTo: SEND_TO,
     trackPurchase: trackPurchase,
     trackBeginCheckout: trackBeginCheckout,
-    trackWhatsAppLead: trackWhatsAppLead
+    trackWhatsAppLead: trackWhatsAppLead,
+    trackQuoteFormSubmit: trackQuoteFormSubmit
   };
 })();

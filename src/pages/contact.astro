@@ -551,6 +551,11 @@ const sampleTours = tours.slice(0, 3);
           throw new Error(data.error || `Unable to deliver message (HTTP ${res.status}).`);
         }
 
+        const adsTracker = (window as any).lwfTrackAds;
+        if (adsTracker && typeof adsTracker.trackQuoteFormSubmit === "function") {
+          adsTracker.trackQuoteFormSubmit({ topic });
+        }
+
         setStatus(
           "success",
           "Thank you for your dispatch. Our Colombo team has received your message and will reply via email within 1 business day (UTC+5:30)."

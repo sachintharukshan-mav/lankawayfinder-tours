@@ -4230,6 +4230,11 @@ const CMB_QUICK_FARE_CHIPS = [
           if (window.location.hash !== "#uber-map-booking") {
             history.replaceState(null, "", "#uber-map-booking");
           }
+          if (link.hasAttribute("data-preserve-trip-mode") && currentTripMode === "multiday") {
+            const bookingSection = document.getElementById("uber-map-booking");
+            bookingSection?.scrollIntoView({ behavior: "smooth", block: "start" });
+            return;
+          }
           activateTransferModeAndFocus(true);
         }
       });
