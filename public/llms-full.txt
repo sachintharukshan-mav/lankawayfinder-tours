@@ -1,6 +1,6 @@
 # LankaWayfinder (LankaWayfinder.tours) — Full Site Content
 > Independent route intelligence, verified 4x4 safari jeeps, and private transfer logistics across Sri Lanka. Curated by licensed transport dispatchers.
-Generated: 2026-12-16
+Generated: 2026-12-17
 Total Pages: 38
 
 ---
@@ -11,7 +11,7 @@ Total Pages: 38
 > Book fixed-rate private car & driver hires ($60–$130/day), instant CMB airport transfers, and verified 4x4 safaris across Sri Lanka. Zero hidden fees.
 
 Canonical: https://lankawayfinder.tours/
-Last updated: 2026-12-16
+Last updated: 2026-12-17
 
 Curated 4×4 wildlife safaris, misty highland rail journeys, ancient UNESCO citadels, and private air-conditioned chauffeur transfers across the island.
 [Explore Tours](https://lankawayfinder.tours/#tours) [Hire Car & Driver](https://lankawayfinder.tours/getting-around/#vehicle-categories) 4.92 / 5.0 (16,000+ verified partner tour reviews) • GetYourGuide Partner • Free 24h Cancellation
@@ -181,7 +181,7 @@ All 4x4 safari experiences mapped on this site are private bookings for your par
 > Compare 10 vetted Sri Lanka 4x4 safaris in Yala, Udawalawe & Minneriya (from $25), scenic train rides, and Galle walks with free 24-hour cancellation.
 
 Canonical: https://lankawayfinder.tours/tours/
-Last updated: 2026-12-16
+Last updated: 2026-12-17
 
 Every experience in our collection has been independently vetted for route feasibility, tracker quality, and reliable booking. Book online with instant confirmation and 24-hour free cancellation.
 Culture & Heritage
@@ -328,7 +328,7 @@ Smoothly pair any tour with private road transfers. Your luggage stays locked sa
 > Instant online quote for CMB airport transfers & multi-day private drivers ($60–$130/day). Fuel, expressway tolls, 90-min free wait & Dialog Genie pay included.
 
 Canonical: https://lankawayfinder.tours/getting-around/
-Last updated: 2026-12-16
+Last updated: 2026-12-17
 
 Compare our 4 insured vehicle categories ($60–$130/day including 125 km/day averaged fuel, driver's food & accommodation, tolls, and vehicle parking charges). Anything else—such as your hotels, meals, tickets, or safaris—is not included.
 [Map Route & Book Chauffeur Online &darr;](https://lankawayfinder.tours/getting-around/#uber-map-booking) [Compare Vehicle Categories & Rates &darr;](https://lankawayfinder.tours/getting-around/#vehicle-categories) Live Google Maps Exact-Hotel Quote Visa • Mastercard • Amex • Free 24h Cancellation 90-Min Free CMB Wait • Fuel & Expressway Tolls Included
@@ -405,7 +405,7 @@ We do NOT sell hotels or entry tickets. Only the vehicle, driver, fuel, driver's
 
 - Stand-up high roof cabin with panoramic safari/mountain viewing glass
 - Includes fuel (125 km/day averaged), tolls, parking & driver's food/accommodation
-**Chauffeur Dispatch Note** Around ~$13/person per day when split across 8 travelers—cheaper and safer than booking multiple tuk-tuks or taxis. Vehicle + Driver Only 8–10 Suitcase Hold Zero Spice-Garden Kickbacks 5 Days $650 • 7 Days $910 $130 / day Plan & Book → Point-to-Point & Airport Express From $26 – $108 4.98 (512) • CMB Airport ↔ Galle, Mirissa, Sigiriya, Kandy, Ella
+**Chauffeur Dispatch Note** Around ~$16/person per day when split across 8 travelers—cheaper and safer than booking multiple tuk-tuks or taxis. Vehicle + Driver Only 8–10 Suitcase Hold Zero Spice-Garden Kickbacks 5 Days $650 • 7 Days $910 $130 / day Plan & Book → Point-to-Point & Airport Express From $26 – $108 4.98 (512) • CMB Airport ↔ Galle, Mirissa, Sigiriya, Kandy, Ella
 ### [Instant Map Booking — CMB Airport Transfers](https://lankawayfinder.tours/getting-around/#uber-map-booking)
 1–9 Passengers (Compact / Sedan / Van) Meet & Greet at BIA Arrival Lounge
 
@@ -656,7 +656,7 @@ Pettah spice quarter street logistics, Dutch Hospital colonial architecture, and
 > Hand-picked Sri Lanka stays: luxury Yala safari cocoon lodges, colonial Hatton & Ella tea bungalows, and Galle Fort villas with flexible Trip.com rates.
 
 Canonical: https://lankawayfinder.tours/where-to-stay/
-Last updated: 2026-12-16
+Last updated: 2026-12-17
 
 From luxury cocoon tented camps beside wild leopard territory to 150-year-old restored tea planter bungalows in the misty highlands, here are our field-tested recommendations. Book securely via our official partnership with Trip.com for best rate protection and flexible cancellation on eligible dates.
 [$$$$](https://www.trip.com/hotels/detail/?hotelId=3903637&Allianceid=11096275&SID=334154717&trip_sub1=&trip_sub3=D20421816) Yala National Park • Luxury Safari Lodge
@@ -766,7 +766,7 @@ All our private chauffeur transfer drivers have direct route coordinates and gat
 > Empirical Sri Lanka guides & live calculators: Kandy-Ella train hacks, 2026 private driver rates ($60–$130/day), Yala DWC fees & CMB airport transfers.
 
 Canonical: https://lankawayfinder.tours/travel-guide/
-Last updated: 2026-12-16
+Last updated: 2026-12-17
 
 Unvarnished logistical advice backed by empirical traveler evidence, Department of Wildlife Conservation (DWC) tariffs, and licensed transport dispatchers. No commission kickbacks, no hidden gate fees.
 ## Transparent Travel Cost Calculators
@@ -894,7 +894,7 @@ Pick up a local Dialog or Mobitel tourist SIM or activate an eSIM upon landing a
 > Contact LankaWayfinder Katunayake dispatch for private car & driver quotes, CMB airport transfers, route updates, or GetYourGuide partner tour support.
 
 Canonical: https://lankawayfinder.tours/contact/
-Last updated: 2026-12-16
+Last updated: 2026-12-17
 
 [Field Dispatch](https://lankawayfinder.tours/) / Desk / Contact
 Route corrections, gate timing questions, and partnership inquiries — we review all correspondence.
@@ -2188,7 +2188,7 @@ Reported via: **Reddit r/SriLankaTravel & TripAdvisor Sri Lanka Forum** [View So
 
 - Any quote below $50/day for an air-conditioned car and driver is subsidised by mandatory commission stops at spice gardens, gem shops, and handicraft emporiums.
 - Most established 3-star to 5-star hotels in Sri Lanka provide complimentary driver quarters and canteen meals; you do NOT need to pay driver lodging when staying at standard resorts.
-- If staying in private Airbnbs or villas without driver quarters, a standard driver room allowance is fixed at $10 USD (3,000 LKR) per night.
+- Across Sri Lanka, independent drivers staying near private Airbnbs or villas without driver quarters typically charge a $10 USD (3,000 LKR) nightly room allowance—with LankaWayfinder's fixed daily rates, driver lodging and meals are already included at no extra charge.
 - Insist on an all-inclusive written agreement stating: Fuel included, RDA expressway tolls included, and a strict 'Zero Commission Stops' clause.
 Strictly Vehicle & Driver Only
 You Book Your Own Hotels • Zero Agency Markups
@@ -2223,7 +2223,7 @@ One of the most frequent questions from foreign travelers is: *'Where does our d
 
 In Sri Lanka, the hospitality sector has an established driver quarters infrastructure:
 - **Resorts & Star-Class Hotels:** Establishments (like Heritance, Cinnamon, Jetwing, Uga) provide dedicated driver dormitories and staff cafeteria meals free of charge as part of their tourism license.
-- **Boutique Villas & Airbnbs:** Small private guest houses typically do not have on-site driver facilities. In this scenario, it is customary to provide the driver with a nightly lodging allowance of **2,500 to 3,000 LKR (~$8–$10 USD)** so they can stay at a nearby drivers' lodge.
+- **Boutique Villas & Airbnbs:** Small private guest houses typically do not have on-site driver facilities. With independent drivers, it is customary to provide a nightly lodging allowance of **2,500 to 3,000 LKR (~$8–$10 USD)** so they can stay at a nearby drivers' lodge. *(Note: On all LankaWayfinder fixed-rate multi-day charters, your driver's meals and overnight lodging are already built into the daily rate with no extra nightly fee.)*
 - **Meals During Transit:** Drivers manage their own breakfast and lunch at local roadside eateries (*kades*); you are not expected to invite them to dine with you at tourist restaurants, though treating them to tea or king coconuts is appreciated.
 ### Calculate Your Zero-Commission Chauffeur Quote Online
 
@@ -2545,7 +2545,7 @@ Connect directly with LankaWayfinder's transport coordinators for zero-commissio
 > LankaWayfinder.tours editorial independence & affiliate disclosure for GetYourGuide partner tours, Trip.com hotels, and direct Sri Lanka vehicle hires.
 
 Canonical: https://lankawayfinder.tours/affiliate-disclosure/
-Last updated: 2026-12-16
+Last updated: 2026-12-17
 
 [Field Dispatch](https://lankawayfinder.tours/) / Transparency / Affiliate Disclosure
 How this site is funded, in plain language.
@@ -2627,7 +2627,7 @@ Price per person $30 USD Check availability →
 > Direct Colombo Airport (CMB) to Galle Fort & Unawatuna private taxi: $84 Sedan or $95 KDH Van fixed all-inclusive (152 km, ~2h 10m via E01 Southern Expressway). 90-min free wait & E01 tolls included.
 
 Canonical: https://lankawayfinder.tours/colombo-airport-to-galle-transfer/
-Last updated: 2026-12-16
+Last updated: 2026-12-17
 
 Non-stop private car ($84 Hybrid Sedan / $74 Compact) or van ($95 Executive KDH Van) from CMB Arrivals straight down the E03 & E01 Southern Expressway to Galle Fort, Unawatuna, or Thalpe—all tolls and 90-min flight wait included.
 ✓ Sedan $84 • Van $95 (All-Inclusive) ✓ 152 km • ~2 hrs 10 mins ✓ Meet & Greet Inside BIA Arrival Lounge (90-Min Free Wait) ✓ Free 24h Refund • Visa / Mastercard / Amex ✓ Direct Katunayake Dispatch (LankaWayfinder Pvt Ltd) Live Google Maps Exact-Hotel Quote Visa • Mastercard • Amex • Free 24h Cancellation 90-Min Free CMB Wait • Fuel & Expressway Tolls Included Point-to-Point Transfer CMB Arrival / Departure Multi-Day Private Chauffeur Island-Wide (3–14 Days) Reset From & To From Google Maps Location Search CMB Connected ⇄ To Google Maps Location Search All Sri Lanka Pickup date & time Thu, Nov 12 • 10:00 AM Thu, Nov 12 • 10:00 AM Select Pickup Date & Time (Sri Lanka UTC+5:30) Pickup Date Pickup Time Today Tomorrow Done ✓ + Add return (10% off)
@@ -2736,7 +2736,7 @@ Yes. You can switch the booking toggle above to Multi-Day Private Chauffeur (3�
 > Direct Colombo Airport (CMB) to Kandy private taxi & van transfer: $68 Sedan or $77 KDH Van fixed all-inclusive (114 km, ~2h 45m via E04 Highway). 90-min free CMB wait, tolls included.
 
 Canonical: https://lankawayfinder.tours/colombo-airport-to-kandy-transfer/
-Last updated: 2026-12-16
+Last updated: 2026-12-17
 
 Private air-conditioned car ($68 Hybrid Sedan / $60 Compact) or van ($77 Executive KDH Van) straight from CMB Arrivals to your Kandy hotel or Peradeniya villa—fuel, E04 expressway tolls, and 90-min flight-tracked wait included.
 ✓ Sedan $68 • Van $77 (All-Inclusive) ✓ 114 km • ~2 hrs 45 mins ✓ Meet & Greet Inside BIA Arrival Lounge (90-Min Free Wait) ✓ Free 24h Refund • Visa / Mastercard / Amex ✓ Direct Katunayake Dispatch (LankaWayfinder Pvt Ltd) Live Google Maps Exact-Hotel Quote Visa • Mastercard • Amex • Free 24h Cancellation 90-Min Free CMB Wait • Fuel & Expressway Tolls Included Point-to-Point Transfer CMB Arrival / Departure Multi-Day Private Chauffeur Island-Wide (3–14 Days) Reset From & To From Google Maps Location Search CMB Connected ⇄ To Google Maps Location Search All Sri Lanka Pickup date & time Thu, Nov 12 • 10:00 AM Thu, Nov 12 • 10:00 AM Select Pickup Date & Time (Sri Lanka UTC+5:30) Pickup Date Pickup Time Today Tomorrow Done ✓ + Add return (10% off)
@@ -2845,7 +2845,7 @@ Yes. You can switch the booking toggle above to Multi-Day Private Chauffeur (3�
 > Direct Colombo Airport (CMB) to Sigiriya & Dambulla private taxi: $82 Sedan or $93 KDH Van fixed all-inclusive (148 km, ~3h 15m via E04 Highway). 90-min free CMB wait & tolls included.
 
 Canonical: https://lankawayfinder.tours/colombo-airport-to-sigiriya-transfer/
-Last updated: 2026-12-16
+Last updated: 2026-12-17
 
 Private air-conditioned car ($82 Hybrid Sedan / $73 Compact) or van ($93 Executive KDH Van) straight from CMB Arrivals to your Sigiriya, Habarana, or Dambulla hotel—fuel, E04 tolls, and 90-min flight-tracked wait included.
 ✓ Sedan $82 • Van $93 (All-Inclusive) ✓ 148 km • ~3 hrs 15 mins ✓ Meet & Greet Inside BIA Arrival Lounge (90-Min Free Wait) ✓ Free 24h Refund • Visa / Mastercard / Amex ✓ Direct Katunayake Dispatch (LankaWayfinder Pvt Ltd) Live Google Maps Exact-Hotel Quote Visa • Mastercard • Amex • Free 24h Cancellation 90-Min Free CMB Wait • Fuel & Expressway Tolls Included Point-to-Point Transfer CMB Arrival / Departure Multi-Day Private Chauffeur Island-Wide (3–14 Days) Reset From & To From Google Maps Location Search CMB Connected ⇄ To Google Maps Location Search All Sri Lanka Pickup date & time Thu, Nov 12 • 10:00 AM Thu, Nov 12 • 10:00 AM Select Pickup Date & Time (Sri Lanka UTC+5:30) Pickup Date Pickup Time Today Tomorrow Done ✓ + Add return (10% off)
@@ -2954,7 +2954,7 @@ Yes. You can switch the booking toggle above to Multi-Day Private Chauffeur (3�
 > Book a fixed-fare Colombo Airport (CMB) private transfer to Colombo ($34), Kandy ($68), Sigiriya ($82), Galle ($84), Mirissa ($95) or Ella ($108). 90-min free flight wait, tolls included.
 
 Canonical: https://lankawayfinder.tours/colombo-airport-transfer/
-Last updated: 2026-12-16
+Last updated: 2026-12-17
 
 Fixed all-inclusive private car & van fares from CMB Arrivals to Negombo ($26), Colombo ($34), Kandy ($68), Sigiriya ($82), Galle ($84), Mirissa ($95), and Ella ($108)—instant online confirmation with Visa, Mastercard, or Amex.
 ✓ Fuel, Expressway Tolls & Parking Included ✓ Meet & Greet Inside BIA Arrival Lounge (90-Min Free Wait) ✓ Free 24h Cancellation & 100% Refund ✓ Registered Katunayake Operator (LankaWayfinder Pvt Ltd) Live Google Maps Exact-Hotel Quote Visa • Mastercard • Amex • Free 24h Cancellation 90-Min Free CMB Wait • Fuel & Expressway Tolls Included Point-to-Point Transfer CMB Arrival / Departure Multi-Day Private Chauffeur Island-Wide (3–14 Days) Reset From & To From Google Maps Location Search CMB Connected ⇄ To Google Maps Location Search All Sri Lanka Pickup date & time Thu, Nov 12 • 10:00 AM Thu, Nov 12 • 10:00 AM Select Pickup Date & Time (Sri Lanka UTC+5:30) Pickup Date Pickup Time Today Tomorrow Done ✓ + Add return (10% off)
@@ -3079,7 +3079,7 @@ Yes. You can switch the booking toggle above to Multi-Day Private Chauffeur (3�
 > Field-tested 5, 7, and 10-day Sri Lanka private chauffeur routes from $400. Fixed vehicle + driver rates, train luggage relay, and zero hotel bundling.
 
 Canonical: https://lankawayfinder.tours/itineraries/
-Last updated: 2026-12-16
+Last updated: 2026-12-17
 
 By **LankaWayfinder Dispatch Team** • Updated 2026-11-23
 
@@ -3398,7 +3398,7 @@ Yes! Because LankaWayfinder provides strictly vehicle and driver service without
 > LankaWayfinder.tours privacy policy covering direct vehicle bookings, Dialog Genie encrypted IPG checkout, strict data minimization & deletion rights.
 
 Canonical: https://lankawayfinder.tours/privacy-policy/
-Last updated: 2026-12-16
+Last updated: 2026-12-17
 
 Built around strict data minimization: if we do not need a piece of data to dispatch your chauffeur or verify a payment, we do not ask for it or store it.
 Privacy at a Glance
@@ -3433,7 +3433,7 @@ Email [lankawayfinder@gmail.com](mailto:lankawayfinder@gmail.com) with your Book
 > Official 2026 LankaWayfinder booking terms: vehicle + driver scope, 100% Dialog Genie IPG checkout, 24h transfer & 72h multi-day cancellation refunds.
 
 Canonical: https://lankawayfinder.tours/terms-and-conditions/
-Last updated: 2026-12-16
+Last updated: 2026-12-17
 
 Clear legal terms governing direct private chauffeur transfers and multi-day vehicle charters booked on LankaWayfinder.tours, alongside our separation from independent affiliate partners.
 

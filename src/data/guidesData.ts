@@ -167,7 +167,7 @@ As a result, independent travelers land in Kandy believing they can buy tickets 
     keyTakeaways: [
       "Any quote below $50/day for an air-conditioned car and driver is subsidised by mandatory commission stops at spice gardens, gem shops, and handicraft emporiums.",
       "Most established 3-star to 5-star hotels in Sri Lanka provide complimentary driver quarters and canteen meals; you do NOT need to pay driver lodging when staying at standard resorts.",
-      "If staying in private Airbnbs or villas without driver quarters, a standard driver room allowance is fixed at $10 USD (3,000 LKR) per night.",
+      "Across Sri Lanka, independent drivers staying near private Airbnbs or villas without driver quarters typically charge a $10 USD (3,000 LKR) nightly room allowance—with LankaWayfinder's fixed daily rates, driver lodging and meals are already included at no extra charge.",
       "Insist on an all-inclusive written agreement stating: Fuel included, RDA expressway tolls included, and a strict 'Zero Commission Stops' clause."
     ],
     sections: [
@@ -190,7 +190,7 @@ If you refuse these stops, the driver loses their income, resulting in tense int
 
 In Sri Lanka, the hospitality sector has an established driver quarters infrastructure:
 - **Resorts & Star-Class Hotels:** Establishments (like Heritance, Cinnamon, Jetwing, Uga) provide dedicated driver dormitories and staff cafeteria meals free of charge as part of their tourism license.
-- **Boutique Villas & Airbnbs:** Small private guest houses typically do not have on-site driver facilities. In this scenario, it is customary to provide the driver with a nightly lodging allowance of **2,500 to 3,000 LKR (~$8–$10 USD)** so they can stay at a nearby drivers' lodge.
+- **Boutique Villas & Airbnbs:** Small private guest houses typically do not have on-site driver facilities. With independent drivers, it is customary to provide a nightly lodging allowance of **2,500 to 3,000 LKR (~$8–$10 USD)** so they can stay at a nearby drivers' lodge. *(Note: On all LankaWayfinder fixed-rate multi-day charters, your driver's meals and overnight lodging are already built into the daily rate with no extra nightly fee.)*
 - **Meals During Transit:** Drivers manage their own breakfast and lunch at local roadside eateries (*kades*); you are not expected to invite them to dine with you at tourist restaurants, though treating them to tea or king coconuts is appreciated.`
       }
     ],

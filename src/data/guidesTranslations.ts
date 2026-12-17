@@ -47,7 +47,7 @@ export const guidesTranslations: Partial<Record<SupportedLanguage, Record<string
       category: 'Auto & Fahrer',
       summary: 'Vermeiden Sie undurchsichtige Angebote und Provisionsfallen bei Gewürzgärten. Unser transparenter Kostenrechner zeigt faire Festpreise für Limousinen und Vans.',
       keyTakeaways: [
-        'Ein fairer Festpreis für eine moderne Hybrid-Limousine mit Fahrer liegt bei 65–70 $ pro Tag inklusive Benzin und Maut.',
+        'Ein fairer Festpreis für eine moderne Hybrid-Limousine mit Fahrer liegt bei 80 $ pro Tag inklusive Benzin und Maut.',
         'Buchen Sie Ihre Hotels stets selbst. Wir bieten ausschließlich Fahrzeug und lizenzierten Fahrer ohne Hotelaufschläge an.',
         'Überprüfen Sie vor Fahrtantritt, ob Fahrerunterkunft und Verpflegung bereits im Angebot enthalten sind.'
       ],
@@ -147,7 +147,7 @@ export const guidesTranslations: Partial<Record<SupportedLanguage, Record<string
       category: 'Voiture & Chauffeur',
       summary: 'Évitez les commissions cachées et les magasins obligatoires. Notre simulateur vous donne les tarifs forfaitaires réels par catégorie de véhicule.',
       keyTakeaways: [
-        'Un tarif juste pour une berline hybride moderne avec chauffeur est de 65 à 70 $ par jour tout compris.',
+        'Un tarif juste pour une berline hybride moderne avec chauffeur est de 80 $ par jour tout compris.',
         'Nous fournissons strictement le véhicule et le chauffeur : vous réservez vos hôtels librement sans majoration.'
       ],
       faqs: [
@@ -195,9 +195,9 @@ export const guidesTranslations: Partial<Record<SupportedLanguage, Record<string
       title: 'Сколько стоит водитель на Шри-Ланке: калькулятор честных цен (2026–27)',
       headline: 'Реальная стоимость аренды авто с водителем: бензин, платные дороги, ночлег водителя и километраж.',
       category: 'Авто с водителем',
-      summary: 'Прозрачные тарифы без навязанных магазинов и скрытых доплат. Калькулятор стоимости по 5 категориям автомобилей.',
+      summary: 'Прозрачные тарифы без навязанных магазинов и скрытых доплат. Калькулятор стоимости по 4 категориям автомобилей.',
       keyTakeaways: [
-        'Честная цена за комфортный гибридный седан с водителем составляет $65–$70 в день со всем включенным.',
+        'Честная цена за комфортный гибридный седан с водителем составляет $80 в день со всем включенным.',
         'Вы бронируете любые отели самостоятельно: мы предоставляем только застрахованный автомобиль и водителя.'
       ],
       faqs: [
@@ -231,7 +231,7 @@ export const guidesTranslations: Partial<Record<SupportedLanguage, Record<string
       category: 'Auto con Autista',
       summary: 'Evita fermate commerciali forzate. Calcola il preventivo esatto per auto e minivan con autista privato autorizzato.',
       keyTakeaways: [
-        'La tariffa equa per una berlina ibrida moderna è di circa $65–$70 al giorno tutto incluso.',
+        'La tariffa equa per una berlina ibrida moderna è di $80 al giorno tutto incluso.',
         'Nessun obbligo di hotel: prenoti i tuoi alloggi liberamente.'
       ],
       faqs: [
@@ -265,7 +265,7 @@ export const guidesTranslations: Partial<Record<SupportedLanguage, Record<string
       category: 'Coche con Chófer',
       summary: 'Precios transparentes y sin desvíos comerciales forzados. Compara tarifas diarias para berlinas híbridas y furgonetas.',
       keyTakeaways: [
-        'La tarifa justa para un sedán híbrido con chófer ronda los 65–70 $ al día con todo incluido.',
+        'La tarifa justa para un sedán híbrido con chófer es de 80 $ al día con todo incluido.',
         'Nosotros proporcionamos estrictamente el vehículo y chófer: tú reservas tus hoteles con libertad.'
       ],
       faqs: [

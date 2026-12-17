@@ -216,6 +216,13 @@ const defaultIncludedKm = defaultDays * CANONICAL_KM_PER_DAY;
 </div>
 
 <script>
+  import {
+    CANONICAL_KM_PER_DAY,
+    FLEET_TIER_BY_KEY,
+    calculateMultiDayTotalUsd,
+    type VehicleTierKey,
+  } from "../data/fleetRates";
+
   function initDriverCalc() {
     const form = document.getElementById("driver-calc-form") as HTMLFormElement | null;
     if (!form || form.dataset.bound === "1") return;
@@ -230,13 +237,6 @@ const defaultIncludedKm = defaultDays * CANONICAL_KM_PER_DAY;
     const outDailyRate = document.getElementById("out-daily-rate")!;
     const outKmLimit = document.getElementById("out-km-limit")!;
     const outDriverTotal = document.getElementById("out-driver-total")!;
-
-    const vehicleSpecs: Record<string, { label: string; daily: number }> = {
-      compact: { label: "Economy Compact Car", daily: 52 },
-      sedan: { label: "Comfort Hybrid Sedan", daily: 68 },
-      minivan: { label: "Executive KDH Mini-Van", daily: 85 },
-      hiace: { label: "Grand High-Roof KDH Van", daily: 102 }
-    };
 
     // Parse URL search params (e.g. ?itinerary=7day&vehicle=sedan or ?days=10&tier=minivan)
     try {
@@ -275,19 +275,21 @@ const defaultIncludedKm = defaultDays * CANONICAL_KM_PER_DAY;
       else if (itin === "5day") days = 5;
       else if (itin === "10day") days = 10;
 
-      const spec = vehicleSpecs[vehicleKey] || vehicleSpecs.sedan;
-      const total = days * spec.daily;
-      const totalKm = days * 150;
+      const tier = Object.prototype.hasOwnProperty.call(FLEET_TIER_BY_KEY, vehicleKey)
+        ? FLEET_TIER_BY_KEY[vehicleKey as VehicleTierKey]
+        : FLEET_TIER_BY_KEY.sedan;
+      const total = calculateMultiDayTotalUsd(tier.key, days);
+      const totalKm = days * CANONICAL_KM_PER_DAY;
 
-      outVehicleName.textContent = spec.label;
+      outVehicleName.textContent = tier.shortName;
       outDriverDays.textContent = days.toString();
-      outDailyRate.textContent = `$${spec.daily} / day`;
+      outDailyRate.textContent = `$${tier.dailyUsd} / day`;
       outKmLimit.textContent = `${totalKm.toLocaleString()} km Included`;
       outDriverTotal.textContent = `$${total.toLocaleString()} USD`;
 
       if (contactBtn) {
         const msg = encodeURIComponent(
-          `Hi LankaWayfinder, I would like to check availability for a ${days}-Day ${spec.label} with Driver ($${total.toLocaleString()} USD estimate, Strictly Vehicle + Driver only).`
+          `Hi LankaWayfinder, I would like to check availability for a ${days}-Day ${tier.shortName} with Driver ($${total.toLocaleString()} USD estimate, Strictly Vehicle + Driver only).`
         );
         contactBtn.href = `https://wa.me/94774052202?text=${msg}`;
       }

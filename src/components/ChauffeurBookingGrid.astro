@@ -148,6 +148,7 @@ const compactTier = FLEET_TIER_BY_KEY.compact;
 const sedanTier = FLEET_TIER_BY_KEY.sedan;
 const minivanTier = FLEET_TIER_BY_KEY.minivan;
 const hiaceTier = FLEET_TIER_BY_KEY.hiace;
+const hiacePerPersonUsd = Math.round(hiaceTier.dailyUsd / 8);
 
 const vehicleCards: VehicleCategoryCard[] = [
   {
@@ -234,7 +235,7 @@ const vehicleCards: VehicleCategoryCard[] = [
       `Includes fuel (${CANONICAL_KM_PER_DAY} km/day averaged), tolls, parking & driver's food/accommodation`
     ],
     redditFieldNote:
-      "Around ~$13/person per day when split across 8 travelers—cheaper and safer than booking multiple tuk-tuks or taxis.",
+      `Around ~$${hiacePerPersonUsd}/person per day when split across 8 travelers—cheaper and safer than booking multiple tuk-tuks or taxis.`,
     trustBadges: [copy.noHotelsBadge, "8–10 Suitcase Hold", copy.verifiedCharter],
     href: "#uber-map-booking"
   },
