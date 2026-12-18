@@ -1719,6 +1719,23 @@ async function runSuite() {
       assert.equal(latestSnap.isComplete, true);
       assert.ok(latestSnap.dateNotice?.includes("5-day itinerary intact"), "Must emit friendly date shift notice");
 
+      // Clear-then-pick sequence (Chrome date picker Clear or fill()) must still preserve filled stops
+      const shiftedStart2 = addIsoDays(today, 90);
+      ctrl.setDates({ startDate: "" });
+      assert.equal(latestSnap.hasDates, false);
+      ctrl.setDates({ startDate: shiftedStart2 });
+      assert.equal(latestSnap.startDate, shiftedStart2);
+      assert.equal(latestSnap.endDate, addIsoDays(today, 94), "Clear-then-pick must restore duration & shift End Date");
+      assert.equal(latestSnap.tourDays, 5);
+      assert.equal(latestSnap.filledCount, 5);
+      assert.equal(latestSnap.isComplete, true);
+      assert.ok(latestSnap.dateNotice?.includes("5-day itinerary intact"), "Clear-then-pick must emit date shift notice");
+
+      // Reset clears preserved stops so subsequent dates start blank
+      ctrl.reset();
+      ctrl.setDates({ startDate: shiftedStart, endDate: addIsoDays(shiftedStart, 4) });
+      assert.equal(latestSnap.filledCount, 0, "Reset must clear preserved stops");
+
       // Setting a 2-day span clamps to 3 days with an explicit notice
       ctrl.setDates({ endDate: addIsoDays(shiftedStart, 1) });
       assert.equal(latestSnap.tourDays, 3);

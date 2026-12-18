@@ -1,6 +1,7 @@
 ---
 import { defaultLang, type SupportedLanguage } from "../i18n/languages";
 import { BRAND_ENTITY, CMB_TRANSFER_LEDGER, calculateTransferFareUsd } from "../data/fleetRates";
+import { MULTIDAY_STARTER_PRESETS } from "../scripts/multiday-itinerary";
 
 interface Props {
   lang?: SupportedLanguage;
@@ -402,10 +403,10 @@ const CMB_QUICK_FARE_CHIPS = [
 
         <div class="uber-multiday-presets-row" role="group" aria-label="Starter Island Route Presets">
           <span class="uber-md-presets-label">Quick Presets:</span>
-          <button type="button" class="uber-md-preset-btn" data-multiday-preset="blank">Custom Blank</button>
-          <button type="button" class="uber-md-preset-btn" data-multiday-preset="5-day-hills-heritage">5-Day Hills &amp; Heritage</button>
-          <button type="button" class="uber-md-preset-btn" data-multiday-preset="7-day-classic-loop">7-Day Classic Loop</button>
-          <button type="button" class="uber-md-preset-btn" data-multiday-preset="10-day-island-explorer">10-Day Island Explorer</button>
+          <button type="button" class="uber-md-preset-btn" data-multiday-preset="blank" title="Clear all overnight stops to build a custom itinerary from scratch">Custom Blank</button>
+          <button type="button" class="uber-md-preset-btn" data-multiday-preset="5-day-hills-heritage" title={MULTIDAY_STARTER_PRESETS[0]?.description}>5-Day Hills &amp; Heritage</button>
+          <button type="button" class="uber-md-preset-btn" data-multiday-preset="7-day-classic-loop" title={MULTIDAY_STARTER_PRESETS[1]?.description}>7-Day Classic Loop</button>
+          <button type="button" class="uber-md-preset-btn" data-multiday-preset="10-day-island-explorer" title={MULTIDAY_STARTER_PRESETS[2]?.description}>10-Day Island Explorer</button>
           <label class="uber-md-roundtrip-toggle" title="Complete the multi-day route back to your Day 1 Pickup Point on the final tour date">
             <input type="checkbox" id="uber-multiday-roundtrip" checked />
             <span>Round-trip return to Day 1 Pickup</span>

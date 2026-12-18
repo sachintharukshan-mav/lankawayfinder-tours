@@ -794,6 +794,8 @@ export class MultidayItineraryController {
   private tourDays = 0;
   private pickupStop: MultidayDayStop;
   private days: MultidayDayStop[] = [];
+  private preservedDays: MultidayDayStop[] = [];
+  private preservedPresetId: string | null = null;
   private activeDayIndex = 0;
   private activePresetId: string | null = null;
   private includeRoundTripReturn: boolean;
@@ -938,6 +940,8 @@ export class MultidayItineraryController {
     this.activeRouteSignature = "";
     this.currentRoute = null;
     this.activePresetId = null;
+    this.preservedDays = [];
+    this.preservedPresetId = null;
     this.activeDayIndex = 0;
     this.dateNotice = "";
     this.includeRoundTripReturn = this.defaultIncludeRoundTrip;
@@ -1053,10 +1057,13 @@ export class MultidayItineraryController {
       this.tourDays = clamped.tourDays;
       this.pickupStop = { ...this.pickupStop, day: 0, date: this.startDate };
 
+      const restoringPreserved = this.days.length === 0 && this.preservedDays.length > 0;
+      const sourceDays = restoringPreserved ? this.preservedDays : this.days;
+      const sourceLen = sourceDays.length;
       const resized: MultidayDayStop[] = [];
       for (let i = 0; i < this.tourDays; i++) {
         const date = addIsoDays(this.startDate, i);
-        const existing = i < prevLen ? this.days[i] : null;
+        const existing = i < sourceLen ? sourceDays[i] : null;
         if (existing) {
           resized.push({ ...existing, day: i + 1, date });
         } else {
@@ -1069,6 +1076,11 @@ export class MultidayItineraryController {
       }
 
       this.days = resized;
+      if (restoringPreserved && !this.activePresetId && this.preservedPresetId) {
+        this.activePresetId = this.preservedPresetId;
+      }
+      this.preservedDays = [];
+      this.preservedPresetId = null;
       if (this.activeDayIndex >= this.tourDays) {
         this.activeDayIndex = Math.max(0, this.tourDays - 1);
       }
@@ -1079,6 +1091,10 @@ export class MultidayItineraryController {
         }
       }
     } else {
+      if (this.getFilledDays().length > 0 && this.days.length >= this.minDays) {
+        this.preservedDays = this.days.map((d) => ({ ...d }));
+        this.preservedPresetId = this.activePresetId;
+      }
       for (let i = 0; i < prevLen; i++) {
         this.cancelDayAutocomplete(i);
       }
@@ -1144,9 +1160,13 @@ export class MultidayItineraryController {
       const diff = diffIsoDaysInclusive(candidateStart, candidateEnd);
       if (hasStartProp && !hasEndProp && this.endDate) {
         if (diff < this.minDays || diff > this.maxDays) {
-          if (this.getFilledDays().length > 0 && this.tourDays >= this.minDays) {
-            candidateEnd = addIsoDays(candidateStart, this.tourDays - 1);
-            this.dateNotice = `Kept your ${this.tourDays}-day itinerary intact — Tour End Date shifted to ${formatCompactDayDate(candidateEnd)}.`;
+          const savedDays =
+            this.getFilledDays().length > 0 && this.tourDays >= this.minDays
+              ? this.days
+              : this.preservedDays;
+          if (savedDays.length >= this.minDays) {
+            candidateEnd = addIsoDays(candidateStart, savedDays.length - 1);
+            this.dateNotice = `Kept your ${savedDays.length}-day itinerary intact — Tour End Date shifted to ${formatCompactDayDate(candidateEnd)}.`;
           } else {
             candidateEnd = "";
           }
@@ -1170,6 +1190,8 @@ export class MultidayItineraryController {
   public applyPreset(presetId: string): void {
     this.cancelAllDayAutocompletes();
     this.dateNotice = "";
+    this.preservedDays = [];
+    this.preservedPresetId = null;
 
     if (presetId === "blank") {
       this.activePresetId = "blank";
