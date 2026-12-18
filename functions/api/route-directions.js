@@ -7,6 +7,8 @@
 import {
   buildMultiStopRouteCacheKey,
   collapseConsecutiveStops,
+  computeGoogleMultiStopRoute,
+  decodePolyline,
   getGoogleMapsApiKey,
   googleMapsHeaders,
   guardMapsProxyRequest,
@@ -15,71 +17,10 @@ import {
   normalizeCoord,
   parseRequestParams,
   parseStrictNumber,
-  partitionMultiStopSegments,
   withGoogleMapsCache
 } from "./_lib/google-maps.js";
 
-// Standard Google Encoded Polyline decoder
-function decodePolyline(encoded) {
-  const points = [];
-  let index = 0;
-  const len = encoded.length;
-  let lat = 0;
-  let lng = 0;
-
-  while (index < len) {
-    let b;
-    let shift = 0;
-    let result = 0;
-    do {
-      b = encoded.charCodeAt(index++) - 63;
-      result |= (b & 0x1f) << shift;
-      shift += 5;
-    } while (b >= 0x20);
-    const dlat = (result & 1) !== 0 ? ~(result >> 1) : result >> 1;
-    lat += dlat;
-
-    shift = 0;
-    result = 0;
-    do {
-      b = encoded.charCodeAt(index++) - 63;
-      result |= (b & 0x1f) << shift;
-      shift += 5;
-    } while (b >= 0x20);
-    const dlng = (result & 1) !== 0 ? ~(result >> 1) : result >> 1;
-    lng += dlng;
-
-    points.push([lat / 1e5, lng / 1e5]);
-  }
-  return points;
-}
-
-const MULTI_STOP_FIELD_MASK =
-  "routes.duration,routes.distanceMeters,routes.polyline.encodedPolyline,routes.legs.distanceMeters,routes.legs.duration";
 const ROUTE_CACHE_TTL_SECONDS = 604800; // 7 days (<= 30-day Google Maps ToS limit)
-
-function parseDurationSeconds(rawDuration) {
-  if (typeof rawDuration === "number") {
-    return Number.isFinite(rawDuration) ? rawDuration : 0;
-  }
-  const parsed = Number.parseFloat(String(rawDuration || "0").replace(/s$/i, ""));
-  return Number.isFinite(parsed) ? parsed : 0;
-}
-
-function appendStitchedCoordinates(allCoords, segCoords) {
-  if (!Array.isArray(segCoords) || segCoords.length === 0) return;
-  if (allCoords.length > 0) {
-    const prev = allCoords[allCoords.length - 1];
-    const first = segCoords[0];
-    if (Math.abs(prev[0] - first[0]) < 5e-5 && Math.abs(prev[1] - first[1]) < 5e-5) {
-      for (let i = 1; i < segCoords.length; i++) {
-        allCoords.push(segCoords[i]);
-      }
-      return;
-    }
-  }
-  allCoords.push(...segCoords);
-}
 
 function validateMultiStopInput(rawStops) {
   let stopsList = rawStops;
@@ -110,99 +51,6 @@ function validateMultiStopInput(rawStops) {
   }
 
   return { ok: true, stops: validated };
-}
-
-async function fetchGoogleMultiStopBatch(apiKey, segment) {
-  const originStop = segment[0];
-  const destStop = segment[segment.length - 1];
-  const intermediateStops = segment.slice(1, -1);
-
-  const payload = {
-    origin: { location: { latLng: { latitude: originStop.lat, longitude: originStop.lng } } },
-    destination: { location: { latLng: { latitude: destStop.lat, longitude: destStop.lng } } },
-    travelMode: "DRIVE",
-    routingPreference: "TRAFFIC_UNAWARE",
-    polylineQuality: "HIGH_QUALITY"
-  };
-
-  if (intermediateStops.length > 0) {
-    payload.intermediates = intermediateStops.map((s) => ({
-      location: { latLng: { latitude: s.lat, longitude: s.lng } }
-    }));
-  }
-
-  const gmpRes = await fetch("https://routes.googleapis.com/directions/v2:computeRoutes", {
-    method: "POST",
-    headers: googleMapsHeaders(apiKey, {
-      "Content-Type": "application/json",
-      "X-Goog-FieldMask": MULTI_STOP_FIELD_MASK
-    }),
-    body: JSON.stringify(payload),
-    signal: AbortSignal.timeout(7000)
-  });
-
-  const gmpData = await gmpRes.json().catch(() => ({}));
-  const route = gmpData.routes?.[0];
-  if (!gmpRes.ok || !route || typeof route.distanceMeters !== "number" || route.distanceMeters < 0) {
-    return null;
-  }
-
-  const encoded = route.polyline?.encodedPolyline || "";
-  if (!encoded) {
-    return null;
-  }
-  const coordinates = decodePolyline(encoded);
-  if (!Array.isArray(coordinates) || coordinates.length < 2) {
-    return null;
-  }
-  const legs =
-    Array.isArray(route.legs) && route.legs.length > 0
-      ? route.legs.map((leg) => ({
-          distanceKm: Math.round((Number(leg?.distanceMeters) || 0) / 1000),
-          durationMins: Math.round(parseDurationSeconds(leg?.duration) / 60)
-        }))
-      : [
-          {
-            distanceKm: Math.round(route.distanceMeters / 1000),
-            durationMins: Math.round(parseDurationSeconds(route.duration) / 60)
-          }
-        ];
-
-  return {
-    distanceMeters: route.distanceMeters,
-    durationSec: parseDurationSeconds(route.duration),
-    coordinates,
-    legs
-  };
-}
-
-async function computeGoogleMultiStopRoute(apiKey, collapsed) {
-  const segments = partitionMultiStopSegments(collapsed, 12);
-  let totalMeters = 0;
-  let totalDurationSec = 0;
-  const allCoords = [];
-  const allLegs = [];
-
-  for (const segment of segments) {
-    const batch = await fetchGoogleMultiStopBatch(apiKey, segment);
-    if (!batch) {
-      return null;
-    }
-    totalMeters += batch.distanceMeters;
-    totalDurationSec += batch.durationSec;
-    appendStitchedCoordinates(allCoords, batch.coordinates);
-    allLegs.push(...batch.legs);
-  }
-
-  return {
-    provider: "google-routes-v2",
-    batches: segments.length,
-    collapsedStopCount: collapsed.length,
-    distanceKm: totalMeters > 0 ? Math.max(1, Math.round(totalMeters / 1000)) : 0,
-    durationMins: totalDurationSec > 0 ? Math.max(1, Math.round(totalDurationSec / 60)) : 0,
-    coordinates: allCoords,
-    legs: allLegs
-  };
 }
 
 async function computeOsrmMultiStopRoute(collapsed) {

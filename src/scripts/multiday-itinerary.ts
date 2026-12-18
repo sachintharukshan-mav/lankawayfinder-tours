@@ -139,6 +139,7 @@ export interface MultidayStateSnapshot {
   incompleteDayNumber: number | null;
   filledCount: number;
   collapsedStopCount: number;
+  dateNotice?: string;
   apiCallStats: MultidayApiCallStats;
 }
 
@@ -455,7 +456,7 @@ export const MULTIDAY_STARTER_PRESETS: MultidayPreset[] = [
     id: "10-day-island-explorer",
     label: "10-Day Island Explorer",
     badge: "10 Days",
-    description: "Pickup CMB → Negombo → Sigiriya → Polonnaruwa → Kandy → Ella → Yala → Mirissa → Galle → Bentota",
+    description: "Pickup CMB → Negombo → Sigiriya → Polonnaruwa → Kandy → Nuwara Eliya → Ella → Yala → Mirissa → Galle → Bentota",
     pickupHubKey: "cmb-airport",
     hubKeys: [
       "negombo",
@@ -799,6 +800,7 @@ export class MultidayItineraryController {
   private activeRouteSignature = "";
   private currentRoute: MultidayRouteTelemetry | null = null;
   private isActivated = false;
+  private dateNotice = "";
 
   // Session-only in-memory caches (never stored in localStorage)
   private readonly predictionsCache = new Map<string, PlacePrediction[]>();
@@ -815,6 +817,8 @@ export class MultidayItineraryController {
   private routeDebounceTimer: ReturnType<typeof setTimeout> | null = null;
   private routeAbortController: AbortController | null = null;
   private routeRequestSeq = 0;
+  private routePendingWaiters: Array<() => void> = [];
+  private routeFlushFn: (() => void) | null = null;
 
   private readonly apiCallStats: MultidayApiCallStats = {
     placesCalls: 0,
@@ -935,6 +939,7 @@ export class MultidayItineraryController {
     this.currentRoute = null;
     this.activePresetId = null;
     this.activeDayIndex = 0;
+    this.dateNotice = "";
     this.includeRoundTripReturn = this.defaultIncludeRoundTrip;
 
     if (this.defaultDaysCount >= this.minDays && this.defaultDaysCount <= this.maxDays) {
@@ -1023,8 +1028,13 @@ export class MultidayItineraryController {
       incompleteDayNumber: hasDates ? (firstEmptyIdx === -1 ? null : firstEmptyIdx + 1) : null,
       filledCount: filledDays.length,
       collapsedStopCount: collapsed.length,
+      dateNotice: this.dateNotice || undefined,
       apiCallStats: this.getApiCallStats()
     };
+  }
+
+  public clearDateNotice(): void {
+    this.dateNotice = "";
   }
 
   private applyDateState(nextStart: string, nextEnd: string): void {
@@ -1104,9 +1114,11 @@ export class MultidayItineraryController {
   public setDates(next: { startDate?: string | null; endDate?: string | null }): void {
     const hasStartProp = Object.prototype.hasOwnProperty.call(next, "startDate");
     const hasEndProp = Object.prototype.hasOwnProperty.call(next, "endDate");
+    this.dateNotice = "";
 
     let candidateStart = hasStartProp ? String(next.startDate ?? "").trim() : this.startDate;
     let candidateEnd = hasEndProp ? String(next.endDate ?? "").trim() : this.endDate;
+    let globalMinEndClamped = false;
 
     if (candidateStart) {
       if (!isValidIsoDate(candidateStart)) {
@@ -1123,6 +1135,7 @@ export class MultidayItineraryController {
         const globalMinEnd = addIsoDays(this.todayColombo, this.minDays - 1);
         if (candidateEnd < globalMinEnd) {
           candidateEnd = globalMinEnd;
+          globalMinEndClamped = true;
         }
       }
     }
@@ -1131,12 +1144,23 @@ export class MultidayItineraryController {
       const diff = diffIsoDaysInclusive(candidateStart, candidateEnd);
       if (hasStartProp && !hasEndProp && this.endDate) {
         if (diff < this.minDays || diff > this.maxDays) {
-          candidateEnd = "";
+          if (this.getFilledDays().length > 0 && this.tourDays >= this.minDays) {
+            candidateEnd = addIsoDays(candidateStart, this.tourDays - 1);
+            this.dateNotice = `Kept your ${this.tourDays}-day itinerary intact — Tour End Date shifted to ${formatCompactDayDate(candidateEnd)}.`;
+          } else {
+            candidateEnd = "";
+          }
         }
       } else if (diff < this.minDays || diff > this.maxDays) {
         const clamped = clampMultidayDates(candidateStart, candidateEnd, this.todayColombo, this.minDays, this.maxDays);
         candidateStart = clamped.startDate;
         candidateEnd = clamped.endDate;
+        this.dateNotice =
+          diff < this.minDays
+            ? `Minimum multi-day hire is ${this.minDays} days — Tour End Date adjusted to ${formatCompactDayDate(candidateEnd)}.`
+            : `Maximum online multi-day hire is ${this.maxDays} days — Tour End Date adjusted to ${formatCompactDayDate(candidateEnd)}.`;
+      } else if (globalMinEndClamped) {
+        this.dateNotice = `Minimum multi-day hire is ${this.minDays} days — Tour End Date adjusted to ${formatCompactDayDate(candidateEnd)}.`;
       }
     }
 
@@ -1145,6 +1169,7 @@ export class MultidayItineraryController {
 
   public applyPreset(presetId: string): void {
     this.cancelAllDayAutocompletes();
+    this.dateNotice = "";
 
     if (presetId === "blank") {
       this.activePresetId = "blank";
@@ -1612,15 +1637,49 @@ export class MultidayItineraryController {
     }
   }
 
+  private resolveRouteWaiters(): void {
+    if (this.routePendingWaiters.length === 0) return;
+    const waiters = this.routePendingWaiters.splice(0);
+    for (const resolve of waiters) {
+      resolve();
+    }
+  }
+
   private cancelPendingRoute(): void {
     if (this.routeDebounceTimer !== null) {
       clearTimeout(this.routeDebounceTimer);
       this.routeDebounceTimer = null;
     }
+    this.routeFlushFn = null;
     if (this.routeAbortController) {
       this.routeAbortController.abort();
       this.routeAbortController = null;
     }
+    this.resolveRouteWaiters();
+  }
+
+  public waitForPendingRoute(timeoutMs = 8000): Promise<void> {
+    if (this.routeFlushFn) {
+      this.routeFlushFn();
+    }
+    if (this.routeDebounceTimer === null && !this.routeAbortController) {
+      return Promise.resolve();
+    }
+    return new Promise<void>((resolve) => {
+      let settled = false;
+      const finish = () => {
+        if (settled) return;
+        settled = true;
+        clearTimeout(timer);
+        resolve();
+      };
+      const timer = setTimeout(() => {
+        const idx = this.routePendingWaiters.indexOf(finish);
+        if (idx >= 0) this.routePendingWaiters.splice(idx, 1);
+        finish();
+      }, Math.max(250, timeoutMs));
+      this.routePendingWaiters.push(finish);
+    });
   }
 
   private getFilledDays(): Array<MultidayDayStop & { lat: number; lng: number }> {
@@ -1878,9 +1937,13 @@ export class MultidayItineraryController {
     this.cancelPendingRoute();
     const reqSeq = ++this.routeRequestSeq;
 
-    this.routeDebounceTimer = setTimeout(async () => {
-      this.routeDebounceTimer = null;
-      if (this.activeRouteSignature !== signature || reqSeq !== this.routeRequestSeq) return;
+    const runRouteFetch = async () => {
+      if (this.activeRouteSignature !== signature || reqSeq !== this.routeRequestSeq) {
+        if (this.routeDebounceTimer === null && !this.routeAbortController) {
+          this.resolveRouteWaiters();
+        }
+        return;
+      }
 
       const recheckCached = getBoundedMap(this.routeCache, signature);
       if (recheckCached) {
@@ -1892,6 +1955,9 @@ export class MultidayItineraryController {
           roundTripClosed
         });
         this.emitSnapshot();
+        if (this.routeDebounceTimer === null && !this.routeAbortController) {
+          this.resolveRouteWaiters();
+        }
         return;
       }
 
@@ -1965,7 +2031,25 @@ export class MultidayItineraryController {
         if (this.routeAbortController === controller) {
           this.routeAbortController = null;
         }
+        if (this.routeDebounceTimer === null && !this.routeAbortController) {
+          this.resolveRouteWaiters();
+        }
       }
+    };
+
+    this.routeFlushFn = () => {
+      if (this.routeDebounceTimer !== null) {
+        clearTimeout(this.routeDebounceTimer);
+        this.routeDebounceTimer = null;
+        this.routeFlushFn = null;
+        void runRouteFetch();
+      }
+    };
+
+    this.routeDebounceTimer = setTimeout(() => {
+      this.routeDebounceTimer = null;
+      this.routeFlushFn = null;
+      void runRouteFetch();
     }, 500);
   }
 

@@ -17,7 +17,9 @@ import {
   buildCorsHeaders,
   buildMultiStopRouteCacheKey,
   collapseConsecutiveStops,
+  computeGoogleMultiStopRoute,
   evaluateRequestCors,
+  getGoogleMapsApiKey,
   normalizeCoord,
   readGoogleMapsCache,
   withGoogleMapsCache
@@ -633,13 +635,11 @@ export async function onRequestPost(context) {
       return jsonError("Pickup date cannot be in the past (Sri Lanka time).", 400, allowedOrigin);
     }
     const pickupMins = parseTimeMinutes(pickupTime);
-    if (tripMode === "transfer") {
-      if (pickupMins === null) {
-        return jsonError("Invalid pickup time format (expected HH:MM).", 400, allowedOrigin);
-      }
-      if (pickupDate === colomboTodayStr && pickupMins < colomboNowMinutes - 30) {
-        return jsonError("Selected pickup time has already passed today in Sri Lanka time.", 400, allowedOrigin);
-      }
+    if (pickupMins === null) {
+      return jsonError("Invalid pickup time format (expected HH:MM).", 400, allowedOrigin);
+    }
+    if (pickupDate === colomboTodayStr && pickupMins < colomboNowMinutes - 30) {
+      return jsonError("Selected pickup time has already passed today in Sri Lanka time.", 400, allowedOrigin);
     }
 
     // Validate pickup & drop-off coordinates / Airport-Connected 35 km CMB zone geoblock
@@ -948,10 +948,38 @@ export async function onRequestPost(context) {
           try {
             const routeCacheKey = await buildMultiStopRouteCacheKey(collapsedStops);
             const cachedRoute = await readGoogleMapsCache(routeCacheKey, 604800);
-            if (cachedRoute.hit && Number.isFinite(Number(cachedRoute.data?.distanceKm))) {
-              distanceKm = Math.max(0, Math.round(Number(cachedRoute.data.distanceKm)));
+            let verifiedRoute =
+              cachedRoute.hit && Number.isFinite(Number(cachedRoute.data?.distanceKm))
+                ? cachedRoute.data
+                : null;
+            if (!verifiedRoute) {
+              const mapsApiKey = getGoogleMapsApiKey(env);
+              if (mapsApiKey) {
+                try {
+                  const { data: liveRoute } = await withGoogleMapsCache(
+                    routeCacheKey,
+                    604800,
+                    async () => computeGoogleMultiStopRoute(mapsApiKey, collapsedStops),
+                    (val) =>
+                      Boolean(
+                        val &&
+                          val.provider === "google-routes-v2" &&
+                          Array.isArray(val.coordinates) &&
+                          val.coordinates.length > 1
+                      )
+                  );
+                  if (liveRoute && Number.isFinite(Number(liveRoute.distanceKm))) {
+                    verifiedRoute = liveRoute;
+                  }
+                } catch {
+                  // Non-blocking: fall through to bounded client distance / included km fallback
+                }
+              }
+            }
+            if (verifiedRoute) {
+              distanceKm = Math.max(0, Math.round(Number(verifiedRoute.distanceKm)));
               multidayHasVerifiedRoadKm = true;
-              const rawMins = Number(cachedRoute.data?.durationMins);
+              const rawMins = Number(verifiedRoute.durationMins);
               if (Number.isFinite(rawMins) && rawMins > 0) {
                 multidayCachedDurationMins = Math.round(rawMins);
               }

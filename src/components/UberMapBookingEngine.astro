@@ -33,10 +33,10 @@ const CMB_QUICK_FARE_CHIPS = [
           <span>Live Google Maps Exact-Hotel Quote</span>
         </span>
         <span class="uber-badge uber-badge--green">
-          <span>Visa • Mastercard • Amex • Free 24h Cancellation</span>
+          <span id="uber-badge-cancel">Visa • Mastercard • Amex • Free 24h Cancellation</span>
         </span>
         <span class="uber-badge uber-badge--dark">
-          <span>90-Min Free CMB Wait • Fuel &amp; Expressway Tolls Included</span>
+          <span id="uber-badge-inclusions">90-Min Free CMB Wait • Fuel &amp; Expressway Tolls Included</span>
         </span>
       </div>
       {!isAirportTransferVariant && (
@@ -651,7 +651,7 @@ const CMB_QUICK_FARE_CHIPS = [
                 <span class="uber-total-lkr" id="uber-summary-lkr">Enter your exact hotel, villa, or address above for live fare</span>
               </div>
             </div>
-            <div class="uber-mobile-inc-strip">✓ BIA Arrival Lounge Meet &amp; Greet • Fuel, tolls &amp; 90-min wait included</div>
+            <div class="uber-mobile-inc-strip" id="uber-mobile-inc-strip">✓ BIA Arrival Lounge Meet &amp; Greet • Fuel, tolls &amp; 90-min wait included</div>
             <button type="button" id="uber-open-checkout-btn" class="uber-reserve-btn">
               <span id="uber-pay-btn-label">Tap a Popular Route or Enter Drop-off Above &uarr;</span>
             </button>
@@ -666,7 +666,7 @@ const CMB_QUICK_FARE_CHIPS = [
               </span>
               <span class="lwf-card-brand lwf-card-brand--amex" aria-label="American Express">AMEX</span>
               <span class="uber-card-trust-pill">🔒 256-Bit SSL</span>
-              <span class="uber-card-trust-pill">🔄 Free 24h Refund</span>
+              <span class="uber-card-trust-pill" id="uber-card-cancel-pill">🔄 Free 24h Refund</span>
             </div>
             <div class="uber-operator-strip">
               <span>🏢 <strong>LankaWayfinder Pvt Ltd</strong> • Katunayake (0 km) Direct Dispatch</span>
@@ -703,7 +703,7 @@ const CMB_QUICK_FARE_CHIPS = [
                 <span class="uber-dot uber-dot--red"></span>
                 <span id="map-badge-dest">Drop-off: Not selected</span>
               </div>
-              <div class="uber-map-inclusions">
+              <div class="uber-map-inclusions" id="map-badge-inclusions">
                 ✓ Live Google Routes • ✓ CMB Connected • ✓ Highway Tolls Included
               </div>
             </div>
@@ -750,7 +750,7 @@ const CMB_QUICK_FARE_CHIPS = [
     <div class="lwf-dialog-inner">
       <div class="lwf-dialog-header">
         <div>
-          <span class="lwf-dialog-pill">Instant Confirmation • Free 24h Cancellation</span>
+          <span class="lwf-dialog-pill" id="lwf-dialog-pill">Instant Confirmation • Free 24h Cancellation</span>
           <h3 id="lwf-checkout-title" class="lwf-dialog-title">Complete Your Transfer Details</h3>
         </div>
         <button type="button" id="lwf-dialog-close-btn" class="lwf-dialog-close" aria-label="Close checkout dialog">
@@ -783,7 +783,7 @@ const CMB_QUICK_FARE_CHIPS = [
         <input type="hidden" name="paymentPlan" value="full" />
 
         <div class="lwf-field">
-          <label for="cust-name" class="lwf-label">Full Name (For Official Invoice &amp; Airport Paging Sign) <span class="req-star">*</span></label>
+          <label for="cust-name" class="lwf-label"><span id="lwf-name-label-text">Full Name (For Official Invoice &amp; Airport Paging Sign)</span> <span class="req-star">*</span></label>
           <span id="name-hint" class="lwf-hint">Printed on your official tax invoice and BIA Arrival Lounge paging board.</span>
           <input
             type="text"
@@ -1082,8 +1082,8 @@ const CMB_QUICK_FARE_CHIPS = [
             <strong class="lwf-pay-badge" id="pay-full-badge">$82 USD</strong>
           </div>
           <div class="lwf-prepaid-trust-grid">
-            <span>✈️ 90-Min Free CMB Wait</span>
-            <span>🪧 Name Sign at Arrivals</span>
+            <span id="lwf-trust-wait-pill">✈️ 90-Min Free CMB Wait</span>
+            <span id="lwf-trust-meet-pill">🪧 Name Sign at Arrivals</span>
             <span id="lwf-trust-inclusions-pill">🛣️ Fuel, Tolls &amp; Parking Incl.</span>
             <span id="lwf-cancel-trust-pill">🔄 Free 100% Refund &ge;24h Before Pickup</span>
           </div>
@@ -1114,7 +1114,7 @@ const CMB_QUICK_FARE_CHIPS = [
         </div>
 
         <p class="lwf-security-note">
-          Processed securely in LKR equivalent (<strong id="lwf-modal-lkr-note">LKR 27,304</strong>) via Dialog Genie Business IPG (Dialog Finance PLC, Sri Lanka). 100% refund to original card if cancelled &ge;24h before pickup (5–7 working days). LankaWayfinder Pvt Ltd • Domicile: Sri Lanka • <a href="/terms-and-conditions/" target="_blank" rel="noopener noreferrer" style="color:#8A4F04;text-decoration:underline;font-weight:600;">Terms &amp; Cancellation Policy</a>.
+          Processed securely in LKR equivalent (<strong id="lwf-modal-lkr-note">LKR 27,304</strong>) via Dialog Genie Business IPG (Dialog Finance PLC, Sri Lanka). <span id="lwf-security-cancel-note">100% refund to original card if cancelled &ge;24h before pickup (5–7 working days).</span> LankaWayfinder Pvt Ltd • Domicile: Sri Lanka • <a href="/terms-and-conditions/" target="_blank" rel="noopener noreferrer" style="color:#8A4F04;text-decoration:underline;font-weight:600;">Terms &amp; Cancellation Policy</a>.
         </p>
       </form>
     </div>
@@ -1572,6 +1572,18 @@ const CMB_QUICK_FARE_CHIPS = [
     const prepaidCopyEl = document.getElementById("lwf-prepaid-copy");
     const trustInclusionsPillEl = document.getElementById("lwf-trust-inclusions-pill");
     const cancelTrustPillEl = document.getElementById("lwf-cancel-trust-pill");
+    const badgeCancelEl = document.getElementById("uber-badge-cancel");
+    const badgeInclusionsEl = document.getElementById("uber-badge-inclusions");
+    const mobileIncStripEl = document.getElementById("uber-mobile-inc-strip");
+    const cardCancelPillEl = document.getElementById("uber-card-cancel-pill");
+    const mapBadgeInclusionsEl = document.getElementById("map-badge-inclusions");
+    const dialogPillEl = document.getElementById("lwf-dialog-pill");
+    const checkoutTitleEl = document.getElementById("lwf-checkout-title");
+    const nameLabelTextEl = document.getElementById("lwf-name-label-text");
+    const nameHintEl = document.getElementById("name-hint");
+    const trustWaitPillEl = document.getElementById("lwf-trust-wait-pill");
+    const trustMeetPillEl = document.getElementById("lwf-trust-meet-pill");
+    const securityCancelNoteEl = document.getElementById("lwf-security-cancel-note");
     let multidayServerSyncedKm: number | null = null;
 
     function syncModeInclusionCopy(mode: "transfer" | "multiday") {
@@ -1583,6 +1595,39 @@ const CMB_QUICK_FARE_CHIPS = [
       }
       if (incPanelTransfer) incPanelTransfer.hidden = isMultiday;
       if (incPanelMultiday) incPanelMultiday.hidden = !isMultiday;
+      if (badgeCancelEl) {
+        badgeCancelEl.textContent = isMultiday
+          ? "Visa • Mastercard • Amex • Free 72h Cancellation"
+          : "Visa • Mastercard • Amex • Free 24h Cancellation";
+      }
+      if (badgeInclusionsEl) {
+        badgeInclusionsEl.textContent = isMultiday
+          ? "Driver Lodging & Fuel • 125 km/Day Avg. Included"
+          : "90-Min Free CMB Wait • Fuel & Expressway Tolls Included";
+      }
+      if (mobileIncStripEl) {
+        mobileIncStripEl.textContent = isMultiday
+          ? "✓ Fuel (125 km/day), driver lodging & tolls incl."
+          : "✓ BIA Arrival Lounge Meet & Greet • Fuel, tolls & 90-min wait included";
+      }
+      if (cardCancelPillEl) {
+        cardCancelPillEl.textContent = isMultiday ? "🔄 Free 72h Refund" : "🔄 Free 24h Refund";
+      }
+      if (mapBadgeInclusionsEl) {
+        mapBadgeInclusionsEl.textContent = isMultiday
+          ? "✓ Live Google Routes • ✓ Island-Wide (3–14 Days) • ✓ Highway Tolls Included"
+          : "✓ Live Google Routes • ✓ CMB Connected • ✓ Highway Tolls Included";
+      }
+      if (dialogPillEl) {
+        dialogPillEl.textContent = isMultiday
+          ? "Instant Confirmation • Free 72h Cancellation"
+          : "Instant Confirmation • Free 24h Cancellation";
+      }
+      if (checkoutTitleEl) {
+        checkoutTitleEl.textContent = isMultiday
+          ? "Complete Your Chauffeur Tour Details"
+          : "Complete Your Transfer Details";
+      }
       if (prepaidCopyEl) {
         prepaidCopyEl.textContent = isMultiday
           ? "Includes fuel, driver's food & accommodation, tolls, and vehicle parking charges. Anything else is not included (hotels, entry tickets, safaris, your meals)."
@@ -1597,6 +1642,34 @@ const CMB_QUICK_FARE_CHIPS = [
         cancelTrustPillEl.textContent = isMultiday
           ? "🔄 100% Refund ≥72h • 50% 24–72h (Day 1)"
           : "🔄 100% Refundable ≥24h Before Pickup";
+      }
+      if (securityCancelNoteEl) {
+        securityCancelNoteEl.textContent = isMultiday
+          ? "100% refund to original card if cancelled ≥72h before Day 1 pickup (50% if 24–72h; 5–7 working days)."
+          : "100% refund to original card if cancelled ≥24h before pickup (5–7 working days).";
+      }
+    }
+
+    function syncPickupOriginLabels(isAirportPickup: boolean) {
+      if (nameLabelTextEl) {
+        nameLabelTextEl.textContent = isAirportPickup
+          ? "Full Name (For Official Invoice & Airport Paging Sign)"
+          : "Full Name (For Official Invoice & Voucher)";
+      }
+      if (nameHintEl) {
+        nameHintEl.textContent = isAirportPickup
+          ? "Printed on your official tax invoice and BIA Arrival Lounge paging board."
+          : "Printed on your official tax invoice and booking voucher.";
+      }
+      if (trustWaitPillEl) {
+        trustWaitPillEl.textContent = isAirportPickup
+          ? "✈️ 90-Min Free CMB Wait"
+          : "🏨 30-Min Free Hotel Wait";
+      }
+      if (trustMeetPillEl) {
+        trustMeetPillEl.textContent = isAirportPickup
+          ? "🪧 Name Sign at Arrivals"
+          : "📍 Direct Lobby Pickup";
       }
     }
 
@@ -3209,9 +3282,12 @@ const CMB_QUICK_FARE_CHIPS = [
     }
 
     function clearMultidayValidationBanner() {
+      multidayController?.clearDateNotice();
       if (multidayValidationMsg) {
         multidayValidationMsg.hidden = true;
         multidayValidationMsg.textContent = "";
+        multidayValidationMsg.classList.remove("uber-md-validation-msg--info");
+        multidayValidationMsg.setAttribute("role", "alert");
       }
       if (multidayStartDateInput) {
         multidayStartDateInput.classList.remove("uber-md-date-input--invalid");
@@ -3753,6 +3829,20 @@ const CMB_QUICK_FARE_CHIPS = [
         multidayResetBtn.setAttribute("aria-disabled", String(isCleanDefault));
       }
 
+      if (multidayValidationMsg) {
+        if (snap.dateNotice) {
+          multidayValidationMsg.textContent = snap.dateNotice;
+          multidayValidationMsg.classList.add("uber-md-validation-msg--info");
+          multidayValidationMsg.setAttribute("role", "status");
+          multidayValidationMsg.hidden = false;
+        } else if (multidayValidationMsg.classList.contains("uber-md-validation-msg--info")) {
+          multidayValidationMsg.classList.remove("uber-md-validation-msg--info");
+          multidayValidationMsg.setAttribute("role", "alert");
+          multidayValidationMsg.textContent = "";
+          multidayValidationMsg.hidden = true;
+        }
+      }
+
       if (multidayDatePrompt) {
         multidayDatePrompt.hidden = snap.hasDates;
         if (!snap.hasDates) {
@@ -3821,14 +3911,25 @@ const CMB_QUICK_FARE_CHIPS = [
         }
         syncDateDisplay();
         fromInput.value = leadStop?.name?.trim() || "";
+        const isMdRoundTripReturn = Boolean(
+          snap.includeRoundTripReturn &&
+            snap.hasPickup &&
+            filledStops.length >= 2 &&
+            lastFilled &&
+            (lastFilled.shortLabel || "").toLowerCase() !== (snap.pickupStop.shortLabel || "").toLowerCase()
+        );
         toInput.value = lastFilled
-          ? `${lastFilled.shortLabel} (${snap.tourDays}-Day Circuit)`
+          ? isMdRoundTripReturn
+            ? `${lastFilled.shortLabel} → ${snap.pickupStop.shortLabel} (${snap.tourDays}-Day Loop)`
+            : `${lastFilled.shortLabel} (${snap.tourDays}-Day Circuit)`
           : snap.hasDates
           ? `${snap.tourDays}-Day Custom Island Circuit`
           : "Custom Tour (3–14 Days)";
         if (dropoffHotelInput) {
           dropoffHotelInput.value = lastFilled
-            ? lastFilled.name
+            ? isMdRoundTripReturn
+              ? `${snap.pickupStop.name} (Return to Day 1 Pickup)`
+              : lastFilled.name
             : snap.hasDates
             ? `${snap.tourDays}-Day Multi-Stop Island Circuit`
             : "";
@@ -3907,6 +4008,16 @@ const CMB_QUICK_FARE_CHIPS = [
         clearMultidayValidationBanner();
         closeAllDayDropdowns();
         multidayController.applyPreset(presetId);
+        if (presetId === "blank" && !latestMultidaySnapshot.hasDates) {
+          if (multidayValidationMsg) {
+            multidayValidationMsg.textContent =
+              "Choose your Start Date and Tour End Date above (3–14 days) to build a custom blank itinerary.";
+            multidayValidationMsg.classList.add("uber-md-validation-msg--info");
+            multidayValidationMsg.setAttribute("role", "status");
+            multidayValidationMsg.hidden = false;
+          }
+          multidayStartDateInput?.focus({ preventScroll: true });
+        }
       });
     });
 
@@ -4367,12 +4478,24 @@ const CMB_QUICK_FARE_CHIPS = [
         tripMode === "transfer" && isOriginSelected && isDestSelected
           ? matchCanonicalCmbCorridor(originCoords, destCoords)
           : null;
-      const isWaitingForLiveRoad =
+      const isWaitingForMultidayRoad =
         isRouteReady &&
-        tripMode === "transfer" &&
-        !canonicalRoute &&
-        !liveGmpRouteMetrics &&
-        isFetchingLiveRoadRoute;
+        tripMode === "multiday" &&
+        Boolean(
+          mdSnap &&
+            mdSnap.collapsedStopCount >= 2 &&
+            mdSnap.route &&
+            !mdSnap.route.isRoadPolyline &&
+            !mdSnap.route.routeError &&
+            multidayServerSyncedKm === null
+        );
+      const isWaitingForLiveRoad =
+        isWaitingForMultidayRoad ||
+        (isRouteReady &&
+          tripMode === "transfer" &&
+          !canonicalRoute &&
+          !liveGmpRouteMetrics &&
+          isFetchingLiveRoadRoute);
 
       if (tripMode !== "multiday") {
         if (canonicalRoute) {
@@ -4434,8 +4557,9 @@ const CMB_QUICK_FARE_CHIPS = [
           return;
         }
         let tierUsd = 0;
+        let tierExtraKmUsd = 0;
         if (tripMode === "multiday") {
-          const tierExtraKmUsd = multidayExcessKm > 0 ? Math.round(multidayExcessKm * spec.extraKmUsd) : 0;
+          tierExtraKmUsd = multidayExcessKm > 0 ? Math.round(multidayExcessKm * spec.extraKmUsd) : 0;
           tierUsd = Math.round(spec.dailyMultiDayUsd * tourDays) + tierExtraKmUsd;
         } else {
           tierUsd = calculateClientTransferFareUsd(spec, distanceKm, durationMins);
@@ -4445,7 +4569,12 @@ const CMB_QUICK_FARE_CHIPS = [
         }
         const tierLkr = Math.round(tierUsd * usdToLkr);
         if (usdEl) usdEl.textContent = `$${tierUsd}`;
-        if (lkrEl) lkrEl.textContent = `LKR ${tierLkr.toLocaleString()}`;
+        if (lkrEl) {
+          lkrEl.textContent =
+            tripMode === "multiday" && tierExtraKmUsd > 0
+              ? `LKR ${tierLkr.toLocaleString()} (+$${tierExtraKmUsd} km)`
+              : `LKR ${tierLkr.toLocaleString()}`;
+        }
       });
 
       const selectedSpec = VEHICLE_TIERS[vehicleKey] || VEHICLE_TIERS.sedan;
@@ -4510,6 +4639,7 @@ const CMB_QUICK_FARE_CHIPS = [
         flightNumberInput?.classList.remove("user-invalid-fallback");
         const { isCmbTerminal } = getMultidayFlightOriginState();
         if (airportMeetingBanner) airportMeetingBanner.hidden = !isCmbTerminal;
+        syncPickupOriginLabels(isCmbTerminal);
         if (isCmbTerminal) {
           if (flightLabelText) {
             flightLabelText.textContent = "✈️ Day 1 Arrival Flight Number (Optional — for BIA Arrival Lounge Meet & Greet)";
@@ -4534,6 +4664,7 @@ const CMB_QUICK_FARE_CHIPS = [
       } else {
         const isCmbTerminalOrigin = isCmbAirportTerminalOrigin();
         if (airportMeetingBanner) airportMeetingBanner.hidden = Boolean(isOriginSelected && !isCmbTerminalOrigin);
+        syncPickupOriginLabels(!isOriginSelected || isCmbTerminalOrigin);
         if (flightNumberInput) flightNumberInput.required = false;
         if (flightReqStar) flightReqStar.hidden = true;
         flightNumberInput?.classList.remove("user-invalid-fallback");
@@ -4654,18 +4785,26 @@ const CMB_QUICK_FARE_CHIPS = [
       };
 
       const shortOrigLabel =
-        tripMode === "multiday" && mdSnap?.days[0]?.shortLabel
-          ? mdSnap.days[0].shortLabel
+        tripMode === "multiday" && mdSnap
+          ? (mdSnap.hasPickup ? mdSnap.pickupStop.shortLabel : mdSnap.days[0]?.shortLabel) ||
+            (safeOriginName ? safeOriginName.split(",")[0].trim() : "Select pickup")
           : safeOriginName
           ? safeOriginName.split(",")[0].trim()
           : "Select pickup";
-      const mdDestFilled =
+      const mdFilledStops =
         tripMode === "multiday" && mdSnap
-          ? mdSnap.days.filter((d) => d.lat !== null && d.lng !== null && d.day > 1).slice(-1)[0]
-          : null;
+          ? mdSnap.days.filter((d) => d.lat !== null && d.lng !== null)
+          : [];
+      const mdDestFilled = mdFilledStops.length > 0 ? mdFilledStops[mdFilledStops.length - 1] : null;
+      const mdDestBaseLabel = mdDestFilled?.shortLabel || (hasMdDates ? `${tourDays}-Day Circuit` : "Select Tour Dates");
       const shortDestLabel =
         tripMode === "multiday"
-          ? mdDestFilled?.shortLabel || (hasMdDates ? `${tourDays}-Day Circuit` : "Select Tour Dates")
+          ? mdSnap?.includeRoundTripReturn &&
+            mdFilledStops.length >= 2 &&
+            mdDestFilled?.shortLabel &&
+            mdDestFilled.shortLabel.toLowerCase() !== shortOrigLabel.toLowerCase()
+            ? `${mdDestFilled.shortLabel} → ${shortOrigLabel}`
+            : mdDestBaseLabel
           : safeDestName
           ? safeDestName.split(",")[0].trim()
           : "Select drop-off";
@@ -4680,7 +4819,7 @@ const CMB_QUICK_FARE_CHIPS = [
             distance_km: distanceKm,
             vehicle_tier: vehicleKey,
             total_usd: totalUsd,
-            is_round_trip: isRoundTripActive,
+            is_round_trip: tripMode === "multiday" ? Boolean(mdSnap?.includeRoundTripReturn) : isRoundTripActive,
             is_preset: isApplyingPresetRoute
           });
         }
@@ -4757,8 +4896,10 @@ const CMB_QUICK_FARE_CHIPS = [
             : `Selected: ${selectedSpec.label} (${tripMode === "multiday" ? `${tourDays} Days Touring` : isRoundTripActive ? "Round-Trip 10% Off" : "One-Way Transfer"})`;
         summaryUsd.textContent = `$${totalUsd} USD`;
         summaryLkr.textContent =
-          tripMode === "multiday" && hasVerifiedMultidayKm && multidayRouteKm > 0
-            ? `All-Inclusive Fixed Fare • LKR ${totalLkr.toLocaleString()}`
+          tripMode === "multiday" && multidayExcessKm > 0 && multidayExtraSelectedUsd > 0
+            ? `Includes $${multidayBaseSelectedUsd} (${tourDays}×$${selectedSpec.dailyMultiDayUsd}) + $${multidayExtraSelectedUsd} (${multidayExcessKm.toLocaleString()} extra km × $${selectedSpec.extraKmUsd.toFixed(2)}) • LKR ${totalLkr.toLocaleString()}`
+            : tripMode === "multiday"
+            ? `All-Inclusive Fixed Fare • ${multidayIncludedKm.toLocaleString()} km incl. • LKR ${totalLkr.toLocaleString()}`
             : `All-Inclusive Fixed Fare • LKR ${totalLkr.toLocaleString()}`;
         payBtnLabel.textContent = `Continue to Book — $${totalUsd} USD →`;
       }
@@ -4823,7 +4964,7 @@ const CMB_QUICK_FARE_CHIPS = [
       modalRecapMeta.textContent =
         tripMode === "multiday" && mdSnap
           ? hasMdDates
-            ? `${tourDays} Days (${formatShortIsoDate(mdSnap.startDate)} – ${formatShortIsoDate(mdSnap.endDate)}) • ${(mdSnap.route?.distanceKm ?? 0) > 0 ? `${mdSnap.route?.distanceKm} km planned` : `${tourDays * MULTIDAY_INCLUDED_KM_PER_DAY} km incl.`} • ${passengerCount} Pax`
+            ? `${tourDays} Days (${formatShortIsoDate(mdSnap.startDate)} – ${formatShortIsoDate(mdSnap.endDate)}) • ${hasVerifiedMultidayKm && multidayRouteKm > 0 ? `${multidayRouteKm.toLocaleString()} km planned` : `${tourDays * MULTIDAY_INCLUDED_KM_PER_DAY} km incl.`} • ${passengerCount} Pax`
             : `$${selectedSpec.dailyMultiDayUsd}/day • 125 km/day incl. • Choose dates (3–14 days) • ${passengerCount} Pax`
           : `${distanceKm} km • ~${durationText} • ${formattedPickupDT}${returnSummarySnippet} • ${passengerCount} Pax`;
       modalRecapUsd.textContent =
@@ -4831,6 +4972,8 @@ const CMB_QUICK_FARE_CHIPS = [
       modalRecapLkr.textContent =
         tripMode === "multiday" && !hasMdDates
           ? `Settled as LKR ${Math.round(selectedSpec.dailyMultiDayUsd * usdToLkr).toLocaleString()}/day`
+          : tripMode === "multiday" && multidayExcessKm > 0 && multidayExtraSelectedUsd > 0
+          ? `Incl. +$${multidayExtraSelectedUsd} (${multidayExcessKm.toLocaleString()} extra km) • Settled as LKR ${totalLkr.toLocaleString()}`
           : `Settled as LKR ${totalLkr.toLocaleString()} • All-Inclusive`;
       payFullBadge.textContent =
         tripMode === "multiday" && !hasMdDates
@@ -4862,7 +5005,8 @@ const CMB_QUICK_FARE_CHIPS = [
       const waHref = `https://wa.me/94774052202?text=${encodeURIComponent(waQuoteText)}`;
       if (waDirectBtn) waDirectBtn.href = waHref;
       if (waDirectLabel) {
-        waDirectLabel.textContent = "Ask CMB Dispatch on WhatsApp";
+        waDirectLabel.textContent =
+          tripMode === "multiday" ? "Ask Chauffeur Desk on WhatsApp" : "Ask CMB Dispatch on WhatsApp";
       }
 
       // Sync realtime Sri Lanka Map Markers & Google Routes Polyline
@@ -5154,7 +5298,8 @@ const CMB_QUICK_FARE_CHIPS = [
     });
 
     // Open Modal Checkout (enforces non-empty selections + Airport-Connected 35km rule for Transfer or all Day stops for Multi-Day)
-    openCheckoutBtn.addEventListener("click", () => {
+    openCheckoutBtn.addEventListener("click", async () => {
+      if (openCheckoutBtn.dataset.awaitingRoute === "true") return;
       checkoutAlert.hidden = true;
       checkoutAlert.replaceChildren();
       updateBookingState(true);
@@ -5178,13 +5323,18 @@ const CMB_QUICK_FARE_CHIPS = [
           return;
         }
       } else {
-        const mdSnap = multidayController.getSnapshot();
+        const showMultidayError = (msg: string) => {
+          if (!multidayValidationMsg) return;
+          multidayValidationMsg.classList.remove("uber-md-validation-msg--info");
+          multidayValidationMsg.setAttribute("role", "alert");
+          multidayValidationMsg.textContent = msg;
+          multidayValidationMsg.hidden = false;
+        };
+        let mdSnap = multidayController.getSnapshot();
         if (!mdSnap.hasStartDate) {
-          if (multidayValidationMsg) {
-            multidayValidationMsg.textContent =
-              "Please choose your Tour Start Date (Day 1) above (or click a Quick Preset) before continuing to checkout.";
-            multidayValidationMsg.hidden = false;
-          }
+          showMultidayError(
+            "Please choose your Tour Start Date (Day 1) above (or click a Quick Preset) before continuing to checkout."
+          );
           if (multidayStartDateInput) {
             multidayStartDateInput.classList.add("uber-md-date-input--invalid");
             multidayStartDateInput.setAttribute("aria-invalid", "true");
@@ -5195,10 +5345,9 @@ const CMB_QUICK_FARE_CHIPS = [
           return;
         }
         if (!mdSnap.hasEndDate) {
-          if (multidayValidationMsg) {
-            multidayValidationMsg.textContent = `Please choose your Tour End Date above (${formatCompactDayDate(mdSnap.minEndDate)} – ${formatCompactDayDate(mdSnap.maxEndDate)}, or click a Quick Preset) before continuing to checkout.`;
-            multidayValidationMsg.hidden = false;
-          }
+          showMultidayError(
+            `Please choose your Tour End Date above (${formatCompactDayDate(mdSnap.minEndDate)} – ${formatCompactDayDate(mdSnap.maxEndDate)}, or click a Quick Preset) before continuing to checkout.`
+          );
           if (multidayEndDateInput) {
             multidayEndDateInput.classList.add("uber-md-date-input--invalid");
             multidayEndDateInput.setAttribute("aria-invalid", "true");
@@ -5210,10 +5359,9 @@ const CMB_QUICK_FARE_CHIPS = [
         }
         if (!mdSnap.isComplete) {
           if (mdSnap.isPickupMissing) {
-            if (multidayValidationMsg) {
-              multidayValidationMsg.textContent = `Please select a Day 1 Pickup Point (${formatCompactDayDate(mdSnap.startDate)} — Airport or Sri Lanka hotel) or drop a map pin before continuing to checkout.`;
-              multidayValidationMsg.hidden = false;
-            }
+            showMultidayError(
+              `Please select a Day 1 Pickup Point (${formatCompactDayDate(mdSnap.startDate)} — Airport or Sri Lanka hotel) or drop a map pin before continuing to checkout.`
+            );
             const pickupRefs = dayRowRefs.get(PICKUP_SLOT_INDEX);
             dayRowRefs.forEach((r, idx) =>
               r.rowEl.classList.toggle("uber-md-day-row--invalid", idx === PICKUP_SLOT_INDEX)
@@ -5229,10 +5377,9 @@ const CMB_QUICK_FARE_CHIPS = [
           const badIdx = mdSnap.days.findIndex((d) => d.lat === null || d.lng === null);
           const targetIdx = badIdx >= 0 ? badIdx : 0;
           const targetDay = mdSnap.days[targetIdx];
-          if (multidayValidationMsg) {
-            multidayValidationMsg.textContent = `Please select a Sri Lanka destination or overnight base for Day ${targetDay.day} (${formatCompactDayDate(targetDay.date)}) before continuing to checkout.`;
-            multidayValidationMsg.hidden = false;
-          }
+          showMultidayError(
+            `Please select a Sri Lanka destination or overnight base for Day ${targetDay.day} (${formatCompactDayDate(targetDay.date)}) before continuing to checkout.`
+          );
           const refs = dayRowRefs.get(targetIdx);
           dayRowRefs.forEach((r, idx) => r.rowEl.classList.toggle("uber-md-day-row--invalid", idx === targetIdx));
           if (refs) {
@@ -5244,6 +5391,27 @@ const CMB_QUICK_FARE_CHIPS = [
             multidayBanner.scrollIntoView({ behavior: "smooth", block: "center" });
           }
           return;
+        }
+        if (
+          mdSnap.collapsedStopCount >= 2 &&
+          mdSnap.route &&
+          !mdSnap.route.isRoadPolyline &&
+          !mdSnap.route.routeError &&
+          multidayServerSyncedKm === null
+        ) {
+          openCheckoutBtn.dataset.awaitingRoute = "true";
+          openCheckoutBtn.disabled = true;
+          payBtnLabel.textContent = "Calculating Live Road Fare…";
+          try {
+            await multidayController.waitForPendingRoute(8000);
+          } finally {
+            delete openCheckoutBtn.dataset.awaitingRoute;
+            openCheckoutBtn.disabled = false;
+          }
+          if (currentTripMode !== "multiday") return;
+          updateBookingState(true);
+          mdSnap = multidayController.getSnapshot();
+          if (!mdSnap.isComplete) return;
         }
         clearMultidayValidationBanner();
         const originPickup = mdSnap.hasPickup ? mdSnap.pickupStop : mdSnap.days[0];
@@ -5259,7 +5427,15 @@ const CMB_QUICK_FARE_CHIPS = [
           }
         }
         if (dropoffHotelInput) {
-          dropoffHotelInput.value = endDay.name;
+          const isRoundTripReturn = Boolean(
+            mdSnap.includeRoundTripReturn &&
+              mdSnap.hasPickup &&
+              mdSnap.days.length >= 2 &&
+              (endDay.shortLabel || "").toLowerCase() !== (originPickup.shortLabel || "").toLowerCase()
+          );
+          dropoffHotelInput.value = isRoundTripReturn
+            ? `${originPickup.name} (Return to Day 1 Pickup)`
+            : endDay.name;
         }
         if (modalPickupDate) {
           modalPickupDate.value = mdSnap.startDate;
@@ -5290,7 +5466,10 @@ const CMB_QUICK_FARE_CHIPS = [
         distance_km: currentState.distanceKm,
         total_usd: currentState.totalUsd,
         passengers: passengerCount,
-        is_round_trip: isRoundTripActive
+        is_round_trip:
+          currentState.tripMode === "multiday"
+            ? Boolean(latestMultidaySnapshot?.includeRoundTripReturn)
+            : isRoundTripActive
       });
       if (typeof checkoutDialog.showModal === "function") {
         checkoutDialog.showModal();
@@ -6422,6 +6601,20 @@ const CMB_QUICK_FARE_CHIPS = [
       if (currentState.tripMode === "transfer" && activeRouteFetchPromise) {
         submitPayText.textContent = "Verifying exact Google Maps road distance...";
         await activeRouteFetchPromise;
+      } else if (currentState.tripMode === "multiday") {
+        submitPayText.textContent = "Verifying exact Google Maps road distance...";
+        await multidayController.waitForPendingRoute(8000);
+        updateBookingState(true);
+      }
+
+      const mdSubmitSnap = currentState.tripMode === "multiday" ? multidayController.getSnapshot() : null;
+      if (currentState.tripMode === "multiday" && (!mdSubmitSnap || !mdSubmitSnap.isComplete)) {
+        checkoutAlert.textContent =
+          "Please complete your Tour Start/End Dates and all daily stops before proceeding to payment.";
+        checkoutAlert.hidden = false;
+        submitPayBtn.disabled = false;
+        submitPayText.textContent = originalBtnLabel;
+        return;
       }
 
       const chargeUsd = currentState.totalUsd;
@@ -6439,7 +6632,6 @@ const CMB_QUICK_FARE_CHIPS = [
           ? "Airport Drop-off (No Flight)"
           : "Hotel Pickup (No Flight)"
       ).slice(0, 40);
-      const mdSubmitSnap = currentState.tripMode === "multiday" ? multidayController.getSnapshot() : null;
       const mdOriginStop = mdSubmitSnap?.hasPickup ? mdSubmitSnap.pickupStop : mdSubmitSnap?.days[0];
       const mdDestStop = mdSubmitSnap?.days[mdSubmitSnap.days.length - 1];
       const effectiveSubmitOriginName = mdOriginStop?.name || currentState.originName || originPlaceName;
@@ -8765,6 +8957,8 @@ const CMB_QUICK_FARE_CHIPS = [
   .uber-md-badge-wrap {
     display: flex;
     align-items: center;
+    min-width: 0;
+    max-width: 100%;
   }
 
   .uber-md-days-badge {
@@ -8778,6 +8972,15 @@ const CMB_QUICK_FARE_CHIPS = [
     padding: 0.46rem 0.75rem;
     border-radius: 999px;
     white-space: nowrap;
+    max-width: 100%;
+  }
+
+  @media (max-width: 768px) {
+    .uber-md-days-badge {
+      white-space: normal;
+      line-height: 1.3;
+      border-radius: 14px;
+    }
   }
 
   .uber-md-reset-btn {
@@ -8904,6 +9107,12 @@ const CMB_QUICK_FARE_CHIPS = [
     padding: 0.55rem 0.85rem;
     font-size: 0.8rem;
     font-weight: 700;
+  }
+
+  .uber-md-validation-msg--info {
+    background: #EFF6FF;
+    color: #1E3A8A;
+    border-color: #93C5FD;
   }
 
   .uber-md-return-row {
@@ -9231,20 +9440,25 @@ const CMB_QUICK_FARE_CHIPS = [
     color: #0F172A;
   }
 
-  @media (pointer: coarse) {
+  @media (max-width: 768px), (pointer: coarse) {
     .uber-multiday-inner :global(.uber-md-day-input) {
       min-height: 44px;
       font-size: max(1rem, 1em);
-      padding-right: 2.3rem;
+      padding-right: 46px;
     }
 
     .uber-multiday-inner :global(.uber-md-clear-btn) {
-      width: 28px;
-      height: 28px;
+      right: 0;
+      width: 44px;
+      height: 44px;
+      padding: 10px;
+      box-sizing: border-box;
+      background-clip: content-box;
     }
 
     .uber-multiday-inner :global(.uber-md-action-btn) {
-      min-height: 36px;
+      min-height: 44px;
+      padding: 0.45rem 0.72rem;
     }
   }
 
@@ -11220,12 +11434,15 @@ const CMB_QUICK_FARE_CHIPS = [
       display: flex;
       align-items: baseline;
       justify-content: space-between;
+      gap: 0.5rem;
       text-align: left;
       padding-top: 0.38rem;
       border-top: 1px solid rgba(255, 255, 255, 0.14);
     }
     .lwf-dialog-recap__price strong {
       font-size: 1.1rem;
+      white-space: nowrap;
+      flex-shrink: 0;
     }
     .lwf-airport-meeting-banner {
       padding: 0.45rem 0.7rem;

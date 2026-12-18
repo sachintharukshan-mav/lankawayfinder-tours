@@ -1186,6 +1186,60 @@ async function runSuite() {
       assert.equal(row.distance_km, 723);
       assert.ok(row.special_notes.includes("Verified Route: ~723 km across 5 days (Fixed total prepaid online)."));
       assert.ok(row.special_notes.includes("vehicle parking charges"));
+
+      // Cold cache miss with GOOGLE_MAPS_SERVER_KEY configured must fetch live Google Routes v2 and populate cache
+      const coldFiveDayStops = [
+        { name: "Bandaranaike Int'l Airport (CMB)", lat: 7.1808, lng: 79.8841 },
+        { name: "Anuradhapura Sacred City", lat: 8.3114, lng: 80.4037 },
+        { name: "Trincomalee Harbour", lat: 8.5874, lng: 81.2152 },
+        { name: "Arugam Bay Beach", lat: 6.8404, lng: 81.8368 },
+        { name: "Tangalle Bay", lat: 6.024, lng: 80.7911 }
+      ];
+      let coldRouteFetches = 0;
+      globalThis.fetch = async (url) => {
+        if (String(url).includes("routes.googleapis.com")) {
+          coldRouteFetches += 1;
+          return new Response(
+            JSON.stringify({
+              routes: [
+                {
+                  distanceMeters: 750000,
+                  duration: "45000s",
+                  polyline: { encodedPolyline: encodePolyline(coldFiveDayStops.map((s) => [s.lat, s.lng])) },
+                  legs: Array.from({ length: 4 }, () => ({ distanceMeters: 187500, duration: "11250s" }))
+                }
+              ]
+            }),
+            { status: 200 }
+          );
+        }
+        throw new Error(`Unexpected fetch during cold cache-miss test: ${url}`);
+      };
+      const coldEnv = { ...env, GOOGLE_MAPS_SERVER_KEY: "test-key" };
+      const coldRes = await createPaymentHandler.onRequestPost({
+        request: makeMapsPostRequest("/api/create-payment", {
+          ...buildMultidayPayload({ tourDays: 5, vehicleTier: "sedan", passengers: 2, stops: coldFiveDayStops }),
+          roundTripReturnToStart: false,
+          chargeUsd: 400
+        }),
+        env: coldEnv
+      });
+      assert.equal(coldRouteFetches, 1, "Cold cache miss with API key must call Google Routes v2 once");
+      assert.equal(coldRes.status, 409, "Cold cache miss must still enforce 409 FARE_UPDATED");
+      const coldJson = await coldRes.json();
+      assert.equal(coldJson.updatedDistanceKm, 750);
+      assert.equal(coldJson.updatedUsd, 450, "5 * $80 + round((750 - 625) * 0.40) = $450");
+
+      const warmAgainRes = await createPaymentHandler.onRequestPost({
+        request: makeMapsPostRequest("/api/create-payment", {
+          ...buildMultidayPayload({ tourDays: 5, vehicleTier: "sedan", passengers: 2, stops: coldFiveDayStops }),
+          roundTripReturnToStart: false,
+          chargeUsd: 450
+        }),
+        env: coldEnv
+      });
+      assert.equal(coldRouteFetches, 1, "Second checkout for same stops must reuse cached canonical route");
+      assert.equal(warmAgainRes.status, 200);
     });
 
     await test("4.4 POST /api/route-directions supports 16-stop circuit (Pickup + 14 Days + Return) within <= 10 intermediates", async () => {
@@ -1465,6 +1519,15 @@ async function runSuite() {
       });
       assert.equal(badTimeRes.status, 400, "Invalid multi-day returnTime must fail validation");
 
+      const badPickupTimeRes = await createPaymentHandler.onRequestPost({
+        request: makeMapsPostRequest("/api/create-payment", {
+          ...buildMultidayPayload({ tourDays: 4, vehicleTier: "sedan", passengers: 2 }),
+          pickupTime: "25:99"
+        }),
+        env
+      });
+      assert.equal(badPickupTimeRes.status, 400, "Invalid multi-day pickupTime must fail validation");
+
       const badLuggageRes = await createPaymentHandler.onRequestPost({
         request: makeMapsPostRequest("/api/create-payment", {
           ...buildMultidayPayload({ tourDays: 4, vehicleTier: "sedan", passengers: 2 }),
@@ -1645,6 +1708,23 @@ async function runSuite() {
       assert.equal(latestSnap.startDate, addIsoDays(today, 1));
       assert.equal(latestSnap.endDate, addIsoDays(today, 5));
       assert.equal(latestSnap.isComplete, true);
+
+      // Shifting Start Date out-of-range when stops are filled preserves stops & shifts End Date
+      const shiftedStart = addIsoDays(today, 60);
+      ctrl.setDates({ startDate: shiftedStart });
+      assert.equal(latestSnap.startDate, shiftedStart);
+      assert.equal(latestSnap.endDate, addIsoDays(today, 64), "Filled itinerary must shift End Date instead of wiping");
+      assert.equal(latestSnap.tourDays, 5);
+      assert.equal(latestSnap.filledCount, 5);
+      assert.equal(latestSnap.isComplete, true);
+      assert.ok(latestSnap.dateNotice?.includes("5-day itinerary intact"), "Must emit friendly date shift notice");
+
+      // Setting a 2-day span clamps to 3 days with an explicit notice
+      ctrl.setDates({ endDate: addIsoDays(shiftedStart, 1) });
+      assert.equal(latestSnap.tourDays, 3);
+      assert.equal(latestSnap.endDate, addIsoDays(shiftedStart, 2));
+      assert.ok(latestSnap.dateNotice?.includes("Minimum multi-day hire is 3 days"), "Must emit min-days clamp notice");
+      await ctrl.waitForPendingRoute(500);
     });
 
     await test("4.10 POST /api/cancel-booking enforces 24h transfer, 72h/24-72h multiday tiers & >60d IPG notice", async () => {
