@@ -68,16 +68,16 @@ export const termsContent: Record<SupportedLanguage, TermsCopy> = {
         body: 'Online point-to-point single-leg bookings must start or end within 35 km of Bandaranaike International Airport (CMB / Katunayake / Negombo / Colombo). Routes located entirely outside this 35 km airport dispatch zone require a Multi-Day Chauffeur Charter or custom dispatch confirmation via WhatsApp (+94 77 405 2202).',
       },
       {
-        label: 'Multi-Day Chauffeur Hire (3–14 Days & 125 km/Day Included Allowance):',
-        body: 'Multi-day daily rates (Economy Compact $60/day, Comfort Hybrid Sedan $80/day, Executive KDH Mini-Van $115/day, Grand High-Roof Commuter Van $130/day) include an allowance of 125 km per day averaged across your booked tour duration (e.g., 375 km for 3 days up to 1,750 km for 14 days).',
+        label: 'Multi-Day Chauffeur Hire (3–14 Consecutive Days, 24h Notice & 160 km Base Zone):',
+        body: 'Multi-day daily rates (Economy Compact Hatchback $60/day, Comfort Hybrid Sedan $80/day, Executive KDH Mini-Van $115/day, Grand High-Roof Commuter Van $130/day) run on consecutive calendar days (no skipped middle days or reduced rest-day rates) and include 125 km/day pooled pickup-to-dropoff across your tour (e.g., 375 km for 3 days up to 1,750 km for 14 days). Instant online multi-day checkout requires at least 24 hours advance notice before Day 1 pickup and covers starts/ends within 160 km by road of Katunayake (max 180 km combined repositioning); shorter-notice or remote starts/ends are quoted via WhatsApp (+94 77 405 2202) or email.',
       },
       {
-        label: 'Extended-Kilometer Pre-Calculation:',
-        body: 'Where your mapped circuit—including an optional return leg to your Day 1 pickup anchor—exceeds tourDays × 125 km, excess road mileage is automatically calculated upfront at your vehicle category rate ($0.35/km Compact, $0.40/km Sedan, $0.50/km Executive Mini-Van, $0.55/km Grand Van) and locked into your single fixed quote before payment.',
+        label: 'Extended Mileage, +10% Local Buffer & Odometer Rule:',
+        body: 'Where your mapped route—including an optional return leg to your Day 1 pickup—exceeds tourDays × 125 km, the excess mapped mileage is pre-calculated upfront at your vehicle rate ($0.35/km Compact, $0.40/km Sedan, $0.50/km Executive Mini-Van, $0.55/km Grand Van) into your fixed prepaid fare. Every multi-day booking also includes a complimentary +10% local-driving and odometer courtesy buffer (capped at 100 km). Only unbooked detours exceeding your prepaid km plus courtesy buffer are billed at the same per-km rate, verified via a joint Day 1 and final-day dashboard odometer photo and settled at drop-off.',
       },
       {
-        label: 'What Your Charter Fare Includes & Zero Commission Detours:',
-        body: 'Every direct charter fare includes the private air-conditioned vehicle, SLTDA-vetted licensed driver, route fuel for the confirmed itinerary, driver meals and driver overnight lodging, Sri Lanka Expressway tolls (E01/E02/E03/E04), and vehicle/airport parking fees. Forced stops at spice gardens, gem shops, or commission venues are strictly prohibited. Tips are optional.',
+        label: 'What Your Charter Fare Includes, Pre-Departure Details & Zero Commission Detours:',
+        body: 'Every direct charter fare includes the private air-conditioned vehicle, SLTDA-vetted licensed driver, route fuel for the confirmed itinerary and local buffer, driver meals and driver overnight lodging, Sri Lanka Expressway tolls (E01/E02/E03/E04), and vehicle/airport parking fees. Your assigned driver’s name, WhatsApp number, and vehicle photo are sent at least 24 hours before departure. Forced stops at spice gardens, gem shops, or commission venues are strictly prohibited. Tips are optional.',
       },
     ],
     s3Title: '3. 100% Prepaid Checkout, TLS Security & Currency Settlement',

@@ -1204,7 +1204,7 @@ export class MultidayItineraryController {
     const preset = MULTIDAY_STARTER_PRESETS.find((p) => p.id === presetId);
     if (!preset) return;
 
-    const baseStart = this.startDate && isValidIsoDate(this.startDate) ? this.startDate : addIsoDays(this.todayColombo, 1);
+    const baseStart = this.startDate && isValidIsoDate(this.startDate) ? this.startDate : addIsoDays(this.todayColombo, 2);
     const targetEnd = addIsoDays(baseStart, preset.hubKeys.length - 1);
     const clamped = clampMultidayDates(baseStart, targetEnd, this.todayColombo, this.minDays, this.maxDays);
     this.startDate = clamped.startDate;

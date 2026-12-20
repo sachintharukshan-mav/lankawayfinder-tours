@@ -26,6 +26,11 @@ import {
 } from "./_lib/google-maps.js";
 
 const MULTIDAY_INCLUDED_KM_PER_DAY = 125;
+const MULTIDAY_LOCAL_BUFFER_PCT = 0.1;
+const MULTIDAY_LOCAL_BUFFER_MAX_KM = 100;
+const MULTIDAY_BASE_ZONE_MAX_ROAD_KM = 160;
+const MULTIDAY_BASE_ZONE_COMBINED_MAX_KM = 180;
+const MULTIDAY_MIN_LEAD_HOURS = 24;
 const TRANSFER_LONG_HAUL_BREAK_KM = 200;
 const TRANSFER_HILL_COUNTRY_MIN_MINS = 240;
 const CMB_LAT = 7.1808;
@@ -272,23 +277,36 @@ function formatMultidaySpecialNotes(
   }
   const blocks = [header, ...dayLines];
   if (mileageSummary) {
-    const { includedKm, plannedKm, excessKm } = mileageSummary;
+    const { includedKm, plannedKm, excessKm, extraKmUsd } = mileageSummary;
+    const prepaidKm = Math.max(includedKm, plannedKm || 0);
+    const bufferKm = Math.min(MULTIDAY_LOCAL_BUFFER_MAX_KM, Math.round(prepaidKm * MULTIDAY_LOCAL_BUFFER_PCT));
+    const rateStr = Number(extraKmUsd || 0.4).toFixed(2);
     blocks.push(
       excessKm > 0
-        ? `Verified Route: ~${plannedKm} km across ${tourDays} days (Fixed total prepaid online).`
-        : `Verified Route: ~${plannedKm} km within ${includedKm} km included (${tourDays} x ${MULTIDAY_INCLUDED_KM_PER_DAY} km/day).`
+        ? `Verified Route: ~${plannedKm} km across ${tourDays} consecutive days (Covers ${prepaidKm} km pickup-to-dropoff + ${bufferKm} km free local/odometer buffer; unbooked detours beyond ${prepaidKm + bufferKm} km billed at $${rateStr}/km by Day 1 & final odometer photo).`
+        : `Verified Route: ~${plannedKm} km within ${includedKm} km pooled (${tourDays} x ${MULTIDAY_INCLUDED_KM_PER_DAY} km/day, consecutive days; +${bufferKm} km free local/odometer buffer; unbooked detours beyond ${prepaidKm + bufferKm} km billed at $${rateStr}/km by Day 1 & final odometer photo).`
     );
   }
-  blocks.push("Included: Fuel, driver's food & accommodation, tolls, and vehicle parking charges. Anything else is not included.");
+  blocks.push("Included: Fuel (for booked route + local buffer), driver's food & accommodation, tolls, and vehicle parking charges. Driver name, WhatsApp & car photo sent at least 24h before departure. Hotels, tickets & safaris excluded.");
+  const MAX_SPECIAL_NOTES_CHARS = 4000;
+  const baseText = blocks.join("\n");
+  let noteLine = "";
   if (cleanNotes && !cleanNotes.startsWith("[Multi-Day Itinerary")) {
-    blocks.push(`Passenger Notes: ${cleanNotes}`);
+    noteLine = `Passenger Notes: ${cleanNotes}`;
   } else if (cleanNotes) {
     const markerIdx = cleanNotes.indexOf("Passenger Notes:");
     if (markerIdx !== -1) {
-      blocks.push(cleanNotes.slice(markerIdx));
+      noteLine = cleanNotes.slice(markerIdx);
     }
   }
-  return blocks.join("\n").slice(0, 2000);
+  if (!noteLine) {
+    return baseText.slice(0, MAX_SPECIAL_NOTES_CHARS);
+  }
+  const remaining = MAX_SPECIAL_NOTES_CHARS - baseText.length - 1;
+  if (remaining <= 0) {
+    return baseText.slice(0, MAX_SPECIAL_NOTES_CHARS);
+  }
+  return `${baseText}\n${noteLine.slice(0, remaining)}`;
 }
 
 function parseTimeMinutes(timeStr) {
@@ -351,6 +369,84 @@ function matchCanonicalCmbCorridor(oLat, oLng, dLat, dLng) {
     }
   }
   return null;
+}
+
+/**
+ * Resolves road km from Katunayake (CMB) for Multi-Day base-zone validation only.
+ * Uses 0 upstream calls for CMB, canonical hubs, <= 45 km straight-line, and > 160 km straight-line.
+ */
+async function resolveMultidayRoadKmFromCmb(lat, lng, env) {
+  const straightKm = haversineKm(CMB_LAT, CMB_LNG, lat, lng);
+  if (straightKm <= 1.5) {
+    return { roadKm: 0, exact: true };
+  }
+  for (const c of CANONICAL_CMB_CORRIDORS) {
+    if (haversineKm(lat, lng, c.lat, c.lng) <= 4.0) {
+      return { roadKm: c.km, exact: true };
+    }
+  }
+  if (straightKm > MULTIDAY_BASE_ZONE_MAX_ROAD_KM) {
+    return { roadKm: Math.ceil(straightKm), exact: false };
+  }
+  if (straightKm <= 45) {
+    return { roadKm: Math.round(straightKm * 1.25), exact: false };
+  }
+
+  const nOLat = normalizeCoord(CMB_LAT);
+  const nOLng = normalizeCoord(CMB_LNG);
+  const nDLat = normalizeCoord(lat);
+  const nDLng = normalizeCoord(lng);
+  const cacheKey = `route-metrics:v1:${nOLat},${nOLng}->${nDLat},${nDLng}`;
+
+  try {
+    const cached = await readGoogleMapsCache(cacheKey, 604800);
+    if (cached.hit && Number(cached.data?.distanceKm) > 0) {
+      return { roadKm: Math.round(Number(cached.data.distanceKm)), exact: true };
+    }
+    const mapsApiKey = getGoogleMapsApiKey(env);
+    if (mapsApiKey) {
+      const { data: liveMetrics } = await withGoogleMapsCache(
+        cacheKey,
+        604800,
+        async () => {
+          const gmpRes = await fetch("https://routes.googleapis.com/directions/v2:computeRoutes", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              "X-Goog-Api-Key": mapsApiKey,
+              "X-Goog-FieldMask": "routes.distanceMeters,routes.duration",
+              Referer: "https://www.lankawayfinder.tours/"
+            },
+            body: JSON.stringify({
+              origin: { location: { latLng: { latitude: CMB_LAT, longitude: CMB_LNG } } },
+              destination: { location: { latLng: { latitude: lat, longitude: lng } } },
+              travelMode: "DRIVE",
+              routingPreference: "TRAFFIC_UNAWARE"
+            }),
+            signal: AbortSignal.timeout(5000)
+          });
+          if (!gmpRes.ok) return null;
+          const gmpData = await gmpRes.json().catch(() => null);
+          const route = gmpData?.routes?.[0];
+          const meters = Number(route?.distanceMeters);
+          if (!Number.isFinite(meters) || meters <= 0) return null;
+          const distanceKm = clampDistanceKm(meters / 1000);
+          const durationSec = parseInt(String(route?.duration || "0").replace("s", ""), 10) || 0;
+          const durationMins =
+            durationSec > 0 ? Math.max(15, Math.round(durationSec / 60)) : Math.max(20, Math.round((distanceKm / 52) * 60));
+          return { distanceKm, durationMins };
+        },
+        (val) => Boolean(val && Number(val.distanceKm) > 0)
+      );
+      if (liveMetrics && Number(liveMetrics.distanceKm) > 0) {
+        return { roadKm: Math.round(Number(liveMetrics.distanceKm)), exact: true };
+      }
+    }
+  } catch {
+    // Fall back cleanly to calibrated road-distance estimate
+  }
+
+  return { roadKm: Math.round(straightKm * 1.28), exact: false };
 }
 
 function clampDistanceKm(km) {
@@ -641,6 +737,22 @@ export async function onRequestPost(context) {
     if (pickupDate === colomboTodayStr && pickupMins < colomboNowMinutes - 30) {
       return jsonError("Selected pickup time has already passed today in Sri Lanka time.", 400, allowedOrigin);
     }
+    if (tripMode === "multiday") {
+      const pickupUtcMs = Date.parse(`${pickupDate}T${pickupTime}:00+05:30`);
+      const minLeadMs = Date.now() + MULTIDAY_MIN_LEAD_HOURS * 60 * 60 * 1000 - 60000;
+      if (Number.isFinite(pickupUtcMs) && pickupUtcMs < minLeadMs) {
+        return jsonResponse(
+          {
+            ok: false,
+            code: "SHORT_NOTICE_MULTIDAY",
+            error:
+              "Online multi-day chauffeur bookings require at least 24 hours notice before Day 1 pickup. Message us on WhatsApp (+94 77 405 2202) to check immediate driver availability."
+          },
+          400,
+          allowedOrigin
+        );
+      }
+    }
 
     // Validate pickup & drop-off coordinates / Airport-Connected 35 km CMB zone geoblock
     const originKey = String(body.originKey || "cmb-airport").trim();
@@ -909,6 +1021,41 @@ export async function onRequestPost(context) {
           });
         }
       }
+
+      // Strictly Multi-Day Base-Zone Road Guard: <= 160 km road per end, <= 180 km combined from Katunayake (CMB)
+      const mdStartAnchor = validatedMultidayPickup || validatedMultidayStops[0] || null;
+      const mdEndAnchor = multidayRoundTripReturn
+        ? mdStartAnchor
+        : validatedMultidayStops[validatedMultidayStops.length - 1] || mdStartAnchor;
+      if (mdStartAnchor && mdEndAnchor) {
+        const pickupRoad = await resolveMultidayRoadKmFromCmb(mdStartAnchor.lat, mdStartAnchor.lng, env);
+        const sameEndAsStart =
+          normalizeCoord(mdStartAnchor.lat, 4) === normalizeCoord(mdEndAnchor.lat, 4) &&
+          normalizeCoord(mdStartAnchor.lng, 4) === normalizeCoord(mdEndAnchor.lng, 4);
+        const dropoffRoad = sameEndAsStart
+          ? pickupRoad
+          : await resolveMultidayRoadKmFromCmb(mdEndAnchor.lat, mdEndAnchor.lng, env);
+        const combinedRoadKm = pickupRoad.roadKm + dropoffRoad.roadKm;
+        if (
+          pickupRoad.roadKm > MULTIDAY_BASE_ZONE_MAX_ROAD_KM ||
+          dropoffRoad.roadKm > MULTIDAY_BASE_ZONE_MAX_ROAD_KM ||
+          combinedRoadKm > MULTIDAY_BASE_ZONE_COMBINED_MAX_KM
+        ) {
+          return jsonResponse(
+            {
+              ok: false,
+              code: "OUTSIDE_MULTIDAY_BASE_ZONE",
+              error:
+                "Instant online multi-day checkout covers starts and ends within 160 km by road of Katunayake (max 180 km combined repositioning). Please request an exact quote via WhatsApp (+94 77 405 2202) or Email.",
+              pickupRoadKm: pickupRoad.roadKm,
+              dropoffRoadKm: dropoffRoad.roadKm,
+              combinedRoadKm
+            },
+            400,
+            allowedOrigin
+          );
+        }
+      }
     }
 
     // Safe numeric parsing + coordinate verification for distanceKm and server-computed duration
@@ -1159,7 +1306,8 @@ export async function onRequestPost(context) {
               includedKm: multidayIncludedKm,
               plannedKm: distanceKm,
               excessKm: multidayExcessKm,
-              extraKmFeeUsd: multidayExtraKmFeeUsd
+              extraKmFeeUsd: multidayExtraKmFeeUsd,
+              extraKmUsd: vSpec.extraKmUsd || 0.4
             },
             validatedMultidayPickup,
             {
