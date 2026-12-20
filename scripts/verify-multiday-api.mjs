@@ -2583,6 +2583,34 @@ async function runSuite() {
       assert.equal(tfTooFarRes.status, 400, "Transfer booking 370 days ahead must return 400");
       assert.equal((await tfTooFarRes.json()).code, "BOOKING_TOO_FAR_AHEAD");
 
+      const tfReturnTooFarRes = await createPaymentHandler.onRequestPost({
+        request: makeMapsPostRequest("/api/create-payment", {
+          tripMode: "transfer",
+          originKey: "cmb-airport",
+          originName: "Bandaranaike Int'l Airport (CMB)",
+          destName: "Kandy",
+          pickupLat: 7.1808,
+          pickupLng: 79.8841,
+          destLat: 7.2906,
+          destLng: 80.6337,
+          distanceKm: 114,
+          vehicleTier: "sedan",
+          passengers: 2,
+          bags: 2,
+          isRoundTrip: true,
+          returnDate: getColomboDateOffset(500),
+          returnTime: "12:00",
+          customerName: "Far Return",
+          customerEmail: "farreturn@example.com",
+          customerPhone: "+94771234567",
+          pickupDate: fiveHours.date,
+          pickupTime: fiveHours.time
+        }),
+        env
+      });
+      assert.equal(tfReturnTooFarRes.status, 400, "Round-trip transfer returnDate 500 days ahead must return 400");
+      assert.equal((await tfReturnTooFarRes.json()).code, "BOOKING_TOO_FAR_AHEAD");
+
       // 5) Missing multidayStops MUST be rejected with 400 (cannot bypass base-zone or distance check)
       const missingStopsPayload = buildMultidayPayload({ tourDays: 4, vehicleTier: "sedan" });
       delete missingStopsPayload.multidayStops;

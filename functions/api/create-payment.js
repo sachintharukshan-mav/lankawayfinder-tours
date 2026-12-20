@@ -930,6 +930,20 @@ export async function onRequestPost(context) {
         if (!returnDate || !isValidIsoDate(returnDate) || returnDate < pickupDate) {
           return jsonError("Round-trip transfers require a valid returnDate on or after pickupDate.", 400, allowedOrigin);
         }
+        const maxReturnDateStr = addIsoDays(maxBookingDateStr, 90);
+        if (returnDate > maxReturnDateStr) {
+          return jsonResponse(
+            {
+              ok: false,
+              code: "BOOKING_TOO_FAR_AHEAD",
+              error:
+                "Round-trip transfer return date is too far in advance for instant online checkout. Message us on WhatsApp (+94 77 405 2202) for a custom quote.",
+              maxReturnDate: maxReturnDateStr
+            },
+            400,
+            allowedOrigin
+          );
+        }
         const returnMins = parseTimeMinutes(returnTime);
         if (returnMins === null) {
           return jsonError("Invalid return pickup time format (expected HH:MM).", 400, allowedOrigin);

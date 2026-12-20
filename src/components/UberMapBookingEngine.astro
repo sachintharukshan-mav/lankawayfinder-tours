@@ -647,7 +647,7 @@ const CMB_QUICK_FARE_CHIPS = [
             <div class="uber-inc-col uber-inc-col--no">
               <strong class="uber-inc-heading uber-inc-heading--no">Not included</strong>
               <p class="uber-inc-excluded-copy">
-                Anything other than the items listed on the left is <strong>not included</strong> (such as your own hotels, meals, sightseeing tickets, safari jeeps, train tickets, or tips).
+                Anything other than the items listed under Included is <strong>not included</strong> (such as your own hotels, meals, sightseeing tickets, safari jeeps, train tickets, or tips).
               </p>
             </div>
             <p class="uber-inc-footnote">
@@ -2190,6 +2190,7 @@ const CMB_QUICK_FARE_CHIPS = [
     const todayStr = getColomboDateStr(0);
     const tomorrowStr = getColomboDateStr(1);
     const maxBookingDateStr = getColomboDateStr(MAX_ADVANCE_BOOKING_DAYS);
+    const maxReturnDateStr = getColomboDateStr(MAX_ADVANCE_BOOKING_DAYS + 90);
     if (nativeDateInput) {
       nativeDateInput.value = tomorrowStr;
       nativeDateInput.min = todayStr;
@@ -2208,10 +2209,12 @@ const CMB_QUICK_FARE_CHIPS = [
     if (returnDateInput) {
       returnDateInput.value = getColomboDateStr(4);
       returnDateInput.min = tomorrowStr;
+      returnDateInput.max = maxReturnDateStr;
     }
     if (modalReturnDate && returnDateInput) {
       modalReturnDate.value = returnDateInput.value;
       modalReturnDate.min = tomorrowStr;
+      modalReturnDate.max = maxReturnDateStr;
     }
 
     let passengerCount = 2;
@@ -4443,8 +4446,19 @@ const CMB_QUICK_FARE_CHIPS = [
     });
 
     mdNightBeforeBtn?.addEventListener("click", () => {
-      const p = latestMultidaySnapshot?.pickupStop;
+      const snap = latestMultidaySnapshot;
+      const p = snap?.pickupStop;
       if (!p || p.lat === null || p.lng === null) return;
+      let nightBeforeDate = "";
+      if (snap?.hasStartDate && snap.startDate) {
+        const d = new Date(`${snap.startDate}T00:00:00Z`);
+        if (Number.isFinite(d.getTime())) {
+          d.setUTCDate(d.getUTCDate() - 1);
+          const candidate = d.toISOString().slice(0, 10);
+          nightBeforeDate =
+            candidate < todayStr ? todayStr : candidate > maxBookingDateStr ? maxBookingDateStr : candidate;
+        }
+      }
       (window as any).__lwfLoadTransferRoute?.({
         fromName: "Bandaranaike International Airport (CMB)",
         fromLat: CMB_AIRPORT_COORDS.lat,
@@ -4453,6 +4467,8 @@ const CMB_QUICK_FARE_CHIPS = [
         toLat: p.lat,
         toLng: p.lng,
         vehicleTier: selectedVehicleTier,
+        pickupDate: nightBeforeDate || undefined,
+        forceOneWay: true,
         shouldScroll: true
       });
     });
@@ -5353,7 +5369,10 @@ const CMB_QUICK_FARE_CHIPS = [
             mdCheckoutGuardEl.hidden = true;
           }
         }
-        payBtnLabel.textContent = activeGuard
+        const isTransferGeoblocked = tripMode === "transfer" && !isRouteAirportConnected();
+        payBtnLabel.textContent = isTransferGeoblocked
+          ? "Outside 35 km CMB Zone — Switch to Multi-Day ↑"
+          : activeGuard
           ? activeGuard.ctaLabel
           : `Continue to Book — $${totalUsd} USD →`;
       }
@@ -5382,12 +5401,17 @@ const CMB_QUICK_FARE_CHIPS = [
           mobileStickyCta.textContent = "Loading…";
           mobileStickyCta.dataset.ready = "false";
         } else if (isRouteReady && totalUsd > 0) {
+          const isTransferGeoblocked = tripMode === "transfer" && !isRouteAirportConnected();
           mobileStickyRoute.textContent =
             tripMode === "multiday"
               ? `${tourDays}-Day Chauffeur • ${compactVeh}`
               : `${shortOrigLabel.replace("Bandaranaike International Airport (CMB)", "CMB")} → ${shortDestLabel} • ${compactVeh}`;
           mobileStickyPrice.textContent = `$${totalUsd} USD`;
-          mobileStickyCta.textContent = activeMultidayGuard || activeTransferGuard ? "Get Quote →" : "Book Now →";
+          mobileStickyCta.textContent = isTransferGeoblocked
+            ? "Switch Mode ↑"
+            : activeMultidayGuard || activeTransferGuard
+            ? "Get Quote →"
+            : "Book Now →";
           mobileStickyCta.dataset.ready = "true";
         } else if (tripMode === "multiday") {
           mobileStickyRoute.textContent = "Multi-Day Private Chauffeur";
@@ -5497,12 +5521,25 @@ const CMB_QUICK_FARE_CHIPS = [
       toLat: number;
       toLng: number;
       vehicleTier?: string;
+      pickupDate?: string;
+      forceOneWay?: boolean;
       shouldScroll?: boolean;
     }) => {
       if (!opts) return;
       if (currentTripMode !== "transfer") {
         const transferBtn = document.querySelector<HTMLButtonElement>('.uber-mode-btn[data-mode="transfer"]');
         transferBtn?.click();
+      }
+      if (opts.forceOneWay) {
+        isRoundTripActive = false;
+        returnBtn?.setAttribute("aria-pressed", "false");
+        returnBtn?.classList.remove("bar-return-toggle-btn--active");
+        if (returnPopover) returnPopover.hidden = true;
+      }
+      if (opts.pickupDate && /^\d{4}-\d{2}-\d{2}$/.test(opts.pickupDate)) {
+        if (nativeDateInput) nativeDateInput.value = opts.pickupDate;
+        if (modalPickupDate) modalPickupDate.value = opts.pickupDate;
+        syncDateDisplay();
       }
       fromInput.value = opts.fromName;
       committedFromLabel = opts.fromName.trim();
@@ -5690,7 +5727,7 @@ const CMB_QUICK_FARE_CHIPS = [
           isPrimaryCtaInView = rect.top < window.innerHeight - 24 && rect.bottom > 24;
         }
       }
-      const dialogOpen = Boolean(checkoutDialog?.open);
+      const dialogOpen = Boolean(checkoutDialog?.open || emailQuoteDialog?.open);
       const overlayOpen =
         !fromDropdown.hidden ||
         !toDropdown.hidden ||
@@ -5721,6 +5758,7 @@ const CMB_QUICK_FARE_CHIPS = [
       window.addEventListener("scroll", scheduleStickySync, { passive: true });
       window.addEventListener("resize", scheduleStickySync, { passive: true });
       checkoutDialog?.addEventListener("close", syncMobileStickyVisibility);
+      emailQuoteDialog?.addEventListener("close", syncMobileStickyVisibility);
       if (typeof MutationObserver !== "undefined") {
         const overlayObserver = new MutationObserver(syncMobileStickyVisibility);
         [fromDropdown, toDropdown, pickupPopover, returnPopover].forEach((el) => {
@@ -6042,6 +6080,7 @@ const CMB_QUICK_FARE_CHIPS = [
       } else {
         emailQuoteDialog.setAttribute("open", "");
       }
+      syncMobileStickyVisibility();
     }
 
     mdEmailQuoteBtn?.addEventListener("click", () => {
@@ -10619,6 +10658,33 @@ const CMB_QUICK_FARE_CHIPS = [
   }
 
   @media (max-width: 768px), (pointer: coarse) {
+    .bar-step-btn {
+      width: 36px;
+      height: 36px;
+      font-size: 1.05rem;
+    }
+
+    .uber-cmb-fare-chip {
+      min-height: 38px;
+      padding: 0.38rem 0.72rem;
+    }
+
+    .bar-sub-input {
+      min-height: 42px;
+      font-size: max(1rem, 1em);
+      padding: 0.45rem 0.55rem;
+    }
+
+    .uber-md-date-input {
+      min-height: 44px;
+      font-size: max(1rem, 1em);
+    }
+
+    .uber-md-preset-btn {
+      min-height: 40px;
+      padding: 0.42rem 0.85rem;
+    }
+
     .uber-md-rt-nudge-btn {
       min-height: 44px;
       padding: 0.5rem 0.9rem;
@@ -12140,6 +12206,10 @@ const CMB_QUICK_FARE_CHIPS = [
       margin-top: 0.5rem;
       padding: 0.45rem 0.6rem;
     }
+    .uber-cmb-fare-chip {
+      min-height: 38px;
+      padding: 0.38rem 0.72rem;
+    }
     .uber-telemetry-hud {
       grid-template-columns: repeat(2, minmax(0, 1fr));
       padding: 0.65rem 0.8rem;
@@ -12269,17 +12339,44 @@ const CMB_QUICK_FARE_CHIPS = [
     }
 
     /* Full-Screen Mobile Checkout Sheet */
+    .uber-multiday-date-controls {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      align-items: end;
+      gap: 0.55rem;
+    }
+    .uber-md-date-field {
+      min-width: 0;
+    }
+    .uber-md-date-input {
+      width: 100%;
+      min-width: 0;
+    }
+    .uber-md-badge-wrap {
+      grid-column: 1 / -1;
+    }
+    .uber-md-reset-btn {
+      grid-column: 1 / -1;
+      justify-self: start;
+      min-height: 40px;
+    }
+    .uber-md-presets-label {
+      flex: 1 0 100%;
+      margin-right: 0;
+    }
     .lwf-checkout-dialog[open] {
       width: 100vw;
       max-width: 100vw;
+      height: 100vh;
       height: 100dvh;
+      max-height: 100vh;
       max-height: 100dvh;
       margin: 0;
       border: none;
       border-radius: 0;
     }
     .lwf-dialog-inner {
-      padding: 0.9rem 1rem 1.5rem;
+      padding: 0.9rem 1rem max(1.5rem, calc(env(safe-area-inset-bottom) + 1rem));
     }
     .lwf-dialog-header {
       margin-bottom: 0.65rem;
@@ -12352,9 +12449,22 @@ const CMB_QUICK_FARE_CHIPS = [
       width: 100%;
       min-width: 0;
     }
-    #lwf-cancel-btn {
+    #lwf-cancel-btn,
+    #lwf-eq-cancel-btn {
       width: 100%;
-      min-height: 42px;
+      min-height: 44px;
+    }
+  }
+
+  @media (max-width: 440px) {
+    .uber-multiday-date-controls {
+      grid-template-columns: 1fr;
+    }
+    .bar-return-inputs {
+      flex-direction: column;
+    }
+    .bar-sub-input {
+      width: 100%;
     }
   }
 </style>
