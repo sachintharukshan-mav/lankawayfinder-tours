@@ -4036,18 +4036,30 @@ const CMB_QUICK_FARE_CHIPS = [
           multidayDaysList.appendChild(refs.rowEl);
         }
 
+        const isFinalDay = i === snap.tourDays - 1;
+        const isFinalRoundTripDay = isFinalDay && snap.includeRoundTripReturn;
+
         refs.numEl.textContent = `D${day.day}`;
         refs.dateEl.textContent = formatCompactDayDate(day.date);
         refs.roleEl.textContent =
           i === 0
             ? "Night 1 Base"
-            : i === snap.tourDays - 1
+            : isFinalDay
             ? snap.includeRoundTripReturn
-              ? "Overnight Base"
+              ? "Final Day / Return"
               : "Final Day / Drop-Off"
             : day.source === "same-as-prev"
             ? "Extra Night / Same"
             : "Overnight Base";
+
+        refs.inputEl.placeholder =
+          i === 0
+            ? "Day 1 destination / Night 1 base (Colombo, Negombo, Sigiriya...)"
+            : isFinalRoundTripDay
+            ? "Daytime stop before return — or tap 'Direct Return'..."
+            : isFinalDay
+            ? "Final day drop-off city, hotel, or CMB Airport..."
+            : "Overnight base or stopover city/hotel...";
 
         refs.rowEl.classList.toggle("uber-md-day-row--active", i === snap.activeDayIndex);
         refs.rowEl.classList.toggle("uber-md-day-row--filled", day.lat !== null && day.lng !== null);
@@ -4063,13 +4075,19 @@ const CMB_QUICK_FARE_CHIPS = [
         if (refs.sameBtn) {
           const prevDay = snap.days[i - 1];
           refs.sameBtn.disabled = !prevDay || prevDay.lat === null || prevDay.lng === null;
+          refs.sameBtn.textContent = isFinalRoundTripDay ? "Direct Return" : `Same as Day ${i}`;
+          refs.sameBtn.title = isFinalRoundTripDay
+            ? `Head straight back from Day ${i} to Day 1 Pickup (${pickupShort})`
+            : `Stay in the same location as Day ${i}`;
         }
 
         const leg = snap.route?.dayLegs?.[i] ?? null;
         if (leg) {
           const fromLabel = leg.fromDay === 0 ? `Pickup (${pickupShort})` : `Day ${leg.fromDay}`;
           refs.hintEl.textContent = leg.sameBase
-            ? `Same location as ${fromLabel} (0 km transfer leg)`
+            ? isFinalRoundTripDay
+              ? `Direct return from Day ${i} back to ${pickupShort} (0 km detour)`
+              : `Same location as ${fromLabel} (0 km transfer leg)`
             : `Leg from ${fromLabel}: ~${leg.distanceKm.toLocaleString()} km (${formatDuration(leg.durationMins)})`;
         } else if (day.lat !== null && day.lng !== null) {
           refs.hintEl.textContent =
@@ -4084,6 +4102,10 @@ const CMB_QUICK_FARE_CHIPS = [
           refs.hintEl.textContent =
             i === 0
               ? `Where you sleep or tour on Day 1 (${formatCompactDayDate(day.date)})`
+              : isFinalRoundTripDay
+              ? `Optional stop on the way back, or tap 'Direct Return' to head back to ${pickupShort}`
+              : isFinalDay
+              ? `Where your driver drops you off on the final day, or Same as Day ${i}`
               : `Select overnight hub, place, or Same as Day ${i}`;
         }
       }
@@ -5355,8 +5377,19 @@ const CMB_QUICK_FARE_CHIPS = [
         }
         outCorridor.textContent = corridor;
 
+        const isMultidayIncomplete = Boolean(tripMode === "multiday" && mdSnap && !mdSnap.isComplete);
+        const isMultidayMissingPickup = Boolean(isMultidayIncomplete && mdSnap && !mdSnap.hasPickup);
+        const firstMissingMdDay =
+          isMultidayIncomplete && mdSnap
+            ? (mdSnap.days.find((d) => d.lat === null || d.lng === null)?.day ?? mdSnap.filledCount + 1)
+            : 0;
+
         summaryLabel.textContent =
-          tripMode === "multiday" && hasVerifiedMultidayKm && multidayRouteKm > 0
+          isMultidayIncomplete && mdSnap
+            ? `Selected: ${selectedSpec.label} (${mdSnap.filledCount}/${tourDays} Days Set${
+                hasVerifiedMultidayKm && multidayRouteKm > 0 ? ` • Est. ${multidayRouteKm.toLocaleString()} km so far` : ""
+              })`
+            : tripMode === "multiday" && hasVerifiedMultidayKm && multidayRouteKm > 0
             ? `Selected: ${selectedSpec.label} (${tourDays} Days • ${multidayRouteKm.toLocaleString()} km Route)`
             : `Selected: ${selectedSpec.label} (${tripMode === "multiday" ? `${tourDays} Days Touring` : isRoundTripActive ? "Round-Trip 10% Off" : "One-Way Transfer"})`;
         summaryUsd.textContent = `$${totalUsd} USD`;
@@ -5388,6 +5421,10 @@ const CMB_QUICK_FARE_CHIPS = [
         const isTransferGeoblocked = tripMode === "transfer" && !isRouteAirportConnected();
         payBtnLabel.textContent = isTransferGeoblocked
           ? "Outside 35 km CMB Zone — Switch to Multi-Day ↑"
+          : isMultidayIncomplete
+          ? isMultidayMissingPickup
+            ? "Select Day 1 Pickup Above ↑"
+            : `Complete Day ${firstMissingMdDay} Stop Above ↑`
           : activeGuard
           ? activeGuard.ctaLabel
           : `Continue to Book — $${totalUsd} USD →`;
@@ -5418,6 +5455,11 @@ const CMB_QUICK_FARE_CHIPS = [
           mobileStickyCta.dataset.ready = "false";
         } else if (isRouteReady && totalUsd > 0) {
           const isTransferGeoblocked = tripMode === "transfer" && !isRouteAirportConnected();
+          const isMdIncompleteSticky = Boolean(tripMode === "multiday" && mdSnap && !mdSnap.isComplete);
+          const firstMissingStickyDay =
+            isMdIncompleteSticky && mdSnap
+              ? (mdSnap.days.find((d) => d.lat === null || d.lng === null)?.day ?? mdSnap.filledCount + 1)
+              : 0;
           mobileStickyRoute.textContent =
             tripMode === "multiday"
               ? `${tourDays}-Day Chauffeur • ${compactVeh}`
@@ -5425,6 +5467,10 @@ const CMB_QUICK_FARE_CHIPS = [
           mobileStickyPrice.textContent = `$${totalUsd} USD`;
           mobileStickyCta.textContent = isTransferGeoblocked
             ? "Switch Mode ↑"
+            : isMdIncompleteSticky
+            ? mdSnap && !mdSnap.hasPickup
+              ? "Set Pickup ↑"
+              : `Finish Day ${firstMissingStickyDay} ↑`
             : activeMultidayGuard || activeTransferGuard
             ? "Get Quote →"
             : "Book Now →";
