@@ -442,9 +442,22 @@ const defaultIncludedKm = defaultDays * CANONICAL_KM_PER_DAY;
   }
 
   .driver-calc__radio-label:has(> input[type="radio"]:checked) {
-    background: #FFFFFF;
-    border-color: var(--accent-amber);
-    box-shadow: 0 0 0 1.5px var(--accent-amber);
+    background: #16252B;
+    border-color: #DC8B19;
+    box-shadow: 0 6px 18px rgba(22, 37, 43, 0.22), 0 0 0 2px rgba(220, 139, 25, 0.35);
+  }
+
+  .driver-calc__radio-label:has(> input[type="radio"]:checked) .driver-calc__radio-box strong {
+    color: #F3B755;
+  }
+
+  .driver-calc__radio-label:has(> input[type="radio"]:checked) .driver-calc__radio-box strong::before {
+    content: "✓ ";
+    color: #F3B755;
+  }
+
+  .driver-calc__radio-label:has(> input[type="radio"]:checked) .driver-calc__radio-box small {
+    color: #E2E8F0;
   }
 
   .driver-calc__radio-label:has(> input[type="radio"]:focus-visible) {

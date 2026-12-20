@@ -546,6 +546,7 @@ const CMB_QUICK_FARE_CHIPS = [
             <!-- 1. Economy Compact -->
             <label class="uber-v-card" data-tier="compact">
               <input type="radio" name="vehicleTier" value="compact" class="visually-hidden" />
+              <span class="uber-v-radio" aria-hidden="true"></span>
               <img src="/assets/vehicles/compact-hatchback.jpg" alt="Economy Compact Car" class="uber-v-img" width="76" height="54" loading="lazy" />
               <div class="uber-v-details">
                 <div class="uber-v-head">
@@ -555,6 +556,7 @@ const CMB_QUICK_FARE_CHIPS = [
                 <div class="uber-v-models">Suzuki WagonR / Axia (Hatchback) • AC + Expressway Tolls</div>
               </div>
               <div class="uber-v-pricing">
+                <span class="uber-v-selected-pill" aria-hidden="true">✓ Selected</span>
                 <strong class="uber-v-usd" data-usd-for="compact">&mdash;</strong>
                 <span class="uber-v-lkr" data-lkr-for="compact">Enter destination</span>
               </div>
@@ -563,6 +565,7 @@ const CMB_QUICK_FARE_CHIPS = [
             <!-- 2. Comfort Hybrid Sedan (Default Selected) -->
             <label class="uber-v-card uber-v-card--selected" data-tier="sedan">
               <input type="radio" name="vehicleTier" value="sedan" class="visually-hidden" checked />
+              <span class="uber-v-radio" aria-hidden="true"></span>
               <img src="/assets/vehicles/comfort-hybrid-sedan.jpg" alt="Comfort Hybrid Sedan" class="uber-v-img" width="76" height="54" loading="lazy" />
               <div class="uber-v-details">
                 <div class="uber-v-head">
@@ -573,6 +576,7 @@ const CMB_QUICK_FARE_CHIPS = [
                 <div class="uber-v-models">Toyota Prius / Axio • Smooth Highway Ride</div>
               </div>
               <div class="uber-v-pricing">
+                <span class="uber-v-selected-pill" aria-hidden="true">✓ Selected</span>
                 <strong class="uber-v-usd" data-usd-for="sedan">&mdash;</strong>
                 <span class="uber-v-lkr" data-lkr-for="sedan">Enter destination</span>
               </div>
@@ -581,6 +585,7 @@ const CMB_QUICK_FARE_CHIPS = [
             <!-- 3. Executive Mini-Van -->
             <label class="uber-v-card" data-tier="minivan">
               <input type="radio" name="vehicleTier" value="minivan" class="visually-hidden" />
+              <span class="uber-v-radio" aria-hidden="true"></span>
               <img src="/assets/vehicles/executive-kdh-minivan.jpg" alt="Executive KDH Van" class="uber-v-img" width="76" height="54" loading="lazy" />
               <div class="uber-v-details">
                 <div class="uber-v-head">
@@ -591,6 +596,7 @@ const CMB_QUICK_FARE_CHIPS = [
                 <div class="uber-v-models">Toyota KDH Flat-Roof • Dual AC + Generous Boot</div>
               </div>
               <div class="uber-v-pricing">
+                <span class="uber-v-selected-pill" aria-hidden="true">✓ Selected</span>
                 <strong class="uber-v-usd" data-usd-for="minivan">&mdash;</strong>
                 <span class="uber-v-lkr" data-lkr-for="minivan">Enter destination</span>
               </div>
@@ -599,6 +605,7 @@ const CMB_QUICK_FARE_CHIPS = [
             <!-- 4. Grand High-Roof Van -->
             <label class="uber-v-card" data-tier="hiace">
               <input type="radio" name="vehicleTier" value="hiace" class="visually-hidden" />
+              <span class="uber-v-radio" aria-hidden="true"></span>
               <img src="/assets/vehicles/grand-highroof-van.jpg" alt="Grand High-Roof Van" class="uber-v-img" width="76" height="54" loading="lazy" />
               <div class="uber-v-details">
                 <div class="uber-v-head">
@@ -608,6 +615,7 @@ const CMB_QUICK_FARE_CHIPS = [
                 <div class="uber-v-models">Toyota High-Roof Commuter • Large Group Hold</div>
               </div>
               <div class="uber-v-pricing">
+                <span class="uber-v-selected-pill" aria-hidden="true">✓ Selected</span>
                 <strong class="uber-v-usd" data-usd-for="hiace">&mdash;</strong>
                 <span class="uber-v-lkr" data-lkr-for="hiace">Enter destination</span>
               </div>
@@ -4984,6 +4992,14 @@ const CMB_QUICK_FARE_CHIPS = [
           multidayIncFuelNote.textContent = "for your full transfer route";
         }
       }
+
+      // Sync over-capacity visual cue across all 4 vehicle cards
+      vehicleCards.forEach((card) => {
+        const tierKey = card.dataset.tier || "";
+        const cardSpec = VEHICLE_TIERS[tierKey];
+        const isOverCap = Boolean(cardSpec && passengerCount > cardSpec.maxPax);
+        card.classList.toggle("uber-v-card--overcap", isOverCap);
+      });
 
       // Vehicle Pricing Calculation
       Object.entries(VEHICLE_TIERS).forEach(([vKey, spec]) => {
@@ -10316,30 +10332,105 @@ const CMB_QUICK_FARE_CHIPS = [
     position: relative;
     display: flex;
     align-items: center;
-    gap: 0.95rem;
+    gap: 0.85rem;
     padding: 0.85rem 1rem;
     background: #FFFFFF;
-    border: 1.5px solid #E2E8F0;
+    border: 2px solid #E2E8F0;
     border-radius: 14px;
     cursor: pointer;
-    transition: all 0.15s ease;
+    transition: background-color 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease, transform 0.14s ease, opacity 0.16s ease;
   }
 
   .uber-v-card:has(input:focus-visible) {
-    outline: 2px solid #DC8B19;
+    outline: 3px solid #DC8B19;
     outline-offset: 2px;
   }
 
-  .uber-v-card:hover {
-    border-color: #CBD5E1;
+  .uber-v-card:not(.uber-v-card--selected):hover {
+    border-color: #94A3B8;
     background: #F8FAFC;
     transform: translateY(-1px);
   }
 
+  .uber-v-card--overcap:not(.uber-v-card--selected) {
+    opacity: 0.52;
+    background: #F8FAFC;
+    border-style: dashed;
+  }
+
+  .uber-v-radio {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    border: 2px solid #CBD5E1;
+    background: #FFFFFF;
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.16s ease, border-color 0.16s ease;
+  }
+
   .uber-v-card--selected {
-    border-color: #DC8B19;
-    background: #FFFDF9;
-    box-shadow: 0 4px 16px rgba(220, 139, 25, 0.15);
+    background: #16252B;
+    border: 2px solid #DC8B19;
+    box-shadow: 0 10px 24px rgba(22, 37, 43, 0.26), 0 0 0 2px rgba(220, 139, 25, 0.35);
+    transform: translateY(-1px);
+  }
+
+  .uber-v-card--selected .uber-v-radio {
+    background: #F3B755;
+    border-color: #F3B755;
+  }
+
+  .uber-v-card--selected .uber-v-radio::after {
+    content: "";
+    width: 6px;
+    height: 10px;
+    border: solid #16252B;
+    border-width: 0 2.5px 2.5px 0;
+    transform: rotate(45deg) translate(-0.5px, -1px);
+  }
+
+  .uber-v-card--selected .uber-v-img {
+    border: 1.5px solid rgba(255, 255, 255, 0.28);
+  }
+
+  .uber-v-card--selected .uber-v-name {
+    color: #FFFFFF;
+  }
+
+  .uber-v-card--selected .uber-v-capacity,
+  .uber-v-card--selected .uber-v-models {
+    color: #CBD5E1;
+  }
+
+  .uber-v-card--selected .uber-v-usd {
+    color: #F3B755;
+  }
+
+  .uber-v-card--selected .uber-v-lkr {
+    color: #E2E8F0;
+  }
+
+  .uber-v-selected-pill {
+    display: none;
+    align-items: center;
+    gap: 0.2rem;
+    font-size: 0.64rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    background: #F3B755;
+    color: #16252B;
+    padding: 0.12rem 0.45rem;
+    border-radius: 999px;
+    margin-bottom: 0.18rem;
+    white-space: nowrap;
+  }
+
+  .uber-v-card--selected .uber-v-selected-pill {
+    display: inline-flex;
   }
 
   .uber-v-img {
@@ -12264,11 +12355,19 @@ const CMB_QUICK_FARE_CHIPS = [
     }
     .uber-v-card {
       display: grid;
-      grid-template-columns: 58px minmax(0, 1fr) auto;
+      grid-template-columns: 56px minmax(0, 1fr) auto;
       align-items: center;
       gap: 0.55rem;
-      padding: 0.62rem 0.72rem;
+      padding: 0.68rem 0.75rem;
       border-radius: 12px;
+    }
+    .uber-v-radio {
+      display: none;
+    }
+    .uber-v-selected-pill {
+      font-size: 0.6rem;
+      padding: 0.1rem 0.38rem;
+      margin-bottom: 0.14rem;
     }
     .uber-v-img {
       display: block;
