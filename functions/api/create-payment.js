@@ -25,12 +25,16 @@ import {
   withGoogleMapsCache
 } from "./_lib/google-maps.js";
 
-const MULTIDAY_INCLUDED_KM_PER_DAY = 125;
-const MULTIDAY_LOCAL_BUFFER_PCT = 0.1;
-const MULTIDAY_LOCAL_BUFFER_MAX_KM = 100;
+const MULTIDAY_INCLUDED_KM_PER_DAY = 110;
 const MULTIDAY_BASE_ZONE_MAX_ROAD_KM = 160;
+const MULTIDAY_SHORT_ONEWAY_MAX_ROAD_KM = 120;
+const MULTIDAY_SHORT_ONEWAY_MIN_DAYS = 5;
 const MULTIDAY_BASE_ZONE_COMBINED_MAX_KM = 180;
+const MULTIDAY_MAX_AVG_KM_PER_DAY = 250;
 const MULTIDAY_MIN_LEAD_HOURS = 24;
+const TRANSFER_NEAR_MIN_LEAD_HOURS = 2;
+const TRANSFER_REMOTE_MIN_LEAD_HOURS = 4;
+const MAX_ADVANCE_BOOKING_DAYS = 365;
 const TRANSFER_LONG_HAUL_BREAK_KM = 200;
 const TRANSFER_HILL_COUNTRY_MIN_MINS = 240;
 const CMB_LAT = 7.1808;
@@ -279,15 +283,20 @@ function formatMultidaySpecialNotes(
   if (mileageSummary) {
     const { includedKm, plannedKm, excessKm, extraKmUsd } = mileageSummary;
     const prepaidKm = Math.max(includedKm, plannedKm || 0);
-    const bufferKm = Math.min(MULTIDAY_LOCAL_BUFFER_MAX_KM, Math.round(prepaidKm * MULTIDAY_LOCAL_BUFFER_PCT));
     const rateStr = Number(extraKmUsd || 0.4).toFixed(2);
     blocks.push(
       excessKm > 0
-        ? `Verified Route: ~${plannedKm} km across ${tourDays} consecutive days (Covers ${prepaidKm} km pickup-to-dropoff + ${bufferKm} km free local/odometer buffer; unbooked detours beyond ${prepaidKm + bufferKm} km billed at $${rateStr}/km by Day 1 & final odometer photo).`
-        : `Verified Route: ~${plannedKm} km within ${includedKm} km pooled (${tourDays} x ${MULTIDAY_INCLUDED_KM_PER_DAY} km/day, consecutive days; +${bufferKm} km free local/odometer buffer; unbooked detours beyond ${prepaidKm + bufferKm} km billed at $${rateStr}/km by Day 1 & final odometer photo).`
+        ? `Verified Route: ~${plannedKm} km across ${tourDays} consecutive days (Exact ${prepaidKm} km pickup-to-dropoff odometer limit; excess beyond ${prepaidKm} km billed at $${rateStr}/km by joint Day 1 & final odometer photo).`
+        : `Verified Route: ~${plannedKm} km within ${includedKm} km pooled (${tourDays} x ${MULTIDAY_INCLUDED_KM_PER_DAY} km/day, consecutive days; exact ${prepaidKm} km pickup-to-dropoff odometer limit; excess beyond ${prepaidKm} km billed at $${rateStr}/km by joint Day 1 & final odometer photo).`
+    );
+    blocks.push(
+      `Included: Fuel (for booked route up to ${prepaidKm} km), driver's food & accommodation, tolls, and vehicle parking charges. Standard duty up to 12h/day ($5/hr or LKR 1,500/hr overtime subject to driver safety rest). Unbooked drop-offs >${MULTIDAY_BASE_ZONE_MAX_ROAD_KM} km from Katunayake require dispatch approval and incur odometer excess plus return-to-Katunayake km at $${rateStr}/km. Driver name, WhatsApp & car photo sent at least 24h before departure. Hotels, tickets & safaris excluded.`
+    );
+  } else {
+    blocks.push(
+      `Included: Fuel (for booked route up to ${tourDays * MULTIDAY_INCLUDED_KM_PER_DAY} km), driver's food & accommodation, tolls, and vehicle parking charges. Standard duty up to 12h/day ($5/hr or LKR 1,500/hr overtime subject to driver safety rest). Unbooked drop-offs >${MULTIDAY_BASE_ZONE_MAX_ROAD_KM} km from Katunayake require dispatch approval and incur odometer excess plus return-to-Katunayake km. Driver name, WhatsApp & car photo sent at least 24h before departure. Hotels, tickets & safaris excluded.`
     );
   }
-  blocks.push("Included: Fuel (for booked route + local buffer), driver's food & accommodation, tolls, and vehicle parking charges. Driver name, WhatsApp & car photo sent at least 24h before departure. Hotels, tickets & safaris excluded.");
   const MAX_SPECIAL_NOTES_CHARS = 4000;
   const baseText = blocks.join("\n");
   let noteLine = "";
@@ -730,6 +739,20 @@ export async function onRequestPost(context) {
     if (pickupDate < colomboTodayStr) {
       return jsonError("Pickup date cannot be in the past (Sri Lanka time).", 400, allowedOrigin);
     }
+    const maxBookingDateStr = addIsoDays(colomboTodayStr, MAX_ADVANCE_BOOKING_DAYS);
+    if (pickupDate > maxBookingDateStr) {
+      return jsonResponse(
+        {
+          ok: false,
+          code: "BOOKING_TOO_FAR_AHEAD",
+          error:
+            "Instant online checkout is available up to 12 months in advance. Please request a custom quote via WhatsApp (+94 77 405 2202) or Email for later dates.",
+          maxBookingDate: maxBookingDateStr
+        },
+        400,
+        allowedOrigin
+      );
+    }
     const pickupMins = parseTimeMinutes(pickupTime);
     if (pickupMins === null) {
       return jsonError("Invalid pickup time format (expected HH:MM).", 400, allowedOrigin);
@@ -799,6 +822,26 @@ export async function onRequestPost(context) {
       );
     }
 
+    if (tripMode === "transfer") {
+      const transferLeadHours = isPickupWithin35km ? TRANSFER_NEAR_MIN_LEAD_HOURS : TRANSFER_REMOTE_MIN_LEAD_HOURS;
+      const transferPickupUtcMs = Date.parse(`${pickupDate}T${pickupTime}:00+05:30`);
+      const transferMinLeadMs = Date.now() + transferLeadHours * 60 * 60 * 1000 - 60000;
+      if (Number.isFinite(transferPickupUtcMs) && transferPickupUtcMs < transferMinLeadMs) {
+        return jsonResponse(
+          {
+            ok: false,
+            code: "SHORT_NOTICE_TRANSFER",
+            requiredLeadHours: transferLeadHours,
+            error: isPickupWithin35km
+              ? `Online transfers starting near CMB / Colombo require at least ${TRANSFER_NEAR_MIN_LEAD_HOURS} hours notice. Message us on WhatsApp (+94 77 405 2202) for immediate car availability.`
+              : `Online transfers picking up outside the 35 km CMB zone require at least ${TRANSFER_REMOTE_MIN_LEAD_HOURS} hours notice for driver positioning. Message us on WhatsApp (+94 77 405 2202) to check immediate availability.`
+          },
+          400,
+          allowedOrigin
+        );
+      }
+    }
+
     const rawOriginName = String(body.originName || "").trim();
     const verifiedOriginName = rawOriginName || hubInfo?.label || "Bandaranaike Int'l Airport (CMB)";
 
@@ -831,12 +874,40 @@ export async function onRequestPost(context) {
     }
     const passengers = rawPax;
 
+    // Enforce server-side luggage capacity across both Transfer and Multi-Day when luggageCount/bags is supplied
+    let validatedLuggageCount = null;
+    const rawLuggageInput = isPresent(body.luggageCount)
+      ? body.luggageCount
+      : isPresent(body.bags)
+      ? body.bags
+      : null;
+    if (rawLuggageInput !== null) {
+      const parsedBags = Number(rawLuggageInput);
+      if (!Number.isFinite(parsedBags) || !Number.isInteger(parsedBags) || parsedBags < 0 || parsedBags > 20) {
+        return jsonError("Luggage count must be a whole number between 0 and 20.", 400, allowedOrigin);
+      }
+      if (parsedBags > vSpec.maxBags) {
+        return jsonResponse(
+          {
+            ok: false,
+            code: "LUGGAGE_EXCEEDS_CAPACITY",
+            maxBags: vSpec.maxBags,
+            error: `Selected vehicle (${vSpec.label}) safely holds at most ${vSpec.maxBags} large suitcase${vSpec.maxBags === 1 ? "" : "s"}. Please select a larger vehicle category before checkout.`
+          },
+          400,
+          allowedOrigin
+        );
+      }
+      if (tripMode === "multiday") {
+        validatedLuggageCount = parsedBags;
+      }
+    }
+
     // Safe numeric parsing for tourDays (transfer bookings store 1 day; multi-day validates 3..14 days & endDate)
     let tourDays = 1;
     let returnDate = "";
     let returnTime = "";
     let isRoundTrip = false;
-    let validatedLuggageCount = null;
     let validatedChildSeat = "";
     let validatedMultidayPickup = null;
     let validatedMultidayStops = [];
@@ -926,14 +997,6 @@ export async function onRequestPost(context) {
         returnTime = rawMdReturnTime;
       }
 
-      if (isPresent(body.luggageCount)) {
-        const parsedBags = Number(body.luggageCount);
-        if (!Number.isFinite(parsedBags) || !Number.isInteger(parsedBags) || parsedBags < 0 || parsedBags > 20) {
-          return jsonError("Luggage count must be a whole number between 0 and 20.", 400, allowedOrigin);
-        }
-        validatedLuggageCount = parsedBags;
-      }
-
       if (isPresent(body.childSeat)) {
         const normalizedSeat = String(body.childSeat).replace(/[\r\n\t]+/g, " ").replace(/\s+/g, " ").trim();
         if (normalizedSeat.length > 80) {
@@ -972,57 +1035,56 @@ export async function onRequestPost(context) {
         };
       }
 
-      if (body.multidayStops !== undefined) {
-        if (!Array.isArray(body.multidayStops) || body.multidayStops.length !== tourDays) {
+      if (!Array.isArray(body.multidayStops) || body.multidayStops.length !== tourDays) {
+        return jsonError(
+          `Multi-day itineraries must include exactly ${tourDays} daily stops matching tourDays.`,
+          400,
+          allowedOrigin
+        );
+      }
+      for (let idx = 0; idx < body.multidayStops.length; idx++) {
+        const rawStop = body.multidayStops[idx];
+        if (!rawStop || typeof rawStop !== "object" || Array.isArray(rawStop)) {
+          return jsonError(`Invalid stop entry for Day ${idx + 1}.`, 400, allowedOrigin);
+        }
+        const stopName = String(rawStop.name || "").replace(/\s+/g, " ").trim();
+        if (!stopName) {
+          return jsonError(`Please select a valid Sri Lanka location name for Day ${idx + 1}.`, 400, allowedOrigin);
+        }
+        if (!isPresent(rawStop.lat) || !isPresent(rawStop.lng)) {
+          return jsonError(`Missing coordinates for Day ${idx + 1} (${stopName}).`, 400, allowedOrigin);
+        }
+        const sLat = Number(rawStop.lat);
+        const sLng = Number(rawStop.lng);
+        if (!isWithinSriLankaBounds(sLat, sLng)) {
           return jsonError(
-            `Multi-day itineraries must include exactly ${tourDays} daily stops matching tourDays.`,
+            `Day ${idx + 1} coordinates (${stopName}) must be within Sri Lanka service bounds.`,
             400,
             allowedOrigin
           );
         }
-        for (let idx = 0; idx < body.multidayStops.length; idx++) {
-          const rawStop = body.multidayStops[idx];
-          if (!rawStop || typeof rawStop !== "object" || Array.isArray(rawStop)) {
-            return jsonError(`Invalid stop entry for Day ${idx + 1}.`, 400, allowedOrigin);
-          }
-          const stopName = String(rawStop.name || "").replace(/\s+/g, " ").trim();
-          if (!stopName) {
-            return jsonError(`Please select a valid Sri Lanka location name for Day ${idx + 1}.`, 400, allowedOrigin);
-          }
-          if (!isPresent(rawStop.lat) || !isPresent(rawStop.lng)) {
-            return jsonError(`Missing coordinates for Day ${idx + 1} (${stopName}).`, 400, allowedOrigin);
-          }
-          const sLat = Number(rawStop.lat);
-          const sLng = Number(rawStop.lng);
-          if (!isWithinSriLankaBounds(sLat, sLng)) {
-            return jsonError(
-              `Day ${idx + 1} coordinates (${stopName}) must be within Sri Lanka service bounds.`,
-              400,
-              allowedOrigin
-            );
-          }
-          const expectedDay = idx + 1;
-          if (isPresent(rawStop.day) && Number(rawStop.day) !== expectedDay) {
-            return jsonError(`Stop day index mismatch at Day ${expectedDay}.`, 400, allowedOrigin);
-          }
-          const expectedDate = addIsoDays(pickupDate, idx);
-          const rawStopDate = isPresent(rawStop.date) ? String(rawStop.date).trim() : expectedDate;
-          if (!isValidIsoDate(rawStopDate) || rawStopDate !== expectedDate) {
-            return jsonError(`Day ${expectedDay} stop date must match ${expectedDate}.`, 400, allowedOrigin);
-          }
-          const shortLabel = String(rawStop.shortLabel || stopName).replace(/\s+/g, " ").trim().slice(0, 48);
-          validatedMultidayStops.push({
-            day: expectedDay,
-            date: expectedDate,
-            name: stopName.slice(0, 140),
-            shortLabel,
-            lat: sLat,
-            lng: sLng
-          });
+        const expectedDay = idx + 1;
+        if (isPresent(rawStop.day) && Number(rawStop.day) !== expectedDay) {
+          return jsonError(`Stop day index mismatch at Day ${expectedDay}.`, 400, allowedOrigin);
         }
+        const expectedDate = addIsoDays(pickupDate, idx);
+        const rawStopDate = isPresent(rawStop.date) ? String(rawStop.date).trim() : expectedDate;
+        if (!isValidIsoDate(rawStopDate) || rawStopDate !== expectedDate) {
+          return jsonError(`Day ${expectedDay} stop date must match ${expectedDate}.`, 400, allowedOrigin);
+        }
+        const shortLabel = String(rawStop.shortLabel || stopName).replace(/\s+/g, " ").trim().slice(0, 48);
+        validatedMultidayStops.push({
+          day: expectedDay,
+          date: expectedDate,
+          name: stopName.slice(0, 140),
+          shortLabel,
+          lat: sLat,
+          lng: sLng
+        });
       }
 
-      // Strictly Multi-Day Base-Zone Road Guard: <= 160 km road per end, <= 180 km combined from Katunayake (CMB)
+      // Strictly Multi-Day Base-Zone Road Guard: <= 160 km road per end, <= 180 km combined from Katunayake (CMB),
+      // and 121-160 km one-way starts/ends require >= 5 tour days for instant online checkout.
       const mdStartAnchor = validatedMultidayPickup || validatedMultidayStops[0] || null;
       const mdEndAnchor = multidayRoundTripReturn
         ? mdStartAnchor
@@ -1050,6 +1112,23 @@ export async function onRequestPost(context) {
               pickupRoadKm: pickupRoad.roadKm,
               dropoffRoadKm: dropoffRoad.roadKm,
               combinedRoadKm
+            },
+            400,
+            allowedOrigin
+          );
+        }
+        const maxEndRoadKm = Math.max(pickupRoad.roadKm, dropoffRoad.roadKm);
+        if (tourDays < MULTIDAY_SHORT_ONEWAY_MIN_DAYS && maxEndRoadKm > MULTIDAY_SHORT_ONEWAY_MAX_ROAD_KM) {
+          return jsonResponse(
+            {
+              ok: false,
+              code: "REMOTE_SHORT_ONEWAY_MULTIDAY",
+              error:
+                "One-way multi-day starts or ends 121–160 km from Katunayake (e.g., Galle or Sigiriya) require at least 5 tour days for instant online checkout. For 3–4 day tours, request an exact quote via WhatsApp (+94 77 405 2202) or Email.",
+              pickupRoadKm: pickupRoad.roadKm,
+              dropoffRoadKm: dropoffRoad.roadKm,
+              combinedRoadKm,
+              tourDays
             },
             400,
             allowedOrigin
@@ -1123,6 +1202,17 @@ export async function onRequestPost(context) {
                 }
               }
             }
+            let haversineTotalKm = 0;
+            for (let idx = 1; idx < collapsedStops.length; idx++) {
+              haversineTotalKm += haversineKm(
+                collapsedStops[idx - 1].lat,
+                collapsedStops[idx - 1].lng,
+                collapsedStops[idx].lat,
+                collapsedStops[idx].lng
+              );
+            }
+            const haversineFloorKm = haversineTotalKm > 0 ? Math.round(haversineTotalKm * 1.25) : 0;
+
             if (verifiedRoute) {
               distanceKm = Math.max(0, Math.round(Number(verifiedRoute.distanceKm)));
               multidayHasVerifiedRoadKm = true;
@@ -1130,10 +1220,13 @@ export async function onRequestPost(context) {
               if (Number.isFinite(rawMins) && rawMins > 0) {
                 multidayCachedDurationMins = Math.round(rawMins);
               }
-            } else if (isPresent(body.distanceKm)) {
-              const rawClientKm = Math.round(Number(body.distanceKm));
-              if (Number.isFinite(rawClientKm) && rawClientKm > multidayIncludedKm && rawClientKm <= 4500) {
-                distanceKm = rawClientKm;
+            } else {
+              const rawClientKm = isPresent(body.distanceKm) ? Math.round(Number(body.distanceKm)) : 0;
+              const boundedClientKm =
+                Number.isFinite(rawClientKm) && rawClientKm > 0 && rawClientKm <= 4500 ? rawClientKm : 0;
+              const safeEstimatedKm = Math.max(boundedClientKm, haversineFloorKm);
+              if (safeEstimatedKm > 0) {
+                distanceKm = safeEstimatedKm;
                 multidayHasVerifiedRoadKm = true;
               }
             }
@@ -1141,6 +1234,20 @@ export async function onRequestPost(context) {
             // Non-blocking: fall back cleanly to default included distance
           }
         }
+      }
+      if (multidayHasVerifiedRoadKm && distanceKm > tourDays * MULTIDAY_MAX_AVG_KM_PER_DAY) {
+        return jsonResponse(
+          {
+            ok: false,
+            code: "MARATHON_ROUTE_MULTIDAY",
+            error: `This itinerary averages ${Math.round(distanceKm / tourDays)} km/day (${distanceKm} km over ${tourDays} days), exceeding our ${MULTIDAY_MAX_AVG_KM_PER_DAY} km/day driver-safety limit for instant checkout. Please request a custom quote via WhatsApp (+94 77 405 2202) or Email.`,
+            distanceKm,
+            tourDays,
+            maxDailyAvgKm: MULTIDAY_MAX_AVG_KM_PER_DAY
+          },
+          400,
+          allowedOrigin
+        );
       }
     }
 

@@ -52,7 +52,7 @@ export const BRAND_ENTITY = {
   transferBookingUrl: "https://lankawayfinder.tours/getting-around/#uber-map-booking",
 } as const;
 
-export const CANONICAL_KM_PER_DAY = 125;
+export const CANONICAL_KM_PER_DAY = 110;
 export const TRANSFER_LONG_HAUL_BREAK_KM = 200;
 export const TRANSFER_HILL_COUNTRY_MIN_MINS = 240;
 export const FLEET_RANGE_LABEL = "$60–$130/day";

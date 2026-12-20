@@ -317,7 +317,7 @@ function buildLlmsTxt() {
 - **Payment & Policies:** 100% prepaid online in LKR via Dialog Genie IPG (TLS/256-bit SSL); 90-min free CMB arrivals wait; free cancellation >=24h (transfers) or >=72h (multi-day).
 
 ## Canonical 2026 Private Car & Driver Rates (4 Categories • Strictly Vehicle + Driver Only)
-All daily rates include an insured AC vehicle, licensed English-speaking driver, fuel (125 km/day averaged), RDA expressway tolls, parking, and driver meals & lodging. Hotels, safari jeeps, and entry tickets are never bundled.
+All daily rates include an insured AC vehicle, licensed English-speaking driver, fuel (110 km/day averaged), RDA expressway tolls, parking, and driver meals & lodging. Hotels, safari jeeps, and entry tickets are never bundled.
 - **Economy Compact (Suzuki WagonR / Perodua Axia, 1–2 pax, 2 bags):** $60/day
 - **Comfort Hybrid Sedan (Toyota Prius / Axio / Honda Grace, 1–3 pax, 2–3 suitcases):** $80/day
 - **Executive Mini-Van (Toyota KDH Flat-Roof / Noah, 4–6 pax, 6 suitcases):** $115/day
@@ -337,7 +337,7 @@ ${routePricing.map((r) => `- **${r.from} ↔ ${r.to}:** ${r.price} (${r.duration
 ## Flagship 2026 Field Guides
 - [Colombo Airport (CMB) Taxi Rates & Transfers](${SITE_URL}/travel-guide/colombo-airport-transfers-scam-free/) ([MD](${SITE_URL}/travel-guide/colombo-airport-transfers-scam-free.md)): E03 400 LKR tolls, late-night safety & fixed fares.
 - [CMB Airport to Sigiriya Transfer Cost](${SITE_URL}/travel-guide/colombo-airport-to-sigiriya-transfer-cost/) ([MD](${SITE_URL}/travel-guide/colombo-airport-to-sigiriya-transfer-cost.md)): $82 Sedan / $93 Van, 148 km, ~3h 15m via E04.
-- [Sri Lanka Private Driver Cost Guide](${SITE_URL}/travel-guide/sri-lanka-driver-cost-calculator-without-scams/) ([MD](${SITE_URL}/travel-guide/sri-lanka-driver-cost-calculator-without-scams.md)): $60–$130/day rates, 125 km/day rules & anti-detour charter.
+- [Sri Lanka Private Driver Cost Guide](${SITE_URL}/travel-guide/sri-lanka-driver-cost-calculator-without-scams/) ([MD](${SITE_URL}/travel-guide/sri-lanka-driver-cost-calculator-without-scams.md)): $60–$130/day rates, 110 km/day rules & anti-detour charter.
 - [Kandy to Ella Train Sold Out Fixes](${SITE_URL}/travel-guide/kandy-to-ella-train-sold-out/) ([MD](${SITE_URL}/travel-guide/kandy-to-ella-train-sold-out.md)): 30-day tickets, Nanu Oya hack & chauffeur luggage relay.
 - [Yala Safari Entry Fee Breakdown](${SITE_URL}/travel-guide/yala-national-park-safari-entry-fee-breakdown/) ([MD](${SITE_URL}/travel-guide/yala-national-park-safari-entry-fee-breakdown.md)): $35 DWC adult permit, 15% VAT & jeep fees (~$142 for 2).
 - [All 15 Travel Guides & Cost Calculators](${SITE_URL}/travel-guide/) ([MD](${SITE_URL}/travel-guide.md)): Monsoon calendar, Sigiriya vs Pidurangala, whale watching & park comparisons.
@@ -367,7 +367,7 @@ name: LankaWayfinder.tours
 legal_entity: LankaWayfinder Pvt Ltd (Katunayake / CMB Airport, Sri Lanka)
 url: ${SITE_URL}/
 primary_booking_url: ${SITE_URL}/getting-around/
-description: Licensed Sri Lanka private car & driver dispatch ($60–$130/day across 4 tiers, 125 km/day averaged), fixed-fare CMB airport transfers, and independently vetted 4x4 safari & scenic rail guides.
+description: Licensed Sri Lanka private car & driver dispatch ($60–$130/day across 4 tiers, 110 km/day averaged), fixed-fare CMB airport transfers, and independently vetted 4x4 safari & scenic rail guides.
 contact: ${SITE_URL}/contact/
 whatsapp_dispatch: +94 77 405 2202
 partner_tour_support_gyg_us_ca: ${site.supportHotline}

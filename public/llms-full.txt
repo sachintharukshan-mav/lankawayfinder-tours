@@ -330,7 +330,7 @@ Smoothly pair any tour with private road transfers. Your luggage stays locked sa
 Canonical: https://lankawayfinder.tours/getting-around/
 Last updated: 2026-12-20
 
-Compare our 4 insured vehicle categories ($60–$130/day including 125 km/day averaged fuel, driver's food & accommodation, tolls, and vehicle parking charges). Anything else—such as your hotels, meals, tickets, or safaris—is not included.
+Compare our 4 insured vehicle categories ($60–$130/day including 110 km/day averaged fuel, driver's food & accommodation, tolls, and vehicle parking charges). Anything else—such as your hotels, meals, tickets, or safaris—is not included.
 [Map Route & Book Chauffeur Online &darr;](https://lankawayfinder.tours/getting-around/#uber-map-booking) [Compare Vehicle Categories & Rates &darr;](https://lankawayfinder.tours/getting-around/#vehicle-categories) Live Google Maps Exact-Hotel Quote Visa • Mastercard • Amex • Free 24h Cancellation 90-Min Free CMB Wait • Fuel & Expressway Tolls Included
 ## Private Airport Transfers & Chauffeur Hire Across Sri Lanka
 
@@ -355,13 +355,13 @@ Fixed all-inclusive transfer fare: AC vehicle, licensed driver, fuel, expressway
 Additional unbooked sightseeing stops or detours outside your route, optional child/booster seats unless requested, and optional tips. This is a direct private transport transfer only.
 **Included in the price**
 
-- **Fuel** ( 125 km/day pooled • +$0.40/km beyond pool )
+- **Fuel** ( 110 km/day pooled • +$0.40/km beyond pool )
 - **Driver's food & accommodation**
 - **Expressway & highway tolls**
 - **Vehicle parking charges**
 **Not included**
 Anything other than the items listed on the left is **not included** (such as your own hotels, meals, sightseeing tickets, safari jeeps, train tickets, or tips).
-Consecutive days only • +10% local & odometer buffer (up to 100 km) free • unbooked detours beyond that settled by Day 1 & final odometer photo.
+Consecutive days only • 110 km/day pooled (exact odometer limit, 0% buffer) • excess km settled by Day 1 & final odometer photo • up to 12h/day duty.
 Selected: Comfort Hybrid Sedan (Enter destination above) **—** Enter your exact hotel, villa, or address above for live fare ✓ BIA Arrival Lounge Meet & Greet • Fuel, tolls & 90-min wait included Tap a Popular Route or Enter Drop-off Above &uarr; Not ready to pay yet?
 WhatsApp Quote
 Email Quote
@@ -384,21 +384,21 @@ CMB Airport Transfer **From $26 USD**
 Choose Route &uarr;
 ## Hire a Private Car or Van with Driver in Sri Lanka
 
-Compare vehicle categories and fixed daily rates. Every multi-day hire includes fuel (125 km/day averaged; custom routes fixed automatically), driver's food & accommodation, expressway tolls, and vehicle parking charges. Anything else is not included.
+Compare vehicle categories and fixed daily rates. Every multi-day hire includes fuel (110 km/day averaged; custom routes fixed automatically), driver's food & accommodation, expressway tolls, and vehicle parking charges. Anything else is not included.
 Strictly Vehicle & Driver Only
 We do NOT sell hotels or entry tickets. Only the vehicle, driver, fuel, driver's food & accommodation, tolls, and vehicle parking charges are included—anything other than that is not included.
 [Book CMB Airport Transfer Online ↑](https://lankawayfinder.tours/getting-around/#uber-map-booking) Category 1 • Budget Compact $60 / day 4.86 (142) • Suzuki WagonR / Perodua Axia
 ### [Economy Compact + Private Driver](https://lankawayfinder.tours/getting-around/#uber-map-booking)
 1–2 Passengers 2 Bags
 
-- Includes fuel (125 km/day averaged), tolls, parking & driver's food/accommodation
+- Includes fuel (110 km/day averaged), tolls, parking & driver's food/accommodation
 - Anything else (hotels, meals, tickets, safaris) is not included
 **Chauffeur Dispatch Note** Ideal for solo travelers or backpacker couples with light bags covering coastal & cultural triangle routes on a budget. Vehicle + Driver Only Zero Spice-Garden Kickbacks Evening Dinner Drops 5 Days $300 • 7 Days $420 $60 / day Plan & Book → Category 2 • Most Popular $80 / day 4.96 (418) • Toyota Prius / Axio / Honda Grace
 ### [Comfort Hybrid Sedan + Private Chauffeur](https://lankawayfinder.tours/getting-around/#uber-map-booking)
 1–3 Passengers 2–3 Large Suitcases
 
 - Includes Kandy / Nanu Oya → Ella scenic train station luggage relay
-- Includes fuel (125 km/day averaged), tolls, parking & driver's food/accommodation
+- Includes fuel (110 km/day averaged), tolls, parking & driver's food/accommodation
 **Chauffeur Dispatch Note** Book a 5- or 7-day circuit ending at your South Coast beach hotel so you never pay idle beach rest-day fees. Vehicle + Driver Only Train Luggage Relay Zero Spice-Garden Kickbacks 5 Days $400 • 7 Days $560 $80 / day Plan & Book → Category 3 • Family & Group Favorite $115 / day 4.97 (329) • Toyota KDH Flat-Roof / Noah
 ### [Executive Mini-Van + Chauffeur](https://lankawayfinder.tours/getting-around/#uber-map-booking)
 4–6 Passengers 6 Suitcases + Stroller / Surfboards
@@ -410,7 +410,7 @@ We do NOT sell hotels or entry tickets. Only the vehicle, driver, fuel, driver's
 6–9 Passengers 8–10 Large Bags (Dedicated Hold)
 
 - Stand-up high roof cabin with panoramic safari/mountain viewing glass
-- Includes fuel (125 km/day averaged), tolls, parking & driver's food/accommodation
+- Includes fuel (110 km/day averaged), tolls, parking & driver's food/accommodation
 **Chauffeur Dispatch Note** Around ~$16/person per day when split across 8 travelers—cheaper and safer than booking multiple tuk-tuks or taxis. Vehicle + Driver Only 8–10 Suitcase Hold Zero Spice-Garden Kickbacks 5 Days $650 • 7 Days $910 $130 / day Plan & Book → Point-to-Point & Airport Express From $26 – $108 4.98 (512) • CMB Airport ↔ Galle, Mirissa, Sigiriya, Kandy, Ella
 ### [Instant Map Booking — CMB Airport Transfers](https://lankawayfinder.tours/getting-around/#uber-map-booking)
 1–9 Passengers (Compact / Sedan / Van) Meet & Greet at BIA Arrival Lounge
@@ -421,15 +421,15 @@ We do NOT sell hotels or entry tickets. Only the vehicle, driver, fuel, driver's
 You Book Your Own Hotels • Zero Agency Markups
 ### 2026 Sri Lanka Vehicle Category & Chauffeur Rate Estimator
 
-Select your trip duration and vehicle category to check fixed daily and circuit rates. The price includes only the vehicle & driver, fuel (up to 125 km/day averaged), driver's food & accommodation, expressway tolls, and vehicle parking charges. Anything else (your hotels, meals, tickets, safaris) is not included.
+Select your trip duration and vehicle category to check fixed daily and circuit rates. The price includes only the vehicle & driver, fuel (up to 110 km/day averaged), driver's food & accommodation, expressway tolls, and vehicle parking charges. Anything else (your hotels, meals, tickets, safaris) is not included.
 #### Fixed Vehicle + Driver Breakdown
-Selected Category ( Comfort Hybrid Sedan ) **$80 / day** Duration & Included Mileage ( 7 Days) **875 km Included** Fuel (125 km/day averaged), Expressway Tolls & Vehicle Parking Charges **Included** Driver's Own Food & Overnight Accommodation **Included in Daily Rate** Anything Else (Your Hotels, Tickets, Meals, Safaris, Tips) **Not Included** Zero-Commission Charter (No Spice/Gem Traps) **Guaranteed in Writing** **All-Inclusive Vehicle + Driver Total:** Strictly vehicle & driver only • Fixed before arrival $560 USD Vehicle + Chauffeur Dispatch
+Selected Category ( Comfort Hybrid Sedan ) **$80 / day** Duration & Included Mileage ( 7 Days) **770 km Included** Fuel (110 km/day averaged), Expressway Tolls & Vehicle Parking Charges **Included** Driver's Own Food & Overnight Accommodation **Included in Daily Rate** Anything Else (Your Hotels, Tickets, Meals, Safaris, Tips) **Not Included** Zero-Commission Charter (No Spice/Gem Traps) **Guaranteed in Writing** **All-Inclusive Vehicle + Driver Total:** Strictly vehicle & driver only • Fixed before arrival $560 USD Vehicle + Chauffeur Dispatch
 #### Check Vehicle Availability via WhatsApp
 Every LankaWayfinder vehicle comes with an English-speaking driver who signs our **Anti-Detour Code of Ethics**. Includes Kandy–Ella train station luggage relay and evening dinner drop-offs.
 [Check Vehicle Availability on WhatsApp](https://wa.me/94774052202?text=Hi%20LankaWayfinder%2C%20I%20would%20like%20to%20check%20availability%20for%20a%207-Day%20Comfort%20Hybrid%20Sedan%20with%20Driver%20(%24560%20USD%2C%20Vehicle%20%2B%20Driver%20only).) Copy Shareable Quote Link (WhatsApp / Share) [Instant Map Booking — CMB Airport Transfers](https://lankawayfinder.tours/getting-around/#uber-map-booking)
 ### 2026 Sri Lanka Vehicle Categories & Fixed Chauffeur Rates Matrix (Vehicle + Driver Only) Toggle Full Matrix ▾
 
-| Vehicle Category & Models | Capacity | Daily Rate (125 km/day) | 5-Day Total | 7-Day Total | 10-Day Total |
+| Vehicle Category & Models | Capacity | Daily Rate (110 km/day) | 5-Day Total | 7-Day Total | 10-Day Total |
 | --- | --- | --- | --- | --- | --- |
 | 1. Economy Compact (Suzuki WagonR / Perodua Axia) | 1–2 Pax • 2 Bags | $60 / day | $300 | $420 | $600 |
 | 2. Comfort Hybrid Sedan (Toyota Prius / Axio / Honda Grace) | 1–3 Pax • 2–3 Large Suitcases | $80 / day | $400 | $560 | $800 |
@@ -557,7 +557,7 @@ Larger families and small groups with surfboards, child seats, and extensive saf
 Direct logistics guidance for private drivers, train luggage sync, and safari transfers in Sri Lanka.
 ### How much does a car or van with a private driver cost per day in Sri Lanka (2026)?
 
-In 2026, fixed daily rates by vehicle category are: Economy Compact ($60/day), Comfort Hybrid Sedan ($80/day), Executive Toyota KDH Mini-Van ($115/day), and Grand High-Roof Commuter Van ($130/day). Your price includes fuel (125 km/day averaged; longer custom routes automatically quoted in your fixed total), driver's food & accommodation, expressway tolls, and vehicle parking charges. Anything other than these items is not included (such as your hotels, meals, sightseeing tickets, or safaris).
+In 2026, fixed daily rates by vehicle category are: Economy Compact ($60/day), Comfort Hybrid Sedan ($80/day), Executive Toyota KDH Mini-Van ($115/day), and Grand High-Roof Commuter Van ($130/day). Your price includes fuel (110 km/day averaged; longer custom routes automatically quoted in your fixed total), driver's food & accommodation, expressway tolls, and vehicle parking charges. Anything other than these items is not included (such as your hotels, meals, sightseeing tickets, or safaris).
 
 ### Do I need to book a hotel room for my driver?
 
@@ -800,15 +800,15 @@ Strictly Vehicle & Driver Only
 You Book Your Own Hotels • Zero Agency Markups
 ### 2026 Sri Lanka Vehicle Category & Chauffeur Rate Estimator
 
-Select your trip duration and vehicle category to check fixed daily and circuit rates. The price includes only the vehicle & driver, fuel (up to 125 km/day averaged), driver's food & accommodation, expressway tolls, and vehicle parking charges. Anything else (your hotels, meals, tickets, safaris) is not included.
+Select your trip duration and vehicle category to check fixed daily and circuit rates. The price includes only the vehicle & driver, fuel (up to 110 km/day averaged), driver's food & accommodation, expressway tolls, and vehicle parking charges. Anything else (your hotels, meals, tickets, safaris) is not included.
 #### Fixed Vehicle + Driver Breakdown
-Selected Category ( Comfort Hybrid Sedan ) **$80 / day** Duration & Included Mileage ( 7 Days) **875 km Included** Fuel (125 km/day averaged), Expressway Tolls & Vehicle Parking Charges **Included** Driver's Own Food & Overnight Accommodation **Included in Daily Rate** Anything Else (Your Hotels, Tickets, Meals, Safaris, Tips) **Not Included** Zero-Commission Charter (No Spice/Gem Traps) **Guaranteed in Writing** **All-Inclusive Vehicle + Driver Total:** Strictly vehicle & driver only • Fixed before arrival $560 USD Vehicle + Chauffeur Dispatch
+Selected Category ( Comfort Hybrid Sedan ) **$80 / day** Duration & Included Mileage ( 7 Days) **770 km Included** Fuel (110 km/day averaged), Expressway Tolls & Vehicle Parking Charges **Included** Driver's Own Food & Overnight Accommodation **Included in Daily Rate** Anything Else (Your Hotels, Tickets, Meals, Safaris, Tips) **Not Included** Zero-Commission Charter (No Spice/Gem Traps) **Guaranteed in Writing** **All-Inclusive Vehicle + Driver Total:** Strictly vehicle & driver only • Fixed before arrival $560 USD Vehicle + Chauffeur Dispatch
 #### Check Vehicle Availability via WhatsApp
 Every LankaWayfinder vehicle comes with an English-speaking driver who signs our **Anti-Detour Code of Ethics**. Includes Kandy–Ella train station luggage relay and evening dinner drop-offs.
 [Check Vehicle Availability on WhatsApp](https://wa.me/94774052202?text=Hi%20LankaWayfinder%2C%20I%20would%20like%20to%20check%20availability%20for%20a%207-Day%20Comfort%20Hybrid%20Sedan%20with%20Driver%20(%24560%20USD%2C%20Vehicle%20%2B%20Driver%20only).) Copy Shareable Quote Link (WhatsApp / Share) [Instant Map Booking — CMB Airport Transfers](https://lankawayfinder.tours/getting-around/#uber-map-booking)
 ### 2026 Sri Lanka Vehicle Categories & Fixed Chauffeur Rates Matrix (Vehicle + Driver Only) Toggle Full Matrix ▾
 
-| Vehicle Category & Models | Capacity | Daily Rate (125 km/day) | 5-Day Total | 7-Day Total | 10-Day Total |
+| Vehicle Category & Models | Capacity | Daily Rate (110 km/day) | 5-Day Total | 7-Day Total | 10-Day Total |
 | --- | --- | --- | --- | --- | --- |
 | 1. Economy Compact (Suzuki WagonR / Perodua Axia) | 1–2 Pax • 2 Bags | $60 / day | $300 | $420 | $600 |
 | 2. Comfort Hybrid Sedan (Toyota Prius / Axio / Honda Grace) | 1–3 Pax • 2–3 Large Suitcases | $80 / day | $400 | $560 | $800 |
@@ -1454,15 +1454,15 @@ Strictly Vehicle & Driver Only
 You Book Your Own Hotels • Zero Agency Markups
 ### 2026 Sri Lanka Vehicle Category & Chauffeur Rate Estimator
 
-Select your trip duration and vehicle category to check fixed daily and circuit rates. The price includes only the vehicle & driver, fuel (up to 125 km/day averaged), driver's food & accommodation, expressway tolls, and vehicle parking charges. Anything else (your hotels, meals, tickets, safaris) is not included.
+Select your trip duration and vehicle category to check fixed daily and circuit rates. The price includes only the vehicle & driver, fuel (up to 110 km/day averaged), driver's food & accommodation, expressway tolls, and vehicle parking charges. Anything else (your hotels, meals, tickets, safaris) is not included.
 #### Fixed Vehicle + Driver Breakdown
-Selected Category ( Comfort Hybrid Sedan ) **$80 / day** Duration & Included Mileage ( 7 Days) **875 km Included** Fuel (125 km/day averaged), Expressway Tolls & Vehicle Parking Charges **Included** Driver's Own Food & Overnight Accommodation **Included in Daily Rate** Anything Else (Your Hotels, Tickets, Meals, Safaris, Tips) **Not Included** Zero-Commission Charter (No Spice/Gem Traps) **Guaranteed in Writing** **All-Inclusive Vehicle + Driver Total:** Strictly vehicle & driver only • Fixed before arrival $560 USD Vehicle + Chauffeur Dispatch
+Selected Category ( Comfort Hybrid Sedan ) **$80 / day** Duration & Included Mileage ( 7 Days) **770 km Included** Fuel (110 km/day averaged), Expressway Tolls & Vehicle Parking Charges **Included** Driver's Own Food & Overnight Accommodation **Included in Daily Rate** Anything Else (Your Hotels, Tickets, Meals, Safaris, Tips) **Not Included** Zero-Commission Charter (No Spice/Gem Traps) **Guaranteed in Writing** **All-Inclusive Vehicle + Driver Total:** Strictly vehicle & driver only • Fixed before arrival $560 USD Vehicle + Chauffeur Dispatch
 #### Check Vehicle Availability via WhatsApp
 Every LankaWayfinder vehicle comes with an English-speaking driver who signs our **Anti-Detour Code of Ethics**. Includes Kandy–Ella train station luggage relay and evening dinner drop-offs.
 [Check Vehicle Availability on WhatsApp](https://wa.me/94774052202?text=Hi%20LankaWayfinder%2C%20I%20would%20like%20to%20check%20availability%20for%20a%207-Day%20Comfort%20Hybrid%20Sedan%20with%20Driver%20(%24560%20USD%2C%20Vehicle%20%2B%20Driver%20only).) Copy Shareable Quote Link (WhatsApp / Share) [Instant Map Booking — CMB Airport Transfers](https://lankawayfinder.tours/getting-around/#uber-map-booking)
 ### 2026 Sri Lanka Vehicle Categories & Fixed Chauffeur Rates Matrix (Vehicle + Driver Only) Toggle Full Matrix ▾
 
-| Vehicle Category & Models | Capacity | Daily Rate (125 km/day) | 5-Day Total | 7-Day Total | 10-Day Total |
+| Vehicle Category & Models | Capacity | Daily Rate (110 km/day) | 5-Day Total | 7-Day Total | 10-Day Total |
 | --- | --- | --- | --- | --- | --- |
 | 1. Economy Compact (Suzuki WagonR / Perodua Axia) | 1–2 Pax • 2 Bags | $60 / day | $300 | $420 | $600 |
 | 2. Comfort Hybrid Sedan (Toyota Prius / Axio / Honda Grace) | 1–3 Pax • 2–3 Large Suitcases | $80 / day | $400 | $560 | $800 |
@@ -1950,7 +1950,7 @@ Last updated: 2026-11-23
 Getting Around 9 min read
 By **LankaWayfinder Dispatch Team** • Updated 2026-11-23
 Quick Answer (2026)
-Over 7 days in 2026, self-driving costs roughly $415 USD (rental, fuel, tolls, mandatory $40 Colombo AAC permit, plus an $800–$1,200 card deposit), while a private Economy Compact with driver costs $420 USD ($60/day) or $560 in a Hybrid Sedan ($80/day). Pre-booking includes 125 km/day fuel, tolls, driver lodging, and zero liability.
+Over 7 days in 2026, self-driving costs roughly $405 USD (rental, fuel, tolls, mandatory $40 Colombo AAC permit, plus an $800–$1,200 card deposit), while a private Economy Compact with driver costs $420 USD ($60/day) or $560 in a Hybrid Sedan ($80/day). Pre-booking includes 110 km/day fuel, tolls, driver lodging, and zero liability.
 The honest breakdown: Automobile Association of Ceylon (AAC) permit bureaucracy, chaotic bus overtaking, mountain switchbacks, vs a $60–$130/day chauffeur.
 **Verified Community Friction & Evidence**
 > "Thought I would save money renting a car myself. Between the $40 AAC permit fee in Colombo, a $1,000 credit card hold, chaotic private buses overtaking on blind turns, and constant road navigation anxiety, I hired a driver on day 3. Best $65/day I ever spent."
@@ -1960,7 +1960,7 @@ Reported via: **Reddit r/SriLankaTravel Driver Experience** [View Source Thread]
 | Tariff / Standard | Official Value | Field Notes |
 | --- | --- | --- |
 | Self-Drive Rental Rate | $30–$45 USD / day | Excludes fuel, high excess & $1,000 deposit hold |
-| Car + Private Driver Rate | $60–$80 USD / day | Compact ($60) or Hybrid Sedan ($80) incl. 125 km/day fuel, tolls & driver lodging |
+| Car + Private Driver Rate | $60–$80 USD / day | Compact ($60) or Hybrid Sedan ($80) incl. 110 km/day fuel, tolls & driver lodging |
 | AAC Local Driving Permit | ~$35–$40 USD (12,000 LKR) | Mandatory Colombo bureaucratic verification |
 | Driving Side & Hazards | Left-Hand Drive (UK Style) | Tuk-tuks, dogs, cattle, aggressive private buses |
 
@@ -1973,15 +1973,15 @@ Strictly Vehicle & Driver Only
 You Book Your Own Hotels • Zero Agency Markups
 ### 2026 Sri Lanka Vehicle Category & Chauffeur Rate Estimator
 
-Select your trip duration and vehicle category to check fixed daily and circuit rates. The price includes only the vehicle & driver, fuel (up to 125 km/day averaged), driver's food & accommodation, expressway tolls, and vehicle parking charges. Anything else (your hotels, meals, tickets, safaris) is not included.
+Select your trip duration and vehicle category to check fixed daily and circuit rates. The price includes only the vehicle & driver, fuel (up to 110 km/day averaged), driver's food & accommodation, expressway tolls, and vehicle parking charges. Anything else (your hotels, meals, tickets, safaris) is not included.
 #### Fixed Vehicle + Driver Breakdown
-Selected Category ( Comfort Hybrid Sedan ) **$80 / day** Duration & Included Mileage ( 7 Days) **875 km Included** Fuel (125 km/day averaged), Expressway Tolls & Vehicle Parking Charges **Included** Driver's Own Food & Overnight Accommodation **Included in Daily Rate** Anything Else (Your Hotels, Tickets, Meals, Safaris, Tips) **Not Included** Zero-Commission Charter (No Spice/Gem Traps) **Guaranteed in Writing** **All-Inclusive Vehicle + Driver Total:** Strictly vehicle & driver only • Fixed before arrival $560 USD Vehicle + Chauffeur Dispatch
+Selected Category ( Comfort Hybrid Sedan ) **$80 / day** Duration & Included Mileage ( 7 Days) **770 km Included** Fuel (110 km/day averaged), Expressway Tolls & Vehicle Parking Charges **Included** Driver's Own Food & Overnight Accommodation **Included in Daily Rate** Anything Else (Your Hotels, Tickets, Meals, Safaris, Tips) **Not Included** Zero-Commission Charter (No Spice/Gem Traps) **Guaranteed in Writing** **All-Inclusive Vehicle + Driver Total:** Strictly vehicle & driver only • Fixed before arrival $560 USD Vehicle + Chauffeur Dispatch
 #### Check Vehicle Availability via WhatsApp
 Every LankaWayfinder vehicle comes with an English-speaking driver who signs our **Anti-Detour Code of Ethics**. Includes Kandy–Ella train station luggage relay and evening dinner drop-offs.
 [Check Vehicle Availability on WhatsApp](https://wa.me/94774052202?text=Hi%20LankaWayfinder%2C%20I%20would%20like%20to%20check%20availability%20for%20a%207-Day%20Comfort%20Hybrid%20Sedan%20with%20Driver%20(%24560%20USD%2C%20Vehicle%20%2B%20Driver%20only).) Copy Shareable Quote Link (WhatsApp / Share) [Instant Map Booking — CMB Airport Transfers](https://lankawayfinder.tours/getting-around/#uber-map-booking)
 ### 2026 Sri Lanka Vehicle Categories & Fixed Chauffeur Rates Matrix (Vehicle + Driver Only) Toggle Full Matrix ▾
 
-| Vehicle Category & Models | Capacity | Daily Rate (125 km/day) | 5-Day Total | 7-Day Total | 10-Day Total |
+| Vehicle Category & Models | Capacity | Daily Rate (110 km/day) | 5-Day Total | 7-Day Total | 10-Day Total |
 | --- | --- | --- | --- | --- | --- |
 | 1. Economy Compact (Suzuki WagonR / Perodua Axia) | 1–2 Pax • 2 Bags | $60 / day | $300 | $420 | $600 |
 | 2. Comfort Hybrid Sedan (Toyota Prius / Axio / Honda Grace) | 1–3 Pax • 2–3 Large Suitcases | $80 / day | $400 | $560 | $800 |
@@ -1993,22 +1993,22 @@ Most tourists arrive with a standard 1949 or 1968 Geneva/Vienna Convention Inter
 
 You must travel to the **Automobile Association of Ceylon (AAC)** in Colombo during weekday business hours, pay ~$35–$40 USD, submit your passport photos, and obtain a temporary Sri Lankan driving endorsement. If you are stopped at a police checkpoint without this endorsement, your vehicle insurance is completely voided.
 ## True Cost Comparison: Self-Drive vs Private Chauffeur
-Let's look at the real math for a 7-day trip (up to 875 km):
+Let's look at the real math for a 7-day trip (up to 770 km):
 
 | Expense Item | Self-Drive Rental | LankaWayfinder Car + Driver |
 |---|---|---|
 | Daily Base Rate (Compact / Sedan) | $35 / day ($245) | $60–$80 / day ($420–$560) |
 | AAC Driving Permit | $40 (plus 3h in Colombo) | $0 (Driver is licensed) |
-| Fuel (875 km at local pump) | ~$95 USD | <strong>$0 Included</strong> |
+| Fuel (770 km at local pump) | ~$85 USD | <strong>$0 Included</strong> |
 | Expressway Tolls & Vehicle Parking | ~$22 USD | <strong>$0 Included</strong> |
 | Driver Lodging & Food | N/A | <strong>$0 Included</strong> |
 | Security Deposit Hold | $800–$1,200 USD | <strong>$0 No deposit hold</strong> |
-| <strong>Total 7-Day Out-of-Pocket</strong> | <strong>~$402 USD</strong> | <strong>$420 (Compact) / $560 (Sedan)</strong> |
+| <strong>Total 7-Day Out-of-Pocket</strong> | <strong>~$392 USD</strong> | <strong>$420 (Compact) / $560 (Sedan)</strong> |
 
-For a net difference of just **$18 across the entire week** in an Economy Compact (or $158 in a Hybrid Sedan), you gain an experienced navigator, luggage custodian, and zero accident liability.
+For a net difference of just **$28 across the entire week** in an Economy Compact (or $168 in a Hybrid Sedan), you gain an experienced navigator, luggage custodian, and zero accident liability.
 ### Check Fair Private Driver Rates (Strictly Vehicle + Driver Only)
 
-Compare our 4 vehicle categories ($60–$130/day) with 125 km/day averaged fuel and expressway tolls included. You book your own hotels with 100% freedom.
+Compare our 4 vehicle categories ($60–$130/day) with 110 km/day averaged fuel and expressway tolls included. You book your own hotels with 100% freedom.
 [Calculate Driver Fare & WhatsApp Availability](https://lankawayfinder.tours/getting-around/#driver-calc)
 ## Frequently Asked Questions
 ### Is it safe to hire a private driver as a solo female traveler?
@@ -2109,7 +2109,7 @@ Last updated: 2026-11-23
 Getting Around 5 min read
 By **LankaWayfinder Dispatch Team** • Updated 2026-11-23
 Quick Answer (2026)
-Fair 2026 Sri Lanka private chauffeur rates run $60–$130/day (covering 125 km/day averaged, fuel, RDA expressway tolls, parking, and driver food and lodging), with customary tipping of 3,000–5,000 LKR ($10–$16 USD) per day at trip end. Standard 3–5 star hotels provide free driver quarters, and verified bookings guarantee zero commission detours.
+Fair 2026 Sri Lanka private chauffeur rates run $60–$130/day (covering 110 km/day averaged, fuel, RDA expressway tolls, parking, and driver food and lodging), with customary tipping of 3,000–5,000 LKR ($10–$16 USD) per day at trip end. Standard 3–5 star hotels provide free driver quarters, and verified bookings guarantee zero commission detours.
 Everything you need to know about private drivers in Sri Lanka: daily allowances, expressway tolls, and etiquette.
 **Verified Community Friction & Evidence**
 > "Hiring a private driver is the most relaxing way to explore Sri Lanka provided daily terms, fuel, and expressway tolls are clearly agreed upfront."
@@ -2118,7 +2118,7 @@ Reported via: **Reddit r/SriLankaTravel Chauffeur Checklist** [View Source Threa
 
 | Tariff / Standard | Official Value | Field Notes |
 | --- | --- | --- |
-| Fair Daily Vehicle + Driver Rate | $60–$130 USD / day | 4 vehicle tiers; includes 125 km/day fuel, tolls & driver lodging |
+| Fair Daily Vehicle + Driver Rate | $60–$130 USD / day | 4 vehicle tiers; includes 110 km/day fuel, tolls & driver lodging |
 | Driver Tipping Norm | 3,000–5,000 LKR / day | Standard gratuity for excellent service |
 | Expressway Toll Coverage | Included in verified bookings | E01, E02, E03 network |
 
@@ -2131,15 +2131,15 @@ Strictly Vehicle & Driver Only
 You Book Your Own Hotels • Zero Agency Markups
 ### 2026 Sri Lanka Vehicle Category & Chauffeur Rate Estimator
 
-Select your trip duration and vehicle category to check fixed daily and circuit rates. The price includes only the vehicle & driver, fuel (up to 125 km/day averaged), driver's food & accommodation, expressway tolls, and vehicle parking charges. Anything else (your hotels, meals, tickets, safaris) is not included.
+Select your trip duration and vehicle category to check fixed daily and circuit rates. The price includes only the vehicle & driver, fuel (up to 110 km/day averaged), driver's food & accommodation, expressway tolls, and vehicle parking charges. Anything else (your hotels, meals, tickets, safaris) is not included.
 #### Fixed Vehicle + Driver Breakdown
-Selected Category ( Comfort Hybrid Sedan ) **$80 / day** Duration & Included Mileage ( 7 Days) **875 km Included** Fuel (125 km/day averaged), Expressway Tolls & Vehicle Parking Charges **Included** Driver's Own Food & Overnight Accommodation **Included in Daily Rate** Anything Else (Your Hotels, Tickets, Meals, Safaris, Tips) **Not Included** Zero-Commission Charter (No Spice/Gem Traps) **Guaranteed in Writing** **All-Inclusive Vehicle + Driver Total:** Strictly vehicle & driver only • Fixed before arrival $560 USD Vehicle + Chauffeur Dispatch
+Selected Category ( Comfort Hybrid Sedan ) **$80 / day** Duration & Included Mileage ( 7 Days) **770 km Included** Fuel (110 km/day averaged), Expressway Tolls & Vehicle Parking Charges **Included** Driver's Own Food & Overnight Accommodation **Included in Daily Rate** Anything Else (Your Hotels, Tickets, Meals, Safaris, Tips) **Not Included** Zero-Commission Charter (No Spice/Gem Traps) **Guaranteed in Writing** **All-Inclusive Vehicle + Driver Total:** Strictly vehicle & driver only • Fixed before arrival $560 USD Vehicle + Chauffeur Dispatch
 #### Check Vehicle Availability via WhatsApp
 Every LankaWayfinder vehicle comes with an English-speaking driver who signs our **Anti-Detour Code of Ethics**. Includes Kandy–Ella train station luggage relay and evening dinner drop-offs.
 [Check Vehicle Availability on WhatsApp](https://wa.me/94774052202?text=Hi%20LankaWayfinder%2C%20I%20would%20like%20to%20check%20availability%20for%20a%207-Day%20Comfort%20Hybrid%20Sedan%20with%20Driver%20(%24560%20USD%2C%20Vehicle%20%2B%20Driver%20only).) Copy Shareable Quote Link (WhatsApp / Share) [Instant Map Booking — CMB Airport Transfers](https://lankawayfinder.tours/getting-around/#uber-map-booking)
 ### 2026 Sri Lanka Vehicle Categories & Fixed Chauffeur Rates Matrix (Vehicle + Driver Only) Toggle Full Matrix ▾
 
-| Vehicle Category & Models | Capacity | Daily Rate (125 km/day) | 5-Day Total | 7-Day Total | 10-Day Total |
+| Vehicle Category & Models | Capacity | Daily Rate (110 km/day) | 5-Day Total | 7-Day Total | 10-Day Total |
 | --- | --- | --- | --- | --- | --- |
 | 1. Economy Compact (Suzuki WagonR / Perodua Axia) | 1–2 Pax • 2 Bags | $60 / day | $300 | $420 | $600 |
 | 2. Comfort Hybrid Sedan (Toyota Prius / Axio / Honda Grace) | 1–3 Pax • 2–3 Large Suitcases | $80 / day | $400 | $560 | $800 |
@@ -2176,7 +2176,7 @@ Last updated: 2026-11-23
 Transport & Chauffeur Intelligence 9 min read
 By **LankaWayfinder Dispatch Team** • Updated 2026-11-23
 Quick Answer (2026)
-Transparent 2026 private car and driver rates in Sri Lanka run $60–$130/day across four vehicle tiers, covering 125 km/day averaged fuel, RDA expressway tolls (400–1,100 LKR), parking, and driver food and lodging. Quotes under $50/day subsidize costs via forced spice-garden or gem kickbacks; lock zero-commission rates online upfront.
+Transparent 2026 private car and driver rates in Sri Lanka run $60–$130/day across four vehicle tiers, covering 110 km/day averaged fuel, RDA expressway tolls (400–1,100 LKR), parking, and driver food and lodging. Quotes under $50/day subsidize costs via forced spice-garden or gem kickbacks; lock zero-commission rates online upfront.
 The unvarnished truth on daily driver pricing: why $40/day quotes lead to forced gem shop stops, fuel disputes, and how to book 100% zero-commission transport.
 **Verified Community Friction & Evidence**
 > "Many drivers earn commission at spice gardens, gem shops, batik and wood carving shops (often 30% to 50% kickbacks on anything you buy). If you say no, the mood turns sour or they start adding surprise fuel and expressway toll surcharges."
@@ -2185,7 +2185,7 @@ Reported via: **Reddit r/SriLankaTravel & TripAdvisor Sri Lanka Forum** [View So
 
 | Tariff / Standard | Official Value | Field Notes |
 | --- | --- | --- |
-| Fair Market Daily Rate (Car / Sedan) | $60–$80 USD / day | Economy Compact ($60) or Comfort Hybrid Sedan ($80); 125 km/day averaged |
+| Fair Market Daily Rate (Car / Sedan) | $60–$80 USD / day | Economy Compact ($60) or Comfort Hybrid Sedan ($80); 110 km/day averaged |
 | Fair Market Daily Rate (Van) | $115–$130 USD / day | Executive KDH Mini-Van ($115) or Grand High-Roof Van ($130) |
 | Airport Expressway (E03) Toll | 400 LKR (~$1.35 USD) | Official Road Development Authority (RDA) tariff |
 | Southern Expressway (E01) Toll | 400–1,100 LKR (~$1.35–$3.70 USD) | Depends on exit (Kottawa to Galle / Mattala) |
@@ -2200,15 +2200,15 @@ Strictly Vehicle & Driver Only
 You Book Your Own Hotels • Zero Agency Markups
 ### 2026 Sri Lanka Vehicle Category & Chauffeur Rate Estimator
 
-Select your trip duration and vehicle category to check fixed daily and circuit rates. The price includes only the vehicle & driver, fuel (up to 125 km/day averaged), driver's food & accommodation, expressway tolls, and vehicle parking charges. Anything else (your hotels, meals, tickets, safaris) is not included.
+Select your trip duration and vehicle category to check fixed daily and circuit rates. The price includes only the vehicle & driver, fuel (up to 110 km/day averaged), driver's food & accommodation, expressway tolls, and vehicle parking charges. Anything else (your hotels, meals, tickets, safaris) is not included.
 #### Fixed Vehicle + Driver Breakdown
-Selected Category ( Comfort Hybrid Sedan ) **$80 / day** Duration & Included Mileage ( 7 Days) **875 km Included** Fuel (125 km/day averaged), Expressway Tolls & Vehicle Parking Charges **Included** Driver's Own Food & Overnight Accommodation **Included in Daily Rate** Anything Else (Your Hotels, Tickets, Meals, Safaris, Tips) **Not Included** Zero-Commission Charter (No Spice/Gem Traps) **Guaranteed in Writing** **All-Inclusive Vehicle + Driver Total:** Strictly vehicle & driver only • Fixed before arrival $560 USD Vehicle + Chauffeur Dispatch
+Selected Category ( Comfort Hybrid Sedan ) **$80 / day** Duration & Included Mileage ( 7 Days) **770 km Included** Fuel (110 km/day averaged), Expressway Tolls & Vehicle Parking Charges **Included** Driver's Own Food & Overnight Accommodation **Included in Daily Rate** Anything Else (Your Hotels, Tickets, Meals, Safaris, Tips) **Not Included** Zero-Commission Charter (No Spice/Gem Traps) **Guaranteed in Writing** **All-Inclusive Vehicle + Driver Total:** Strictly vehicle & driver only • Fixed before arrival $560 USD Vehicle + Chauffeur Dispatch
 #### Check Vehicle Availability via WhatsApp
 Every LankaWayfinder vehicle comes with an English-speaking driver who signs our **Anti-Detour Code of Ethics**. Includes Kandy–Ella train station luggage relay and evening dinner drop-offs.
 [Check Vehicle Availability on WhatsApp](https://wa.me/94774052202?text=Hi%20LankaWayfinder%2C%20I%20would%20like%20to%20check%20availability%20for%20a%207-Day%20Comfort%20Hybrid%20Sedan%20with%20Driver%20(%24560%20USD%2C%20Vehicle%20%2B%20Driver%20only).) Copy Shareable Quote Link (WhatsApp / Share) [Instant Map Booking — CMB Airport Transfers](https://lankawayfinder.tours/getting-around/#uber-map-booking)
 ### 2026 Sri Lanka Vehicle Categories & Fixed Chauffeur Rates Matrix (Vehicle + Driver Only) Toggle Full Matrix ▾
 
-| Vehicle Category & Models | Capacity | Daily Rate (125 km/day) | 5-Day Total | 7-Day Total | 10-Day Total |
+| Vehicle Category & Models | Capacity | Daily Rate (110 km/day) | 5-Day Total | 7-Day Total | 10-Day Total |
 | --- | --- | --- | --- | --- | --- |
 | 1. Economy Compact (Suzuki WagonR / Perodua Axia) | 1–2 Pax • 2 Bags | $60 / day | $300 | $420 | $600 |
 | 2. Comfort Hybrid Sedan (Toyota Prius / Axio / Honda Grace) | 1–3 Pax • 2–3 Large Suitcases | $80 / day | $400 | $560 | $800 |
@@ -2233,7 +2233,7 @@ In Sri Lanka, the hospitality sector has an established driver quarters infrastr
 - **Meals During Transit:** Drivers manage their own breakfast and lunch at local roadside eateries (*kades*); you are not expected to invite them to dine with you at tourist restaurants, though treating them to tea or king coconuts is appreciated.
 ### Calculate Your Zero-Commission Chauffeur Quote Online
 
-English-speaking drivers, pristine air-conditioned Toyota sedans and vans ($60–$130/day), fuel (125 km/day averaged) and expressway tolls included, with our strict no-shopping-detour code of ethics.
+English-speaking drivers, pristine air-conditioned Toyota sedans and vans ($60–$130/day), fuel (110 km/day averaged) and expressway tolls included, with our strict no-shopping-detour code of ethics.
 [Calculate Fixed Driver Rate Online](https://lankawayfinder.tours/getting-around/#driver-calc)
 ## Frequently Asked Questions
 ### How much should I tip a private driver in Sri Lanka?
@@ -2656,13 +2656,13 @@ Fixed all-inclusive transfer fare: AC vehicle, licensed driver, fuel, expressway
 Additional unbooked sightseeing stops or detours outside your route, optional child/booster seats unless requested, and optional tips. This is a direct private transport transfer only.
 **Included in the price**
 
-- **Fuel** ( 125 km/day pooled • +$0.40/km beyond pool )
+- **Fuel** ( 110 km/day pooled • +$0.40/km beyond pool )
 - **Driver's food & accommodation**
 - **Expressway & highway tolls**
 - **Vehicle parking charges**
 **Not included**
 Anything other than the items listed on the left is **not included** (such as your own hotels, meals, sightseeing tickets, safari jeeps, train tickets, or tips).
-Consecutive days only • +10% local & odometer buffer (up to 100 km) free • unbooked detours beyond that settled by Day 1 & final odometer photo.
+Consecutive days only • 110 km/day pooled (exact odometer limit, 0% buffer) • excess km settled by Day 1 & final odometer photo • up to 12h/day duty.
 Selected: Comfort Hybrid Sedan (Enter destination above) **—** Enter your exact hotel, villa, or address above for live fare ✓ BIA Arrival Lounge Meet & Greet • Fuel, tolls & 90-min wait included Tap a Popular Route or Enter Drop-off Above &uarr; Not ready to pay yet?
 WhatsApp Quote
 Email Quote
@@ -2738,7 +2738,7 @@ Yes. Every CMB airport pickup includes real-time flight tracking and 90 minutes 
 
 ### Do you also offer multi-day Sri Lanka private car & driver hires?
 
-Yes. You can switch the booking toggle above to Multi-Day Private Chauffeur (3–14 days) or compare daily categories ($60–$130/day, 125 km/day averaged fuel, driver food & lodging, tolls, and parking included) on our full Sri Lanka Car & Driver Rates page.
+Yes. You can switch the booking toggle above to Multi-Day Private Chauffeur (3–14 days) or compare daily categories ($60–$130/day, 110 km/day averaged fuel, driver food & lodging, tolls, and parking included) on our full Sri Lanka Car & Driver Rates page.
 
 ---
 <!-- source: https://lankawayfinder.tours/colombo-airport-to-kandy-transfer/ | markdown: https://lankawayfinder.tours/colombo-airport-to-kandy-transfer.md -->
@@ -2771,13 +2771,13 @@ Fixed all-inclusive transfer fare: AC vehicle, licensed driver, fuel, expressway
 Additional unbooked sightseeing stops or detours outside your route, optional child/booster seats unless requested, and optional tips. This is a direct private transport transfer only.
 **Included in the price**
 
-- **Fuel** ( 125 km/day pooled • +$0.40/km beyond pool )
+- **Fuel** ( 110 km/day pooled • +$0.40/km beyond pool )
 - **Driver's food & accommodation**
 - **Expressway & highway tolls**
 - **Vehicle parking charges**
 **Not included**
 Anything other than the items listed on the left is **not included** (such as your own hotels, meals, sightseeing tickets, safari jeeps, train tickets, or tips).
-Consecutive days only • +10% local & odometer buffer (up to 100 km) free • unbooked detours beyond that settled by Day 1 & final odometer photo.
+Consecutive days only • 110 km/day pooled (exact odometer limit, 0% buffer) • excess km settled by Day 1 & final odometer photo • up to 12h/day duty.
 Selected: Comfort Hybrid Sedan (Enter destination above) **—** Enter your exact hotel, villa, or address above for live fare ✓ BIA Arrival Lounge Meet & Greet • Fuel, tolls & 90-min wait included Tap a Popular Route or Enter Drop-off Above &uarr; Not ready to pay yet?
 WhatsApp Quote
 Email Quote
@@ -2853,7 +2853,7 @@ We dispatch 24/7 with live CMB flight tracking and include 90 minutes of complim
 
 ### Do you also offer multi-day Sri Lanka private car & driver hires?
 
-Yes. You can switch the booking toggle above to Multi-Day Private Chauffeur (3–14 days) or compare daily categories ($60–$130/day, 125 km/day averaged fuel, driver food & lodging, tolls, and parking included) on our full Sri Lanka Car & Driver Rates page.
+Yes. You can switch the booking toggle above to Multi-Day Private Chauffeur (3–14 days) or compare daily categories ($60–$130/day, 110 km/day averaged fuel, driver food & lodging, tolls, and parking included) on our full Sri Lanka Car & Driver Rates page.
 
 ---
 <!-- source: https://lankawayfinder.tours/colombo-airport-to-sigiriya-transfer/ | markdown: https://lankawayfinder.tours/colombo-airport-to-sigiriya-transfer.md -->
@@ -2886,13 +2886,13 @@ Fixed all-inclusive transfer fare: AC vehicle, licensed driver, fuel, expressway
 Additional unbooked sightseeing stops or detours outside your route, optional child/booster seats unless requested, and optional tips. This is a direct private transport transfer only.
 **Included in the price**
 
-- **Fuel** ( 125 km/day pooled • +$0.40/km beyond pool )
+- **Fuel** ( 110 km/day pooled • +$0.40/km beyond pool )
 - **Driver's food & accommodation**
 - **Expressway & highway tolls**
 - **Vehicle parking charges**
 **Not included**
 Anything other than the items listed on the left is **not included** (such as your own hotels, meals, sightseeing tickets, safari jeeps, train tickets, or tips).
-Consecutive days only • +10% local & odometer buffer (up to 100 km) free • unbooked detours beyond that settled by Day 1 & final odometer photo.
+Consecutive days only • 110 km/day pooled (exact odometer limit, 0% buffer) • excess km settled by Day 1 & final odometer photo • up to 12h/day duty.
 Selected: Comfort Hybrid Sedan (Enter destination above) **—** Enter your exact hotel, villa, or address above for live fare ✓ BIA Arrival Lounge Meet & Greet • Fuel, tolls & 90-min wait included Tap a Popular Route or Enter Drop-off Above &uarr; Not ready to pay yet?
 WhatsApp Quote
 Email Quote
@@ -2968,7 +2968,7 @@ Yes. Point-to-point CMB transfers receive a 100% full refund to your original ca
 
 ### Do you also offer multi-day Sri Lanka private car & driver hires?
 
-Yes. You can switch the booking toggle above to Multi-Day Private Chauffeur (3–14 days) or compare daily categories ($60–$130/day, 125 km/day averaged fuel, driver food & lodging, tolls, and parking included) on our full Sri Lanka Car & Driver Rates page.
+Yes. You can switch the booking toggle above to Multi-Day Private Chauffeur (3–14 days) or compare daily categories ($60–$130/day, 110 km/day averaged fuel, driver food & lodging, tolls, and parking included) on our full Sri Lanka Car & Driver Rates page.
 
 ---
 <!-- source: https://lankawayfinder.tours/colombo-airport-transfer/ | markdown: https://lankawayfinder.tours/colombo-airport-transfer.md -->
@@ -3001,13 +3001,13 @@ Fixed all-inclusive transfer fare: AC vehicle, licensed driver, fuel, expressway
 Additional unbooked sightseeing stops or detours outside your route, optional child/booster seats unless requested, and optional tips. This is a direct private transport transfer only.
 **Included in the price**
 
-- **Fuel** ( 125 km/day pooled • +$0.40/km beyond pool )
+- **Fuel** ( 110 km/day pooled • +$0.40/km beyond pool )
 - **Driver's food & accommodation**
 - **Expressway & highway tolls**
 - **Vehicle parking charges**
 **Not included**
 Anything other than the items listed on the left is **not included** (such as your own hotels, meals, sightseeing tickets, safari jeeps, train tickets, or tips).
-Consecutive days only • +10% local & odometer buffer (up to 100 km) free • unbooked detours beyond that settled by Day 1 & final odometer photo.
+Consecutive days only • 110 km/day pooled (exact odometer limit, 0% buffer) • excess km settled by Day 1 & final odometer photo • up to 12h/day duty.
 Selected: Comfort Hybrid Sedan (Enter destination above) **—** Enter your exact hotel, villa, or address above for live fare ✓ BIA Arrival Lounge Meet & Greet • Fuel, tolls & 90-min wait included Tap a Popular Route or Enter Drop-off Above &uarr; Not ready to pay yet?
 WhatsApp Quote
 Email Quote
@@ -3099,7 +3099,7 @@ Yes. Select Executive KDH Van (up to 6 suitcases) or Grand High-Roof Van (up to 
 
 ### Do you also offer multi-day Sri Lanka private car & driver hires?
 
-Yes. You can switch the booking toggle above to Multi-Day Private Chauffeur (3–14 days) or compare daily categories ($60–$130/day, 125 km/day averaged fuel, driver food & lodging, tolls, and parking included) on our full Sri Lanka Car & Driver Rates page.
+Yes. You can switch the booking toggle above to Multi-Day Private Chauffeur (3–14 days) or compare daily categories ($60–$130/day, 110 km/day averaged fuel, driver food & lodging, tolls, and parking included) on our full Sri Lanka Car & Driver Rates page.
 
 ---
 <!-- source: https://lankawayfinder.tours/itineraries/ | markdown: https://lankawayfinder.tours/itineraries.md -->
@@ -3114,7 +3114,7 @@ Last updated: 2026-12-20
 By **LankaWayfinder Dispatch Team** • Updated 2026-11-23
 
 Compare field-tested route blueprints designed specifically for touring Sri Lanka with a private chauffeur. Every itinerary accounts for realistic mountain speeds, incorporates luggage custody during train rides and safaris, and comes with transparent, fixed vehicle rates.
-[Explore Route Blueprints &darr;](https://lankawayfinder.tours/itineraries/#itinerary-cards) [Custom Fare Calculator](https://lankawayfinder.tours/getting-around/#driver-calc) 7 Touring Days • ~875 km Colombo Airport (CMB) → Sigiriya → Kandy → Nuwara Eliya → Ella → Udawalawe Safari → Mirissa / Galle
+[Explore Route Blueprints &darr;](https://lankawayfinder.tours/itineraries/#itinerary-cards) [Custom Fare Calculator](https://lankawayfinder.tours/getting-around/#driver-calc) 7 Touring Days • ~770 km Colombo Airport (CMB) → Sigiriya → Kandy → Nuwara Eliya → Ella → Udawalawe Safari → Mirissa / Galle
 ## [7-Day Sri Lanka Classic Island Loop with Private Driver (2026)](https://lankawayfinder.tours/itineraries/7-days-sri-lanka-car-and-driver-itinerary/)
 
 The gold-standard Sri Lanka travel route. Connect ancient UNESCO citadels in Sigiriya, royal Buddhist temples in Kandy, misty tea plantations in Nuwara Eliya, the scenic mountain railway to Ella, wild elephant safari in Udawalawe, and colonial ramparts in Galle—all with seamless door-to-door luggage custody.
@@ -3123,7 +3123,7 @@ The gold-standard Sri Lanka travel route. Connect ancient UNESCO citadels in Sig
 - ✓ Observe 100+ wild elephants at Minneriya or Kaudulla National Park
 - ✓ Kandy Temple of the Sacred Tooth Relic & Royal Botanical Gardens
 - ✓ Scenic Highland train ride from Nanu Oya to Ella over Nine Arch Bridge
-Approx. Driver Cost $560 USD ($80/day) Sedan (1–3 Pax) • Fuel & Tolls Included [View Day-by-Day Route](https://lankawayfinder.tours/itineraries/7-days-sri-lanka-car-and-driver-itinerary/) [WhatsApp Inquiry](https://wa.me/94774052202?text=Hi%20LankaWayfinder%2C%20I%20would%20like%20to%20check%20chauffeur%20availability%20for%20the%207-Day%20Sri%20Lanka%20Classic%20Island%20Loop%20with%20Private%20Driver%20(2026).) 10 Touring Days • ~1,250 km Negombo → Anuradhapura → Sigiriya → Kandy → Nuwara Eliya → Horton Plains → Ella → Yala → Mirissa → Galle → Colombo
+Approx. Driver Cost $560 USD ($80/day) Sedan (1–3 Pax) • Fuel & Tolls Included [View Day-by-Day Route](https://lankawayfinder.tours/itineraries/7-days-sri-lanka-car-and-driver-itinerary/) [WhatsApp Inquiry](https://wa.me/94774052202?text=Hi%20LankaWayfinder%2C%20I%20would%20like%20to%20check%20chauffeur%20availability%20for%20the%207-Day%20Sri%20Lanka%20Classic%20Island%20Loop%20with%20Private%20Driver%20(2026).) 10 Touring Days • ~1,100 km Negombo → Anuradhapura → Sigiriya → Kandy → Nuwara Eliya → Horton Plains → Ella → Yala → Mirissa → Galle → Colombo
 ## [10-Day Sri Lanka Grand Heritage & Wildlife Itinerary (2026)](https://lankawayfinder.tours/itineraries/10-days-sri-lanka-classic-route-cost/)
 
 The comprehensive island expedition. Adds ancient ruins in Anuradhapura or Polonnaruwa, Horton Plains World's End trekking, leopard safari in Yala, and south coast ocean relaxation to the classic route.
@@ -3132,7 +3132,7 @@ The comprehensive island expedition. Adds ancient ruins in Anuradhapura or Polon
 - ✓ Sigiriya Rock Fortress and Minneriya Elephant Gathering
 - ✓ World's End sheer 880m precipice hike at Horton Plains National Park
 - ✓ Scenic mountain railway from Nanu Oya to Ella
-Approx. Driver Cost $800 USD ($80/day) Sedan (1–3 Pax) • Fuel & Tolls Included [View Day-by-Day Route](https://lankawayfinder.tours/itineraries/10-days-sri-lanka-classic-route-cost/) [WhatsApp Inquiry](https://wa.me/94774052202?text=Hi%20LankaWayfinder%2C%20I%20would%20like%20to%20check%20chauffeur%20availability%20for%20the%2010-Day%20Sri%20Lanka%20Grand%20Heritage%20%26%20Wildlife%20Itinerary%20(2026).) 5 Touring Days • ~625 km CMB Airport → Sigiriya → Kandy → Nuwara Eliya → Colombo Airport / South Coast
+Approx. Driver Cost $800 USD ($80/day) Sedan (1–3 Pax) • Fuel & Tolls Included [View Day-by-Day Route](https://lankawayfinder.tours/itineraries/10-days-sri-lanka-classic-route-cost/) [WhatsApp Inquiry](https://wa.me/94774052202?text=Hi%20LankaWayfinder%2C%20I%20would%20like%20to%20check%20chauffeur%20availability%20for%20the%2010-Day%20Sri%20Lanka%20Grand%20Heritage%20%26%20Wildlife%20Itinerary%20(2026).) 5 Touring Days • ~550 km CMB Airport → Sigiriya → Kandy → Nuwara Eliya → Colombo Airport / South Coast
 ## [5-Day Sri Lanka Highlights: Cultural Triangle & Hill Country Express (2026)](https://lankawayfinder.tours/itineraries/5-days-sri-lanka-express-driver-route/)
 
 Designed for travelers with limited vacation days who want to experience the core highlights: Sigiriya Rock, elephant safari, Kandy Tooth Relic Temple, tea highlands, and scenic train without wasting a single hour.
@@ -3144,20 +3144,20 @@ Designed for travelers with limited vacation days who want to experience the cor
 Approx. Driver Cost $400 USD ($80/day) Sedan (1–3 Pax) • Fuel & Tolls Included [View Day-by-Day Route](https://lankawayfinder.tours/itineraries/5-days-sri-lanka-express-driver-route/) [WhatsApp Inquiry](https://wa.me/94774052202?text=Hi%20LankaWayfinder%2C%20I%20would%20like%20to%20check%20chauffeur%20availability%20for%20the%205-Day%20Sri%20Lanka%20Highlights%3A%20Cultural%20Triangle%20%26%20Hill%20Country%20Express%20(2026).)
 ## Need a Custom Day Count or Vehicle?
 
-Calculate your exact vehicle category quote across all 4 vehicle tiers ($60–$130/day). Daily rates include fuel (125 km/day averaged; custom routes fixed automatically), driver's food & accommodation, tolls, and vehicle parking charges—anything else is not included.
+Calculate your exact vehicle category quote across all 4 vehicle tiers ($60–$130/day). Daily rates include fuel (110 km/day averaged; custom routes fixed automatically), driver's food & accommodation, tolls, and vehicle parking charges—anything else is not included.
 Strictly Vehicle & Driver Only
 You Book Your Own Hotels • Zero Agency Markups
 ### 2026 Sri Lanka Vehicle Category & Chauffeur Rate Estimator
 
-Select your trip duration and vehicle category to check fixed daily and circuit rates. The price includes only the vehicle & driver, fuel (up to 125 km/day averaged), driver's food & accommodation, expressway tolls, and vehicle parking charges. Anything else (your hotels, meals, tickets, safaris) is not included.
+Select your trip duration and vehicle category to check fixed daily and circuit rates. The price includes only the vehicle & driver, fuel (up to 110 km/day averaged), driver's food & accommodation, expressway tolls, and vehicle parking charges. Anything else (your hotels, meals, tickets, safaris) is not included.
 #### Fixed Vehicle + Driver Breakdown
-Selected Category ( Comfort Hybrid Sedan ) **$80 / day** Duration & Included Mileage ( 7 Days) **875 km Included** Fuel (125 km/day averaged), Expressway Tolls & Vehicle Parking Charges **Included** Driver's Own Food & Overnight Accommodation **Included in Daily Rate** Anything Else (Your Hotels, Tickets, Meals, Safaris, Tips) **Not Included** Zero-Commission Charter (No Spice/Gem Traps) **Guaranteed in Writing** **All-Inclusive Vehicle + Driver Total:** Strictly vehicle & driver only • Fixed before arrival $560 USD Vehicle + Chauffeur Dispatch
+Selected Category ( Comfort Hybrid Sedan ) **$80 / day** Duration & Included Mileage ( 7 Days) **770 km Included** Fuel (110 km/day averaged), Expressway Tolls & Vehicle Parking Charges **Included** Driver's Own Food & Overnight Accommodation **Included in Daily Rate** Anything Else (Your Hotels, Tickets, Meals, Safaris, Tips) **Not Included** Zero-Commission Charter (No Spice/Gem Traps) **Guaranteed in Writing** **All-Inclusive Vehicle + Driver Total:** Strictly vehicle & driver only • Fixed before arrival $560 USD Vehicle + Chauffeur Dispatch
 #### Check Vehicle Availability via WhatsApp
 Every LankaWayfinder vehicle comes with an English-speaking driver who signs our **Anti-Detour Code of Ethics**. Includes Kandy–Ella train station luggage relay and evening dinner drop-offs.
 [Check Vehicle Availability on WhatsApp](https://wa.me/94774052202?text=Hi%20LankaWayfinder%2C%20I%20would%20like%20to%20check%20availability%20for%20a%207-Day%20Comfort%20Hybrid%20Sedan%20with%20Driver%20(%24560%20USD%2C%20Vehicle%20%2B%20Driver%20only).) Copy Shareable Quote Link (WhatsApp / Share) [Instant Map Booking — CMB Airport Transfers](https://lankawayfinder.tours/getting-around/#uber-map-booking)
 ### 2026 Sri Lanka Vehicle Categories & Fixed Chauffeur Rates Matrix (Vehicle + Driver Only) Toggle Full Matrix ▾
 
-| Vehicle Category & Models | Capacity | Daily Rate (125 km/day) | 5-Day Total | 7-Day Total | 10-Day Total |
+| Vehicle Category & Models | Capacity | Daily Rate (110 km/day) | 5-Day Total | 7-Day Total | 10-Day Total |
 | --- | --- | --- | --- | --- | --- |
 | 1. Economy Compact (Suzuki WagonR / Perodua Axia) | 1–2 Pax • 2 Bags | $60 / day | $300 | $420 | $600 |
 | 2. Comfort Hybrid Sedan (Toyota Prius / Axio / Honda Grace) | 1–3 Pax • 2–3 Large Suitcases | $80 / day | $400 | $560 | $800 |
@@ -3178,7 +3178,7 @@ Strictly Vehicle + Driver Only • You Book Your Own Hotels
 By **LankaWayfinder Dispatch Team** • Updated 2026-11-23
 
 The comprehensive island expedition. Adds ancient ruins in Anuradhapura or Polonnaruwa, Horton Plains World's End trekking, leopard safari in Yala, and south coast ocean relaxation to the classic route.
-Duration 10 Days / 9 Nights Distance ~1,250 km Sedan Rate $800 USD ($80/day) [Reserve with Chauffeur via WhatsApp](https://wa.me/94774052202?text=Hi%20LankaWayfinder%2C%20I%20would%20like%20to%20check%20vehicle%20and%20driver%20availability%20for%20the%2010-Day%20Sri%20Lanka%20Grand%20Heritage%20%26%20Wildlife%20Itinerary%20(2026)%20(Strictly%20Vehicle%20%2B%20Driver%20only%2C%20I%20book%20my%20own%20hotels).)
+Duration 10 Days / 9 Nights Distance ~1,100 km Sedan Rate $800 USD ($80/day) [Reserve with Chauffeur via WhatsApp](https://wa.me/94774052202?text=Hi%20LankaWayfinder%2C%20I%20would%20like%20to%20check%20vehicle%20and%20driver%20availability%20for%20the%2010-Day%20Sri%20Lanka%20Grand%20Heritage%20%26%20Wildlife%20Itinerary%20(2026)%20(Strictly%20Vehicle%20%2B%20Driver%20only%2C%20I%20book%20my%20own%20hotels).)
 ## Day-by-Day Route & Travel Blueprint
 
 Estimated driving times reflect real-world Sri Lankan road speeds (35–45 km/h average) factoring in mountain switchbacks and town crossings.
@@ -3226,7 +3226,7 @@ Segment: Galle → E01 Expressway → CMB Airport **Morning:** Last morning swim
 
 - 10 days allows a relaxed 2-night stay in Sigiriya, 2 nights in Ella, and 2 nights on the beach, reducing daily travel fatigue.
 - Book Horton Plains early: Entry gate opens at 06:00 AM and clouds roll in over World's End by 09:30 AM.
-- 1,250 km is included in our 10-day rate (125 km/day averaged), giving you generous headroom for dinner and excursion detours.
+- 1,100 km is included in our 10-day rate (110 km/day averaged), with clear per-km rates for extra detours.
 Strictly Vehicle + Driver Only
 ### 2026–27 Vehicle Rates (10 Days)
 
@@ -3239,15 +3239,15 @@ Strictly Vehicle & Driver Only
 You Book Your Own Hotels • Zero Agency Markups
 ### 2026 Sri Lanka Vehicle Category & Chauffeur Rate Estimator
 
-Select your trip duration and vehicle category to check fixed daily and circuit rates. The price includes only the vehicle & driver, fuel (up to 125 km/day averaged), driver's food & accommodation, expressway tolls, and vehicle parking charges. Anything else (your hotels, meals, tickets, safaris) is not included.
+Select your trip duration and vehicle category to check fixed daily and circuit rates. The price includes only the vehicle & driver, fuel (up to 110 km/day averaged), driver's food & accommodation, expressway tolls, and vehicle parking charges. Anything else (your hotels, meals, tickets, safaris) is not included.
 #### Fixed Vehicle + Driver Breakdown
-Selected Category ( Comfort Hybrid Sedan ) **$80 / day** Duration & Included Mileage ( 7 Days) **875 km Included** Fuel (125 km/day averaged), Expressway Tolls & Vehicle Parking Charges **Included** Driver's Own Food & Overnight Accommodation **Included in Daily Rate** Anything Else (Your Hotels, Tickets, Meals, Safaris, Tips) **Not Included** Zero-Commission Charter (No Spice/Gem Traps) **Guaranteed in Writing** **All-Inclusive Vehicle + Driver Total:** Strictly vehicle & driver only • Fixed before arrival $560 USD Vehicle + Chauffeur Dispatch
+Selected Category ( Comfort Hybrid Sedan ) **$80 / day** Duration & Included Mileage ( 7 Days) **770 km Included** Fuel (110 km/day averaged), Expressway Tolls & Vehicle Parking Charges **Included** Driver's Own Food & Overnight Accommodation **Included in Daily Rate** Anything Else (Your Hotels, Tickets, Meals, Safaris, Tips) **Not Included** Zero-Commission Charter (No Spice/Gem Traps) **Guaranteed in Writing** **All-Inclusive Vehicle + Driver Total:** Strictly vehicle & driver only • Fixed before arrival $560 USD Vehicle + Chauffeur Dispatch
 #### Check Vehicle Availability via WhatsApp
 Every LankaWayfinder vehicle comes with an English-speaking driver who signs our **Anti-Detour Code of Ethics**. Includes Kandy–Ella train station luggage relay and evening dinner drop-offs.
 [Check Vehicle Availability on WhatsApp](https://wa.me/94774052202?text=Hi%20LankaWayfinder%2C%20I%20would%20like%20to%20check%20availability%20for%20a%207-Day%20Comfort%20Hybrid%20Sedan%20with%20Driver%20(%24560%20USD%2C%20Vehicle%20%2B%20Driver%20only).) Copy Shareable Quote Link (WhatsApp / Share) [Instant Map Booking — CMB Airport Transfers](https://lankawayfinder.tours/getting-around/#uber-map-booking)
 ### 2026 Sri Lanka Vehicle Categories & Fixed Chauffeur Rates Matrix (Vehicle + Driver Only) Toggle Full Matrix ▾
 
-| Vehicle Category & Models | Capacity | Daily Rate (125 km/day) | 5-Day Total | 7-Day Total | 10-Day Total |
+| Vehicle Category & Models | Capacity | Daily Rate (110 km/day) | 5-Day Total | 7-Day Total | 10-Day Total |
 | --- | --- | --- | --- | --- | --- |
 | 1. Economy Compact (Suzuki WagonR / Perodua Axia) | 1–2 Pax • 2 Bags | $60 / day | $300 | $420 | $600 |
 | 2. Comfort Hybrid Sedan (Toyota Prius / Axio / Honda Grace) | 1–3 Pax • 2–3 Large Suitcases | $80 / day | $400 | $560 | $800 |
@@ -3257,7 +3257,7 @@ Every LankaWayfinder vehicle comes with an English-speaking driver who signs our
 ## Frequently Asked Questions
 ### What is the total driver fare for this 10-day tour?
 
-A comfortable Toyota hybrid sedan with driver is $800 USD ($80/day) for the entire 10 days. An executive KDH mini-van is $1,150 USD ($115/day) total. Includes fuel (up to 125 km/day averaged), driver's food & accommodation, expressway tolls, and vehicle parking charges. Anything else is not included.
+A comfortable Toyota hybrid sedan with driver is $800 USD ($80/day) for the entire 10 days. An executive KDH mini-van is $1,150 USD ($115/day) total. Includes fuel (up to 110 km/day averaged), driver's food & accommodation, expressway tolls, and vehicle parking charges. Anything else is not included.
 
 ---
 <!-- source: https://lankawayfinder.tours/itineraries/5-days-sri-lanka-express-driver-route/ | markdown: https://lankawayfinder.tours/itineraries/5-days-sri-lanka-express-driver-route.md -->
@@ -3273,7 +3273,7 @@ Strictly Vehicle + Driver Only • You Book Your Own Hotels
 By **LankaWayfinder Dispatch Team** • Updated 2026-11-23
 
 Designed for travelers with limited vacation days who want to experience the core highlights: Sigiriya Rock, elephant safari, Kandy Tooth Relic Temple, tea highlands, and scenic train without wasting a single hour.
-Duration 5 Days / 4 Nights Distance ~625 km Sedan Rate $400 USD ($80/day) [Reserve with Chauffeur via WhatsApp](https://wa.me/94774052202?text=Hi%20LankaWayfinder%2C%20I%20would%20like%20to%20check%20vehicle%20and%20driver%20availability%20for%20the%205-Day%20Sri%20Lanka%20Highlights%3A%20Cultural%20Triangle%20%26%20Hill%20Country%20Express%20(2026)%20(Strictly%20Vehicle%20%2B%20Driver%20only%2C%20I%20book%20my%20own%20hotels).)
+Duration 5 Days / 4 Nights Distance ~550 km Sedan Rate $400 USD ($80/day) [Reserve with Chauffeur via WhatsApp](https://wa.me/94774052202?text=Hi%20LankaWayfinder%2C%20I%20would%20like%20to%20check%20vehicle%20and%20driver%20availability%20for%20the%205-Day%20Sri%20Lanka%20Highlights%3A%20Cultural%20Triangle%20%26%20Hill%20Country%20Express%20(2026)%20(Strictly%20Vehicle%20%2B%20Driver%20only%2C%20I%20book%20my%20own%20hotels).)
 ## Day-by-Day Route & Travel Blueprint
 
 Estimated driving times reflect real-world Sri Lankan road speeds (35–45 km/h average) factoring in mountain switchbacks and town crossings.
@@ -3313,15 +3313,15 @@ Strictly Vehicle & Driver Only
 You Book Your Own Hotels • Zero Agency Markups
 ### 2026 Sri Lanka Vehicle Category & Chauffeur Rate Estimator
 
-Select your trip duration and vehicle category to check fixed daily and circuit rates. The price includes only the vehicle & driver, fuel (up to 125 km/day averaged), driver's food & accommodation, expressway tolls, and vehicle parking charges. Anything else (your hotels, meals, tickets, safaris) is not included.
+Select your trip duration and vehicle category to check fixed daily and circuit rates. The price includes only the vehicle & driver, fuel (up to 110 km/day averaged), driver's food & accommodation, expressway tolls, and vehicle parking charges. Anything else (your hotels, meals, tickets, safaris) is not included.
 #### Fixed Vehicle + Driver Breakdown
-Selected Category ( Comfort Hybrid Sedan ) **$80 / day** Duration & Included Mileage ( 7 Days) **875 km Included** Fuel (125 km/day averaged), Expressway Tolls & Vehicle Parking Charges **Included** Driver's Own Food & Overnight Accommodation **Included in Daily Rate** Anything Else (Your Hotels, Tickets, Meals, Safaris, Tips) **Not Included** Zero-Commission Charter (No Spice/Gem Traps) **Guaranteed in Writing** **All-Inclusive Vehicle + Driver Total:** Strictly vehicle & driver only • Fixed before arrival $560 USD Vehicle + Chauffeur Dispatch
+Selected Category ( Comfort Hybrid Sedan ) **$80 / day** Duration & Included Mileage ( 7 Days) **770 km Included** Fuel (110 km/day averaged), Expressway Tolls & Vehicle Parking Charges **Included** Driver's Own Food & Overnight Accommodation **Included in Daily Rate** Anything Else (Your Hotels, Tickets, Meals, Safaris, Tips) **Not Included** Zero-Commission Charter (No Spice/Gem Traps) **Guaranteed in Writing** **All-Inclusive Vehicle + Driver Total:** Strictly vehicle & driver only • Fixed before arrival $560 USD Vehicle + Chauffeur Dispatch
 #### Check Vehicle Availability via WhatsApp
 Every LankaWayfinder vehicle comes with an English-speaking driver who signs our **Anti-Detour Code of Ethics**. Includes Kandy–Ella train station luggage relay and evening dinner drop-offs.
 [Check Vehicle Availability on WhatsApp](https://wa.me/94774052202?text=Hi%20LankaWayfinder%2C%20I%20would%20like%20to%20check%20availability%20for%20a%207-Day%20Comfort%20Hybrid%20Sedan%20with%20Driver%20(%24560%20USD%2C%20Vehicle%20%2B%20Driver%20only).) Copy Shareable Quote Link (WhatsApp / Share) [Instant Map Booking — CMB Airport Transfers](https://lankawayfinder.tours/getting-around/#uber-map-booking)
 ### 2026 Sri Lanka Vehicle Categories & Fixed Chauffeur Rates Matrix (Vehicle + Driver Only) Toggle Full Matrix ▾
 
-| Vehicle Category & Models | Capacity | Daily Rate (125 km/day) | 5-Day Total | 7-Day Total | 10-Day Total |
+| Vehicle Category & Models | Capacity | Daily Rate (110 km/day) | 5-Day Total | 7-Day Total | 10-Day Total |
 | --- | --- | --- | --- | --- | --- |
 | 1. Economy Compact (Suzuki WagonR / Perodua Axia) | 1–2 Pax • 2 Bags | $60 / day | $300 | $420 | $600 |
 | 2. Comfort Hybrid Sedan (Toyota Prius / Axio / Honda Grace) | 1–3 Pax • 2–3 Large Suitcases | $80 / day | $400 | $560 | $800 |
@@ -3331,7 +3331,7 @@ Every LankaWayfinder vehicle comes with an English-speaking driver who signs our
 ## Frequently Asked Questions
 ### What is the cost for a 5-day car and driver?
 
-A private hybrid sedan is $400 USD total ($80/day). An executive minivan is $575 USD total ($115/day). Includes all fuel (125 km/day averaged), tolls, and driver lodging.
+A private hybrid sedan is $400 USD total ($80/day). An executive minivan is $575 USD total ($115/day). Includes all fuel (110 km/day averaged), tolls, and driver lodging.
 
 ---
 <!-- source: https://lankawayfinder.tours/itineraries/7-days-sri-lanka-car-and-driver-itinerary/ | markdown: https://lankawayfinder.tours/itineraries/7-days-sri-lanka-car-and-driver-itinerary.md -->
@@ -3347,7 +3347,7 @@ Strictly Vehicle + Driver Only • You Book Your Own Hotels
 By **LankaWayfinder Dispatch Team** • Updated 2026-11-23
 
 The gold-standard Sri Lanka travel route. Connect ancient UNESCO citadels in Sigiriya, royal Buddhist temples in Kandy, misty tea plantations in Nuwara Eliya, the scenic mountain railway to Ella, wild elephant safari in Udawalawe, and colonial ramparts in Galle—all with seamless door-to-door luggage custody.
-Duration 7 Days / 6 Nights Distance ~875 km Sedan Rate $560 USD ($80/day) [Reserve with Chauffeur via WhatsApp](https://wa.me/94774052202?text=Hi%20LankaWayfinder%2C%20I%20would%20like%20to%20check%20vehicle%20and%20driver%20availability%20for%20the%207-Day%20Sri%20Lanka%20Classic%20Island%20Loop%20with%20Private%20Driver%20(2026)%20(Strictly%20Vehicle%20%2B%20Driver%20only%2C%20I%20book%20my%20own%20hotels).)
+Duration 7 Days / 6 Nights Distance ~770 km Sedan Rate $560 USD ($80/day) [Reserve with Chauffeur via WhatsApp](https://wa.me/94774052202?text=Hi%20LankaWayfinder%2C%20I%20would%20like%20to%20check%20vehicle%20and%20driver%20availability%20for%20the%207-Day%20Sri%20Lanka%20Classic%20Island%20Loop%20with%20Private%20Driver%20(2026)%20(Strictly%20Vehicle%20%2B%20Driver%20only%2C%20I%20book%20my%20own%20hotels).)
 ## Day-by-Day Route & Travel Blueprint
 
 Estimated driving times reflect real-world Sri Lankan road speeds (35–45 km/h average) factoring in mountain switchbacks and town crossings.
@@ -3396,15 +3396,15 @@ Strictly Vehicle & Driver Only
 You Book Your Own Hotels • Zero Agency Markups
 ### 2026 Sri Lanka Vehicle Category & Chauffeur Rate Estimator
 
-Select your trip duration and vehicle category to check fixed daily and circuit rates. The price includes only the vehicle & driver, fuel (up to 125 km/day averaged), driver's food & accommodation, expressway tolls, and vehicle parking charges. Anything else (your hotels, meals, tickets, safaris) is not included.
+Select your trip duration and vehicle category to check fixed daily and circuit rates. The price includes only the vehicle & driver, fuel (up to 110 km/day averaged), driver's food & accommodation, expressway tolls, and vehicle parking charges. Anything else (your hotels, meals, tickets, safaris) is not included.
 #### Fixed Vehicle + Driver Breakdown
-Selected Category ( Comfort Hybrid Sedan ) **$80 / day** Duration & Included Mileage ( 7 Days) **875 km Included** Fuel (125 km/day averaged), Expressway Tolls & Vehicle Parking Charges **Included** Driver's Own Food & Overnight Accommodation **Included in Daily Rate** Anything Else (Your Hotels, Tickets, Meals, Safaris, Tips) **Not Included** Zero-Commission Charter (No Spice/Gem Traps) **Guaranteed in Writing** **All-Inclusive Vehicle + Driver Total:** Strictly vehicle & driver only • Fixed before arrival $560 USD Vehicle + Chauffeur Dispatch
+Selected Category ( Comfort Hybrid Sedan ) **$80 / day** Duration & Included Mileage ( 7 Days) **770 km Included** Fuel (110 km/day averaged), Expressway Tolls & Vehicle Parking Charges **Included** Driver's Own Food & Overnight Accommodation **Included in Daily Rate** Anything Else (Your Hotels, Tickets, Meals, Safaris, Tips) **Not Included** Zero-Commission Charter (No Spice/Gem Traps) **Guaranteed in Writing** **All-Inclusive Vehicle + Driver Total:** Strictly vehicle & driver only • Fixed before arrival $560 USD Vehicle + Chauffeur Dispatch
 #### Check Vehicle Availability via WhatsApp
 Every LankaWayfinder vehicle comes with an English-speaking driver who signs our **Anti-Detour Code of Ethics**. Includes Kandy–Ella train station luggage relay and evening dinner drop-offs.
 [Check Vehicle Availability on WhatsApp](https://wa.me/94774052202?text=Hi%20LankaWayfinder%2C%20I%20would%20like%20to%20check%20availability%20for%20a%207-Day%20Comfort%20Hybrid%20Sedan%20with%20Driver%20(%24560%20USD%2C%20Vehicle%20%2B%20Driver%20only).) Copy Shareable Quote Link (WhatsApp / Share) [Instant Map Booking — CMB Airport Transfers](https://lankawayfinder.tours/getting-around/#uber-map-booking)
 ### 2026 Sri Lanka Vehicle Categories & Fixed Chauffeur Rates Matrix (Vehicle + Driver Only) Toggle Full Matrix ▾
 
-| Vehicle Category & Models | Capacity | Daily Rate (125 km/day) | 5-Day Total | 7-Day Total | 10-Day Total |
+| Vehicle Category & Models | Capacity | Daily Rate (110 km/day) | 5-Day Total | 7-Day Total | 10-Day Total |
 | --- | --- | --- | --- | --- | --- |
 | 1. Economy Compact (Suzuki WagonR / Perodua Axia) | 1–2 Pax • 2 Bags | $60 / day | $300 | $420 | $600 |
 | 2. Comfort Hybrid Sedan (Toyota Prius / Axio / Honda Grace) | 1–3 Pax • 2–3 Large Suitcases | $80 / day | $400 | $560 | $800 |
@@ -3414,7 +3414,7 @@ Every LankaWayfinder vehicle comes with an English-speaking driver who signs our
 ## Frequently Asked Questions
 ### How much does a private car and driver cost for this 7-day itinerary?
 
-A comfortable air-conditioned hybrid sedan (Toyota Prius / Axio) costs $560 USD for all 7 days ($80/day). For 4–6 passengers, an executive mini-van is $805 USD total ($115/day). Fuel (125 km/day averaged), expressway tolls, and the driver's own meals and lodging are completely covered.
+A comfortable air-conditioned hybrid sedan (Toyota Prius / Axio) costs $560 USD for all 7 days ($80/day). For 4–6 passengers, an executive mini-van is $805 USD total ($115/day). Fuel (110 km/day averaged), expressway tolls, and the driver's own meals and lodging are completely covered.
 
 ### Can we customize this itinerary or add extra beach days?
 
@@ -3480,10 +3480,10 @@ LankaWayfinder.tours operates private point-to-point airport transfers and 3–1
 Curated wildlife safaris, Kandy–Ella scenic rail experiences, cultural tours (GetYourGuide Partner ID: QOSQVIQ), and hotel recommendations (Trip.com Alliance ID: 11096275) link out to independent third-party platforms. Any booking you complete on those platforms forms a direct contract with GetYourGuide, Trip.com, or the listed operator, subject solely to their payment, modification, and cancellation terms.
 ## 2. Transfer Zones, Multi-Day Mileage & Upfront Fixed Pricing
 
-- **Point-to-Point Airport Transfers (35 km CMB Dispatch Rule):** Online point-to-point single-leg bookings must start or end within 35 km of Bandaranaike International Airport (CMB / Katunayake / Negombo / Colombo). Routes located entirely outside this 35 km airport dispatch zone require a Multi-Day Chauffeur Charter or custom dispatch confirmation via WhatsApp (+94 77 405 2202).
-- **Multi-Day Chauffeur Hire (3–14 Consecutive Days, 24h Notice & 160 km Base Zone):** Multi-day daily rates (Economy Compact Hatchback $60/day, Comfort Hybrid Sedan $80/day, Executive KDH Mini-Van $115/day, Grand High-Roof Commuter Van $130/day) run on consecutive calendar days (no skipped middle days or reduced rest-day rates) and include 125 km/day pooled pickup-to-dropoff across your tour (e.g., 375 km for 3 days up to 1,750 km for 14 days). Instant online multi-day checkout requires at least 24 hours advance notice before Day 1 pickup and covers starts/ends within 160 km by road of Katunayake (max 180 km combined repositioning); shorter-notice or remote starts/ends are quoted via WhatsApp (+94 77 405 2202) or email.
-- **Extended Mileage, +10% Local Buffer & Odometer Rule:** Where your mapped route—including an optional return leg to your Day 1 pickup—exceeds tourDays × 125 km, the excess mapped mileage is pre-calculated upfront at your vehicle rate ($0.35/km Compact, $0.40/km Sedan, $0.50/km Executive Mini-Van, $0.55/km Grand Van) into your fixed prepaid fare. Every multi-day booking also includes a complimentary +10% local-driving and odometer courtesy buffer (capped at 100 km). Only unbooked detours exceeding your prepaid km plus courtesy buffer are billed at the same per-km rate, verified via a joint Day 1 and final-day dashboard odometer photo and settled at drop-off.
-- **What Your Charter Fare Includes, Pre-Departure Details & Zero Commission Detours:** Every direct charter fare includes the private air-conditioned vehicle, SLTDA-vetted licensed driver, route fuel for the confirmed itinerary and local buffer, driver meals and driver overnight lodging, Sri Lanka Expressway tolls (E01/E02/E03/E04), and vehicle/airport parking fees. Your assigned driver’s name, WhatsApp number, and vehicle photo are sent at least 24 hours before departure. Forced stops at spice gardens, gem shops, or commission venues are strictly prohibited. Tips are optional.
+- **Point-to-Point Airport Transfers (35 km CMB Dispatch, Notice & Direct Route):** Online point-to-point single-leg bookings must start or end within 35 km of Bandaranaike International Airport (CMB / Katunayake / Negombo / Colombo) and require at least 2 hours advance notice for pickups within 35 km of CMB (4 hours for pickups outside 35 km). Routes located entirely outside the 35 km airport zone, immediate short-notice requests, or bookings more than 12 months ahead require WhatsApp confirmation (+94 77 405 2202). Transfers cover direct point-to-point transport (one 15-minute refreshment stop included); sightseeing detours or extra waiting require prior approval and are billed separately.
+- **Multi-Day Chauffeur Hire (3–14 Consecutive Days, 110 km/Day, 24h Notice & Base Zone):** Multi-day daily rates (Economy Compact Hatchback $60/day, Comfort Hybrid Sedan $80/day, Executive KDH Mini-Van $115/day, Grand High-Roof Commuter Van $130/day) run on consecutive calendar days (no skipped middle days or reduced rest-day rates) and include 110 km/day pooled pickup-to-dropoff across your tour (e.g., 330 km for 3 days up to 1,540 km for 14 days). Instant online multi-day checkout is available up to 12 months ahead, requires at least 24 hours notice before Day 1 pickup, averages = 5 tour days). Other routes are quoted via WhatsApp (+94 77 405 2202) or email.
+- **Extended Mileage, Exact Odometer Limit & Unbooked Remote Drop-Offs:** Where your mapped route—including an optional return leg to your Day 1 pickup—exceeds tourDays × 110 km, the excess mapped mileage is pre-calculated upfront at your vehicle rate ($0.35/km Compact, $0.40/km Sedan, $0.50/km Executive Mini-Van, $0.55/km Grand Van) into your fixed prepaid fare. Your prepaid mileage (tourDays × 110 km or your longer mapped route) is the exact pickup-to-dropoff odometer limit (0% free buffer); any excess km verified via a joint Day 1 and final-day dashboard odometer photo is billed at the same per-km rate at drop-off. Unbooked route changes ending more than 160 km from Katunayake (CMB) require dispatch approval and are billed for both actual odometer excess and the driver’s return-to-Katunayake positioning mileage at the vehicle extra-km rate.
+- **What Your Charter Fare Includes, 12h Duty Window, Pre-Departure Details & Zero Commission Detours:** Every direct charter fare includes the private air-conditioned vehicle, SLTDA-vetted licensed driver, route fuel up to your prepaid km limit, driver meals and driver overnight lodging, Sri Lanka Expressway tolls (E01/E02/E03/E04), and vehicle/airport parking fees. Standard multi-day chauffeur duty covers up to 12 hours per day to preserve driver safety rest (extended late-night/overtime waiting beyond 12 hours is subject to driver availability at $5/hr or LKR 1,500/hr). Your assigned driver’s name, WhatsApp number, and vehicle photo are sent at least 24 hours before departure. Forced stops at spice gardens, gem shops, or commission venues are strictly prohibited. Tips are optional.
 ## 3. 100% Prepaid Checkout, TLS Security & Currency Settlement
 ### TLS / 256-Bit SSL Encrypted Dialog Genie Business IPG
 

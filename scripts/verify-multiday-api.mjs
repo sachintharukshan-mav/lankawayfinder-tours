@@ -1112,7 +1112,7 @@ async function runSuite() {
       assert.equal(data.legs.length, 14);
     });
 
-    await test("4.3 POST /api/create-payment enforces 125 km/day Option 1 extended-route pricing and 409 FARE_UPDATED guard", async () => {
+    await test("4.3 POST /api/create-payment enforces 110 km/day Option 1 extended-route pricing, 0% buffer & 409 FARE_UPDATED guard", async () => {
       const d1 = createInMemoryD1();
       const env = {
         DB: d1,
@@ -1172,13 +1172,13 @@ async function runSuite() {
       assert.equal(tamperedRes.status, 409, "Expected 409 FARE_UPDATED when client omits extended-route fee");
       const tamperedJson = await tamperedRes.json();
       assert.equal(tamperedJson.code, "FARE_UPDATED");
-      assert.equal(tamperedJson.updatedUsd, 439, "5 days * $80 + round((723 - 625) * 0.40) = $439");
+      assert.equal(tamperedJson.updatedUsd, 469, "5 days * $80 + round((723 - 550) * 0.40) = $469");
       assert.equal(tamperedJson.updatedDistanceKm, 723);
 
       const validExtendedPayload = {
         ...buildMultidayPayload({ tourDays: 5, vehicleTier: "compact", passengers: 2, stops: heavyFiveDayStops }),
         roundTripReturnToStart: true,
-        chargeUsd: 334
+        chargeUsd: 361
       };
       const validRes = await createPaymentHandler.onRequestPost({
         request: makeMapsPostRequest("/api/create-payment", validExtendedPayload),
@@ -1187,11 +1187,14 @@ async function runSuite() {
       assert.equal(validRes.status, 200);
       const validJson = await validRes.json();
       const row = await d1.prepare("SELECT * FROM bookings WHERE booking_id = ?").bind(validJson.bookingId).first();
-      assert.equal(row.total_usd, 334, "5 days * $60 + round((723 - 625) * 0.35) = $334");
+      assert.equal(row.total_usd, 361, "5 days * $60 + round((723 - 550) * 0.35) = $361");
       assert.equal(row.distance_km, 723);
       assert.ok(row.special_notes.includes("Verified Route: ~723 km across 5 consecutive days"));
-      assert.ok(row.special_notes.includes("Covers 723 km pickup-to-dropoff + 72 km free local/odometer buffer"));
-      assert.ok(row.special_notes.includes("beyond 795 km billed at $0.35/km"));
+      assert.ok(row.special_notes.includes("Exact 723 km pickup-to-dropoff odometer limit"));
+      assert.ok(row.special_notes.includes("excess beyond 723 km billed at $0.35/km"));
+      assert.ok(!row.special_notes.includes("free local/odometer buffer"), "0% free buffer must not promise free buffer km");
+      assert.ok(row.special_notes.includes("Standard duty up to 12h/day"));
+      assert.ok(row.special_notes.includes("Unbooked drop-offs >160 km from Katunayake"));
       assert.ok(row.special_notes.includes("at least 24h before departure"));
       assert.ok(row.special_notes.includes("vehicle parking charges"));
 
@@ -1236,13 +1239,13 @@ async function runSuite() {
       assert.equal(coldRes.status, 409, "Cold cache miss must still enforce 409 FARE_UPDATED");
       const coldJson = await coldRes.json();
       assert.equal(coldJson.updatedDistanceKm, 750);
-      assert.equal(coldJson.updatedUsd, 450, "5 * $80 + round((750 - 625) * 0.40) = $450");
+      assert.equal(coldJson.updatedUsd, 480, "5 * $80 + round((750 - 550) * 0.40) = $480");
 
       const warmAgainRes = await createPaymentHandler.onRequestPost({
         request: makeMapsPostRequest("/api/create-payment", {
           ...buildMultidayPayload({ tourDays: 5, vehicleTier: "sedan", passengers: 2, stops: coldFiveDayStops }),
           roundTripReturnToStart: false,
-          chargeUsd: 450
+          chargeUsd: 480
         }),
         env: coldEnv
       });
@@ -1373,7 +1376,7 @@ async function runSuite() {
         ...buildMultidayPayload({ tourDays: 3, vehicleTier: "sedan", passengers: 2, stops: overnightStops }),
         roundTripReturnToStart: true,
         multidayPickup: pickupStop,
-        chargeUsd: 256
+        chargeUsd: 274
       };
       const validRes = await createPaymentHandler.onRequestPost({
         request: makeMapsPostRequest("/api/create-payment", validPayload),
@@ -1385,7 +1388,7 @@ async function runSuite() {
       assert.equal(row.origin_name, "Bandaranaike Int'l Airport (CMB)");
       assert.equal(row.dest_name, "Kandy Tooth Relic");
       assert.equal(row.distance_km, 415);
-      assert.equal(row.total_usd, 256, "3 days * $80 + round((415 - 375) * 0.40) = $256");
+      assert.equal(row.total_usd, 274, "3 days * $80 + round((415 - 330) * 0.40) = $274");
       assert.equal(
         row.waypoint_label,
         "3-Day Circuit (Round Trip): CMB Airport -> Colombo City -> Sigiriya Lion Rock -> Kandy Tooth Relic -> CMB Airport"
@@ -1554,8 +1557,19 @@ async function runSuite() {
       });
       assert.equal(badSeatRes.status, 400, "Oversized childSeat (> 80 chars) must fail validation");
 
+      // Over-capacity luggage must be rejected with 400 LUGGAGE_EXCEEDS_CAPACITY (4 large suitcases > Sedan maxBags 3)
+      const overCapLuggageRes = await createPaymentHandler.onRequestPost({
+        request: makeMapsPostRequest("/api/create-payment", {
+          ...buildMultidayPayload({ tourDays: 4, vehicleTier: "sedan", passengers: 2 }),
+          luggageCount: 4
+        }),
+        env
+      });
+      assert.equal(overCapLuggageRes.status, 400, "4 large suitcases in Sedan (maxBags=3) must return 400");
+      assert.equal((await overCapLuggageRes.json()).code, "LUGGAGE_EXCEEDS_CAPACITY");
+
       const body = {
-        ...buildMultidayPayload({ tourDays: 4, vehicleTier: "sedan", passengers: 2 }),
+        ...buildMultidayPayload({ tourDays: 4, vehicleTier: "minivan", passengers: 2 }),
         multidayPickup: {
           name: "Bandaranaike Int'l Airport (CMB)",
           shortLabel: "CMB Airport",
@@ -1571,7 +1585,7 @@ async function runSuite() {
         request: makeMapsPostRequest("/api/create-payment", body),
         env
       });
-      assert.equal(okRes.status, 200, "Valid multi-day logistics booking must succeed even above advisory trunk size");
+      assert.equal(okRes.status, 200, "Valid multi-day logistics booking within vehicle luggage capacity must succeed");
       const okJson = await okRes.json();
 
       const row = await d1.prepare("SELECT * FROM bookings WHERE booking_id = ?").bind(okJson.bookingId).first();
@@ -2088,7 +2102,7 @@ async function runSuite() {
       assert.equal(stDeclinedJson.booking.status, "DECLINED");
     });
 
-    await test("4.11 Multi-day 24h lead time, 160km/180km Katunayake base-zone guard & 100km buffer cap (transfer untouched)", async () => {
+    await test("4.11 Multi-day 24h lead time, 160km/180km base-zone, 3-4d remote one-way guard & 0% buffer", async () => {
       const db = createInMemoryD1();
       const env = {
         DB: db,
@@ -2141,7 +2155,8 @@ async function runSuite() {
       const soonMdJson = await soonMdRes.json();
       assert.equal(soonMdJson.code, "SHORT_NOTICE_MULTIDAY");
 
-      // 2) Point-to-point Transfer pickup 2h ahead MUST still succeed (transfer untouched!)
+      // 2) Point-to-point Transfer pickup 2.5h ahead near CMB MUST succeed (near transfer min = 2h)
+      const nearTransferParts = formatColomboParts(Date.now() + 2.5 * 3600000);
       const soonTransferRes = await createPaymentHandler.onRequestPost({
         request: makeMapsPostRequest("/api/create-payment", {
           tripMode: "transfer",
@@ -2160,13 +2175,13 @@ async function runSuite() {
           customerName: "Test Traveler",
           customerEmail: "traveler@example.com",
           customerPhone: "+94771234567",
-          pickupDate: soonParts.date,
-          pickupTime: soonParts.time,
+          pickupDate: nearTransferParts.date,
+          pickupTime: nearTransferParts.time,
           flightNumber: "UL504"
         }),
         env
       });
-      assert.equal(soonTransferRes.status, 200, "Transfer pickup 2h ahead must remain allowed");
+      assert.equal(soonTransferRes.status, 200, "Near-CMB Transfer pickup 2.5h ahead must remain allowed");
 
       // 3) Multi-day one-way ending in Ella (208 km road / 133 km straight-line) -> 400 OUTSIDE_MULTIDAY_BASE_ZONE
       const ellaOneWayRes = await createPaymentHandler.onRequestPost({
@@ -2246,8 +2261,8 @@ async function runSuite() {
       assert.equal(galleLoopRes.status, 400, "Double-remote Galle -> Galle (304 km combined) must return 400");
       assert.equal((await galleLoopRes.json()).code, "OUTSIDE_MULTIDAY_BASE_ZONE");
 
-      // 6) Allowed single-end & CMB round-trip circuits: CMB -> Galle (0+152), Sigiriya -> CMB (148+0), CMB -> Ella -> Yala -> Trincomalee -> CMB (0+0)
-      const cmbGalleRes = await createPaymentHandler.onRequestPost({
+      // 6) Short 3-4 day one-ways at 121-160 km (Galle 152 km, Sigiriya 148 km) MUST return 400 REMOTE_SHORT_ONEWAY_MULTIDAY
+      const shortCmbGalleRes = await createPaymentHandler.onRequestPost({
         request: makeMapsPostRequest("/api/create-payment", {
           ...buildMultidayPayload({
             tourDays: 4,
@@ -2263,9 +2278,10 @@ async function runSuite() {
         }),
         env
       });
-      assert.equal(cmbGalleRes.status, 200, "CMB -> Galle one-way (152 km) must succeed");
+      assert.equal(shortCmbGalleRes.status, 400, "4-day CMB -> Galle one-way (152 km) must return 400");
+      assert.equal((await shortCmbGalleRes.json()).code, "REMOTE_SHORT_ONEWAY_MULTIDAY");
 
-      const sigiriyaCmbRes = await createPaymentHandler.onRequestPost({
+      const shortSigiriyaCmbRes = await createPaymentHandler.onRequestPost({
         request: makeMapsPostRequest("/api/create-payment", {
           ...buildMultidayPayload({
             tourDays: 3,
@@ -2280,9 +2296,66 @@ async function runSuite() {
         }),
         env
       });
-      assert.equal(sigiriyaCmbRes.status, 200, "Sigiriya -> CMB one-way (148 km) must succeed");
+      assert.equal(shortSigiriyaCmbRes.status, 400, "3-day Sigiriya -> CMB one-way (148 km) must return 400");
+      assert.equal((await shortSigiriyaCmbRes.json()).code, "REMOTE_SHORT_ONEWAY_MULTIDAY");
 
-      // 7) 10-day CMB round-trip through remote stops (Ella, Yala, Trincomalee) succeeds AND caps courtesy buffer at +100 km
+      // 7) 5-day CMB -> Galle (152 km), 5-day Sigiriya -> CMB (148 km), and 3-day CMB -> Kandy (114 km <= 120) MUST succeed
+      const fiveDayCmbGalleRes = await createPaymentHandler.onRequestPost({
+        request: makeMapsPostRequest("/api/create-payment", {
+          ...buildMultidayPayload({
+            tourDays: 5,
+            vehicleTier: "sedan",
+            stops: [
+              { name: "Bandaranaike Int'l Airport (CMB)", lat: 7.1808, lng: 79.8841 },
+              { name: "Sigiriya", lat: 7.9570, lng: 80.7603 },
+              { name: "Kandy", lat: 7.2906, lng: 80.6337 },
+              { name: "Bentota", lat: 6.4213, lng: 79.9951 },
+              { name: "Galle Dutch Fort", lat: 6.0269, lng: 80.2170 }
+            ]
+          }),
+          roundTripReturnToStart: false
+        }),
+        env
+      });
+      assert.equal(fiveDayCmbGalleRes.status, 200, "5-day CMB -> Galle one-way (152 km) must succeed");
+
+      const fiveDaySigiriyaCmbRes = await createPaymentHandler.onRequestPost({
+        request: makeMapsPostRequest("/api/create-payment", {
+          ...buildMultidayPayload({
+            tourDays: 5,
+            vehicleTier: "sedan",
+            stops: [
+              { name: "Sigiriya Lion Rock", lat: 7.9570, lng: 80.7603 },
+              { name: "Kandy", lat: 7.2906, lng: 80.6337 },
+              { name: "Nuwara Eliya", lat: 6.9497, lng: 80.7891 },
+              { name: "Colombo", lat: 6.9271, lng: 79.8612 },
+              { name: "Bandaranaike Int'l Airport (CMB)", lat: 7.1808, lng: 79.8841 }
+            ]
+          }),
+          roundTripReturnToStart: false
+        }),
+        env
+      });
+      assert.equal(fiveDaySigiriyaCmbRes.status, 200, "5-day Sigiriya -> CMB one-way (148 km) must succeed");
+
+      const threeDayCmbKandyRes = await createPaymentHandler.onRequestPost({
+        request: makeMapsPostRequest("/api/create-payment", {
+          ...buildMultidayPayload({
+            tourDays: 3,
+            vehicleTier: "sedan",
+            stops: [
+              { name: "Bandaranaike Int'l Airport (CMB)", lat: 7.1808, lng: 79.8841 },
+              { name: "Pinnawala", lat: 7.3005, lng: 80.3872 },
+              { name: "Kandy", lat: 7.2906, lng: 80.6337 }
+            ]
+          }),
+          roundTripReturnToStart: false
+        }),
+        env
+      });
+      assert.equal(threeDayCmbKandyRes.status, 200, "3-day CMB -> Kandy one-way (114 km <= 120 km) must succeed");
+
+      // 8) 10-day CMB round-trip through remote stops succeeds with 0% free buffer, 12h duty & remote-drop clauses
       const tenDayStops = [
         { name: "Bandaranaike Int'l Airport (CMB)", lat: 7.1808, lng: 79.8841 },
         { name: "Sigiriya", lat: 7.9570, lng: 80.7603 },
@@ -2306,10 +2379,256 @@ async function runSuite() {
       const tenDayJson = await tenDayRes.json();
       const tenDayRow = await db.prepare("SELECT special_notes FROM bookings WHERE booking_id = ?").bind(tenDayJson.bookingId).first();
       assert.ok(
-        tenDayRow.special_notes.includes("+100 km free local/odometer buffer"),
-        `10-day tour must cap free buffer at +100 km (got: ${tenDayRow.special_notes.slice(0, 260)})`
+        !tenDayRow.special_notes.includes("free local/odometer buffer"),
+        "0% buffer voucher must never promise free buffer km"
       );
+      assert.ok(tenDayRow.special_notes.includes("pickup-to-dropoff odometer limit"));
+      assert.ok(tenDayRow.special_notes.includes("Standard duty up to 12h/day"));
+      assert.ok(tenDayRow.special_notes.includes("Unbooked drop-offs >160 km from Katunayake"));
       assert.ok(tenDayRow.special_notes.includes("$0.50/km"), "Minivan voucher must state $0.50/km extra rate");
+    });
+
+    await test("4.12 Anti-exploit suite: transfer 2h/4h notice, luggage cap, 12-month horizon, required stops, haversine floor & >250 km/day cap", async () => {
+      const db = createInMemoryD1();
+      const env = {
+        DB: db,
+        GENIE_ENV: "sandbox",
+        GENIE_API_KEY: "test-key",
+        BOOKING_TOKEN_SECRET: TEST_TOKEN_SECRET,
+        SITE_ORIGIN: ORIGIN
+      };
+
+      const formatColomboParts = (ms) => {
+        const parts = new Intl.DateTimeFormat("en-CA", {
+          timeZone: "Asia/Colombo",
+          year: "numeric",
+          month: "2-digit",
+          day: "2-digit",
+          hour: "2-digit",
+          minute: "2-digit",
+          hour12: false
+        }).formatToParts(new Date(ms));
+        const m = {};
+        for (const p of parts) m[p.type] = p.value;
+        const hh = m.hour === "24" ? "00" : m.hour;
+        return { date: `${m.year}-${m.month}-${m.day}`, time: `${hh}:${m.minute}` };
+      };
+
+      globalThis.fetch = async (url) => {
+        const u = String(url);
+        if (u.includes("geniebiz.lk")) {
+          return new Response(
+            JSON.stringify({ id: "TX-EXPLOIT-1", url: "https://sandbox.geniebiz.lk/pay/exploit-1" }),
+            { status: 200, headers: { "Content-Type": "application/json" } }
+          );
+        }
+        throw new Error(`Unexpected fetch during Test 4.12: ${u}`);
+      };
+
+      // 1) Transfer < 2h near CMB -> 400 SHORT_NOTICE_TRANSFER (requiredLeadHours: 2)
+      const oneHourParts = formatColomboParts(Date.now() + 1 * 3600000);
+      const nearTooSoonRes = await createPaymentHandler.onRequestPost({
+        request: makeMapsPostRequest("/api/create-payment", {
+          tripMode: "transfer",
+          originKey: "cmb-airport",
+          originName: "Bandaranaike Int'l Airport (CMB)",
+          destName: "Kandy City Centre",
+          pickupLat: 7.1808,
+          pickupLng: 79.8841,
+          destLat: 7.2906,
+          destLng: 80.6337,
+          distanceKm: 114,
+          vehicleTier: "sedan",
+          passengers: 2,
+          bags: 2,
+          customerName: "Short Notice Near",
+          customerEmail: "near@example.com",
+          customerPhone: "+94771234567",
+          pickupDate: oneHourParts.date,
+          pickupTime: oneHourParts.time
+        }),
+        env
+      });
+      assert.equal(nearTooSoonRes.status, 400, "Near-CMB transfer 1h ahead must return 400");
+      const nearTooSoonJson = await nearTooSoonRes.json();
+      assert.equal(nearTooSoonJson.code, "SHORT_NOTICE_TRANSFER");
+      assert.equal(nearTooSoonJson.requiredLeadHours, 2);
+
+      // 2) Transfer picking up OUTSIDE 35 km (Kandy -> CMB): 2.5h ahead -> 400 (needs 4h); 5h ahead -> 200
+      const twoHalfHours = formatColomboParts(Date.now() + 2.5 * 3600000);
+      const remoteTooSoonRes = await createPaymentHandler.onRequestPost({
+        request: makeMapsPostRequest("/api/create-payment", {
+          tripMode: "transfer",
+          originKey: "",
+          originName: "Kandy City Centre",
+          destKey: "cmb-airport",
+          destName: "Bandaranaike Int'l Airport (CMB)",
+          pickupLat: 7.2906,
+          pickupLng: 80.6337,
+          destLat: 7.1808,
+          destLng: 79.8841,
+          distanceKm: 114,
+          vehicleTier: "sedan",
+          passengers: 2,
+          bags: 2,
+          customerName: "Short Notice Remote",
+          customerEmail: "remote@example.com",
+          customerPhone: "+94771234567",
+          pickupDate: twoHalfHours.date,
+          pickupTime: twoHalfHours.time
+        }),
+        env
+      });
+      assert.equal(remoteTooSoonRes.status, 400, "Kandy -> CMB transfer 2.5h ahead must return 400 (requires 4h)");
+      const remoteTooSoonJson = await remoteTooSoonRes.json();
+      assert.equal(remoteTooSoonJson.code, "SHORT_NOTICE_TRANSFER");
+      assert.equal(remoteTooSoonJson.requiredLeadHours, 4);
+
+      const fiveHours = formatColomboParts(Date.now() + 5 * 3600000);
+      const remoteOkRes = await createPaymentHandler.onRequestPost({
+        request: makeMapsPostRequest("/api/create-payment", {
+          tripMode: "transfer",
+          originKey: "",
+          originName: "Kandy City Centre",
+          destKey: "cmb-airport",
+          destName: "Bandaranaike Int'l Airport (CMB)",
+          pickupLat: 7.2906,
+          pickupLng: 80.6337,
+          destLat: 7.1808,
+          destLng: 79.8841,
+          distanceKm: 114,
+          vehicleTier: "sedan",
+          passengers: 2,
+          bags: 2,
+          customerName: "Ok Notice Remote",
+          customerEmail: "remoteok@example.com",
+          customerPhone: "+94771234567",
+          pickupDate: fiveHours.date,
+          pickupTime: fiveHours.time
+        }),
+        env
+      });
+      assert.equal(remoteOkRes.status, 200, "Kandy -> CMB transfer 5h ahead must succeed");
+
+      // 3) Luggage capacity enforcement across Compact (max 2), Sedan (max 3), Transfer bags
+      const compact3BagsRes = await createPaymentHandler.onRequestPost({
+        request: makeMapsPostRequest("/api/create-payment", {
+          ...buildMultidayPayload({ tourDays: 4, vehicleTier: "compact", passengers: 2 }),
+          luggageCount: 3
+        }),
+        env
+      });
+      assert.equal(compact3BagsRes.status, 400, "3 suitcases in Compact (maxBags=2) must fail");
+      assert.equal((await compact3BagsRes.json()).code, "LUGGAGE_EXCEEDS_CAPACITY");
+
+      const transferOverBagsRes = await createPaymentHandler.onRequestPost({
+        request: makeMapsPostRequest("/api/create-payment", {
+          tripMode: "transfer",
+          originKey: "cmb-airport",
+          originName: "Bandaranaike Int'l Airport (CMB)",
+          destName: "Kandy City Centre",
+          pickupLat: 7.1808,
+          pickupLng: 79.8841,
+          destLat: 7.2906,
+          destLng: 80.6337,
+          distanceKm: 114,
+          vehicleTier: "sedan",
+          passengers: 2,
+          bags: 4,
+          customerName: "Heavy Bags",
+          customerEmail: "bags@example.com",
+          customerPhone: "+94771234567",
+          pickupDate: fiveHours.date,
+          pickupTime: fiveHours.time
+        }),
+        env
+      });
+      assert.equal(transferOverBagsRes.status, 400, "4 suitcases in Sedan transfer must fail");
+      assert.equal((await transferOverBagsRes.json()).code, "LUGGAGE_EXCEEDS_CAPACITY");
+
+      // 4) 12-month (365d) max booking horizon enforced on both Multiday & Transfer
+      const tooFarDate = getColomboDateOffset(370);
+      const mdTooFarRes = await createPaymentHandler.onRequestPost({
+        request: makeMapsPostRequest("/api/create-payment", {
+          ...buildMultidayPayload({ tourDays: 4, startOffset: 370, vehicleTier: "sedan" }),
+          pickupDate: tooFarDate
+        }),
+        env
+      });
+      assert.equal(mdTooFarRes.status, 400, "Multi-day booking 370 days ahead must return 400");
+      assert.equal((await mdTooFarRes.json()).code, "BOOKING_TOO_FAR_AHEAD");
+
+      const tfTooFarRes = await createPaymentHandler.onRequestPost({
+        request: makeMapsPostRequest("/api/create-payment", {
+          tripMode: "transfer",
+          originKey: "cmb-airport",
+          originName: "Bandaranaike Int'l Airport (CMB)",
+          destName: "Kandy",
+          pickupLat: 7.1808,
+          pickupLng: 79.8841,
+          destLat: 7.2906,
+          destLng: 80.6337,
+          distanceKm: 114,
+          vehicleTier: "sedan",
+          passengers: 2,
+          bags: 2,
+          customerName: "Far Future",
+          customerEmail: "future@example.com",
+          customerPhone: "+94771234567",
+          pickupDate: tooFarDate,
+          pickupTime: "10:00"
+        }),
+        env
+      });
+      assert.equal(tfTooFarRes.status, 400, "Transfer booking 370 days ahead must return 400");
+      assert.equal((await tfTooFarRes.json()).code, "BOOKING_TOO_FAR_AHEAD");
+
+      // 5) Missing multidayStops MUST be rejected with 400 (cannot bypass base-zone or distance check)
+      const missingStopsPayload = buildMultidayPayload({ tourDays: 4, vehicleTier: "sedan" });
+      delete missingStopsPayload.multidayStops;
+      const missingStopsRes = await createPaymentHandler.onRequestPost({
+        request: makeMapsPostRequest("/api/create-payment", missingStopsPayload),
+        env
+      });
+      assert.equal(missingStopsRes.status, 400, "Omitting multidayStops on multiday checkout must return 400");
+
+      // 6) Haversine distance floor (x1.25) when Google Maps key is unset & client passes distanceKm: 0
+      const offlineLongStops = [
+        { name: "Bandaranaike Int'l Airport (CMB)", lat: 7.1808, lng: 79.8841 },
+        { name: "Trincomalee", lat: 8.5874, lng: 81.2152 },
+        { name: "Ella", lat: 6.8667, lng: 81.0466 },
+        { name: "Galle", lat: 6.0269, lng: 80.2170 }
+      ];
+      const floorRes = await createPaymentHandler.onRequestPost({
+        request: makeMapsPostRequest("/api/create-payment", {
+          ...buildMultidayPayload({ tourDays: 4, vehicleTier: "sedan", stops: offlineLongStops }),
+          roundTripReturnToStart: true,
+          distanceKm: 0,
+          chargeUsd: 320
+        }),
+        env
+      });
+      assert.equal(floorRes.status, 409, "Offline haversine floor must catch tampered $320 fare on long 4-day loop");
+      const floorJson = await floorRes.json();
+      assert.equal(floorJson.code, "FARE_UPDATED");
+      assert.ok(floorJson.updatedDistanceKm > 600, `Expected haversine floor > 600 km, got ${floorJson.updatedDistanceKm}`);
+      assert.ok(floorJson.updatedUsd > 380, `Expected updated fare > $380, got $${floorJson.updatedUsd}`);
+
+      // 7) Marathon route > 250 km/day average MUST be rejected with 400 MARATHON_ROUTE_MULTIDAY
+      const marathonStops = [
+        { name: "Bandaranaike Int'l Airport (CMB)", lat: 7.1808, lng: 79.8841 },
+        { name: "Jaffna", lat: 9.6615, lng: 80.0255 },
+        { name: "Trincomalee", lat: 8.5874, lng: 81.2152 }
+      ];
+      const marathonRes = await createPaymentHandler.onRequestPost({
+        request: makeMapsPostRequest("/api/create-payment", {
+          ...buildMultidayPayload({ tourDays: 3, vehicleTier: "sedan", stops: marathonStops }),
+          roundTripReturnToStart: true
+        }),
+        env
+      });
+      assert.equal(marathonRes.status, 400, "3-day Jaffna+Trincomalee loop (> 250 km/day) must return 400");
+      assert.equal((await marathonRes.json()).code, "MARATHON_ROUTE_MULTIDAY");
     });
   } finally {
     globalThis.fetch = originalFetch;

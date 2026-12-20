@@ -64,20 +64,20 @@ export const termsContent: Record<SupportedLanguage, TermsCopy> = {
     s2Title: '2. Transfer Zones, Multi-Day Mileage & Upfront Fixed Pricing',
     s2Bullets: [
       {
-        label: 'Point-to-Point Airport Transfers (35 km CMB Dispatch Rule):',
-        body: 'Online point-to-point single-leg bookings must start or end within 35 km of Bandaranaike International Airport (CMB / Katunayake / Negombo / Colombo). Routes located entirely outside this 35 km airport dispatch zone require a Multi-Day Chauffeur Charter or custom dispatch confirmation via WhatsApp (+94 77 405 2202).',
+        label: 'Point-to-Point Airport Transfers (35 km CMB Dispatch, Notice & Direct Route):',
+        body: 'Online point-to-point single-leg bookings must start or end within 35 km of Bandaranaike International Airport (CMB / Katunayake / Negombo / Colombo) and require at least 2 hours advance notice for pickups within 35 km of CMB (4 hours for pickups outside 35 km). Routes located entirely outside the 35 km airport zone, immediate short-notice requests, or bookings more than 12 months ahead require WhatsApp confirmation (+94 77 405 2202). Transfers cover direct point-to-point transport (one 15-minute refreshment stop included); sightseeing detours or extra waiting require prior approval and are billed separately.',
       },
       {
-        label: 'Multi-Day Chauffeur Hire (3–14 Consecutive Days, 24h Notice & 160 km Base Zone):',
-        body: 'Multi-day daily rates (Economy Compact Hatchback $60/day, Comfort Hybrid Sedan $80/day, Executive KDH Mini-Van $115/day, Grand High-Roof Commuter Van $130/day) run on consecutive calendar days (no skipped middle days or reduced rest-day rates) and include 125 km/day pooled pickup-to-dropoff across your tour (e.g., 375 km for 3 days up to 1,750 km for 14 days). Instant online multi-day checkout requires at least 24 hours advance notice before Day 1 pickup and covers starts/ends within 160 km by road of Katunayake (max 180 km combined repositioning); shorter-notice or remote starts/ends are quoted via WhatsApp (+94 77 405 2202) or email.',
+        label: 'Multi-Day Chauffeur Hire (3–14 Consecutive Days, 110 km/Day, 24h Notice & Base Zone):',
+        body: 'Multi-day daily rates (Economy Compact Hatchback $60/day, Comfort Hybrid Sedan $80/day, Executive KDH Mini-Van $115/day, Grand High-Roof Commuter Van $130/day) run on consecutive calendar days (no skipped middle days or reduced rest-day rates) and include 110 km/day pooled pickup-to-dropoff across your tour (e.g., 330 km for 3 days up to 1,540 km for 14 days). Instant online multi-day checkout is available up to 12 months ahead, requires at least 24 hours notice before Day 1 pickup, averages <= 250 km/day for driver safety, and covers starts/ends within 160 km by road of Katunayake (max 180 km combined; one-way ends 121–160 km from Katunayake such as Galle or Sigiriya require >= 5 tour days). Other routes are quoted via WhatsApp (+94 77 405 2202) or email.',
       },
       {
-        label: 'Extended Mileage, +10% Local Buffer & Odometer Rule:',
-        body: 'Where your mapped route—including an optional return leg to your Day 1 pickup—exceeds tourDays × 125 km, the excess mapped mileage is pre-calculated upfront at your vehicle rate ($0.35/km Compact, $0.40/km Sedan, $0.50/km Executive Mini-Van, $0.55/km Grand Van) into your fixed prepaid fare. Every multi-day booking also includes a complimentary +10% local-driving and odometer courtesy buffer (capped at 100 km). Only unbooked detours exceeding your prepaid km plus courtesy buffer are billed at the same per-km rate, verified via a joint Day 1 and final-day dashboard odometer photo and settled at drop-off.',
+        label: 'Extended Mileage, Exact Odometer Limit & Unbooked Remote Drop-Offs:',
+        body: 'Where your mapped route—including an optional return leg to your Day 1 pickup—exceeds tourDays × 110 km, the excess mapped mileage is pre-calculated upfront at your vehicle rate ($0.35/km Compact, $0.40/km Sedan, $0.50/km Executive Mini-Van, $0.55/km Grand Van) into your fixed prepaid fare. Your prepaid mileage (tourDays × 110 km or your longer mapped route) is the exact pickup-to-dropoff odometer limit (0% free buffer); any excess km verified via a joint Day 1 and final-day dashboard odometer photo is billed at the same per-km rate at drop-off. Unbooked route changes ending more than 160 km from Katunayake (CMB) require dispatch approval and are billed for both actual odometer excess and the driver’s return-to-Katunayake positioning mileage at the vehicle extra-km rate.',
       },
       {
-        label: 'What Your Charter Fare Includes, Pre-Departure Details & Zero Commission Detours:',
-        body: 'Every direct charter fare includes the private air-conditioned vehicle, SLTDA-vetted licensed driver, route fuel for the confirmed itinerary and local buffer, driver meals and driver overnight lodging, Sri Lanka Expressway tolls (E01/E02/E03/E04), and vehicle/airport parking fees. Your assigned driver’s name, WhatsApp number, and vehicle photo are sent at least 24 hours before departure. Forced stops at spice gardens, gem shops, or commission venues are strictly prohibited. Tips are optional.',
+        label: 'What Your Charter Fare Includes, 12h Duty Window, Pre-Departure Details & Zero Commission Detours:',
+        body: 'Every direct charter fare includes the private air-conditioned vehicle, SLTDA-vetted licensed driver, route fuel up to your prepaid km limit, driver meals and driver overnight lodging, Sri Lanka Expressway tolls (E01/E02/E03/E04), and vehicle/airport parking fees. Standard multi-day chauffeur duty covers up to 12 hours per day to preserve driver safety rest (extended late-night/overtime waiting beyond 12 hours is subject to driver availability at $5/hr or LKR 1,500/hr). Your assigned driver’s name, WhatsApp number, and vehicle photo are sent at least 24 hours before departure. Forced stops at spice gardens, gem shops, or commission venues are strictly prohibited. Tips are optional.',
       },
     ],
     s3Title: '3. 100% Prepaid Checkout, TLS Security & Currency Settlement',
@@ -164,12 +164,12 @@ export const termsContent: Record<SupportedLanguage, TermsCopy> = {
         body: 'Einzelne Online-Punkt-zu-Punkt-Transfers müssen innerhalb von 35 km um den Bandaranaike International Airport (CMB / Katunayake / Negombo / Colombo) beginnen oder enden. Fahrten komplett außerhalb dieser 35-km-Zone erfordern eine mehrtägige Chauffeur-Miete oder individuelle Abstimmung per WhatsApp (+94 77 405 2202).',
       },
       {
-        label: 'Mehrtägige Rundreisen (3–14 Tage & 125 km/Tag inklusive):',
-        body: 'Unsere Tagessätze (Economy Compact 60 $/Tag, Comfort Hybrid Sedan 80 $/Tag, Executive KDH Mini-Van 115 $/Tag, Grand High-Roof Van 130 $/Tag) enthalten durchschnittlich 125 km pro Reisetag über die gesamte Reisedauer (z. B. 375 km bei 3 Tagen bis 1.750 km bei 14 Tagen).',
+        label: 'Mehrtägige Rundreisen (3–14 Tage & 110 km/Tag inklusive):',
+        body: 'Unsere Tagessätze (Economy Compact 60 $/Tag, Comfort Hybrid Sedan 80 $/Tag, Executive KDH Mini-Van 115 $/Tag, Grand High-Roof Van 130 $/Tag) enthalten durchschnittlich 110 km pro Reisetag über die gesamte Reisedauer (z. B. 330 km bei 3 Tagen bis 1.540 km bei 14 Tagen).',
       },
       {
         label: 'Vorab berechnete Mehrkilometer:',
-        body: 'Überschreitet Ihre geprüfte Straßenroute (inkl. optionaler Rückfahrt zum Abholort von Tag 1) das Freikontingent von Reisetage × 125 km, werden Mehrkilometer automatisch vorab zum Festpreis der Fahrzeugklasse berechnet (0,35 $/km Compact, 0,40 $/km Sedan, 0,50 $/km Mini-Van, 0,55 $/km Grand Van) und vor Zahlung fixiert.',
+        body: 'Überschreitet Ihre geprüfte Straßenroute (inkl. optionaler Rückfahrt zum Abholort von Tag 1) das Freikontingent von Reisetage × 110 km, werden Mehrkilometer automatisch vorab zum Festpreis der Fahrzeugklasse berechnet (0,35 $/km Compact, 0,40 $/km Sedan, 0,50 $/km Mini-Van, 0,55 $/km Grand Van) und vor Zahlung fixiert.',
       },
       {
         label: 'Inklusivleistungen & Verbot von Zwangsstopps:',
@@ -260,12 +260,12 @@ export const termsContent: Record<SupportedLanguage, TermsCopy> = {
         body: 'Tout transfert simple réservé en ligne doit partir de ou arriver dans un rayon de 35 km autour de l’aéroport international Bandaranaike (CMB / Katunayake / Negombo / Colombo). Les trajets entièrement situés hors de cette zone nécessitent une formule Multi-Jours ou une confirmation via WhatsApp (+94 77 405 2202).',
       },
       {
-        label: 'Circuits Multi-Jours (3–14 jours & 125 km/jour inclus) :',
-        body: 'Les tarifs journaliers (Compact Économique 60 $/j, Berline Hybride Confort 80 $/j, Mini-Van Exécutif KDH 115 $/j, Grand Van Toit Haut 130 $/j) incluent un forfait moyen de 125 km par jour sur la durée totale du circuit (de 375 km pour 3 jours à 1 750 km pour 14 jours).',
+        label: 'Circuits Multi-Jours (3–14 jours & 110 km/jour inclus) :',
+        body: 'Les tarifs journaliers (Compact Économique 60 $/j, Berline Hybride Confort 80 $/j, Mini-Van Exécutif KDH 115 $/j, Grand Van Toit Haut 130 $/j) incluent un forfait moyen de 110 km par jour sur la durée totale du circuit (de 330 km pour 3 jours à 1 540 km pour 14 jours).',
       },
       {
         label: 'Calcul transparent des kilomètres supplémentaires :',
-        body: 'Si votre itinéraire vérifié (incluant un éventuel retour au point de départ du Jour 1) dépasse jours × 125 km, le kilométrage excédentaire est calculé à l’avance selon le tarif de votre véhicule (0,35 $/km Compact, 0,40 $/km Berline, 0,50 $/km Mini-Van, 0,55 $/km Grand Van) et verrouillé avant paiement.',
+        body: 'Si votre itinéraire vérifié (incluant un éventuel retour au point de départ du Jour 1) dépasse jours × 110 km, le kilométrage excédentaire est calculé à l’avance selon le tarif de votre véhicule (0,35 $/km Compact, 0,40 $/km Berline, 0,50 $/km Mini-Van, 0,55 $/km Grand Van) et verrouillé avant paiement.',
       },
       {
         label: 'Prestations incluses & interdiction des arrêts commerciaux forcés :',
@@ -356,12 +356,12 @@ export const termsContent: Record<SupportedLanguage, TermsCopy> = {
         body: 'Разовый онлайн-трансфер должен начинаться или заканчиваться в радиусе 35 км от международного аэропорта Бандаранаике (CMB / Катунаяке / Негомбо / Коломбо). Поездки полностью за пределами зоны 35 км оформляются как аренда на несколько дней или по согласованию через WhatsApp (+94 77 405 2202).',
       },
       {
-        label: 'Аренда на несколько дней (3–14 дней и 125 км/день в стоимости):',
-        body: 'Суточные тарифы (Economy Compact $60/день, Comfort Hybrid Sedan $80/день, Executive KDH Mini-Van $115/день, Grand High-Roof Van $130/день) включают в среднем 125 км пробега в сутки суммарно за весь маршрут (от 375 км за 3 дня до 1 750 км за 14 дней).',
+        label: 'Аренда на несколько дней (3–14 дней и 110 км/день в стоимости):',
+        body: 'Суточные тарифы (Economy Compact $60/день, Comfort Hybrid Sedan $80/день, Executive KDH Mini-Van $115/день, Grand High-Roof Van $130/день) включают в среднем 110 км пробега в сутки суммарно за весь маршрут (от 330 км за 3 дня до 1 540 км за 14 дней).',
       },
       {
         label: 'Предварительный расчет сверхлимитного пробега:',
-        body: 'Если подтвержденный дорожный маршрут (включая опциональный возврат к точке старта Дня 1) превышает лимит «дни × 125 км», дополнительный километраж заранее рассчитывается по тарифу категории авто ($0.35/км Compact, $0.40/км Sedan, $0.50/км Mini-Van, $0.55/км Grand Van) и сразу фиксируется в цене до оплаты.',
+        body: 'Если подтвержденный дорожный маршрут (включая опциональный возврат к точке старта Дня 1) превышает лимит «дни × 110 км», дополнительный километраж заранее рассчитывается по тарифу категории авто ($0.35/км Compact, $0.40/км Sedan, $0.50/км Mini-Van, $0.55/км Grand Van) и сразу фиксируется в цене до оплаты.',
       },
       {
         label: 'Что включено в цену и запрет на навязанный шопинг:',
@@ -452,12 +452,12 @@ export const termsContent: Record<SupportedLanguage, TermsCopy> = {
         body: 'I trasferimenti singoli online devono avere origine o destinazione entro 35 km dall’Aeroporto Internazionale Bandaranaike (CMB / Katunayake / Negombo / Colombo). Tratte esterne a tale raggio richiedono il Noleggio Plurigiornaliero o conferma WhatsApp (+94 77 405 2202).',
       },
       {
-        label: 'Itinerari Plurigiornalieri (3–14 giorni e 125 km/giorno inclusi):',
-        body: 'Le tariffe giornaliere (Economy Compact 60 $/gg, Comfort Hybrid Sedan 80 $/gg, Executive KDH Mini-Van 115 $/gg, Grand High-Roof Van 130 $/gg) includono in media 125 km al giorno sull’intera durata prenotata (es. 375 km per 3 giorni fino a 1.750 km per 14 giorni).',
+        label: 'Itinerari Plurigiornalieri (3–14 giorni e 110 km/giorno inclusi):',
+        body: 'Le tariffe giornaliere (Economy Compact 60 $/gg, Comfort Hybrid Sedan 80 $/gg, Executive KDH Mini-Van 115 $/gg, Grand High-Roof Van 130 $/gg) includono in media 110 km al giorno sull’intera durata prenotata (es. 330 km per 3 giorni fino a 1.540 km per 14 giorni).',
       },
       {
         label: 'Calcolo trasparente dei chilometri extra:',
-        body: 'Se l’itinerario verificato (incluso l’eventuale rientro al punto di partenza del Giorno 1) supera giorni × 125 km, i km aggiuntivi sono calcolati in anticipo secondo la tariffa del veicolo (0,35 $/km Compact, 0,40 $/km Sedan, 0,50 $/km Mini-Van, 0,55 $/km Grand Van) e bloccati prima del pagamento.',
+        body: 'Se l’itinerario verificato (incluso l’eventuale rientro al punto di partenza del Giorno 1) supera giorni × 110 km, i km aggiuntivi sono calcolati in anticipo secondo la tariffa del veicolo (0,35 $/km Compact, 0,40 $/km Sedan, 0,50 $/km Mini-Van, 0,55 $/km Grand Van) e bloccati prima del pagamento.',
       },
       {
         label: 'Cosa è incluso e divieto di deviazioni commerciali:',
@@ -548,12 +548,12 @@ export const termsContent: Record<SupportedLanguage, TermsCopy> = {
         body: 'Los traslados individuales online deben comenzar o terminar en un radio de 35 km desde el Aeropuerto Internacional Bandaranaike (CMB / Katunayake / Negombo / Colombo). Las rutas íntegramente fuera de este radio requieren alquiler multidía o coordinación vía WhatsApp (+94 77 405 2202).',
       },
       {
-        label: 'Alquiler Multidía (3–14 días y 125 km/día incluidos):',
-        body: 'Nuestras tarifas diarias (Economy Compact 60 $/día, Comfort Hybrid Sedan 80 $/día, Executive KDH Mini-Van 115 $/día, Grand High-Roof Van 130 $/día) incluyen una media de 125 km diarios sobre la duración contratada (desde 375 km en 3 días hasta 1.750 km en 14 días).',
+        label: 'Alquiler Multidía (3–14 días y 110 km/día incluidos):',
+        body: 'Nuestras tarifas diarias (Economy Compact 60 $/día, Comfort Hybrid Sedan 80 $/día, Executive KDH Mini-Van 115 $/día, Grand High-Roof Van 130 $/día) incluyen una media de 110 km diarios sobre la duración contratada (desde 330 km en 3 días hasta 1.540 km en 14 días).',
       },
       {
         label: 'Cálculo anticipado de kilómetros adicionales:',
-        body: 'Si su itinerario verificado (incluido el regreso opcional al punto del Día 1) supera días × 125 km, el kilometraje adicional se calcula por adelantado según la categoría (0,35 $/km Compact, 0,40 $/km Sedan, 0,50 $/km Mini-Van, 0,55 $/km Grand Van) y se bloquea en su tarifa fija antes de pagar.',
+        body: 'Si su itinerario verificado (incluido el regreso opcional al punto del Día 1) supera días × 110 km, el kilometraje adicional se calcula por adelantado según la categoría (0,35 $/km Compact, 0,40 $/km Sedan, 0,50 $/km Mini-Van, 0,55 $/km Grand Van) y se bloquea en su tarifa fija antes de pagar.',
       },
       {
         label: 'Qué incluye la tarifa y prohibición de desvíos comerciales:',

@@ -679,7 +679,7 @@ function buildCustomerInvoiceEmailHtml(b, siteOrigin, invoiceSig, hasD1) {
           <tr><td style="padding:5px 0;color:#5C6B73;">Not Included:</td><td style="padding:5px 0;color:#5C6B73;">${
             isMultiDay
               ? "Anything else (your hotels, meals, entry tickets, safaris, train tickets, or tips)"
-              : "Unbooked off-route sightseeing detours or optional tips"
+              : "Unbooked sightseeing detours, extra stops beyond one 15-min comfort break, or optional tips"
           }</td></tr>
         </table>
       </div>
@@ -730,6 +730,11 @@ function buildCustomerInvoiceEmailHtml(b, siteOrigin, invoiceSig, hasD1) {
             isMultiDay
               ? "Multi-Day charters allow 100% refund up to 72 hours before Day 1 pickup, 50% refund between 24h–72h, and are non-refundable within 24h or for unused days ending early."
               : "Point-to-Point transfers allow 100% free refund up to 24 hours before pickup (non-refundable within 24h; free time shift for notified flight delays)."
+          }</li>
+          <li><strong>${isMultiDay ? "Mileage, Duty Hours &amp; Remote Drop-Offs" : "Direct Point-to-Point Route"}:</strong> ${
+            isMultiDay
+              ? "Prepaid mileage (110 km/day pooled or mapped route if longer) is the exact pickup-to-dropoff odometer limit verified by Day 1 &amp; final odometer photo. Standard driver duty covers up to 12 hours/day ($5/hr or LKR 1,500/hr overtime subject to safety rest). Unbooked drop-offs &gt;160 km from Katunayake require dispatch approval and incur odometer excess plus return-to-Katunayake mileage."
+              : "Covers direct point-to-point transport with one 15-minute refreshment stop. Sightseeing detours or extended waiting stops require prior dispatch approval and are billed separately."
           }</li>
           <li><strong>Waiting &amp; No-Show:</strong> 90 minutes free after flight touchdown at CMB Arrivals; 30 minutes at hotels/stations. Absence without contacting Dispatch counts as a No-Show (non-refundable).</li>
           <li><strong>IPG Reversal &amp; Security:</strong> Paid via TLS/256-bit SSL encrypted Dialog Genie Business IPG (LKR). Refunds return to your original card/account only (no cash refunds) within <strong>5–7 working days</strong> for payments within 60 days (<a href="${escapeHtml(siteOrigin)}/terms-and-conditions/" style="color:#8A4F04;">Full Terms &amp; Conditions</a>).</li>

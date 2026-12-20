@@ -144,7 +144,7 @@ As a result, independent travelers land in Kandy believing they can buy tickets 
     title: "Hiring a Private Driver in Sri Lanka: Real Daily Rates, Highway Tolls & Avoiding Commission Traps",
     seoTitle: "Sri Lanka Private Driver Cost (2026): $60–$130/Day Guide",
     seoDescription: "Real 2026 Sri Lanka private driver rates ($60–$130/day), fuel, RDA expressway tolls, driver lodging rules & how to avoid spice-garden commission traps.",
-    quickAnswer: "Transparent 2026 private car and driver rates in Sri Lanka run $60–$130/day across four vehicle tiers, covering 125 km/day averaged fuel, RDA expressway tolls (400–1,100 LKR), parking, and driver food and lodging. Quotes under $50/day subsidize costs via forced spice-garden or gem kickbacks; lock zero-commission rates online upfront.",
+    quickAnswer: "Transparent 2026 private car and driver rates in Sri Lanka run $60–$130/day across four vehicle tiers, covering 110 km/day averaged fuel, RDA expressway tolls (400–1,100 LKR), parking, and driver food and lodging. Quotes under $50/day subsidize costs via forced spice-garden or gem kickbacks; lock zero-commission rates online upfront.",
     headline: "The unvarnished truth on daily driver pricing: why $40/day quotes lead to forced gem shop stops, fuel disputes, and how to book 100% zero-commission transport.",
     category: "Transport & Chauffeur Intelligence",
     readTime: "9 min read",
@@ -159,7 +159,7 @@ As a result, independent travelers land in Kandy believing they can buy tickets 
       painPointSummary: "Travelers face awkward high-pressure shopping detours, surprise toll bills, and fuel disputes at trip checkout."
     },
     officialBaseline: [
-      { label: "Fair Market Daily Rate (Car / Sedan)", value: "$60–$80 USD / day", detail: "Economy Compact ($60) or Comfort Hybrid Sedan ($80); 125 km/day averaged" },
+      { label: "Fair Market Daily Rate (Car / Sedan)", value: "$60–$80 USD / day", detail: "Economy Compact ($60) or Comfort Hybrid Sedan ($80); 110 km/day averaged" },
       { label: "Fair Market Daily Rate (Van)", value: "$115–$130 USD / day", detail: "Executive KDH Mini-Van ($115) or Grand High-Roof Van ($130)" },
       { label: "Airport Expressway (E03) Toll", value: "400 LKR (~$1.35 USD)", detail: "Official Road Development Authority (RDA) tariff" },
       { label: "Southern Expressway (E01) Toll", value: "400–1,100 LKR (~$1.35–$3.70 USD)", detail: "Depends on exit (Kottawa to Galle / Mattala)" }
@@ -197,7 +197,7 @@ In Sri Lanka, the hospitality sector has an established driver quarters infrastr
     calculator: "driver",
     affiliateCta: {
       title: "Calculate Your Zero-Commission Chauffeur Quote Online",
-      description: "English-speaking drivers, pristine air-conditioned Toyota sedans and vans ($60–$130/day), fuel (125 km/day averaged) and expressway tolls included, with our strict no-shopping-detour code of ethics.",
+      description: "English-speaking drivers, pristine air-conditioned Toyota sedans and vans ($60–$130/day), fuel (110 km/day averaged) and expressway tolls included, with our strict no-shopping-detour code of ethics.",
       buttonText: "Calculate Fixed Driver Rate Online",
       url: "/getting-around/#driver-calc",
       badge: "Zero-Commission Dispatch Desk"
@@ -695,7 +695,7 @@ In Sri Lanka, the hospitality sector has an established driver quarters infrastr
     title: "Sri Lanka Private Chauffeur Guide: Fares, Etiquette & Highway Protocol",
     seoTitle: "Sri Lanka Chauffeur Etiquette (2026): Tips & Lodging",
     seoDescription: "2026 Sri Lanka private driver etiquette: fair tipping norms, driver meals & quarters, 10-hour daily schedules, expressway tolls & anti-detour rules.",
-    quickAnswer: "Fair 2026 Sri Lanka private chauffeur rates run $60–$130/day (covering 125 km/day averaged, fuel, RDA expressway tolls, parking, and driver food and lodging), with customary tipping of 3,000–5,000 LKR ($10–$16 USD) per day at trip end. Standard 3–5 star hotels provide free driver quarters, and verified bookings guarantee zero commission detours.",
+    quickAnswer: "Fair 2026 Sri Lanka private chauffeur rates run $60–$130/day (covering 110 km/day averaged, fuel, RDA expressway tolls, parking, and driver food and lodging), with customary tipping of 3,000–5,000 LKR ($10–$16 USD) per day at trip end. Standard 3–5 star hotels provide free driver quarters, and verified bookings guarantee zero commission detours.",
     headline: "Everything you need to know about private drivers in Sri Lanka: daily allowances, expressway tolls, and etiquette.",
     category: "Getting Around",
     readTime: "5 min read",
@@ -710,7 +710,7 @@ In Sri Lanka, the hospitality sector has an established driver quarters infrastr
       painPointSummary: "Travelers need clear guidelines on daily pricing, tipping customs, and driver lodging."
     },
     officialBaseline: [
-      { label: "Fair Daily Vehicle + Driver Rate", value: "$60–$130 USD / day", detail: "4 vehicle tiers; includes 125 km/day fuel, tolls & driver lodging" },
+      { label: "Fair Daily Vehicle + Driver Rate", value: "$60–$130 USD / day", detail: "4 vehicle tiers; includes 110 km/day fuel, tolls & driver lodging" },
       { label: "Driver Tipping Norm", value: "3,000–5,000 LKR / day", detail: "Standard gratuity for excellent service" },
       { label: "Expressway Toll Coverage", value: "Included in verified bookings", detail: "E01, E02, E03 network" }
     ],
@@ -870,7 +870,7 @@ When the northeast monsoon rains begin filling Minneriya reservoir in October, t
     title: "Renting a Car vs Hiring a Car with Driver in Sri Lanka (2026–27): Real Costs & Risks",
     seoTitle: "Self-Drive vs Private Driver Sri Lanka (2026 Cost Guide)",
     seoDescription: "Compare renting a car vs hiring a private driver in Sri Lanka ($60–$130/day): AAC permits, $1,000 deposits, mountain traffic risks & zero-stress fares.",
-    quickAnswer: "Over 7 days in 2026, self-driving costs roughly $415 USD (rental, fuel, tolls, mandatory $40 Colombo AAC permit, plus an $800–$1,200 card deposit), while a private Economy Compact with driver costs $420 USD ($60/day) or $560 in a Hybrid Sedan ($80/day). Pre-booking includes 125 km/day fuel, tolls, driver lodging, and zero liability.",
+    quickAnswer: "Over 7 days in 2026, self-driving costs roughly $405 USD (rental, fuel, tolls, mandatory $40 Colombo AAC permit, plus an $800–$1,200 card deposit), while a private Economy Compact with driver costs $420 USD ($60/day) or $560 in a Hybrid Sedan ($80/day). Pre-booking includes 110 km/day fuel, tolls, driver lodging, and zero liability.",
     headline: "The honest breakdown: Automobile Association of Ceylon (AAC) permit bureaucracy, chaotic bus overtaking, mountain switchbacks, vs a $60–$130/day chauffeur.",
     category: "Getting Around",
     readTime: "9 min read",
@@ -886,7 +886,7 @@ When the northeast monsoon rains begin filling Minneriya reservoir in October, t
     },
     officialBaseline: [
       { label: "Self-Drive Rental Rate", value: "$30–$45 USD / day", detail: "Excludes fuel, high excess & $1,000 deposit hold" },
-      { label: "Car + Private Driver Rate", value: "$60–$80 USD / day", detail: "Compact ($60) or Hybrid Sedan ($80) incl. 125 km/day fuel, tolls & driver lodging" },
+      { label: "Car + Private Driver Rate", value: "$60–$80 USD / day", detail: "Compact ($60) or Hybrid Sedan ($80) incl. 110 km/day fuel, tolls & driver lodging" },
       { label: "AAC Local Driving Permit", value: "~$35–$40 USD (12,000 LKR)", detail: "Mandatory Colombo bureaucratic verification" },
       { label: "Driving Side & Hazards", value: "Left-Hand Drive (UK Style)", detail: "Tuk-tuks, dogs, cattle, aggressive private buses" }
     ],
@@ -906,25 +906,25 @@ You must travel to the **Automobile Association of Ceylon (AAC)** in Colombo dur
       {
         id: "cost-comparison",
         title: "True Cost Comparison: Self-Drive vs Private Chauffeur",
-        content: `Let's look at the real math for a 7-day trip (up to 875 km):
+        content: `Let's look at the real math for a 7-day trip (up to 770 km):
 
 | Expense Item | Self-Drive Rental | LankaWayfinder Car + Driver |
 |---|---|---|
 | Daily Base Rate (Compact / Sedan) | $35 / day ($245) | $60–$80 / day ($420–$560) |
 | AAC Driving Permit | $40 (plus 3h in Colombo) | $0 (Driver is licensed) |
-| Fuel (875 km at local pump) | ~$95 USD | **$0 Included** |
+| Fuel (770 km at local pump) | ~$85 USD | **$0 Included** |
 | Expressway Tolls & Vehicle Parking | ~$22 USD | **$0 Included** |
 | Driver Lodging & Food | N/A | **$0 Included** |
 | Security Deposit Hold | $800–$1,200 USD | **$0 No deposit hold** |
-| **Total 7-Day Out-of-Pocket** | **~$402 USD** | **$420 (Compact) / $560 (Sedan)** |
+| **Total 7-Day Out-of-Pocket** | **~$392 USD** | **$420 (Compact) / $560 (Sedan)** |
 
-For a net difference of just **$18 across the entire week** in an Economy Compact (or $158 in a Hybrid Sedan), you gain an experienced navigator, luggage custodian, and zero accident liability.`
+For a net difference of just **$28 across the entire week** in an Economy Compact (or $168 in a Hybrid Sedan), you gain an experienced navigator, luggage custodian, and zero accident liability.`
       }
     ],
     calculator: "driver",
     affiliateCta: {
       title: "Check Fair Private Driver Rates (Strictly Vehicle + Driver Only)",
-      description: "Compare our 4 vehicle categories ($60–$130/day) with 125 km/day averaged fuel and expressway tolls included. You book your own hotels with 100% freedom.",
+      description: "Compare our 4 vehicle categories ($60–$130/day) with 110 km/day averaged fuel and expressway tolls included. You book your own hotels with 100% freedom.",
       buttonText: "Calculate Driver Fare & WhatsApp Availability",
       url: "/getting-around/#driver-calc",
       badge: "Zero Hidden Fees Guarantee"
