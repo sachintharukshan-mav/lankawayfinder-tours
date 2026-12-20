@@ -10393,7 +10393,7 @@ const CMB_QUICK_FARE_CHIPS = [
   .uber-md-quote-actions {
     display: inline-flex;
     flex-wrap: wrap;
-    align-items: center;
+    align-items: stretch;
     justify-content: center;
     gap: 0.45rem;
   }
@@ -10412,6 +10412,7 @@ const CMB_QUICK_FARE_CHIPS = [
     font-size: 0.78rem;
     font-weight: 700;
     text-decoration: none;
+    white-space: nowrap;
     cursor: pointer;
     transition: background-color 0.15s ease, border-color 0.15s ease;
   }
@@ -10461,8 +10462,7 @@ const CMB_QUICK_FARE_CHIPS = [
   }
 
   @media (max-width: 768px), (pointer: coarse) {
-    .uber-md-rt-nudge-btn,
-    .uber-md-quote-btn {
+    .uber-md-rt-nudge-btn {
       min-height: 44px;
       padding: 0.5rem 0.9rem;
     }
@@ -10478,7 +10478,9 @@ const CMB_QUICK_FARE_CHIPS = [
     }
 
     .uber-md-quote-btn {
-      flex: 1 1 130px;
+      flex: 1 1 126px;
+      min-height: 44px;
+      padding: 0.5rem 0.65rem;
     }
   }
 
