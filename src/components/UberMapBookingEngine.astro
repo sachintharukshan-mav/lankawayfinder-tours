@@ -1775,10 +1775,10 @@ const CMB_QUICK_FARE_CHIPS = [
     function getClientMultidayRoadKmFromCmb(
       pt: { lat: number; lng: number }
     ): { roadKm: number; exact: boolean; pending?: Promise<number> } {
-      const straightKm = haversineKm(CMB_AIRPORT_COORDS, pt);
+      const straightKm = straightLineKm(CMB_AIRPORT_COORDS, pt);
       if (straightKm <= 1.5) return { roadKm: 0, exact: true };
       for (const c of CANONICAL_CMB_CORRIDORS) {
-        if (haversineKm(pt, { lat: c.lat, lng: c.lng }) <= 4.0) {
+        if (straightLineKm(pt, { lat: c.lat, lng: c.lng }) <= 4.0) {
           return { roadKm: c.km, exact: true };
         }
       }
@@ -4086,7 +4086,8 @@ const CMB_QUICK_FARE_CHIPS = [
 
       if (multidayStartDateInput) {
         multidayStartDateInput.min = snap.minStartDate;
-        multidayStartDateInput.max = snap.maxStartDate;
+        multidayStartDateInput.max =
+          snap.maxStartDate && snap.maxStartDate < maxBookingDateStr ? snap.maxStartDate : maxBookingDateStr;
         if (multidayStartDateInput.value !== snap.startDate) {
           multidayStartDateInput.value = snap.startDate;
         }
@@ -4190,7 +4191,7 @@ const CMB_QUICK_FARE_CHIPS = [
             p.lat !== null &&
             p.lng !== null &&
             !isCmbAirportTerminalPlace(p.name, { lat: p.lat, lng: p.lng }) &&
-            haversineKm(CMB_AIRPORT_COORDS, { lat: p.lat, lng: p.lng }) <= 35
+            straightLineKm(CMB_AIRPORT_COORDS, { lat: p.lat, lng: p.lng }) <= 35
         );
         mdNightBeforeNudgeEl.hidden = !showNightBefore;
       }
@@ -6022,7 +6023,7 @@ const CMB_QUICK_FARE_CHIPS = [
             p.lat !== null &&
             p.lng !== null &&
             !isCmbAirportTerminalPlace(p.name, { lat: p.lat, lng: p.lng }) &&
-            haversineKm(CMB_AIRPORT_COORDS, { lat: p.lat, lng: p.lng }) <= 35
+            straightLineKm(CMB_AIRPORT_COORDS, { lat: p.lat, lng: p.lng }) <= 35
         );
         emailQuoteNightWrap.hidden = !showNight;
         if (!showNight) emailQuoteNightChk.checked = false;
