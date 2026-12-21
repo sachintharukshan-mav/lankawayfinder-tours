@@ -1427,7 +1427,7 @@ View Guide →
 
 # Colombo Airport (CMB) to Sigiriya & Dambulla 2026–27: Fixed Fares, Real E04 Route & Times
 
-> Exact 2026–27 CMB to Sigiriya/Dambulla fares (148 km): Compact $73, Sedan $82, KDH Van $93, High-Roof $108. Real E04 Sec 2 Mirigama route (3h 15m–4.5h) & tolls incl.
+> 2026–27 CMB to Sigiriya/Dambulla fares (148 km): Compact $73, Sedan $82, KDH Van $93, High-Roof $108. E04 Mirigama route (3h 15m–4.5h), tolls incl.
 
 Canonical: https://lankawayfinder.tours/travel-guide/colombo-airport-to-sigiriya-transfer-cost/
 Last updated: 2026-12-21
@@ -1520,7 +1520,7 @@ Vehicle + licensed driver only ($60–$130/day multi-day, 110 km/day pooled, 12h
 
 # Colombo Airport (CMB) Transfers 2026–27: Fixed USD Fares, BIA Desk & Late-Night Safety
 
-> Exact 2026–27 CMB airport transfer fares: Colombo $34, Bentota $65, Kandy $68, Sigiriya $82, Galle $84, Mirissa $95. Official BIA taxi counters, E03 toll (LKR 400) & 90-min free wait.
+> 2026–27 CMB airport taxi fares: Colombo $34, Bentota $65, Kandy $68, Sigiriya $82, Galle $84, Mirissa $95. Official BIA desk, E03 toll, and 90-min wait.
 
 Canonical: https://lankawayfinder.tours/travel-guide/colombo-airport-transfers-scam-free/
 Last updated: 2026-12-21
@@ -1599,7 +1599,7 @@ Vehicle + licensed driver only ($60–$130/day multi-day, 110 km/day pooled, 12h
 
 # Ella to Mirissa via Udawalawe Safari 2026–27: Route Hack, Timing & Real Costs
 
-> Connect Ella to Mirissa/Weligama (~185–205 km, A23→B422→A2) with a Udawalawe elephant safari midway: two realistic schedules, ETH times, DWC fees & driver rules.
+> Ella to Mirissa/Weligama (~185–205 km) with a Udawalawe elephant safari midway: two realistic schedules, ETH feeding times, DWC fees, and car rules.
 
 Canonical: https://lankawayfinder.tours/travel-guide/ella-to-mirissa-transfer-with-udawalawe-safari/
 Last updated: 2026-12-21
@@ -1691,7 +1691,7 @@ Vehicle + licensed driver only ($60–$130/day multi-day, 110 km/day pooled, 12h
 
 # Kandy to Ella Scenic Train 2026–27: Classes, Seat Sides & Modified Timetables
 
-> Complete 2026–27 rider guide to Sri Lanka
+> 2026–27 Kandy–Ella train guide: 1st vs 2nd vs 3rd vs Ella Odyssey classes, modified Dec 2026 Nanu Oya–Ella times, and exact LEFT/RIGHT seat sides.
 
 Canonical: https://lankawayfinder.tours/travel-guide/kandy-to-ella-scenic-train-guide/
 Last updated: 2026-12-21
@@ -1793,7 +1793,7 @@ Vehicle + licensed driver only ($60–$130/day multi-day, 110 km/day pooled, 12h
 
 # Kandy to Ella Train Sold Out (or Closed)? 2026–27 Rescue Playbook & Luggage Leapfrog
 
-> Kandy–Ella train sold out or impacted by Cyclone Ditwah repairs? Verify live 1971 line status, Nanu Oya–Ella workarounds, OTP fixes & private luggage relay.
+> Kandy–Ella train sold out or under Cyclone Ditwah repairs? Check live 1971 line status, Nanu Oya–Ella routes, OTP fixes, and private luggage relay.
 
 Canonical: https://lankawayfinder.tours/travel-guide/kandy-to-ella-train-sold-out/
 Last updated: 2026-12-21
@@ -1905,7 +1905,7 @@ Vehicle + licensed driver only ($60–$130/day multi-day, 110 km/day pooled, 12h
 
 # Minneriya vs Kaudulla vs Hurulu Eco Park 2026–27: Gathering Calendar, Fees & Reservoir Shifts
 
-> Updated Cultural Triangle elephant guide: Minneriya & Kaudulla (DWC $25 + 18% VAT) vs Hurulu Eco Park (Forest Dept ~LKR 2,060), Moragahakanda water shifts & drive times.
+> Minneriya and Kaudulla (DWC $25 + 18% VAT) vs Hurulu Eco Park (Forest Dept ~LKR 2,060): elephant migration calendar, water shifts, and drive times.
 
 Canonical: https://lankawayfinder.tours/travel-guide/minneriya-vs-kaudulla-vs-hurulu-safari/
 Last updated: 2026-12-21
@@ -2011,7 +2011,7 @@ Vehicle + licensed driver only ($60–$130/day multi-day, 110 km/day pooled, 12h
 
 # Mirissa Whale Watching 2026–27: DWC/SLTDA Ethical Boats, Season & Seasickness Tips
 
-> 2026–27 Mirissa blue whale guide (Nov–Apr; Trincomalee May–Oct): Gazette 1774/27 100m rules, DWC/SLTDA licensed catamarans, $40–$75 fares & 06:00 AM check-in.
+> Mirissa whale watching (Nov–Apr; Trincomalee May–Oct): Gazette 1774/27 100m rules, DWC/SLTDA ethical boats, $40–$75 fares, and 06:00 AM check-in.
 
 Canonical: https://lankawayfinder.tours/travel-guide/mirissa-ethical-whale-watching/
 Last updated: 2026-12-21
@@ -2091,7 +2091,7 @@ Vehicle + licensed driver only ($60–$130/day multi-day, 110 km/day pooled, 12h
 
 # Renting a Car vs Hiring a Driver in Sri Lanka 2026–27: BIA DMT Permits, RHD Roads & Real Math
 
-> Updated 2026–27 guide: 24/7 BIA airport DMT temporary car permits (LKR 15,000/mo), AAC tuk-tuk rules, RHD left-side driving & honest 7-day cost table vs $60/d driver.
+> 2026–27 self-drive vs driver: 24/7 BIA DMT car permit (LKR 15,000/mo), AAC tuk-tuk rules, left-side roads, and 7-day cost vs $60/day driver.
 
 Canonical: https://lankawayfinder.tours/travel-guide/self-drive-vs-car-with-driver-sri-lanka/
 Last updated: 2026-12-21
@@ -2197,7 +2197,7 @@ Vehicle + licensed driver only ($60–$130/day multi-day, 110 km/day pooled, 12h
 
 # Sigiriya vs Pidurangala 2026–27: Official $35 CCF Ticket vs LKR 1,000 Sunrise Hike
 
-> Compare Sigiriya Lion Rock ($35 CCF adult, 07:00–17:30) vs Pidurangala (LKR 1,000 cash, 05:00–18:00): realistic dual-summit timetable, dress code & scramble warning.
+> Sigiriya Lion Rock ($35 CCF, 07:00–17:30) vs Pidurangala (LKR 1,000, 05:00–18:00): dual-summit morning timetable, dress code, and scramble tips.
 
 Canonical: https://lankawayfinder.tours/travel-guide/sigiriya-vs-pidurangala/
 Last updated: 2026-12-21
@@ -2278,7 +2278,7 @@ Vehicle + licensed driver only ($60–$130/day multi-day, 110 km/day pooled, 12h
 
 # Sri Lanka Private Chauffeur Etiquette 2026–27: 12h Duty, Lodging, Tips & Anti-Detour Scripts
 
-> On-road etiquette for hiring a private driver in Sri Lanka: 12h/day duty ($5/hr OT), driver quarters & meals, LKR tipping norms, luggage custody & polite anti-detour scripts.
+> Sri Lanka private driver etiquette: 12h/day duty ($5/hr OT), driver meals and quarters, LKR tipping norms, luggage custody, and anti-detour scripts.
 
 Canonical: https://lankawayfinder.tours/travel-guide/sri-lanka-chauffeur-etiquette-fares/
 Last updated: 2026-12-21
@@ -2377,7 +2377,7 @@ Vehicle + licensed driver only ($60–$130/day multi-day, 110 km/day pooled, 12h
 
 # Sri Lanka Private Driver Rates 2026–27: Real Costs, E01–E04 Tolls & Avoiding Commission Traps
 
-> 2026–27 private driver rates in Sri Lanka ($60–$130/day): LKR 394/L fuel math, Dec 2025 E01–E04 tolls, 110 km/day 0% buffer & zero-commission contract rules.
+> 2026–27 Sri Lanka private driver rates ($60–$130/day): LKR 394/L fuel math, Dec 2025 E01–E04 tolls, 110 km/day limit, and zero-commission rules.
 
 Canonical: https://lankawayfinder.tours/travel-guide/sri-lanka-driver-cost-calculator-without-scams/
 Last updated: 2026-12-21
@@ -2498,7 +2498,7 @@ Vehicle + licensed driver only ($60–$130/day multi-day, 110 km/day pooled, 12h
 
 # Sri Lanka Weather & Dual-Monsoon Matrix 2026–27: Month-by-Month Coast Guide
 
-> Exact Dept. of Meteorology 4-season Sri Lanka weather guide: Yala SW monsoon (May–Sep), Maha NE monsoon (Dec–Feb), Oct–Nov inter-monsoon & 12-month coast matrix.
+> Official 4-season Sri Lanka weather guide: Yala SW monsoon (May–Sep), Maha NE monsoon (Dec–Feb), inter-monsoon months, and 12-month coast matrix.
 
 Canonical: https://lankawayfinder.tours/travel-guide/sri-lanka-weather-monsoon-guide/
 Last updated: 2026-12-21
@@ -2579,7 +2579,7 @@ Vehicle + licensed driver only ($60–$130/day multi-day, 110 km/day pooled, 12h
 
 # Wilpattu vs Yala National Park 2026–27: Wilderness Villus, Sloth Bears & Crowds Compared
 
-> Compare Wilpattu vs Yala in 2026–27: identical DWC Gazette 2292/11 fees + 18% VAT, Hunuwilagama gate access, Palu sloth-bear season & avoiding Yala Sep–Oct closure.
+> Wilpattu vs Yala 2026–27: same DWC Gazette 2292/11 fees + 18% VAT, Hunuwilagama gate, Jun–Jul sloth bears, crowds, and Yala Sep–Oct closure.
 
 Canonical: https://lankawayfinder.tours/travel-guide/wilpattu-vs-yala-safari/
 Last updated: 2026-12-21
@@ -2681,7 +2681,7 @@ Vehicle + licensed driver only ($60–$130/day multi-day, 110 km/day pooled, 12h
 
 # Yala National Park Safari Costs 2026–27: Official Gazette 2292/11 Permits, 18% VAT & Gates
 
-> Exact 2026–27 Yala safari breakdown: $25 adult / $15 child DWC permits, $10 jeep service, LKR 300 vehicle, 18% VAT (~$71.86 for 2), Palatupana vs Katagamuwa vs Galge & Sep–Oct closure.
+> 2026–27 Yala safari costs: $25 adult / $15 child DWC fees, $10 jeep service, LKR 300 vehicle, 18% VAT (~$71.86 for 2), gates, and Sep–Oct closure.
 
 Canonical: https://lankawayfinder.tours/travel-guide/yala-national-park-safari-entry-fee-breakdown/
 Last updated: 2026-12-21
@@ -2791,7 +2791,7 @@ Vehicle + licensed driver only ($60–$130/day multi-day, 110 km/day pooled, 12h
 
 # Yala vs Udawalawe Safari 2026–27: Leopards vs Elephants, Real Permits & ETH Feeding
 
-> Compare Yala vs Udawalawe in 2026–27: identical Gazette 2292/11 DWC permits ($25 + $10/jeep + LKR 300 + 18% VAT), jeep prices, ETH feeding times & Sep–Oct closure.
+> Yala vs Udawalawe 2026–27: Gazette 2292/11 DWC permits ($25 + $10/jeep + LKR 300 + 18% VAT), jeep costs, ETH feeding times, and Sep–Oct closure.
 
 Canonical: https://lankawayfinder.tours/travel-guide/yala-vs-udawalawe-safari-guide/
 Last updated: 2026-12-21
