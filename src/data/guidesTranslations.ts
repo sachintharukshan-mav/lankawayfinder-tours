@@ -64,7 +64,7 @@ export const guidesTranslations: Partial<Record<SupportedLanguage, Record<string
       category: 'Wildtiere & Safaris',
       summary: 'Detaillierte Kostenübersicht für den Yala-Nationalpark inklusive DWC-Genehmigungen, Mehrwertsteuer und privatem 4x4-Jeep mit erfahrenem Fährtenleser.',
       keyTakeaways: [
-        'Die DWC-Eintrittsgebühr beträgt ca. 32–35 $ pro Erwachsenem plus Servicegebühr und 18 % Mehrwertsteuer.',
+        'Die offizielle DWC-Gebühr (Gazette Nr. 2292/11) beträgt 25 $ pro Erwachsenem (15 $ Kind) plus 10 $ Jeep-Servicegebühr, 300 LKR Fahrzeugeintritt und 18 % Mehrwertsteuer.',
         'Privat geführte 4x4-Safaris bieten ungestörte Tierbeobachtungen abseits der Massen am Palatupana-Haupttor.'
       ],
       faqs: [

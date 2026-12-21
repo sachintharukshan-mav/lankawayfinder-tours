@@ -27,6 +27,9 @@ http://lankawayfinder.tours/* https://lankawayfinder.tours/:splat 301!
 /tailor-made.php /tours/ 301
 /tailor_made.php /tours/ 301
 /index.php / 301
+/lensandwingssafari.php /yala-udawalawe/ 301
+/ceylonexpressadventure.php /itineraries/ 301
+/islandsouldiscovery.php /tours/ 301
 
 # Google Search Console Verification File
 /googleHgYszjZCVL6jre3cyqc7fNsKAkmcdBaG80uoFp_r1IM.html /googleHgYszjZCVL6jre3cyqc7fNsKAkmcdBaG80uoFp_r1IM 200

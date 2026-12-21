@@ -325,7 +325,7 @@ Smoothly pair any tour with private road transfers. Your luggage stays locked sa
 
 # Sri Lanka Private Car & Van with Driver: Vehicle Categories & 2026–27 Rates
 
-> Instant online quote for CMB airport transfers & multi-day private drivers ($60–$130/day). Fuel, expressway tolls, 90-min free wait & Dialog Genie pay included.
+> Instant quote for CMB transfers and multi-day private drivers ($60–$130/day). Fuel, tolls, 90-min free flight wait and Dialog Genie card pay included.
 
 Canonical: https://lankawayfinder.tours/getting-around/
 Last updated: 2026-12-21
@@ -769,7 +769,7 @@ All our private chauffeur transfer drivers have direct route coordinates and gat
 
 # Sri Lanka Travel Guides & Field Dossiers
 
-> Updated 2026–27 Sri Lanka field guides & calculators: Kandy–Ella train status, Gazette 2292/11 DWC safari fees + 18% VAT, driver rates ($60–$130/day) & CMB transfers.
+> 2026–27 Sri Lanka field guides and calculators: Kandy–Ella train updates, Gazette 2292/11 safari fees (+18% VAT), driver rates and CMB transfers.
 
 Canonical: https://lankawayfinder.tours/travel-guide/
 Last updated: 2026-12-21
@@ -1155,7 +1155,7 @@ Board on the right-hand side. As the train leaves Peradeniya, right windows capt
 
 # Mirissa & Galle
 
-> 2026 Mirissa & Galle guide: 06:15 AM ethical blue whale cruises, free Galle Dutch Fort ramparts & 2-hour Southern Expressway CMB airport fixed transfers.
+> 2026 Mirissa and Galle guide: 06:15 AM ethical whale cruises, free Galle Fort ramparts and 2-hour Southern Expressway CMB airport fixed transfers.
 
 Canonical: https://lankawayfinder.tours/mirissa-galle/
 Last updated: 2026-11-23
@@ -1394,7 +1394,7 @@ Price per person $25 USD Check availability →
 Essential field advice, timing recommendations, and ticketing protocols for Yala & Udawalawe.
 ### Are national park entrance fees included in Yala and Udawalawe safari prices?
 
-Standard roadside jeep rentals only cover the vehicle and driver; foreign travelers must separately pay the Department of Wildlife Conservation (DWC) entrance fee (approx. $30 to $35 USD + 15% VAT per adult) at the gate counter. LankaWayfinder features all-inclusive safari packages that bundle the private 4x4, experienced tracker, park entrance permits, and hotel transfers to avoid gate queues.
+Standard roadside jeep rentals only cover the vehicle and driver; foreign travelers must separately pay the Department of Wildlife Conservation (DWC) entrance fee (Gazette No. 2292/11: $25 USD per adult / $15 child entry, $10 per jeep service fee, LKR 300 vehicle entry, plus 18% VAT) at the gate counter. LankaWayfinder features all-inclusive safari packages that bundle the private 4x4, experienced tracker, park entrance permits, and hotel transfers to avoid gate queues.
 
 ### Yala vs. Udawalawe: Which Sri Lanka safari is better?
 
@@ -2970,7 +2970,7 @@ Price per person $30 USD Check availability →
 
 # Colombo Airport (CMB) to Galle & Unawatuna Private Transfer — $84 Fixed
 
-> Direct Colombo Airport (CMB) to Galle Fort & Unawatuna private taxi: $84 Sedan or $95 KDH Van fixed all-inclusive (152 km, ~2h 10m via E01 Southern Expressway). 90-min free wait & E01 tolls included.
+> Fixed Colombo Airport (CMB) to Galle Fort and Unawatuna taxi: $84 Sedan, $95 KDH Van (152 km, ~2h 10m via E01). Tolls and 90-min free wait included.
 
 Canonical: https://lankawayfinder.tours/colombo-airport-to-galle-transfer/
 Last updated: 2026-12-21
@@ -3085,7 +3085,7 @@ Yes. You can switch the booking toggle above to Multi-Day Private Chauffeur (3�
 
 # Colombo Airport (CMB) to Kandy Private Transfer — $68 Fixed
 
-> Direct Colombo Airport (CMB) to Kandy private taxi & van transfer: $68 Sedan or $77 KDH Van fixed all-inclusive (114 km, ~2h 45m via E04 Highway). 90-min free CMB wait, tolls included.
+> Fixed Colombo Airport (CMB) to Kandy taxi and van: $68 Sedan, $77 KDH Van (114 km, ~2h 45m via E04). Tolls, fuel and 90-min free CMB wait included.
 
 Canonical: https://lankawayfinder.tours/colombo-airport-to-kandy-transfer/
 Last updated: 2026-12-21
@@ -3200,7 +3200,7 @@ Yes. You can switch the booking toggle above to Multi-Day Private Chauffeur (3�
 
 # Colombo Airport (CMB) to Sigiriya & Dambulla Private Transfer — $82 Fixed
 
-> Direct Colombo Airport (CMB) to Sigiriya & Dambulla private taxi: $82 Sedan or $93 KDH Van fixed all-inclusive (148 km, ~3h 15m via E04 Highway). 90-min free CMB wait & tolls included.
+> Fixed Colombo Airport (CMB) to Sigiriya and Dambulla taxi: $82 Sedan, $93 KDH Van (148 km, ~3h 15m via E04). Tolls and 90-min free wait included.
 
 Canonical: https://lankawayfinder.tours/colombo-airport-to-sigiriya-transfer/
 Last updated: 2026-12-21
@@ -3315,7 +3315,7 @@ Yes. You can switch the booking toggle above to Multi-Day Private Chauffeur (3�
 
 # Colombo Airport (CMB) Private Transfers & Pickup
 
-> Book a fixed-fare Colombo Airport (CMB) private transfer to Colombo ($34), Kandy ($68), Sigiriya ($82), Galle ($84), Mirissa ($95) or Ella ($108). 90-min free flight wait, tolls included.
+> Fixed CMB airport transfers: Colombo $34, Kandy $68, Sigiriya $82, Galle $84, Mirissa $95, Ella $108. Tolls, fuel and 90-min free wait included.
 
 Canonical: https://lankawayfinder.tours/colombo-airport-transfer/
 Last updated: 2026-12-21
