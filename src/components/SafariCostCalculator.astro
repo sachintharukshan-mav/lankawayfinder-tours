@@ -22,7 +22,7 @@ const localeQuery = lang !== defaultLang ? `&locale=${langMeta.gygLocale}` : "";
     </div>
     <h3 class="safari-calc__title">Sri Lanka Safari Total Gate Cost vs Jeep Calculator</h3>
     <p class="safari-calc__subtitle">
-      Calculate the exact Department of Wildlife Conservation (DWC) foreign entry permits, 15% VAT, and private 4x4 jeep hire fees before you arrive at the gate.
+      Estimate official Category I Department of Wildlife Conservation (DWC) permits (Gazette No. 2292/11), 18% VAT (IRD effective Jan 2024), and typical standalone 4x4 jeep hire before arriving at the gate.
     </p>
   </div>
 
@@ -69,14 +69,14 @@ const localeQuery = lang !== defaultLang ? `&locale=${langMeta.gygLocale}` : "";
             <label for="safari-adults" class="safari-calc__counter-label">Adults (Age 12+)</label>
             <div class="safari-calc__input-wrap">
               <input type="number" id="safari-adults" name="adults" min="1" max="12" value="2" class="safari-calc__input" />
-              <span class="safari-calc__input-unit">$35 / adult</span>
+              <span class="safari-calc__input-unit">$25 / adult</span>
             </div>
           </div>
           <div class="safari-calc__counter-item">
-            <label for="safari-children" class="safari-calc__counter-label">Children (Age 6–11)</label>
+            <label for="safari-children" class="safari-calc__counter-label">Children (Age 6–12)</label>
             <div class="safari-calc__input-wrap">
               <input type="number" id="safari-children" name="children" min="0" max="8" value="0" class="safari-calc__input" />
-              <span class="safari-calc__input-unit">$18 / child</span>
+              <span class="safari-calc__input-unit">$15 / child</span>
             </div>
           </div>
         </div>
@@ -107,38 +107,42 @@ const localeQuery = lang !== defaultLang ? `&locale=${langMeta.gygLocale}` : "";
   <!-- Live Output Results Area -->
   <div class="safari-calc__results" aria-live="polite" id="safari-results">
     <div class="safari-calc__breakdown">
-      <h4 class="safari-calc__breakdown-title">Itemized Gate Fee Breakdown</h4>
+      <h4 class="safari-calc__breakdown-title">Itemized Gate Fee Breakdown (Non-SAARC)</h4>
       <div class="safari-calc__row">
-        <span>Foreign Adult Permits (<span id="out-adult-count">2</span> &times; $35 USD)</span>
-        <strong id="out-adult-total">$70.00</strong>
+        <span>Foreign Adult Permits (<span id="out-adult-count">2</span> &times; $25 USD)</span>
+        <strong id="out-adult-total">$50.00</strong>
       </div>
       <div class="safari-calc__row" id="row-child-permits" style="display:none;">
-        <span>Foreign Child Permits (<span id="out-child-count">0</span> &times; $18 USD)</span>
+        <span>Foreign Child Permits (<span id="out-child-count">0</span> &times; $15 USD)</span>
         <strong id="out-child-total">$0.00</strong>
       </div>
       <div class="safari-calc__row">
-        <span>Park Vehicle Entry &amp; DWC Service Surcharge</span>
-        <strong id="out-vehicle-fee">$5.50</strong>
+        <span>DWC Service Charge (per jeep, foreign/SAARC guests)</span>
+        <strong id="out-service-fee">$10.00</strong>
       </div>
       <div class="safari-calc__row">
-        <span>Government VAT (15% on official permit fees)</span>
-        <strong id="out-vat-fee">$11.33</strong>
+        <span>Jeep Vehicle Entry Fee (LKR 300 statutory levy)</span>
+        <strong id="out-vehicle-fee">$0.90</strong>
       </div>
       <div class="safari-calc__row">
-        <span>Private Modified 4x4 Jeep &amp; Driver Hire</span>
-        <strong id="out-jeep-fee">$45.00</strong>
+        <span>Government VAT (18% on permits, service &amp; vehicle fee)</span>
+        <strong id="out-vat-fee">$10.96</strong>
       </div>
       <div class="safari-calc__row">
-        <span>Recommended Wildlife Tracker Tip (Cash at Gate)</span>
+        <span>Typical Private 4x4 Jeep &amp; Driver Hire (standalone)</span>
+        <strong id="out-jeep-fee">$65.00</strong>
+      </div>
+      <div class="safari-calc__row">
+        <span>Optional Tracker / Driver Tip (Cash LKR at exit)</span>
         <strong id="out-tip-fee">$10.00</strong>
       </div>
       <div class="safari-calc__divider"></div>
       <div class="safari-calc__row safari-calc__row--total">
         <div>
           <strong>Total Estimated Self-Booking Cost:</strong>
-          <span class="safari-calc__fx-rate">Approx. <span id="out-lkr-total">47,173 LKR</span> (cash needed at counter)</span>
+          <span class="safari-calc__fx-rate">Approx. <span id="out-lkr-total">48,847 LKR</span> (permits = ~$71.86 incl. VAT)</span>
         </div>
-        <div class="safari-calc__total-price" id="out-grand-total">$141.83 USD</div>
+        <div class="safari-calc__total-price" id="out-grand-total">$146.86 USD</div>
       </div>
     </div>
 
@@ -170,52 +174,55 @@ const localeQuery = lang !== defaultLang ? `&locale=${langMeta.gygLocale}` : "";
   <!-- Static Reference Table for AI Answer Engines & Quick Comparison -->
   <details style="margin-top:1.25rem;background:var(--bg-page);border-radius:var(--radius);border:1px solid var(--border-subtle);padding:1rem 1.25rem;">
     <summary style="font-weight:700;font-size:0.9375rem;color:var(--ink-primary);cursor:pointer;display:flex;justify-content:space-between;align-items:center;">
-      <span>2026 Official DWC National Park Permit &amp; 4x4 Jeep Tariff Reference Table (All Parks)</span>
+      <span>2026 Official DWC Category I Permit &amp; Typical 4x4 Jeep Tariff Table (Gazette 2292/11)</span>
       <span style="color:var(--accent-amber);font-size:0.8125rem;font-weight:600;">View Full Matrix ▾</span>
     </summary>
     <div tabindex="0" role="region" aria-labelledby="safari-tariff-caption" class="pricing-table-container" style="margin-top:1rem;overflow-x:auto;">
       <table class="pricing-table" style="font-size:0.875rem;">
-        <caption id="safari-tariff-caption" class="sr-only">2026 Sri Lanka Department of Wildlife Conservation (DWC) foreign entry fees and 4x4 safari jeep rates across Yala, Udawalawe, Minneriya, and Wilpattu</caption>
+        <caption id="safari-tariff-caption" class="sr-only">2026 Sri Lanka Department of Wildlife Conservation (DWC) Gazette 2292/11 foreign entry fees, 18% VAT, and typical 4x4 safari jeep rates across Yala, Udawalawe, Minneriya/Kaudulla, and Wilpattu</caption>
         <thead>
           <tr>
             <th scope="col">National Park</th>
-            <th scope="col">Foreign Adult / Child Permit</th>
-            <th scope="col">Tax &amp; Vehicle Entry</th>
-            <th scope="col">Half-Day / Full-Day 4x4 Jeep</th>
-            <th scope="col">2-Adult Half-Day Total (Self-Booked)</th>
+            <th scope="col">Adult / Child (6–12) Permit</th>
+            <th scope="col">Service, Vehicle &amp; Tax</th>
+            <th scope="col">Typical Half / Full-Day Jeep</th>
+            <th scope="col">2-Adult Half-Day Est. (incl. $10 tip)</th>
           </tr>
         </thead>
         <tbody>
           <tr>
-            <th scope="row" style="font-weight:700;color:var(--ink-primary);text-align:left;">Yala National Park (Block 1 &amp; 2)</th>
-            <td>$35 / $18 USD</td>
-            <td>+15% VAT + $5.50 jeep levy</td>
-            <td>$45 / $85 USD</td>
-            <td style="font-weight:700;color:#B26A06;">$141.83 USD <span data-usd-lkr="141.83" data-lkr-prefix="(~" data-lkr-suffix=")">(~47,173 LKR)</span></td>
+            <th scope="row" style="font-weight:700;color:var(--ink-primary);text-align:left;">Yala National Park (Blocks 1 &amp; 2)</th>
+            <td>$25 / $15 USD</td>
+            <td>$10/jeep + LKR 300 + 18% VAT</td>
+            <td>~$65 / $95 USD</td>
+            <td style="font-weight:700;color:#B26A06;">$146.86 USD <span data-usd-lkr="146.86" data-lkr-prefix="(~" data-lkr-suffix=")">(~48,847 LKR)</span></td>
           </tr>
           <tr>
             <th scope="row" style="font-weight:700;color:var(--ink-primary);text-align:left;">Udawalawe National Park</th>
-            <td>$35 / $18 USD</td>
-            <td>+15% VAT + $5.50 jeep levy</td>
-            <td>$40 / $75 USD</td>
-            <td style="font-weight:700;color:#B26A06;">$136.83 USD <span data-usd-lkr="136.83" data-lkr-prefix="(~" data-lkr-suffix=")">(~45,510 LKR)</span></td>
+            <td>$25 / $15 USD</td>
+            <td>$10/jeep + LKR 300 + 18% VAT</td>
+            <td>~$50 / $95 USD</td>
+            <td style="font-weight:700;color:#B26A06;">$131.86 USD <span data-usd-lkr="131.86" data-lkr-prefix="(~" data-lkr-suffix=")">(~43,858 LKR)</span></td>
           </tr>
           <tr>
             <th scope="row" style="font-weight:700;color:var(--ink-primary);text-align:left;">Minneriya / Kaudulla</th>
-            <td>$35 / $18 USD</td>
-            <td>+15% VAT + $5.50 jeep levy</td>
-            <td>$45 / $85 USD</td>
-            <td style="font-weight:700;color:#B26A06;">$141.83 USD <span data-usd-lkr="141.83" data-lkr-prefix="(~" data-lkr-suffix=")">(~47,173 LKR)</span></td>
+            <td>$25 / $15 USD</td>
+            <td>$10/jeep + LKR 300 + 18% VAT</td>
+            <td>~$48 / $90 USD</td>
+            <td style="font-weight:700;color:#B26A06;">$129.86 USD <span data-usd-lkr="129.86" data-lkr-prefix="(~" data-lkr-suffix=")">(~43,193 LKR)</span></td>
           </tr>
           <tr>
             <th scope="row" style="font-weight:700;color:var(--ink-primary);text-align:left;">Wilpattu National Park</th>
-            <td>$35 / $18 USD</td>
-            <td>+15% VAT + $5.50 jeep levy</td>
-            <td>$55 / $95 USD</td>
-            <td style="font-weight:700;color:#B26A06;">$151.83 USD <span data-usd-lkr="151.83" data-lkr-prefix="(~" data-lkr-suffix=")">(~50,499 LKR)</span></td>
+            <td>$25 / $15 USD</td>
+            <td>$10/jeep + LKR 300 + 18% VAT</td>
+            <td>~$55 / $95 USD</td>
+            <td style="font-weight:700;color:#B26A06;">$136.86 USD <span data-usd-lkr="136.86" data-lkr-prefix="(~" data-lkr-suffix=")">(~45,521 LKR)</span></td>
           </tr>
         </tbody>
       </table>
+      <p style="font-size:0.78rem;color:var(--ink-muted);margin:0.65rem 0 0 0;line-height:1.5;">
+        Source: DWC Gazette Extraordinary No. 2292/11 (under 6 free; SAARC $20 adult / $10 child) &amp; IRD 18% VAT (effective Jan 1, 2024). Note: Hurulu Eco Park is managed by the Forest Conservation Department (not DWC; approx. LKR 2,060 adult / LKR 1,030 child / LKR 800 vehicle — verify at gate). Standalone jeep quotes vary by hotel distance and season.
+      </p>
     </div>
   </details>
 </div>
@@ -238,9 +245,11 @@ const localeQuery = lang !== defaultLang ? `&locale=${langMeta.gygLocale}` : "";
     const rowChildPermits = document.getElementById("row-child-permits")!;
     const outChildCount = document.getElementById("out-child-count")!;
     const outChildTotal = document.getElementById("out-child-total")!;
+    const outServiceFee = document.getElementById("out-service-fee")!;
     const outVehicleFee = document.getElementById("out-vehicle-fee")!;
     const outVatFee = document.getElementById("out-vat-fee")!;
     const outJeepFee = document.getElementById("out-jeep-fee")!;
+    const outTipFee = document.getElementById("out-tip-fee")!;
     const outGrandTotal = document.getElementById("out-grand-total")!;
     const outLkrTotal = document.getElementById("out-lkr-total")!;
 
@@ -263,24 +272,27 @@ const localeQuery = lang !== defaultLang ? `&locale=${langMeta.gygLocale}` : "";
       const adults = Math.max(1, parseInt(adultsInput.value, 10) || 1);
       const children = Math.max(0, parseInt(childrenInput.value, 10) || 0);
 
-      // Official DWC standard foreign pricing in USD
-      const adultPermitRate = 35;
-      const childPermitRate = 18;
-      const vehicleEntryFee = 5.50; // standard jeep park entry levy
+      // Official DWC Category I foreign tariff (Gazette Extraordinary No. 2292/11) + IRD 18% VAT
+      const adultPermitRate = 25;
+      const childPermitRate = 15;
+      const serviceChargeUsd = 10.00; // per jeep with foreign/SAARC guests
+      const vehicleEntryFeeUsd = 300 / usdToLkr; // LKR 300 statutory jeep entry fee
       const trackerTip = isFullDay ? 18.00 : 10.00;
 
-      // Jeep rates based on duration and park
-      let jeepRate = isFullDay ? 85 : 45;
+      // Typical 2026 standalone 4x4 jeep hire (excl. permits & tips)
+      let jeepRate = isFullDay ? 95 : 65; // Yala (Palatupana / Katagamuwa)
       if (park === "udawalawe") {
-        jeepRate = isFullDay ? 75 : 40;
+        jeepRate = isFullDay ? 95 : 50;
+      } else if (park === "minneriya") {
+        jeepRate = isFullDay ? 90 : 48;
       } else if (park === "wilpattu") {
         jeepRate = isFullDay ? 95 : 55;
       }
 
       const totalAdultPermits = adults * adultPermitRate;
       const totalChildPermits = children * childPermitRate;
-      const subtotalGovernment = totalAdultPermits + totalChildPermits + vehicleEntryFee;
-      const vatAmount = subtotalGovernment * 0.15; // 15% VAT on DWC services
+      const subtotalGovernment = totalAdultPermits + totalChildPermits + serviceChargeUsd + vehicleEntryFeeUsd;
+      const vatAmount = subtotalGovernment * 0.18; // 18% VAT (effective Jan 1, 2024)
 
       const grandTotal = subtotalGovernment + vatAmount + jeepRate + trackerTip;
       const lkrAmount = Math.round(grandTotal * usdToLkr);
@@ -297,9 +309,11 @@ const localeQuery = lang !== defaultLang ? `&locale=${langMeta.gygLocale}` : "";
         rowChildPermits.style.display = "none";
       }
 
-      outVehicleFee.textContent = `$${vehicleEntryFee.toFixed(2)}`;
+      outServiceFee.textContent = `$${serviceChargeUsd.toFixed(2)}`;
+      outVehicleFee.textContent = `$${vehicleEntryFeeUsd.toFixed(2)}`;
       outVatFee.textContent = `$${vatAmount.toFixed(2)}`;
       outJeepFee.textContent = `$${jeepRate.toFixed(2)}`;
+      outTipFee.textContent = `$${trackerTip.toFixed(2)}`;
       outGrandTotal.textContent = `$${grandTotal.toFixed(2)} USD`;
       outLkrTotal.textContent = `${lkrAmount.toLocaleString()} LKR`;
 
@@ -333,9 +347,11 @@ const localeQuery = lang !== defaultLang ? `&locale=${langMeta.gygLocale}` : "";
     background: #FFFFFF;
     border-radius: var(--radius-lg);
     border: 1px solid var(--border-subtle);
-    padding: clamp(1.75rem, 3.5vw, 2.75rem);
+    padding: clamp(1.15rem, 3.5vw, 2.75rem);
     box-shadow: 0 4px 20px rgba(22, 37, 43, 0.04);
     margin: 2.5rem 0;
+    min-width: 0;
+    max-width: 100%;
   }
 
   .safari-calc__header {
@@ -389,7 +405,7 @@ const localeQuery = lang !== defaultLang ? `&locale=${langMeta.gygLocale}` : "";
 
   .safari-calc__radios {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
     gap: 0.75rem;
   }
 
@@ -439,7 +455,7 @@ const localeQuery = lang !== defaultLang ? `&locale=${langMeta.gygLocale}` : "";
 
   .safari-calc__grid-2 {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
     gap: 1.5rem;
   }
 
@@ -451,12 +467,15 @@ const localeQuery = lang !== defaultLang ? `&locale=${langMeta.gygLocale}` : "";
 
   .safari-calc__counter-item {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
+    gap: 0.5rem 0.75rem;
     background: var(--bg-page);
-    padding: 0.6rem 0.85rem;
+    padding: 0.65rem 0.85rem;
     border-radius: var(--radius);
     border: 1px solid var(--border-subtle);
+    min-width: 0;
   }
 
   .safari-calc__counter-label {
@@ -464,12 +483,14 @@ const localeQuery = lang !== defaultLang ? `&locale=${langMeta.gygLocale}` : "";
     font-weight: 600;
     color: var(--ink-primary);
     cursor: pointer;
+    white-space: nowrap;
   }
 
   .safari-calc__input-wrap {
     display: flex;
     align-items: center;
     gap: 0.5rem;
+    flex-shrink: 0;
   }
 
   .safari-calc__input {
@@ -492,23 +513,30 @@ const localeQuery = lang !== defaultLang ? `&locale=${langMeta.gygLocale}` : "";
   .safari-calc__input-unit {
     font-size: 0.8125rem;
     color: var(--ink-soft);
+    white-space: nowrap;
   }
 
   .safari-calc__results {
     margin-top: 2rem;
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 1.75rem;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 1.5rem;
     background: var(--bg-page);
     border: 1px solid var(--border-light);
     border-radius: var(--radius);
-    padding: clamp(1.25rem, 2.5vw, 1.75rem);
+    padding: clamp(1rem, 2.5vw, 1.75rem);
+    min-width: 0;
+    max-width: 100%;
   }
 
   @media (max-width: 860px) {
     .safari-calc__results {
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
     }
+  }
+
+  .safari-calc__breakdown {
+    min-width: 0;
   }
 
   .safari-calc__breakdown-title {
@@ -521,9 +549,24 @@ const localeQuery = lang !== defaultLang ? `&locale=${langMeta.gygLocale}` : "";
     display: flex;
     justify-content: space-between;
     align-items: baseline;
+    flex-wrap: wrap;
+    gap: 0.25rem 0.75rem;
     font-size: 0.875rem;
     color: var(--ink-body);
     margin-bottom: 0.65rem;
+    min-width: 0;
+  }
+
+  .safari-calc__row > span,
+  .safari-calc__row--total > div {
+    min-width: 0;
+    overflow-wrap: break-word;
+    flex: 1 1 180px;
+  }
+
+  .safari-calc__row > strong {
+    flex-shrink: 0;
+    text-align: right;
   }
 
   .safari-calc__divider {
@@ -534,6 +577,7 @@ const localeQuery = lang !== defaultLang ? `&locale=${langMeta.gygLocale}` : "";
 
   .safari-calc__row--total {
     margin-bottom: 0;
+    align-items: flex-start;
   }
 
   .safari-calc__row--total strong {
@@ -545,22 +589,54 @@ const localeQuery = lang !== defaultLang ? `&locale=${langMeta.gygLocale}` : "";
   .safari-calc__fx-rate {
     font-size: 0.8125rem;
     color: var(--ink-muted);
+    display: block;
+    margin-top: 0.15rem;
   }
 
   .safari-calc__total-price {
     font-size: 1.35rem;
     font-weight: 800;
     color: var(--accent-amber);
+    flex-shrink: 0;
   }
 
   .safari-calc__recommendation {
     background: #FFFFFF;
     border-radius: var(--radius-sm);
     border: 1px solid rgba(220, 139, 25, 0.35);
-    padding: 1.25rem;
+    padding: 1.15rem;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
+    min-width: 0;
+  }
+
+  .safari-calc__rec-actions :global(.btn) {
+    white-space: normal;
+    text-align: center;
+    line-height: 1.35;
+  }
+
+  @media (max-width: 640px) {
+    .safari-calc {
+      margin: 1.5rem 0;
+      padding: 1.1rem;
+    }
+
+    .safari-calc :global(details) {
+      padding: 0.85rem !important;
+    }
+
+    .safari-calc :global(.pricing-table-container) {
+      min-width: 0;
+      max-width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .safari-calc__total-price {
+      font-size: 1.2rem;
+    }
   }
 
   .safari-calc__rec-badge {

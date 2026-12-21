@@ -25,16 +25,24 @@ interface Props {
 const { guide: rawGuide, allGuides } = Astro.props;
 const { lang } = Astro.params as { lang: SupportedLanguage; slug: string };
 const guide = getLocalizedGuide(rawGuide, lang);
+const absImage = guide.image.startsWith("http")
+  ? guide.image
+  : `https://lankawayfinder.tours${guide.image}`;
 const t = useTranslations(lang);
 const langMeta = languages[lang] || languages.en;
 
 const relatedGuides = allGuides.filter((g) => g.slug !== guide.slug).slice(0, 3);
 
-function formatGuideContent(raw: string): string {
-  return raw
+function formatInline(text: string): string {
+  return text
     .replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2" style="color:var(--accent-amber);text-decoration:underline;font-weight:600;">$1</a>')
+    .replace(/`([^`]+)`/g, '<code>$1</code>')
     .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
     .replace(/\*([^*]+)\*/g, '<em>$1</em>');
+}
+
+function formatGuideContent(raw: string): string {
+  return formatInline(raw);
 }
 
 let ctaUrl = guide.affiliateCta.url;
@@ -49,7 +57,7 @@ if (ctaUrl.includes("getyourguide.com") && !ctaUrl.includes("locale=")) {
   title={`${guide.title} (2026) | LankaWayfinder`}
   description={guide.summary}
   currentPath={`/${lang}/travel-guide/${guide.slug}/`}
-  ogImage={guide.image}
+  ogImage={absImage}
   ogType="article"
   lang={lang}
   noindex={true}
@@ -85,7 +93,7 @@ if (ctaUrl.includes("getyourguide.com") && !ctaUrl.includes("locale=")) {
         "@type": "Article",
         "headline": guide.title,
         "description": guide.summary,
-        "image": guide.image,
+        "image": absImage,
         "datePublished": guide.publishedDate,
         "dateModified": guide.updatedDate,
         "author": {
@@ -198,7 +206,7 @@ if (ctaUrl.includes("getyourguide.com") && !ctaUrl.includes("locale=")) {
           <h3 class="takeaways-box__title">Key Tactical Takeaways</h3>
           <ul class="takeaways-box__list">
             {guide.keyTakeaways.map((point) => (
-              <li>{point}</li>
+              <li set:html={formatInline(point)} />
             ))}
           </ul>
         </section>
@@ -562,6 +570,14 @@ if (ctaUrl.includes("getyourguide.com") && !ctaUrl.includes("locale=")) {
     line-height: 1.65;
     margin-bottom: 1.5rem;
     max-width: 680px;
+  }
+
+  .action-cta-card :global(.btn),
+  .sidebar-card :global(.btn) {
+    white-space: normal;
+    text-align: center;
+    line-height: 1.3;
+    max-width: 100%;
   }
 
   .guide-faq-sec {

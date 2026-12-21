@@ -43,6 +43,8 @@ const titles: Record<SupportedLanguage, { title: string; desc: string }> = {
   }
 };
 
+const toAbsImage = (img: string) =>
+  img.startsWith("http") ? img : `https://lankawayfinder.tours${img}`;
 const meta = titles[lang] || titles.en;
 const localizedGuides = guidesData.map((g) => getLocalizedGuide(g, lang));
 const frictionGuides = localizedGuides.slice(0, 6);
@@ -53,6 +55,7 @@ const generalGuides = localizedGuides.slice(6);
   title={meta.title}
   description={meta.desc}
   currentPath={`/${lang}/travel-guide/`}
+  ogImage="https://lankawayfinder.tours/assets/guides/sigiriya-vs-pidurangala.jpg"
   lang={lang}
   noindex={true}
 >
@@ -100,7 +103,7 @@ const generalGuides = localizedGuides.slice(6);
                   "@type": "Article",
                   "headline": g.title,
                   "description": g.summary,
-                  "image": g.image,
+                  "image": toAbsImage(g.image),
                   "articleSection": g.category,
                   "author": {
                     "@type": "Organization",
@@ -149,7 +152,7 @@ const generalGuides = localizedGuides.slice(6);
         {frictionGuides.map((guide) => (
           <article class="guide-card" style="background:#FFFFFF;border-radius:var(--radius-lg);overflow:hidden;border:1px solid var(--border-subtle);display:flex;flex-direction:column;">
             <div style="aspect-ratio:16/9;overflow:hidden;background:#E5E7EB;">
-              <img src={guide.image} alt={guide.title} loading="lazy" style="width:100%;height:100%;object-fit:cover;" />
+              <img src={guide.image} alt={guide.imageAlt || guide.title} loading="lazy" width="1200" height="675" style="width:100%;height:100%;object-fit:cover;" />
             </div>
             <div style="padding:1.5rem;display:flex;flex-direction:column;flex-grow:1;">
               <div style="display:flex;gap:0.5rem;align-items:center;margin-bottom:0.75rem;">
@@ -189,7 +192,7 @@ const generalGuides = localizedGuides.slice(6);
         {generalGuides.map((guide) => (
           <article class="guide-card" style="background:#FFFFFF;border-radius:var(--radius-lg);overflow:hidden;border:1px solid var(--border-subtle);display:flex;flex-direction:column;">
             <div style="aspect-ratio:16/9;overflow:hidden;background:#E5E7EB;">
-              <img src={guide.image} alt={guide.title} loading="lazy" style="width:100%;height:100%;object-fit:cover;" />
+              <img src={guide.image} alt={guide.imageAlt || guide.title} loading="lazy" width="1200" height="675" style="width:100%;height:100%;object-fit:cover;" />
             </div>
             <div style="padding:1.5rem;display:flex;flex-direction:column;flex-grow:1;">
               <div style="display:flex;gap:0.5rem;align-items:center;margin-bottom:0.75rem;">

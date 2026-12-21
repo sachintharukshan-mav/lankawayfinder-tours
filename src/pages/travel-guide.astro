@@ -4,24 +4,51 @@ import SafariCostCalculator from "../components/SafariCostCalculator.astro";
 import DriverFareCalculator from "../components/DriverFareCalculator.astro";
 import { guidesData } from "../data/guidesData";
 
+const toAbsImage = (img: string) =>
+  img.startsWith("http") ? img : `https://lankawayfinder.tours${img}`;
+
 const frictionGuides = guidesData.slice(0, 6);
 const generalGuides = guidesData.slice(6);
+
+function getFilterGroup(category: string): string {
+  const c = category.toLowerCase();
+  if (c.includes("rail")) return "rail";
+  if (c.includes("wildlife") || c.includes("safari") || c.includes("marine")) return "wildlife";
+  if (c.includes("weather") || c.includes("cultural")) return "culture-weather";
+  return "transport";
+}
+
+const filterOptions = [
+  { key: "all", label: `All Guides (${guidesData.length})` },
+  { key: "transport", label: "Transport & Airport" },
+  { key: "rail", label: "Hill Country Rail" },
+  { key: "wildlife", label: "Safaris & Whales" },
+  { key: "culture-weather", label: "Cultural & Weather" },
+];
 ---
 
 <BaseLayout
-  title="Sri Lanka Travel Guides & Cost Calculators (2026) | Hub"
-  description="Empirical Sri Lanka guides & live calculators: Kandy-Ella train hacks, 2026 private driver rates ($60–$130/day), Yala DWC fees & CMB airport transfers."
+  title="Sri Lanka Travel Guides & Cost Calculators (2026–27) | Hub"
+  description="Updated 2026–27 Sri Lanka field guides & calculators: Kandy–Ella train status, Gazette 2292/11 DWC safari fees + 18% VAT, driver rates ($60–$130/day) & CMB transfers."
   currentPath="/travel-guide/"
+  ogImage="https://lankawayfinder.tours/assets/guides/sigiriya-vs-pidurangala.jpg"
 >
   <!-- Page Hero -->
   <section class="section section--cream" style="padding-top:clamp(4rem, 6vw, 5.5rem);padding-bottom:clamp(3rem, 5vw, 4.5rem);">
     <div class="container">
       <div class="section-header section-header--left" style="max-width:880px;margin-bottom:0;">
-        <span class="section-pill">Verified Route Intelligence</span>
+        <span class="section-pill">Updated December 2026 • Verified Field Intelligence</span>
         <h1 style="margin-bottom:1rem;">Sri Lanka Travel Guides &amp; Field Dossiers</h1>
         <p class="section-subtitle">
-          Unvarnished logistical advice backed by empirical traveler evidence, Department of Wildlife Conservation (DWC) tariffs, and licensed transport dispatchers. No commission kickbacks, no hidden gate fees.
+          Practical, number-checked logistics backed by Sri Lanka Railways updates, official DWC Gazette 2292/11 tariffs (plus 18% VAT), RDA expressway tolls, and licensed dispatchers—zero commission detours, zero guesswork.
         </p>
+
+        <div class="hub-quick-links" data-ui>
+          <a href="/getting-around/#uber-map-booking" class="hub-quick-link">CMB Airport Transfers &rarr;</a>
+          <a href="/getting-around/?mode=multiday" class="hub-quick-link">Multi-Day Chauffeur Builder &rarr;</a>
+          <a href="/colombo-airport-to-sigiriya-transfer/" class="hub-quick-link">CMB &rarr; Sigiriya ($82) &rarr;</a>
+          <a href="/itineraries/" class="hub-quick-link">5, 7 &amp; 10-Day Itineraries &rarr;</a>
+        </div>
 
         <!-- JSON-LD BreadcrumbList & ItemList Schema -->
         <script type="application/ld+json" set:html={JSON.stringify({
@@ -47,7 +74,7 @@ const generalGuides = guidesData.slice(6);
             {
               "@type": "ItemList",
               "name": "Sri Lanka Route Friction Solvers & Field Dossiers",
-              "description": "Logistics guides solving train ticket scarcity, safari permit confusion, driver commission traps, and airport transfers.",
+              "description": "Logistics guides solving train disruptions and scarcity, official DWC safari permits, driver commission traps, and airport transfers.",
               "numberOfItems": guidesData.length,
               "itemListElement": guidesData.map((g, idx) => ({
                 "@type": "ListItem",
@@ -56,8 +83,10 @@ const generalGuides = guidesData.slice(6);
                 "item": {
                   "@type": "Article",
                   "headline": g.title,
-                  "description": g.summary,
-                  "image": g.image,
+                  "description": g.seoDescription || g.summary,
+                  "image": toAbsImage(g.image),
+                  "datePublished": g.publishedDate,
+                  "dateModified": g.updatedDate,
                   "articleSection": g.category,
                   "author": {
                     "@type": "Organization",
@@ -82,7 +111,7 @@ const generalGuides = guidesData.slice(6);
         <span class="section-pill">Interactive Calculation Engines</span>
         <h2 style="font-size:clamp(1.75rem, 2.5vw, 2.25rem);margin-bottom:0.5rem;">Transparent Travel Cost Calculators</h2>
         <p style="color:var(--ink-muted);max-width:720px;margin:0;">
-          Eliminate guesswork and tourist markups. Use our live engines to calculate official gate entry taxes and fair chauffeur fares.
+          Eliminate guesswork and tourist markups. Check official Gazette 2292/11 park entry permits (+18% VAT) and fixed vehicle-plus-driver rates before you land.
         </p>
       </div>
 
@@ -95,48 +124,66 @@ const generalGuides = guidesData.slice(6);
   </section>
 
   <!-- High-Friction Tactical Guides Grid -->
-  <section class="section">
+  <section class="section" id="guides-directory">
     <div class="container">
-      <div style="margin-bottom:2.5rem;">
-        <span class="section-pill">High-Friction Solutions</span>
-        <h2 style="font-size:clamp(1.75rem, 2.5vw, 2.25rem);margin-bottom:0.5rem;">Traveler Pain-Point Solvers</h2>
-        <p style="color:var(--ink-muted);max-width:760px;margin:0;">
-          Detailed field dossiers addressing the most frequently reported planning bottlenecks in Sri Lanka—backed by forum evidence and official public policies.
-        </p>
+      <div class="guides-filter-header">
+        <div>
+          <span class="section-pill">High-Friction Solutions</span>
+          <h2 style="font-size:clamp(1.75rem, 2.5vw, 2.25rem);margin-bottom:0.5rem;">Traveler Pain-Point Solvers</h2>
+          <p style="color:var(--ink-muted);max-width:760px;margin:0;">
+            Field dossiers solving Sri Lanka's highest-stakes planning bottlenecks—verified against official public tariffs, railway status notices, and traveler reports.
+          </p>
+        </div>
+
+        <div class="guide-filters" role="group" aria-label="Filter travel guides by topic" data-ui>
+          {filterOptions.map((opt, idx) => (
+            <button
+              type="button"
+              class={`guide-filter-btn${idx === 0 ? " is-active" : ""}`}
+              data-guide-filter={opt.key}
+              aria-pressed={idx === 0 ? "true" : "false"}
+            >
+              {opt.label}
+            </button>
+          ))}
+        </div>
       </div>
 
-      <div class="grid-2" style="margin-bottom:4rem;" data-ui>
+      <p id="guide-filter-empty" class="guide-filter-empty" hidden>No guides in this section match the selected filter.</p>
+
+      <div class="grid-3 guide-grid-section" data-guide-section="friction" style="margin-bottom:4rem;" data-ui>
         {frictionGuides.map((g) => (
-          <article class="guide-card">
-            <div class="guide-card__media">
+          <article class="guide-card" data-guide-group={getFilterGroup(g.category)}>
+            <a href={`/travel-guide/${g.slug}/`} class="guide-card__media" tabindex="-1" aria-hidden="true">
               <img
                 src={g.image}
-                alt={g.title}
+                alt={g.imageAlt || g.title}
                 loading="lazy"
-                width="700"
-                height="400"
+                decoding="async"
+                width="1200"
+                height="675"
               />
-              <span class="guide-card__badge-overlay">Verified Intelligence</span>
-            </div>
+              <span class="guide-card__badge-overlay">Field Dossier</span>
+            </a>
             <div class="guide-card__body">
               <div class="guide-card__meta">
                 <span class="guide-card__cat">{g.category}</span>
                 <span class="guide-card__time">{g.readTime}</span>
               </div>
 
-              <h2 class="guide-card__title">
-                {g.title}
-              </h2>
+              <h3 class="guide-card__title">
+                <a href={`/travel-guide/${g.slug}/`}>{g.title}</a>
+              </h3>
 
               <p class="guide-card__desc">
                 {g.summary}
               </p>
 
               <div class="guide-card__proof-snippet">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="flex-shrink:0;">
                   <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
                 </svg>
-                <span>Proof from: {g.verifiedProof.sourceLabel}</span>
+                <span>Updated {g.updatedDate} &bull; {g.verifiedProof.sourceLabel}</span>
               </div>
 
               <a
@@ -144,8 +191,8 @@ const generalGuides = guidesData.slice(6);
                 class="guide-card__cta"
                 aria-label={`Read full guide on ${g.title}`}
               >
-                <span>Read field dossier &amp; solutions</span>
-                <span>&rarr;</span>
+                <span>Read field dossier</span>
+                <span aria-hidden="true">&rarr;</span>
               </a>
             </div>
           </article>
@@ -154,33 +201,36 @@ const generalGuides = guidesData.slice(6);
 
       <!-- Additional Regional Planning Guides -->
       {generalGuides.length > 0 && (
-        <div style="margin-bottom:3.5rem;">
-          <h3 style="font-size:1.5rem;margin-bottom:1.5rem;">Regional Route Intelligence</h3>
-          <div class="grid-2" data-ui>
+        <div class="guide-grid-wrapper" data-guide-section-wrap="regional" style="margin-bottom:3.5rem;">
+          <h2 style="font-size:clamp(1.5rem, 2.2vw, 1.85rem);margin-bottom:1.5rem;">Regional Route &amp; Comparison Guides</h2>
+          <div class="grid-3 guide-grid-section" data-guide-section="regional" data-ui>
             {generalGuides.map((g) => (
-              <article class="guide-card">
-                <div class="guide-card__media">
+              <article class="guide-card" data-guide-group={getFilterGroup(g.category)}>
+                <a href={`/travel-guide/${g.slug}/`} class="guide-card__media" tabindex="-1" aria-hidden="true">
                   <img
                     src={g.image}
-                    alt={g.title}
+                    alt={g.imageAlt || g.title}
                     loading="lazy"
-                    width="700"
-                    height="400"
+                    decoding="async"
+                    width="1200"
+                    height="675"
                   />
-                </div>
+                </a>
                 <div class="guide-card__body">
                   <div class="guide-card__meta">
                     <span class="guide-card__cat">{g.category}</span>
                     <span class="guide-card__time">{g.readTime}</span>
                   </div>
 
-                  <h2 class="guide-card__title">
-                    {g.title}
-                  </h2>
+                  <h3 class="guide-card__title">
+                    <a href={`/travel-guide/${g.slug}/`}>{g.title}</a>
+                  </h3>
 
                   <p class="guide-card__desc">
                     {g.summary}
                   </p>
+
+                  <div class="guide-card__updated">Updated <time datetime={g.updatedDate}>{g.updatedDate}</time></div>
 
                   <a
                     href={`/travel-guide/${g.slug}/`}
@@ -188,7 +238,7 @@ const generalGuides = guidesData.slice(6);
                     aria-label={`Read guide for ${g.title}`}
                   >
                     <span>Read guide</span>
-                    <span>&rarr;</span>
+                    <span aria-hidden="true">&rarr;</span>
                   </a>
                 </div>
               </article>
@@ -204,23 +254,23 @@ const generalGuides = guidesData.slice(6);
 
         <div class="grid-3" style="gap:2rem;">
           <div>
-            <h4 style="font-size:1.1rem;margin-bottom:0.5rem;color:var(--ink-primary);">1. Visa &amp; ETA</h4>
+            <h3 style="font-size:1.1rem;margin-bottom:0.5rem;color:var(--ink-primary);">1. Entry &amp; Driving Permits</h3>
             <p style="font-size:0.9375rem;color:var(--ink-body);line-height:1.6;margin:0;">
-              All foreign visitors must obtain an Electronic Travel Authorization (ETA) prior to boarding flights to Colombo Bandaranaike International Airport (CMB). Ensure your passport has at least 6 months validity from departure.
+              Check your ETA/visa requirement before flying to CMB and carry 6+ months passport validity. Self-drivers need a Sri Lankan temporary permit (now issued 24/7 at BIA Arrivals for cars/motorcycles at LKR 15,000/month; tuk-tuks still require AAC Colombo endorsement).
             </p>
           </div>
 
           <div>
-            <h4 style="font-size:1.1rem;margin-bottom:0.5rem;color:var(--ink-primary);">2. Currency &amp; Cash</h4>
+            <h3 style="font-size:1.1rem;margin-bottom:0.5rem;color:var(--ink-primary);">2. Currency &amp; Gate Cash</h3>
             <p style="font-size:0.9375rem;color:var(--ink-body);line-height:1.6;margin:0;">
-              The currency is the Sri Lankan Rupee (LKR). While luxury hotels and licensed supermarkets accept Visa/Mastercard, roadside coconut stalls, national park gate terminals at dawn, and driver tips require cash LKR.
+              Sri Lanka uses the Rupee (LKR). Carry small LKR bills for Pidurangala (LKR 1,000 cash-only), Katagamuwa/Galge safari counters, roadside stalls, and optional tips. Card terminals work at major hotels and Palatupana Gate, though 05:30 AM signal dropouts occur.
             </p>
           </div>
 
           <div>
-            <h4 style="font-size:1.1rem;margin-bottom:0.5rem;color:var(--ink-primary);">3. Mobile SIM Cards</h4>
+            <h3 style="font-size:1.1rem;margin-bottom:0.5rem;color:var(--ink-primary);">3. Mobile Data &amp; Hotlines</h3>
             <p style="font-size:0.9375rem;color:var(--ink-body);line-height:1.6;margin:0;">
-              Pick up a local Dialog or Mobitel tourist SIM or activate an eSIM upon landing at CMB airport. 4G coverage is exceptionally strong across all major coastal corridors, tea hills, and national park perimeter roads.
+              Buy a Dialog or Mobitel tourist SIM in the CMB Arrivals lobby (or pre-install an eSIM) for reliable coverage across cities and expressways. Coverage drops deep inside forests like Wilpattu and Yala—save offline maps and railway hotline <strong>1971</strong> before departing.
             </p>
           </div>
         </div>
@@ -229,27 +279,156 @@ const generalGuides = guidesData.slice(6);
   </section>
 </BaseLayout>
 
+<script>
+  function initGuideFilters() {
+    const buttons = Array.from(document.querySelectorAll<HTMLButtonElement>(".guide-filter-btn"));
+    if (!buttons.length || buttons[0].dataset.bound === "1") return;
+    buttons[0].dataset.bound = "1";
+
+    const cards = Array.from(document.querySelectorAll<HTMLElement>("[data-guide-group]"));
+    const regionalWrap = document.querySelector<HTMLElement>("[data-guide-section-wrap='regional']");
+    const frictionGrid = document.querySelector<HTMLElement>("[data-guide-section='friction']");
+    const emptyMsg = document.getElementById("guide-filter-empty");
+
+    function applyFilter(key: string) {
+      let visibleTotal = 0;
+      let visibleFriction = 0;
+      let visibleRegional = 0;
+
+      for (const card of cards) {
+        const match = key === "all" || card.dataset.guideGroup === key;
+        card.hidden = !match;
+        if (match) {
+          visibleTotal++;
+          if (card.closest("[data-guide-section='friction']")) visibleFriction++;
+          if (card.closest("[data-guide-section='regional']")) visibleRegional++;
+        }
+      }
+
+      if (frictionGrid) frictionGrid.hidden = visibleFriction === 0;
+      if (regionalWrap) regionalWrap.hidden = visibleRegional === 0;
+      if (emptyMsg) emptyMsg.hidden = visibleTotal > 0;
+
+      for (const btn of buttons) {
+        const active = btn.dataset.guideFilter === key;
+        btn.classList.toggle("is-active", active);
+        btn.setAttribute("aria-pressed", active ? "true" : "false");
+      }
+    }
+
+    for (const btn of buttons) {
+      btn.addEventListener("click", () => applyFilter(btn.dataset.guideFilter || "all"));
+    }
+  }
+
+  document.addEventListener("DOMContentLoaded", initGuideFilters);
+  document.addEventListener("astro:page-load", initGuideFilters);
+</script>
+
 <style>
+  .hub-quick-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+    margin-top: 1.5rem;
+  }
+
+  .hub-quick-link {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.5rem 0.95rem;
+    border-radius: var(--radius-pill);
+    background: #FFFFFF;
+    border: 1px solid var(--border-light);
+    color: var(--ink-primary);
+    font-size: 0.875rem;
+    font-weight: 600;
+    transition: border-color 0.2s ease, color 0.2s ease;
+  }
+
+  .hub-quick-link:hover {
+    border-color: var(--accent-amber);
+    color: #9C5803;
+  }
+
+  .guides-filter-header {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    margin-bottom: 2.25rem;
+  }
+
+  .guide-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .guide-filter-btn {
+    appearance: none;
+    cursor: pointer;
+    font-family: var(--font-sans);
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--ink-primary);
+    background: #FFFFFF;
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-pill);
+    padding: 0.45rem 0.95rem;
+    transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+  }
+
+  .guide-filter-btn:hover {
+    border-color: var(--accent-amber);
+  }
+
+  .guide-filter-btn.is-active {
+    background: var(--ink-primary);
+    border-color: var(--ink-primary);
+    color: #FDF9F2;
+  }
+
+  .guide-filter-empty {
+    color: var(--ink-muted);
+    font-size: 0.95rem;
+    margin: 0 0 2rem 0;
+  }
+
+  .guide-card[hidden],
+  .guide-grid-section[hidden],
+  .guide-grid-wrapper[hidden] {
+    display: none !important;
+  }
+
+  .guide-card {
+    border: 1px solid var(--border-subtle);
+  }
+
   .guide-card__badge-overlay {
     position: absolute;
-    top: 1rem;
-    left: 1rem;
-    background: rgba(22, 37, 43, 0.85);
+    top: 0.85rem;
+    left: 0.85rem;
+    background: rgba(22, 37, 43, 0.86);
     backdrop-filter: blur(4px);
     color: #FDF9F2;
-    font-size: 0.75rem;
+    font-size: 0.72rem;
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.05em;
-    padding: 0.3rem 0.65rem;
+    padding: 0.28rem 0.65rem;
     border-radius: var(--radius-pill);
     border: 1px solid rgba(255, 255, 255, 0.2);
   }
 
+  .guide-card__meta {
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
   .guide-card__cat {
-    color: var(--accent-amber);
+    color: #9C5803;
     font-weight: 700;
-    font-size: 0.8125rem;
+    font-size: 0.78rem;
     text-transform: uppercase;
     letter-spacing: 0.04em;
   }
@@ -257,19 +436,35 @@ const generalGuides = guidesData.slice(6);
   .guide-card__time {
     color: var(--ink-muted);
     font-weight: 500;
-    font-size: 0.8125rem;
+    font-size: 0.8rem;
+  }
+
+  .guide-card__updated {
+    font-size: 0.78rem;
+    color: var(--ink-soft);
+    margin: 0 0 0.85rem 0;
   }
 
   .guide-card__proof-snippet {
     display: flex;
     align-items: center;
     gap: 0.4rem;
-    font-size: 0.8rem;
+    font-size: 0.78rem;
+    line-height: 1.4;
     color: #9C5803;
     background: #FFF9F0;
-    padding: 0.35rem 0.65rem;
+    padding: 0.4rem 0.65rem;
     border-radius: var(--radius-sm);
-    margin: 0.85rem 0 1rem 0;
+    margin: 0 0 1rem 0;
     border: 1px solid rgba(220, 139, 25, 0.2);
+  }
+
+  .guide-card__title {
+    font-size: 1.18rem;
+  }
+
+  .guide-card__desc {
+    font-size: 0.92rem;
+    margin-bottom: 1rem;
   }
 </style>
