@@ -23,7 +23,7 @@ const formatApproxLkr = (usd: number) => Math.round(usd * defaultLkrRate).toLoca
 const gettingAroundFaqs = [
   {
     q: "How much does a car or van with a private driver cost per day in Sri Lanka (2026)?",
-    a: `In 2026, fixed daily rates by vehicle category are: Economy Compact ($60/day), Comfort Hybrid Sedan ($80/day), Executive Toyota KDH Mini-Van ($115/day), and Grand High-Roof Commuter Van ($130/day). Your price includes fuel (${CANONICAL_KM_PER_DAY} km/day averaged; longer custom routes automatically quoted in your fixed total), driver's food & accommodation, expressway tolls, and vehicle parking charges. Anything other than these items is not included (such as your hotels, meals, sightseeing tickets, or safaris).`,
+    a: `In 2026, fixed daily rates by vehicle category are: Economy Compact ($60/day), Comfort Hybrid Sedan ($80/day), Executive Toyota KDH Mini-Van ($115/day), and Grand High-Roof Commuter Van ($130/day). Your price includes fuel (${CANONICAL_KM_PER_DAY} km/day pooled, 0% buffer; longer custom routes automatically quoted in your fixed total), driver's food & accommodation, expressway tolls, and vehicle parking charges. Anything other than these items is not included (such as your hotels, meals, sightseeing tickets, or safaris).`,
   },
   {
     q: "Do I need to book a hotel room for my driver?",
@@ -101,7 +101,7 @@ const fleets = [
         <span class="section-pill">4 Categories • $60–$130/day • Strictly Vehicle &amp; Driver Only</span>
         <h1 style="margin-bottom:1rem;">Sri Lanka Private Car &amp; Van with Driver: Vehicle Categories &amp; 2026–27 Rates</h1>
         <p class="section-subtitle" style="margin-bottom:1.75rem;">
-          Compare our 4 insured vehicle categories ({FLEET_RANGE_LABEL} including {CANONICAL_KM_PER_DAY} km/day averaged fuel, driver's food &amp; accommodation, tolls, and vehicle parking charges). Anything else—such as your hotels, meals, tickets, or safaris—is not included.
+          Compare our 4 insured vehicle categories ({FLEET_RANGE_LABEL} including {CANONICAL_KM_PER_DAY} km/day pooled (0% buffer) fuel, driver's food &amp; accommodation, tolls, and vehicle parking charges). Anything else—such as your hotels, meals, tickets, or safaris—is not included.
         </p>
         <div style="display:flex;flex-wrap:wrap;gap:0.85rem;align-items:center;" data-ui>
           <a href="#uber-map-booking" class="btn btn--amber" data-preserve-trip-mode>
@@ -526,7 +526,7 @@ const fleets = [
                   "price": tier.dailyUsd.toFixed(2),
                   "priceCurrency": "USD",
                   "url": "https://lankawayfinder.tours/getting-around/#vehicle-categories",
-                  "description": `$${tier.dailyUsd}/day strictly vehicle + driver only (${tier.passengersLabel}, ${tier.luggageLabel}). Includes ${CANONICAL_KM_PER_DAY} km/day averaged fuel, driver's food & accommodation, expressway tolls, and vehicle parking charges. Hotels, meals, tickets, and safaris are not included.`
+                  "description": `$${tier.dailyUsd}/day strictly vehicle + driver only (${tier.passengersLabel}, ${tier.luggageLabel}). Includes ${CANONICAL_KM_PER_DAY} km/day pooled (0% buffer) fuel, driver's food & accommodation, expressway tolls, and vehicle parking charges. Hotels, meals, tickets, and safaris are not included.`
                 })),
                 {
                   "@type": "Offer",

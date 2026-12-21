@@ -37,7 +37,7 @@ const defaultIncludedKm = defaultDays * CANONICAL_KM_PER_DAY;
     </div>
     <h3 class="driver-calc__title">2026 Sri Lanka Vehicle Category &amp; Chauffeur Rate Estimator</h3>
     <p class="driver-calc__subtitle">
-      Select your trip duration and vehicle category to check fixed daily and circuit rates. The price includes only the vehicle &amp; driver, fuel (up to {CANONICAL_KM_PER_DAY} km/day averaged), driver's food &amp; accommodation, expressway tolls, and vehicle parking charges. Anything else (your hotels, meals, tickets, safaris) is not included.
+      Select your trip duration and vehicle category to check fixed daily and circuit rates. The price includes only the vehicle &amp; driver, fuel (up to {CANONICAL_KM_PER_DAY} km/day pooled, 0% buffer), driver's food &amp; accommodation, expressway tolls, and vehicle parking charges. Anything else (your hotels, meals, tickets, safaris) is not included.
     </p>
   </div>
 
@@ -105,7 +105,7 @@ const defaultIncludedKm = defaultDays * CANONICAL_KM_PER_DAY;
         <strong id="out-km-limit">{defaultIncludedKm.toLocaleString()} km Included</strong>
       </div>
       <div class="driver-calc__row">
-        <span>Fuel ({CANONICAL_KM_PER_DAY} km/day averaged), Expressway Tolls &amp; Vehicle Parking Charges</span>
+        <span>Fuel ({CANONICAL_KM_PER_DAY} km/day pooled, 0% buffer), Expressway Tolls &amp; Vehicle Parking Charges</span>
         <strong style="color:#0E6A3B;">Included</strong>
       </div>
       <div class="driver-calc__row">

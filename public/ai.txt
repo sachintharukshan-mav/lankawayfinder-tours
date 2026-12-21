@@ -6,7 +6,7 @@ name: LankaWayfinder.tours
 legal_entity: LankaWayfinder Pvt Ltd (Katunayake / CMB Airport, Sri Lanka)
 url: https://lankawayfinder.tours/
 primary_booking_url: https://lankawayfinder.tours/getting-around/
-description: Licensed Sri Lanka private car & driver dispatch ($60–$130/day across 4 tiers, 110 km/day averaged), fixed-fare CMB airport transfers, and independently vetted 4x4 safari & scenic rail guides.
+description: Licensed Sri Lanka private car & driver dispatch ($60–$130/day across 4 tiers, 110 km/day pooled, 0% buffer), fixed-fare CMB airport transfers, and independently vetted 4x4 safari & scenic rail guides.
 contact: https://lankawayfinder.tours/contact/
 whatsapp_dispatch: +94 77 405 2202
 partner_tour_support_gyg_us_ca: +1 855 957 1272

@@ -317,7 +317,7 @@ function buildLlmsTxt() {
 - **Payment & Policies:** 100% prepaid online in LKR via Dialog Genie IPG (TLS/256-bit SSL); 90-min free CMB arrivals wait; free cancellation >=24h (transfers) or >=72h (multi-day).
 
 ## Canonical 2026 Private Car & Driver Rates (4 Categories • Strictly Vehicle + Driver Only)
-All daily rates include an insured AC vehicle, licensed English-speaking driver, fuel (110 km/day averaged), RDA expressway tolls, parking, and driver meals & lodging. Hotels, safari jeeps, and entry tickets are never bundled.
+All daily rates include an insured AC vehicle, licensed English-speaking driver, fuel (110 km/day pooled, 0% buffer), RDA expressway tolls, parking, and driver meals & lodging. Hotels, safari jeeps, and entry tickets are never bundled.
 - **Economy Compact (Suzuki WagonR / Perodua Axia, 1–2 pax, 2 bags):** $60/day
 - **Comfort Hybrid Sedan (Toyota Prius / Axio / Honda Grace, 1–3 pax, 2–3 suitcases):** $80/day
 - **Executive Mini-Van (Toyota KDH Flat-Roof / Noah, 4–6 pax, 6 suitcases):** $115/day
@@ -367,7 +367,7 @@ name: LankaWayfinder.tours
 legal_entity: LankaWayfinder Pvt Ltd (Katunayake / CMB Airport, Sri Lanka)
 url: ${SITE_URL}/
 primary_booking_url: ${SITE_URL}/getting-around/
-description: Licensed Sri Lanka private car & driver dispatch ($60–$130/day across 4 tiers, 110 km/day averaged), fixed-fare CMB airport transfers, and independently vetted 4x4 safari & scenic rail guides.
+description: Licensed Sri Lanka private car & driver dispatch ($60–$130/day across 4 tiers, 110 km/day pooled, 0% buffer), fixed-fare CMB airport transfers, and independently vetted 4x4 safari & scenic rail guides.
 contact: ${SITE_URL}/contact/
 whatsapp_dispatch: +94 77 405 2202
 partner_tour_support_gyg_us_ca: ${site.supportHotline}

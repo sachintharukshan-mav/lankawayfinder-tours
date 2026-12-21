@@ -184,7 +184,7 @@ export const itinerariesData: ItineraryData[] = [
     faqs: [
       {
         q: "How much does a private car and driver cost for this 7-day itinerary?",
-        a: `A comfortable air-conditioned hybrid sedan (Toyota Prius / Axio) costs $560 USD for all 7 days ($80/day). For 4–6 passengers, an executive mini-van is $805 USD total ($115/day). Fuel (${CANONICAL_KM_PER_DAY} km/day averaged), expressway tolls, and the driver's own meals and lodging are completely covered.`
+        a: `A comfortable air-conditioned hybrid sedan (Toyota Prius / Axio) costs $560 USD for all 7 days ($80/day). For 4–6 passengers, an executive mini-van is $805 USD total ($115/day). Fuel (${CANONICAL_KM_PER_DAY} km/day pooled, 0% buffer), expressway tolls, and the driver's own meals and lodging are completely covered.`
       },
       {
         q: "Can we customize this itinerary or add extra beach days?",
@@ -222,7 +222,7 @@ export const itinerariesData: ItineraryData[] = [
     roadAdvice: [
       "10 days allows a relaxed 2-night stay in Sigiriya, 2 nights in Ella, and 2 nights on the beach, reducing daily travel fatigue.",
       "Book Horton Plains early: Entry gate opens at 06:00 AM and clouds roll in over World's End by 09:30 AM.",
-      `1,100 km is included in our 10-day rate (${CANONICAL_KM_PER_DAY} km/day averaged), with clear per-km rates for extra detours.`
+      `1,100 km is included in our 10-day rate (${CANONICAL_KM_PER_DAY} km/day pooled, 0% buffer), with clear per-km rates for extra detours.`
     ],
     calculatorPreset: {
       itinerary: "10day",
@@ -332,7 +332,7 @@ export const itinerariesData: ItineraryData[] = [
     faqs: [
       {
         q: "What is the total driver fare for this 10-day tour?",
-        a: `A comfortable Toyota hybrid sedan with driver is $800 USD ($80/day) for the entire 10 days. An executive KDH mini-van is $1,150 USD ($115/day) total. Includes fuel (up to ${CANONICAL_KM_PER_DAY} km/day averaged), driver's food & accommodation, expressway tolls, and vehicle parking charges. Anything else is not included.`
+        a: `A comfortable Toyota hybrid sedan with driver is $800 USD ($80/day) for the entire 10 days. An executive KDH mini-van is $1,150 USD ($115/day) total. Includes fuel (up to ${CANONICAL_KM_PER_DAY} km/day pooled, 0% buffer), driver's food & accommodation, expressway tolls, and vehicle parking charges. Anything else is not included.`
       }
     ]
   },
@@ -424,7 +424,7 @@ export const itinerariesData: ItineraryData[] = [
     faqs: [
       {
         q: "What is the cost for a 5-day car and driver?",
-        a: `A private hybrid sedan is $400 USD total ($80/day). An executive minivan is $575 USD total ($115/day). Includes all fuel (${CANONICAL_KM_PER_DAY} km/day averaged), tolls, and driver lodging.`
+        a: `A private hybrid sedan is $400 USD total ($80/day). An executive minivan is $575 USD total ($115/day). Includes all fuel (${CANONICAL_KM_PER_DAY} km/day pooled, 0% buffer), tolls, and driver lodging.`
       }
     ]
   }
