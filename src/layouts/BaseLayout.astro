@@ -22,6 +22,7 @@ interface Props {
   disableAnalytics?: boolean;
   ogImage?: string;
   ogType?: string;
+  hreflangAlternates?: Array<{ lang: string; href: string }>;
 }
 
 const {
@@ -33,6 +34,7 @@ const {
   disableAnalytics = false,
   ogImage = "https://images.unsplash.com/photo-1566296314736-6eaac1ca0cb9?auto=format&fit=crop&w=1200&q=80",
   ogType = "website",
+  hreflangAlternates = [],
 } = Astro.props;
 
 const rawPath = (currentPath || "/").split("?")[0].split("#")[0];
@@ -63,9 +65,12 @@ const markdownUrl = `https://lankawayfinder.tours${markdownPath}`;
     <meta name="ai-summary" content={description} />
     <meta name="google-site-verification" content="HgYszjZCVL6jre3cyqc7fNsKAkmcdBaG80uoFp_r1IM" />
     {!noindex && <link rel="canonical" href={canonicalUrl} />}
-    {!noindex && <link rel="alternate" type="text/markdown" href={markdownUrl} title={`${title} (Markdown)`} />}
+    {!noindex && currentLang === defaultLang && <link rel="alternate" type="text/markdown" href={markdownUrl} title={`${title} (Markdown)`} />}
+    {!noindex && hreflangAlternates.length > 0 && hreflangAlternates.map((alt) => (
+      <link rel="alternate" hreflang={alt.lang} href={alt.href} />
+    ))}
 
-    <!-- Note: Non-English locales (/de/, /fr/, /ru/, /it/, /es/) are intentionally noindex, follow until full body translation is complete; omit hreflang links to noindex alternates so English canonicals remain clean and self-referencing. -->
+    <!-- Note: Incomplete localized routes remain noindex, follow; reciprocal hreflang is emitted only for fully translated, indexable pages. -->
 
     <!-- Google Fonts: Playfair Display + Inter (matching giliair.com aesthetic) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />

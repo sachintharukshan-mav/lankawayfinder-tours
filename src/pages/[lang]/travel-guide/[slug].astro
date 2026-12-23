@@ -4,9 +4,14 @@ import SafariCostCalculator from "../../../components/SafariCostCalculator.astro
 import DriverFareCalculator from "../../../components/DriverFareCalculator.astro";
 import HighlandRailElevationProfile from "../../../components/HighlandRailElevationProfile.astro";
 import { guidesData, type GuideData } from "../../../data/guidesData";
-import { getLocalizedGuide } from "../../../data/guidesTranslations";
+import {
+  getGuideHreflangAlternates,
+  getLocalizedGuide,
+  isGuideFullyTranslated,
+} from "../../../data/guidesTranslations";
 import { nonDefaultLanguages, languages, type SupportedLanguage, getLocalizedUrl } from "../../../i18n/languages";
 import { useTranslations } from "../../../i18n/ui";
+import { formatGuideContent, formatInline, localizeGuideHref } from "../../../utils/guideMarkdown";
 
 export function getStaticPaths() {
   return nonDefaultLanguages.flatMap((lang) =>
@@ -25,42 +30,258 @@ interface Props {
 const { guide: rawGuide, allGuides } = Astro.props;
 const { lang } = Astro.params as { lang: SupportedLanguage; slug: string };
 const guide = getLocalizedGuide(rawGuide, lang);
+const isIndexable = isGuideFullyTranslated(rawGuide.slug, lang);
+const hreflangAlternates = isIndexable ? getGuideHreflangAlternates(rawGuide.slug) : [];
 const absImage = guide.image.startsWith("http")
   ? guide.image
   : `https://lankawayfinder.tours${guide.image}`;
 const t = useTranslations(lang);
 const langMeta = languages[lang] || languages.en;
 
-const relatedGuides = allGuides.filter((g) => g.slug !== guide.slug).slice(0, 3);
+const relatedMap: Record<string, string[]> = {
+  "kandy-to-ella-train-sold-out": ["sri-lanka-driver-cost-calculator-without-scams", "colombo-airport-transfers-scam-free", "yala-vs-udawalawe-safari-guide"],
+  "kandy-to-ella-scenic-train-guide": ["kandy-to-ella-train-sold-out", "sri-lanka-weather-monsoon-guide", "ella-to-mirissa-transfer-with-udawalawe-safari"],
+  "sri-lanka-driver-cost-calculator-without-scams": ["colombo-airport-transfers-scam-free", "kandy-to-ella-train-sold-out", "sigiriya-vs-pidurangala"],
+  "sri-lanka-chauffeur-etiquette-fares": ["sri-lanka-driver-cost-calculator-without-scams", "self-drive-vs-car-with-driver-sri-lanka", "ella-to-mirissa-transfer-with-udawalawe-safari"],
+  "self-drive-vs-car-with-driver-sri-lanka": ["sri-lanka-driver-cost-calculator-without-scams", "sri-lanka-chauffeur-etiquette-fares", "colombo-airport-transfers-scam-free"],
+  "colombo-airport-transfers-scam-free": ["sri-lanka-driver-cost-calculator-without-scams", "sigiriya-vs-pidurangala", "kandy-to-ella-train-sold-out"],
+  "colombo-airport-to-sigiriya-transfer-cost": ["sigiriya-vs-pidurangala", "colombo-airport-transfers-scam-free", "minneriya-vs-kaudulla-vs-hurulu-safari"],
+  "ella-to-mirissa-transfer-with-udawalawe-safari": ["yala-vs-udawalawe-safari-guide", "kandy-to-ella-scenic-train-guide", "mirissa-ethical-whale-watching"],
+  "yala-national-park-safari-entry-fee-breakdown": ["yala-vs-udawalawe-safari-guide", "sigiriya-vs-pidurangala", "sri-lanka-driver-cost-calculator-without-scams"],
+  "yala-vs-udawalawe-safari-guide": ["yala-national-park-safari-entry-fee-breakdown", "sri-lanka-driver-cost-calculator-without-scams", "colombo-airport-transfers-scam-free"],
+  "minneriya-vs-kaudulla-vs-hurulu-safari": ["sigiriya-vs-pidurangala", "colombo-airport-to-sigiriya-transfer-cost", "yala-vs-udawalawe-safari-guide"],
+  "wilpattu-vs-yala-safari": ["yala-national-park-safari-entry-fee-breakdown", "yala-vs-udawalawe-safari-guide", "minneriya-vs-kaudulla-vs-hurulu-safari"],
+  "mirissa-ethical-whale-watching": ["sri-lanka-weather-monsoon-guide", "ella-to-mirissa-transfer-with-udawalawe-safari", "yala-vs-udawalawe-safari-guide"],
+  "sigiriya-vs-pidurangala": ["colombo-airport-transfers-scam-free", "sri-lanka-driver-cost-calculator-without-scams", "yala-vs-udawalawe-safari-guide"],
+  "sri-lanka-weather-monsoon-guide": ["mirissa-ethical-whale-watching", "minneriya-vs-kaudulla-vs-hurulu-safari", "kandy-to-ella-scenic-train-guide"],
+};
 
-function formatInline(text: string): string {
-  return text
-    .replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2" style="color:var(--accent-amber);text-decoration:underline;font-weight:600;">$1</a>')
-    .replace(/`([^`]+)`/g, '<code>$1</code>')
-    .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
-    .replace(/\*([^*]+)\*/g, '<em>$1</em>');
+const mappedRelated = (relatedMap[guide.slug] || [])
+  .map((s) => allGuides.find((g) => g.slug === s))
+  .filter((g): g is GuideData => Boolean(g))
+  .map((g) => getLocalizedGuide(g, lang));
+const relatedGuides = mappedRelated.length >= 3
+  ? mappedRelated.slice(0, 3)
+  : allGuides.filter((g) => g.slug !== guide.slug).slice(0, 3).map((g) => getLocalizedGuide(g, lang));
+
+const guideUiByLang: Record<
+  SupportedLanguage,
+  {
+    bylinePrefix: string;
+    authorName: string;
+    updatedLabel: string;
+    quickAnswerLabel: string;
+    evidenceTitle: string;
+    reportedVia: string;
+    viewSource: string;
+    baselineTitle: string;
+    takeawaysTitle: string;
+    tableAria: string;
+    defaultBadge: string;
+    faqPill: string;
+    faqTitle: string;
+    sidebarPill: string;
+    sidebarTitle: string;
+    sidebarDesc: string;
+    ctaAirport: string;
+    ctaMultiDay: string;
+    ctaMap: string;
+    ctaSigiriya: string;
+    ctaItineraries: string;
+    relatedTitle: string;
+  }
+> = {
+  en: {
+    bylinePrefix: "By",
+    authorName: "LankaWayfinder Dispatch Team",
+    updatedLabel: "Updated",
+    quickAnswerLabel: "Quick Answer (2026–27)",
+    evidenceTitle: "Verified Community Friction & Evidence",
+    reportedVia: "Reported via:",
+    viewSource: "View Source Thread",
+    baselineTitle: "Official Public Tariffs & Regulatory Standards",
+    takeawaysTitle: "Key Tactical Takeaways",
+    tableAria: "Comparison table",
+    defaultBadge: "Verified Route Partner",
+    faqPill: "Clear Answers",
+    faqTitle: "Frequently Asked Questions",
+    sidebarPill: "Direct Dispatch",
+    sidebarTitle: "Need Itinerary Assistance?",
+    sidebarDesc:
+      "Vehicle + licensed driver only ($60–$130/day multi-day, 110 km/day pooled, 12h duty, zero commission detours) or fixed-fare CMB airport transfers with 90-min free arrivals wait.",
+    ctaAirport: "Book CMB Airport Transfer →",
+    ctaMultiDay: "Plan Multi-Day Chauffeur →",
+    ctaMap: "Instant Map Quote & Booking →",
+    ctaSigiriya: "CMB → Sigiriya Transfer ($82)",
+    ctaItineraries: "Browse 5, 7 & 10-Day Itineraries",
+    relatedTitle: "Related Route Guides",
+  },
+  de: {
+    bylinePrefix: "Von",
+    authorName: "LankaWayfinder Redaktion & Disposition",
+    updatedLabel: "Aktualisiert",
+    quickAnswerLabel: "Kurzantwort (2026–27)",
+    evidenceTitle: "Verifizierte Reiseberichte & Quellenlage",
+    reportedVia: "Quelle:",
+    viewSource: "Originalquelle öffnen",
+    baselineTitle: "Offizielle Tarife & behördliche Vorgaben",
+    takeawaysTitle: "Die wichtigsten Praxis-Punkte",
+    tableAria: "Vergleichstabelle",
+    defaultBadge: "Geprüfter Partner",
+    faqPill: "Klare Antworten",
+    faqTitle: "Häufig gestellte Fragen",
+    sidebarPill: "Direktdisposition",
+    sidebarTitle: "Hilfe bei Ihrer Routenplanung?",
+    sidebarDesc:
+      "Nur Fahrzeug + lizenzierter Fahrer (60–130 $/Tag, 110 km/Tag gepoolt, 0 % Puffer, 12h Dienstzeit, keine Provisionsstopps) oder feste CMB-Flughafentransfers mit 90 Min. Wartezeit.",
+    ctaAirport: "CMB-Flughafentransfer buchen →",
+    ctaMultiDay: "Mehrtages-Chauffeur planen →",
+    ctaMap: "Sofortpreis & Online-Buchung →",
+    ctaSigiriya: "CMB → Sigiriya Transfer (82 $)",
+    ctaItineraries: "5-, 7- & 10-Tage-Routen ansehen",
+    relatedTitle: "Weitere Praxis-Guides",
+  },
+  fr: {
+    bylinePrefix: "Par",
+    authorName: "Équipe LankaWayfinder",
+    updatedLabel: "Mis à jour",
+    quickAnswerLabel: "Réponse rapide (2026–27)",
+    evidenceTitle: "Retours vérifiés & sources",
+    reportedVia: "Source :",
+    viewSource: "Voir la source",
+    baselineTitle: "Tarifs officiels & réglementation",
+    takeawaysTitle: "Points clés à retenir",
+    tableAria: "Tableau comparatif",
+    defaultBadge: "Partenaire vérifié",
+    faqPill: "Réponses claires",
+    faqTitle: "Questions fréquentes",
+    sidebarPill: "Dispatch direct",
+    sidebarTitle: "Besoin d'aide pour l'itinéraire ?",
+    sidebarDesc:
+      "Véhicule + chauffeur agréé uniquement (60–130 $/jour, 110 km/jour mutualisés, 0 % marge, sans détours commerciaux) ou transferts aéroport CMB à tarif fixe.",
+    ctaAirport: "Réserver un transfert CMB →",
+    ctaMultiDay: "Planifier un chauffeur →",
+    ctaMap: "Devis carte & réservation →",
+    ctaSigiriya: "Transfert CMB → Sigiriya (82 $)",
+    ctaItineraries: "Itinéraires 5, 7 & 10 jours",
+    relatedTitle: "Guides associés",
+  },
+  ru: {
+    bylinePrefix: "Автор:",
+    authorName: "Команда LankaWayfinder",
+    updatedLabel: "Обновлено",
+    quickAnswerLabel: "Краткий ответ (2026–27)",
+    evidenceTitle: "Проверенные отзывы и источники",
+    reportedVia: "Источник:",
+    viewSource: "Открыть источник",
+    baselineTitle: "Официальные тарифы и правила",
+    takeawaysTitle: "Главные выводы",
+    tableAria: "Сравнительная таблица",
+    defaultBadge: "Проверенный партнер",
+    faqPill: "Частые вопросы",
+    faqTitle: "Ответы на популярные вопросы",
+    sidebarPill: "Прямая диспетчерская",
+    sidebarTitle: "Помочь с маршрутом?",
+    sidebarDesc:
+      "Только авто с лицензированным водителем (60–130 $/день, 110 км/день суммарно, без навязчивых магазинов) или фиксированные трансферы из аэропорта CMB.",
+    ctaAirport: "Заказать трансфер CMB →",
+    ctaMultiDay: "Собрать маршрут с водителем →",
+    ctaMap: "Расчет на карте и бронь →",
+    ctaSigiriya: "Трансфер CMB → Сигирия (82 $)",
+    ctaItineraries: "Маршруты на 5, 7 и 10 дней",
+    relatedTitle: "Похожие гиды",
+  },
+  it: {
+    bylinePrefix: "A cura di",
+    authorName: "Team LankaWayfinder",
+    updatedLabel: "Aggiornato",
+    quickAnswerLabel: "Risposta rapida (2026–27)",
+    evidenceTitle: "Segnalazioni verificate e fonti",
+    reportedVia: "Fonte:",
+    viewSource: "Apri fonte",
+    baselineTitle: "Tariffe ufficiali e regole",
+    takeawaysTitle: "Punti chiave pratici",
+    tableAria: "Tabella comparativa",
+    defaultBadge: "Partner verificato",
+    faqPill: "Risposte chiare",
+    faqTitle: "Domande frequenti",
+    sidebarPill: "Dispatch diretto",
+    sidebarTitle: "Serve aiuto per l'itinerario?",
+    sidebarDesc:
+      "Solo veicolo + autista con licenza (60–130 $/giorno, 110 km/giorno cumulativi, zero soste forzate) o transfer aeroporto CMB a tariffa fissa.",
+    ctaAirport: "Prenota transfer CMB →",
+    ctaMultiDay: "Pianifica autista privato →",
+    ctaMap: "Preventivo mappa e prenotazione →",
+    ctaSigiriya: "Transfer CMB → Sigiriya (82 $)",
+    ctaItineraries: "Itinerari 5, 7 e 10 giorni",
+    relatedTitle: "Guide correlate",
+  },
+  es: {
+    bylinePrefix: "Por",
+    authorName: "Equipo LankaWayfinder",
+    updatedLabel: "Actualizado",
+    quickAnswerLabel: "Respuesta rápida (2026–27)",
+    evidenceTitle: "Reportes verificados y fuentes",
+    reportedVia: "Fuente:",
+    viewSource: "Ver fuente",
+    baselineTitle: "Tarifas oficiales y normativa",
+    takeawaysTitle: "Claves prácticas",
+    tableAria: "Tabla comparativa",
+    defaultBadge: "Socio verificado",
+    faqPill: "Respuestas claras",
+    faqTitle: "Preguntas frecuentes",
+    sidebarPill: "Despacho directo",
+    sidebarTitle: "¿Necesitas ayuda con la ruta?",
+    sidebarDesc:
+      "Solo vehículo + chófer con licencia (60–130 $/día, 110 km/día acumulados, sin desvíos comerciales) o traslados fijos desde el aeropuerto CMB.",
+    ctaAirport: "Reservar traslado CMB →",
+    ctaMultiDay: "Planificar chófer privado →",
+    ctaMap: "Cotización en mapa y reserva →",
+    ctaSigiriya: "Traslado CMB → Sigiriya (82 $)",
+    ctaItineraries: "Rutas de 5, 7 y 10 días",
+    relatedTitle: "Guías relacionadas",
+  },
+};
+
+const gUi = guideUiByLang[lang] || guideUiByLang.en;
+
+function trimTitle(raw: string): string {
+  const clean = raw.trim();
+  if (clean.length <= 68) return clean;
+  return `${clean.slice(0, 65).replace(/\s+\S*$/, "")}...`;
 }
 
-function formatGuideContent(raw: string): string {
-  return formatInline(raw);
-}
+const pageTitle = trimTitle(guide.seoTitle || guide.title);
+const pageDescription = guide.seoDescription || guide.summary;
 
 let ctaUrl = guide.affiliateCta.url;
 if (ctaUrl.includes("getyourguide.com") && !ctaUrl.includes("locale=")) {
   ctaUrl += (ctaUrl.includes("?") ? "&" : "?") + `locale=${langMeta.gygLocale}`;
 } else if (ctaUrl.startsWith("/")) {
-  ctaUrl = getLocalizedUrl(lang, ctaUrl);
+  ctaUrl = localizeGuideHref(ctaUrl, lang);
 }
+
+const isAirportTransferGuide =
+  guide.slug === "colombo-airport-transfers-scam-free" ||
+  guide.slug === "colombo-airport-to-sigiriya-transfer-cost";
+const isMultiDayGuide =
+  guide.slug === "sri-lanka-driver-cost-calculator-without-scams" ||
+  guide.slug === "sri-lanka-chauffeur-etiquette-fares" ||
+  guide.slug === "self-drive-vs-car-with-driver-sri-lanka" ||
+  guide.slug === "ella-to-mirissa-transfer-with-udawalawe-safari" ||
+  guide.slug === "kandy-to-ella-train-sold-out" ||
+  guide.slug === "kandy-to-ella-scenic-train-guide";
 ---
 
 <BaseLayout
-  title={`${guide.title} (2026) | LankaWayfinder`}
-  description={guide.summary}
+  title={pageTitle}
+  description={pageDescription}
   currentPath={`/${lang}/travel-guide/${guide.slug}/`}
   ogImage={absImage}
   ogType="article"
   lang={lang}
-  noindex={true}
+  noindex={!isIndexable}
+  hreflangAlternates={hreflangAlternates}
 >
   <!-- Schema.org JSON-LD Graph -->
   <script type="application/ld+json" set:html={JSON.stringify({
@@ -92,22 +313,18 @@ if (ctaUrl.includes("getyourguide.com") && !ctaUrl.includes("locale=")) {
       {
         "@type": "Article",
         "headline": guide.title,
-        "description": guide.summary,
+        "description": pageDescription,
         "image": absImage,
+        "inLanguage": lang,
         "datePublished": guide.publishedDate,
         "dateModified": guide.updatedDate,
         "author": {
           "@type": "Organization",
-          "name": "LankaWayfinder Route Intelligence & Dispatch Desk",
+          "name": gUi.authorName,
           "url": "https://lankawayfinder.tours/"
         },
         "publisher": {
-          "@type": "Organization",
-          "name": "LankaWayfinder",
-          "logo": {
-            "@type": "ImageObject",
-            "url": "https://lankawayfinder.tours/favicon.svg"
-          }
+          "@id": "https://lankawayfinder.tours/#organization"
         },
         "mainEntityOfPage": {
           "@type": "WebPage",
@@ -136,17 +353,38 @@ if (ctaUrl.includes("getyourguide.com") && !ctaUrl.includes("locale=")) {
         <span aria-hidden="true">/</span>
         <a href={getLocalizedUrl(lang, "/travel-guide/")}>{t("nav.guides")}</a>
         <span aria-hidden="true">/</span>
-        <span aria-current="page">{guide.category}</span>
+        <span aria-current="page">{guide.title}</span>
       </nav>
 
       <div class="guide-hero__meta">
         <span class="guide-pill">{guide.category}</span>
         <span class="guide-readtime">{guide.readTime}</span>
-        <span class="guide-updated">Updated {guide.updatedDate}</span>
       </div>
 
       <h1 class="guide-hero__title">{guide.title}</h1>
+      <p class="guide-hero__byline">
+        {gUi.bylinePrefix} <strong>{gUi.authorName}</strong> • {gUi.updatedLabel} <time datetime={guide.updatedDate}>{guide.updatedDate}</time>
+      </p>
+
+      {guide.quickAnswer && (
+        <aside class="quick-answer-box" aria-label={gUi.quickAnswerLabel}>
+          <div class="quick-answer-box__label">{gUi.quickAnswerLabel}</div>
+          <p class="quick-answer-box__text">{guide.quickAnswer}</p>
+        </aside>
+      )}
+
       <p class="guide-hero__lead">{guide.headline}</p>
+
+      <figure class="guide-hero__media">
+        <img
+          src={guide.image}
+          alt={guide.imageAlt || guide.title}
+          width="1200"
+          height="675"
+          loading="eager"
+          decoding="async"
+        />
+      </figure>
     </div>
   </header>
 
@@ -162,20 +400,20 @@ if (ctaUrl.includes("getyourguide.com") && !ctaUrl.includes("locale=")) {
               <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
               <path d="m9 12 2 2 4-4" />
             </svg>
-            <strong>Verified Community Friction &amp; Evidence</strong>
+            <strong>{gUi.evidenceTitle}</strong>
           </div>
           <blockquote class="evidence-box__quote">
             &ldquo;{guide.verifiedProof.quote}&rdquo;
           </blockquote>
           <div class="evidence-box__footer">
-            <span>Reported via: <strong>{guide.verifiedProof.sourceLabel}</strong></span>
+            <span>{gUi.reportedVia} <strong>{guide.verifiedProof.sourceLabel}</strong></span>
             <a
               href={guide.verifiedProof.threadUrl}
               target="_blank"
               rel="noopener noreferrer"
               class="evidence-box__link"
             >
-              <span>View Source Thread</span>
+              <span>{gUi.viewSource}</span>
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                 <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
                 <polyline points="15 3 21 3 21 9" />
@@ -187,7 +425,7 @@ if (ctaUrl.includes("getyourguide.com") && !ctaUrl.includes("locale=")) {
 
         <!-- Official Baseline Matrix -->
         <section class="baseline-section">
-          <h2 class="baseline-section__title">Official Public Tariffs &amp; Regulatory Standards</h2>
+          <h2 class="baseline-section__title">{gUi.baselineTitle}</h2>
           <dl class="baseline-grid" style="margin:0;">
             {guide.officialBaseline.map((item) => (
               <div class="baseline-card">
@@ -203,10 +441,10 @@ if (ctaUrl.includes("getyourguide.com") && !ctaUrl.includes("locale=")) {
 
         <!-- Key Takeaways Box -->
         <section class="takeaways-box">
-          <h3 class="takeaways-box__title">Key Tactical Takeaways</h3>
+          <h3 class="takeaways-box__title">{gUi.takeawaysTitle}</h3>
           <ul class="takeaways-box__list">
             {guide.keyTakeaways.map((point) => (
-              <li set:html={formatInline(point)} />
+              <li set:html={formatInline(point, lang)} />
             ))}
           </ul>
         </section>
@@ -234,13 +472,13 @@ if (ctaUrl.includes("getyourguide.com") && !ctaUrl.includes("locale=")) {
         {guide.sections.map((sec) => (
           <section id={sec.id} class="guide-sec">
             <h2>{sec.title}</h2>
-            <div class="guide-sec__content" style="white-space:pre-line;" set:html={formatGuideContent(sec.content)} />
+            <div class="guide-sec__content" set:html={formatGuideContent(sec.content, lang, gUi.tableAria)} />
           </section>
         ))}
 
         <!-- Primary High-Conversion Affiliate CTA -->
         <div class="action-cta-card">
-          <div class="action-cta-card__badge">{guide.affiliateCta.badge || "Verified Route Partner"}</div>
+          <div class="action-cta-card__badge">{guide.affiliateCta.badge || gUi.defaultBadge}</div>
           <h3 class="action-cta-card__title">{guide.affiliateCta.title}</h3>
           <p class="action-cta-card__desc">{guide.affiliateCta.description}</p>
           <a
@@ -257,8 +495,8 @@ if (ctaUrl.includes("getyourguide.com") && !ctaUrl.includes("locale=")) {
 
         <!-- FAQ Section -->
         <section class="guide-faq-sec">
-          <span class="section-pill">Clear Answers</span>
-          <h2>Frequently Asked Questions</h2>
+          <span class="section-pill">{gUi.faqPill}</span>
+          <h2>{gUi.faqTitle}</h2>
           <div class="faq-accordion-group">
             {guide.faqs.map((faq, i) => (
               <details class="faq-accordion" open={i === 0}>
@@ -275,34 +513,57 @@ if (ctaUrl.includes("getyourguide.com") && !ctaUrl.includes("locale=")) {
         </section>
       </article>
 
-      <!-- Sidebar -->
+      <!-- Sidebar / Quick Actions -->
       <aside class="guide-sidebar">
         <div class="sidebar-card sidebar-card--accent">
-          <span class="sidebar-card__pill">Direct Dispatch</span>
-          <h4>Need Itinerary Assistance?</h4>
-          <p>
-            Connect directly with LankaWayfinder's transport coordinators for zero-commission private drivers, airport meet-and-greets, and safari connections.
-          </p>
-          {guide.slug === "colombo-airport-transfers-scam-free" ||
-          guide.slug === "colombo-airport-to-sigiriya-transfer-cost" ||
-          guide.slug === "ella-to-mirissa-transfer-with-udawalawe-safari" ||
-          guide.slug === "airport-to-sigiriya-transfer" ? (
+          <span class="sidebar-card__pill">{gUi.sidebarPill}</span>
+          <h4>{gUi.sidebarTitle}</h4>
+          <p>{gUi.sidebarDesc}</p>
+          <div style="display:flex;flex-direction:column;gap:0.65rem;">
+            {isAirportTransferGuide ? (
+              <a
+                href={getLocalizedUrl(lang, "/getting-around/#uber-map-booking")}
+                class="btn btn--amber"
+                style="width:100%;justify-content:center;"
+              >
+                <span>{gUi.ctaAirport}</span>
+              </a>
+            ) : isMultiDayGuide ? (
+              <a
+                href={getLocalizedUrl(lang, "/getting-around/?mode=multiday")}
+                class="btn btn--amber"
+                style="width:100%;justify-content:center;"
+              >
+                <span>{gUi.ctaMultiDay}</span>
+              </a>
+            ) : (
+              <a
+                href={getLocalizedUrl(lang, "/getting-around/#uber-map-booking")}
+                class="btn btn--amber"
+                style="width:100%;justify-content:center;"
+              >
+                <span>{gUi.ctaMap}</span>
+              </a>
+            )}
             <a
-              href={getLocalizedUrl(lang, "/getting-around/#uber-map-booking")}
+              href={guide.slug === "sigiriya-vs-pidurangala" || guide.slug === "minneriya-vs-kaudulla-vs-hurulu-safari"
+                ? "/colombo-airport-to-sigiriya-transfer/"
+                : getLocalizedUrl(lang, "/itineraries/")}
               class="btn btn--secondary"
               style="width:100%;justify-content:center;"
             >
-              <span>Book Airport Transfer &rarr;</span>
+              <span>
+                {guide.slug === "sigiriya-vs-pidurangala" || guide.slug === "minneriya-vs-kaudulla-vs-hurulu-safari"
+                  ? gUi.ctaSigiriya
+                  : gUi.ctaItineraries}
+              </span>
             </a>
-          ) : (
-            <a href={getLocalizedUrl(lang, "/contact/")} class="btn btn--secondary" style="width:100%;justify-content:center;">
-              <span>Contact Dispatch Desk &rarr;</span>
-            </a>
-          )}
+          </div>
         </div>
 
+        <!-- Related Guides -->
         <div class="sidebar-card">
-          <h4 style="font-size:1.1rem;margin-bottom:1rem;">Related Route Guides</h4>
+          <h4 style="font-size:1.1rem;margin-bottom:1rem;">{gUi.relatedTitle}</h4>
           <div class="sidebar-links">
             {relatedGuides.map((rg) => (
               <a href={getLocalizedUrl(lang, `/travel-guide/${rg.slug}/`)} class="sidebar-link-item">
@@ -367,14 +628,47 @@ if (ctaUrl.includes("getyourguide.com") && !ctaUrl.includes("locale=")) {
     font-weight: 500;
   }
 
-  .guide-updated {
-    color: var(--ink-soft);
-  }
-
   .guide-hero__title {
     font-size: clamp(2rem, 3.5vw, 3rem);
     max-width: 950px;
-    margin-bottom: 1rem;
+    margin-bottom: 0.6rem;
+  }
+
+  .guide-hero__byline {
+    font-size: 0.875rem;
+    color: var(--ink-muted);
+    margin: 0 0 1.25rem 0;
+  }
+
+  .guide-hero__byline strong {
+    color: var(--ink-primary);
+  }
+
+  .quick-answer-box {
+    max-width: 860px;
+    background: #FFFFFF;
+    border: 1px solid var(--border-subtle);
+    border-left: 4px solid var(--accent-amber);
+    border-radius: var(--radius);
+    padding: 1.15rem 1.35rem;
+    margin: 0 0 1.35rem 0;
+    box-shadow: 0 2px 10px rgba(22, 37, 43, 0.04);
+  }
+
+  .quick-answer-box__label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    color: #9C5803;
+    margin-bottom: 0.4rem;
+  }
+
+  .quick-answer-box__text {
+    font-size: 0.96875rem;
+    line-height: 1.62;
+    color: var(--ink-primary);
+    margin: 0;
   }
 
   .guide-hero__lead {
@@ -382,7 +676,25 @@ if (ctaUrl.includes("getyourguide.com") && !ctaUrl.includes("locale=")) {
     color: var(--ink-muted);
     max-width: 860px;
     line-height: 1.6;
+    margin: 0 0 1.75rem 0;
+  }
+
+  .guide-hero__media {
     margin: 0;
+    max-width: 960px;
+    aspect-ratio: 16 / 9;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    border: 1px solid var(--border-subtle);
+    background: #16252B;
+    box-shadow: 0 12px 32px rgba(22, 37, 43, 0.09);
+  }
+
+  .guide-hero__media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
   }
 
   .guide-layout {
@@ -463,8 +775,14 @@ if (ctaUrl.includes("getyourguide.com") && !ctaUrl.includes("locale=")) {
 
   .baseline-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 1rem;
+  }
+
+  @media (max-width: 639px) {
+    .baseline-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
   }
 
   .baseline-card {
@@ -472,6 +790,7 @@ if (ctaUrl.includes("getyourguide.com") && !ctaUrl.includes("locale=")) {
     border: 1px solid var(--border-subtle);
     border-radius: var(--radius);
     padding: 1.15rem;
+    min-width: 0;
   }
 
   .baseline-card__label {
@@ -532,9 +851,94 @@ if (ctaUrl.includes("getyourguide.com") && !ctaUrl.includes("locale=")) {
   }
 
   .guide-sec__content {
-    font-size: 1.05rem;
-    line-height: 1.75;
+    font-size: 1.03rem;
+    line-height: 1.72;
     color: var(--ink-body);
+    overflow-wrap: break-word;
+  }
+
+  .guide-sec__content :global(p) {
+    margin: 0 0 1.15rem 0;
+  }
+
+  .guide-sec__content :global(h3) {
+    font-family: var(--font-serif);
+    font-size: 1.22rem;
+    color: var(--ink-primary);
+    margin: 1.5rem 0 0.65rem 0;
+  }
+
+  .guide-sec__content :global(ul),
+  .guide-sec__content :global(ol) {
+    margin: 0 0 1.25rem 0;
+    padding-left: 1.35rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .guide-sec__content :global(li) {
+    line-height: 1.65;
+  }
+
+  .guide-sec__content :global(.guide-inline-link) {
+    color: #9C5803;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    font-weight: 600;
+  }
+
+  .guide-sec__content :global(.guide-inline-code) {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.88em;
+    background: var(--bg-surface-raised);
+    border: 1px solid var(--border-subtle);
+    border-radius: 4px;
+    padding: 0.08rem 0.35rem;
+    word-break: break-word;
+  }
+
+  .guide-sec__content :global(.guide-table-wrap) {
+    margin: 1.25rem 0 1.5rem 0;
+    overflow-x: auto;
+    border-radius: var(--radius);
+    border: 1px solid var(--border-subtle);
+    background: #FFFFFF;
+  }
+
+  .guide-sec__content :global(.guide-table) {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+    min-width: 480px;
+  }
+
+  .guide-sec__content :global(.guide-table th),
+  .guide-sec__content :global(.guide-table td) {
+    padding: 0.72rem 0.85rem;
+    text-align: left;
+    border-bottom: 1px solid var(--border-subtle);
+    vertical-align: top;
+    line-height: 1.45;
+  }
+
+  .guide-sec__content :global(.guide-table thead th) {
+    background: var(--bg-surface-raised);
+    color: var(--ink-primary);
+    font-weight: 700;
+    font-size: 0.82rem;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
+
+  .guide-sec__content :global(.guide-table tbody th) {
+    font-weight: 600;
+    color: var(--ink-primary);
+  }
+
+  .guide-sec__content :global(.guide-table tbody tr:last-child th),
+  .guide-sec__content :global(.guide-table tbody tr:last-child td) {
+    border-bottom: none;
   }
 
   .action-cta-card {

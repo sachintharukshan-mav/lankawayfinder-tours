@@ -3,7 +3,12 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import SafariCostCalculator from "../../components/SafariCostCalculator.astro";
 import DriverFareCalculator from "../../components/DriverFareCalculator.astro";
 import { guidesData } from "../../data/guidesData";
-import { getLocalizedGuide } from "../../data/guidesTranslations";
+import {
+  getGuideHubHreflangAlternates,
+  getLocalizedGuide,
+  isGuideFullyTranslated,
+  isGuideHubIndexable,
+} from "../../data/guidesTranslations";
 import { nonDefaultLanguages, type SupportedLanguage, getLocalizedUrl } from "../../i18n/languages";
 import { useTranslations } from "../../i18n/ui";
 
@@ -15,40 +20,132 @@ export function getStaticPaths() {
 
 const { lang } = Astro.params as { lang: SupportedLanguage };
 const t = useTranslations(lang);
+const isIndexable = isGuideHubIndexable(lang);
+const hreflangAlternates = isIndexable ? getGuideHubHreflangAlternates() : [];
 
-const titles: Record<SupportedLanguage, { title: string; desc: string }> = {
+const hubCopy: Record<
+  SupportedLanguage,
+  {
+    title: string;
+    h1: string;
+    desc: string;
+    calcPill: string;
+    calcTitle: string;
+    calcSubtitle: string;
+    fullPill: string;
+    fullTitle: string;
+    morePill: string;
+    moreTitle: string;
+    readBtn: string;
+    fullBadge: string;
+    bilingualBadge: string;
+  }
+> = {
   en: {
-    title: "Sri Lanka Travel Guides & Cost Calculators (2026–27) | LankaWayfinder",
-    desc: "Verified Sri Lanka travel intelligence: solve sold-out Kandy to Ella train tickets, calculate real private driver fares, and check Yala DWC gate fees."
+    title: "Sri Lanka Travel Guides & Cost Calculators (2026–27) | Hub",
+    h1: "Sri Lanka Travel Guides & Field Dossiers",
+    desc: "2026–27 Sri Lanka field guides and calculators: Kandy–Ella train updates, Gazette 2292/11 safari fees (+18% VAT), driver rates and CMB transfers.",
+    calcPill: "Interactive Cost Engines",
+    calcTitle: "2026–27 Sri Lanka Travel Calculators",
+    calcSubtitle: "Plan transparent costs with zero hidden charges before booking drivers or park permits.",
+    fullPill: "Tactical Solvers",
+    fullTitle: "Critical Route Friction Solvers",
+    morePill: "Field Dossiers",
+    moreTitle: "Essential Destination Intelligence",
+    readBtn: "Read Guide",
+    fullBadge: "Full Guide",
+    bilingualBadge: "Full Guide",
   },
   de: {
-    title: "Sri Lanka Reiseführer & Kostenrechner (2026–27) | LankaWayfinder",
-    desc: "Geprüfte Sri Lanka Reise-Tipps: Kandy-Ella Zugtickets bei Ausverkauf, echte Chauffeurpreise und Safari-Genehmigungen im Detail."
+    title: "Sri Lanka Reiseführer & Kostenrechner (2026–27)",
+    h1: "Sri Lanka Reiseführer & Praxis-Kostenrechner (2026–27)",
+    desc: "Geprüfte Sri Lanka Reiseführer 2026–27: Zug Kandy–Ella, DWC-Gebühren nach Gazette 2292/11 plus 18 % MwSt., Fahrerpreise und CMB-Transfers.",
+    calcPill: "Interaktive Kostenrechner",
+    calcTitle: "Sri Lanka Reisekosten-Rechner 2026–27",
+    calcSubtitle: "Kalkulieren Sie offizielle DWC-Parktickets (+18 % MwSt.) und feste Chauffeur-Tarife transparent vor Ihrer Ankunft.",
+    fullPill: "Vollständig auf Deutsch",
+    fullTitle: "Komplette Sri Lanka Praxis-Guides (Deutsch)",
+    morePill: "Weitere Themen",
+    moreTitle: "Zusätzliche Routen- & Reisezeit-Guides",
+    readBtn: "Guide lesen",
+    fullBadge: "Deutsch komplett",
+    bilingualBadge: "Übersicht DE · Details EN",
   },
   fr: {
-    title: "Guides de Voyage Sri Lanka & Simulateurs de Prix (2026–27) | LankaWayfinder",
-    desc: "Conseils vérifiés : billets de train Kandy-Ella complets, tarifs réels des chauffeurs privés et permis DWC pour les parcs nationaux."
+    title: "Guides Sri Lanka & Simulateurs de Prix (2026–27)",
+    h1: "Guides de Voyage Sri Lanka & Simulateurs (2026–27)",
+    desc: "Guides Sri Lanka 2026–27 : train Kandy-Ella, tarifs chauffeurs privés (60–130 $/jour), permis safari DWC (+18 % TVA) et transferts CMB.",
+    calcPill: "Simulateurs interactifs",
+    calcTitle: "Calculateurs de Budget Sri Lanka 2026–27",
+    calcSubtitle: "Estimez vos tarifs chauffeurs et permis parcs nationaux sans frais cachés avant le départ.",
+    fullPill: "Guides essentiels",
+    fullTitle: "Solutions d'Itinéraire & Logistique",
+    morePill: "Dossiers terrain",
+    moreTitle: "Autres Guides par Destination",
+    readBtn: "Lire le guide",
+    fullBadge: "Complet",
+    bilingualBadge: "FR / EN",
   },
   ru: {
-    title: "Путеводители по Шри-Ланке и калькуляторы цен (2026–27) | LankaWayfinder",
-    desc: "Проверенные советы: что делать при отсутствии билетов на поезд Канди — Элла, калькулятор водителя и входные билеты в парки DWC."
+    title: "Гиды по Шри-Ланке и калькуляторы цен (2026–27)",
+    h1: "Путеводители по Шри-Ланке и калькуляторы (2026–27)",
+    desc: "Проверенные гиды 2026–27: поезд Канди — Элла, тарифы водителей (60–130 $/день), билеты в парки DWC (+18 % НДС) и трансферы из CMB.",
+    calcPill: "Калькуляторы расходов",
+    calcTitle: "Калькуляторы поездок по Шри-Ланке 2026–27",
+    calcSubtitle: "Рассчитайте официальные билеты DWC и фиксированные цены на авто с водителем заранее.",
+    fullPill: "Ключевые гиды",
+    fullTitle: "Решение главных транспортных задач",
+    morePill: "Дополнительные гиды",
+    moreTitle: "Полезные материалы по маршрутам",
+    readBtn: "Открыть гид",
+    fullBadge: "Полный гид",
+    bilingualBadge: "RU / EN",
   },
   it: {
-    title: "Guide di Viaggio Sri Lanka & Calcolatori Tariffe (2026–27) | LankaWayfinder",
-    desc: "Consigli pratici verificati: biglietti treno Kandy-Ella esauriti, tariffe trasparenti per autisti privati e permessi safari a Yala."
+    title: "Guide Sri Lanka e Calcolatori Tariffe (2026–27)",
+    h1: "Guide di Viaggio Sri Lanka e Calcolatori (2026–27)",
+    desc: "Guide Sri Lanka 2026–27: treno Kandy-Ella, tariffe autisti privati (60–130 $/giorno), permessi safari DWC (+18 % IVA) e transfer CMB.",
+    calcPill: "Calcolatori interattivi",
+    calcTitle: "Calcolatori Costi Sri Lanka 2026–27",
+    calcSubtitle: "Stima trasparente di tariffe autista e biglietti parchi nazionali prima della partenza.",
+    fullPill: "Guide principali",
+    fullTitle: "Soluzioni Pratiche per il Viaggio",
+    morePill: "Altri dossier",
+    moreTitle: "Approfondimenti e Itinerari",
+    readBtn: "Leggi la guida",
+    fullBadge: "Completa",
+    bilingualBadge: "IT / EN",
   },
   es: {
-    title: "Guías de Viaje de Sri Lanka y Calculadoras (2026–27) | LankaWayfinder",
-    desc: "Consejos prácticos comprobados: qué hacer si el tren Kandy-Ella está agotado, precios reales de chóferes y tarifas de safaris DWC."
-  }
+    title: "Guías de Sri Lanka y Calculadoras (2026–27)",
+    h1: "Guías de Viaje de Sri Lanka y Calculadoras (2026–27)",
+    desc: "Guías Sri Lanka 2026–27: tren Kandy-Ella, tarifas de chófer privado (60–130 $/día), permisos safari DWC (+18 % IVA) y traslados CMB.",
+    calcPill: "Calculadoras interactivas",
+    calcTitle: "Calculadoras de Viaje Sri Lanka 2026–27",
+    calcSubtitle: "Calcula costes oficiales de safaris DWC y tarifas fijas de coche con conductor sin sorpresas.",
+    fullPill: "Guías clave",
+    fullTitle: "Soluciones Prácticas de Ruta",
+    morePill: "Más guías",
+    moreTitle: "Guías Adicionales por Destino",
+    readBtn: "Leer guía",
+    fullBadge: "Completa",
+    bilingualBadge: "ES / EN",
+  },
 };
 
 const toAbsImage = (img: string) =>
   img.startsWith("http") ? img : `https://lankawayfinder.tours${img}`;
-const meta = titles[lang] || titles.en;
-const localizedGuides = guidesData.map((g) => getLocalizedGuide(g, lang));
-const frictionGuides = localizedGuides.slice(0, 6);
-const generalGuides = localizedGuides.slice(6);
+const meta = hubCopy[lang] || hubCopy.en;
+const localizedGuides = guidesData.map((g) => ({
+  guide: getLocalizedGuide(g, lang),
+  full: isGuideFullyTranslated(g.slug, lang),
+}));
+const primaryGuides = localizedGuides.some((x) => x.full)
+  ? localizedGuides.filter((x) => x.full)
+  : localizedGuides.slice(0, 6);
+const secondaryGuides = localizedGuides.some((x) => x.full)
+  ? localizedGuides.filter((x) => !x.full)
+  : localizedGuides.slice(6);
 ---
 
 <BaseLayout
@@ -57,17 +154,16 @@ const generalGuides = localizedGuides.slice(6);
   currentPath={`/${lang}/travel-guide/`}
   ogImage="https://lankawayfinder.tours/assets/guides/sigiriya-vs-pidurangala.jpg"
   lang={lang}
-  noindex={true}
+  noindex={!isIndexable}
+  hreflangAlternates={hreflangAlternates}
 >
   <!-- Page Hero -->
   <section class="section section--cream" style="padding-top:clamp(4rem, 6vw, 5.5rem);padding-bottom:clamp(3rem, 5vw, 4.5rem);">
     <div class="container">
       <div class="section-header section-header--left" style="max-width:880px;margin-bottom:0;">
         <span class="section-pill">{t("nav.guides")}</span>
-        <h1 style="margin-bottom:1rem;">{meta.title.split("|")[0].trim()}</h1>
-        <p class="section-subtitle">
-          {meta.desc}
-        </p>
+        <h1 style="margin-bottom:1rem;">{meta.h1}</h1>
+        <p class="section-subtitle">{meta.desc}</p>
 
         <!-- JSON-LD BreadcrumbList & ItemList Schema -->
         <script type="application/ld+json" set:html={JSON.stringify({
@@ -92,26 +188,24 @@ const generalGuides = localizedGuides.slice(6);
             },
             {
               "@type": "ItemList",
-              "name": meta.title,
+              "name": meta.h1,
               "description": meta.desc,
-              "numberOfItems": guidesData.length,
-              "itemListElement": guidesData.map((g, idx) => ({
+              "numberOfItems": primaryGuides.length,
+              "itemListElement": primaryGuides.map(({ guide: g }, idx) => ({
                 "@type": "ListItem",
                 "position": idx + 1,
                 "url": `https://lankawayfinder.tours/${lang}/travel-guide/${g.slug}/`,
                 "item": {
                   "@type": "Article",
                   "headline": g.title,
-                  "description": g.summary,
+                  "description": g.seoDescription || g.summary,
                   "image": toAbsImage(g.image),
+                  "inLanguage": lang,
+                  "datePublished": g.publishedDate,
+                  "dateModified": g.updatedDate,
                   "articleSection": g.category,
-                  "author": {
-                    "@type": "Organization",
-                    "name": "LankaWayfinder Route Intelligence & Dispatch Desk"
-                  },
                   "publisher": {
-                    "@type": "Organization",
-                    "name": "LankaWayfinder"
+                    "@id": "https://lankawayfinder.tours/#organization"
                   }
                 }
               }))
@@ -122,42 +216,29 @@ const generalGuides = localizedGuides.slice(6);
     </div>
   </section>
 
-  <!-- Interactive Calculators Section -->
-  <section class="section">
+  <!-- Primary / Fully Translated Guides Grid -->
+  <section class="section section--cream" style="padding-top:1rem;">
     <div class="container">
       <div class="section-header">
-        <span class="section-pill">Interactive Cost Engines</span>
-        <h2 class="section-title">2026 Sri Lanka Travel Calculators</h2>
-        <p class="section-subtitle">
-          Plan transparent costs with zero hidden charges before booking drivers or park permits.
-        </p>
-      </div>
-
-      <div style="display:flex;flex-direction:column;gap:3.5rem;">
-        <DriverFareCalculator lang={lang} />
-        <SafariCostCalculator lang={lang} />
-      </div>
-    </div>
-  </section>
-
-  <!-- Friction Solvers Grid -->
-  <section class="section section--cream">
-    <div class="container">
-      <div class="section-header">
-        <span class="section-pill">Tactical Solvers</span>
-        <h2 class="section-title">Critical Route Friction Solvers</h2>
+        <span class="section-pill">{meta.fullPill}</span>
+        <h2 class="section-title">{meta.fullTitle}</h2>
       </div>
 
       <div class="grid-3" data-ui>
-        {frictionGuides.map((guide) => (
+        {primaryGuides.map(({ guide, full }) => (
           <article class="guide-card" style="background:#FFFFFF;border-radius:var(--radius-lg);overflow:hidden;border:1px solid var(--border-subtle);display:flex;flex-direction:column;">
             <div style="aspect-ratio:16/9;overflow:hidden;background:#E5E7EB;">
               <img src={guide.image} alt={guide.imageAlt || guide.title} loading="lazy" width="1200" height="675" style="width:100%;height:100%;object-fit:cover;" />
             </div>
             <div style="padding:1.5rem;display:flex;flex-direction:column;flex-grow:1;">
-              <div style="display:flex;gap:0.5rem;align-items:center;margin-bottom:0.75rem;">
+              <div style="display:flex;flex-wrap:wrap;gap:0.5rem;align-items:center;margin-bottom:0.75rem;">
                 <span class="badge badge--sand">{guide.category}</span>
                 <span style="font-size:0.8125rem;color:var(--ink-muted);">{guide.readTime}</span>
+                {full && (
+                  <span style="font-size:0.72rem;font-weight:700;color:#0E6A3B;background:#EAF6EE;padding:0.15rem 0.5rem;border-radius:9999px;">
+                    {meta.fullBadge}
+                  </span>
+                )}
               </div>
               <h3 style="font-size:1.15rem;line-height:1.4;margin-bottom:0.75rem;">
                 <a href={getLocalizedUrl(lang, `/travel-guide/${guide.slug}/`)} style="color:var(--ink-primary);text-decoration:none;">
@@ -169,7 +250,7 @@ const generalGuides = localizedGuides.slice(6);
               </p>
               <div>
                 <a href={getLocalizedUrl(lang, `/travel-guide/${guide.slug}/`)} class="btn btn--sm btn--primary">
-                  <span>Read Guide</span>
+                  <span>{meta.readBtn}</span>
                   <span>→</span>
                 </a>
               </div>
@@ -180,24 +261,43 @@ const generalGuides = localizedGuides.slice(6);
     </div>
   </section>
 
-  <!-- General Guides Grid -->
+  <!-- Interactive Calculators Section -->
   <section class="section">
     <div class="container">
       <div class="section-header">
-        <span class="section-pill">Field Dossiers</span>
-        <h2 class="section-title">Essential Destination Intelligence</h2>
+        <span class="section-pill">{meta.calcPill}</span>
+        <h2 class="section-title">{meta.calcTitle}</h2>
+        <p class="section-subtitle">{meta.calcSubtitle}</p>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:3.5rem;">
+        <DriverFareCalculator lang={lang} />
+        <SafariCostCalculator lang={lang} />
+      </div>
+    </div>
+  </section>
+
+  <!-- Secondary Guides Grid -->
+  <section class="section section--cream">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-pill">{meta.morePill}</span>
+        <h2 class="section-title">{meta.moreTitle}</h2>
       </div>
 
       <div class="grid-3" data-ui>
-        {generalGuides.map((guide) => (
+        {secondaryGuides.map(({ guide }) => (
           <article class="guide-card" style="background:#FFFFFF;border-radius:var(--radius-lg);overflow:hidden;border:1px solid var(--border-subtle);display:flex;flex-direction:column;">
             <div style="aspect-ratio:16/9;overflow:hidden;background:#E5E7EB;">
               <img src={guide.image} alt={guide.imageAlt || guide.title} loading="lazy" width="1200" height="675" style="width:100%;height:100%;object-fit:cover;" />
             </div>
             <div style="padding:1.5rem;display:flex;flex-direction:column;flex-grow:1;">
-              <div style="display:flex;gap:0.5rem;align-items:center;margin-bottom:0.75rem;">
+              <div style="display:flex;flex-wrap:wrap;gap:0.5rem;align-items:center;margin-bottom:0.75rem;">
                 <span class="badge badge--sand">{guide.category}</span>
                 <span style="font-size:0.8125rem;color:var(--ink-muted);">{guide.readTime}</span>
+                <span style="font-size:0.72rem;font-weight:600;color:var(--ink-muted);background:var(--bg-surface-raised);padding:0.15rem 0.5rem;border-radius:9999px;">
+                  {meta.bilingualBadge}
+                </span>
               </div>
               <h3 style="font-size:1.15rem;line-height:1.4;margin-bottom:0.75rem;">
                 <a href={getLocalizedUrl(lang, `/travel-guide/${guide.slug}/`)} style="color:var(--ink-primary);text-decoration:none;">
@@ -209,7 +309,7 @@ const generalGuides = localizedGuides.slice(6);
               </p>
               <div>
                 <a href={getLocalizedUrl(lang, `/travel-guide/${guide.slug}/`)} class="btn btn--sm btn--primary">
-                  <span>Read Guide</span>
+                  <span>{meta.readBtn}</span>
                   <span>→</span>
                 </a>
               </div>

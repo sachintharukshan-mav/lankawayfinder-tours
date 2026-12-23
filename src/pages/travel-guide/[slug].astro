@@ -4,6 +4,8 @@ import SafariCostCalculator from "../../components/SafariCostCalculator.astro";
 import DriverFareCalculator from "../../components/DriverFareCalculator.astro";
 import HighlandRailElevationProfile from "../../components/HighlandRailElevationProfile.astro";
 import { guidesData, type GuideData } from "../../data/guidesData";
+import { getGuideHreflangAlternates } from "../../data/guidesTranslations";
+import { formatGuideContent, formatInline } from "../../utils/guideMarkdown";
 
 export function getStaticPaths() {
   return guidesData.map((guide) => ({
@@ -48,106 +50,6 @@ const relatedGuides = mappedRelated.length >= 3
   ? mappedRelated.slice(0, 3)
   : allGuides.filter((g) => g.slug !== guide.slug).slice(0, 3);
 
-function formatInline(text: string): string {
-  return text
-    .replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2" class="guide-inline-link">$1</a>')
-    .replace(/`([^`]+)`/g, '<code class="guide-inline-code">$1</code>')
-    .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
-    .replace(/\*([^*]+)\*/g, '<em>$1</em>');
-}
-
-function formatGuideContent(raw: string): string {
-  const blocks = raw.replace(/\r\n/g, "\n").trim().split(/\n{2,}/);
-  const htmlBlocks: string[] = [];
-
-  for (const block of blocks) {
-    const lines = block.split("\n").map((l) => l.trimEnd());
-    const nonEmpty = lines.filter((l) => l.trim().length > 0);
-    if (!nonEmpty.length) continue;
-
-    // Markdown table
-    if (
-      nonEmpty.length >= 2 &&
-      nonEmpty[0].trim().startsWith("|") &&
-      /^\|?[\s:-]+\|[\s|:-]+\|?$/.test(nonEmpty[1].trim())
-    ) {
-      const parseRow = (row: string) =>
-        row
-          .trim()
-          .replace(/^\|/, "")
-          .replace(/\|$/, "")
-          .split("|")
-          .map((c) => formatInline(c.trim()));
-
-      const headers = parseRow(nonEmpty[0]);
-      const bodyRows = nonEmpty.slice(2).filter((r) => r.trim().startsWith("|")).map(parseRow);
-
-      const thead = `<thead><tr>${headers.map((h) => `<th scope="col">${h}</th>`).join("")}</tr></thead>`;
-      const tbody = `<tbody>${bodyRows
-        .map(
-          (cells) =>
-            `<tr>${cells
-              .map((cell, idx) =>
-                idx === 0 ? `<th scope="row">${cell}</th>` : `<td>${cell}</td>`
-              )
-              .join("")}</tr>`
-        )
-        .join("")}</tbody>`;
-      htmlBlocks.push(
-        `<div tabindex="0" role="region" aria-label="Comparison table" class="pricing-table-container guide-table-wrap"><table class="pricing-table guide-table">${thead}${tbody}</table></div>`
-      );
-      continue;
-    }
-
-    // Subheading ###
-    if (nonEmpty.length === 1 && /^###\s+/.test(nonEmpty[0].trim())) {
-      htmlBlocks.push(`<h3>${formatInline(nonEmpty[0].trim().replace(/^###\s+/, ""))}</h3>`);
-      continue;
-    }
-
-    // Check heading + following lines in same block (split cleanly)
-    if (/^###\s+/.test(nonEmpty[0].trim()) && nonEmpty.length > 1) {
-      htmlBlocks.push(`<h3>${formatInline(nonEmpty[0].trim().replace(/^###\s+/, ""))}</h3>`);
-      htmlBlocks.push(formatGuideContent(nonEmpty.slice(1).join("\n")));
-      continue;
-    }
-
-    // Unordered list
-    if (nonEmpty.every((l) => /^[-*]\s+/.test(l.trim()))) {
-      const items = nonEmpty.map((l) => `<li>${formatInline(l.trim().replace(/^[-*]\s+/, ""))}</li>`).join("");
-      htmlBlocks.push(`<ul>${items}</ul>`);
-      continue;
-    }
-
-    // Ordered list
-    if (nonEmpty.every((l) => /^\d+\.\s+/.test(l.trim()))) {
-      const items = nonEmpty.map((l) => `<li>${formatInline(l.trim().replace(/^\d+\.\s+/, ""))}</li>`).join("");
-      htmlBlocks.push(`<ol>${items}</ol>`);
-      continue;
-    }
-
-    // Mixed intro line followed by list
-    if (nonEmpty.length > 1 && nonEmpty.slice(1).every((l) => /^[-*]\s+/.test(l.trim()))) {
-      htmlBlocks.push(`<p>${formatInline(nonEmpty[0].trim())}</p>`);
-      const items = nonEmpty.slice(1).map((l) => `<li>${formatInline(l.trim().replace(/^[-*]\s+/, ""))}</li>`).join("");
-      htmlBlocks.push(`<ul>${items}</ul>`);
-      continue;
-    }
-
-    if (nonEmpty.length > 1 && nonEmpty.slice(1).every((l) => /^\d+\.\s+/.test(l.trim()))) {
-      htmlBlocks.push(`<p>${formatInline(nonEmpty[0].trim())}</p>`);
-      const items = nonEmpty.slice(1).map((l) => `<li>${formatInline(l.trim().replace(/^\d+\.\s+/, ""))}</li>`).join("");
-      htmlBlocks.push(`<ol>${items}</ol>`);
-      continue;
-    }
-
-    // Standard paragraph (keep intentional line breaks only when multiple short lines start with bold labels)
-    htmlBlocks.push(`<p>${nonEmpty.map((l) => formatInline(l.trim())).join("<br />")}</p>`);
-  }
-
-  return htmlBlocks.join("\n");
-}
-
 const isAirportTransferGuide =
   guide.slug === "colombo-airport-transfers-scam-free" ||
   guide.slug === "colombo-airport-to-sigiriya-transfer-cost";
@@ -166,6 +68,7 @@ const isMultiDayGuide =
   currentPath={`/travel-guide/${guide.slug}/`}
   ogImage={absImage}
   ogType="article"
+  hreflangAlternates={getGuideHreflangAlternates(guide.slug)}
 >
   <!-- Schema.org JSON-LD Graph: Breadcrumbs, Article, and FAQPage -->
   <script type="application/ld+json" set:html={JSON.stringify({

@@ -1,13 +1,23 @@
 import type { SupportedLanguage } from '../i18n/languages';
 import type { GuideData } from './guidesData';
+import { deGuides } from './guides/de';
+import indexableLocales from './guides/indexable-locales.json';
 
 export interface LocalizedGuideOverride {
+  isFullyTranslated?: boolean;
   title?: string;
+  seoTitle?: string;
+  seoDescription?: string;
+  quickAnswer?: string;
   headline?: string;
   category?: string;
+  readTime?: string;
+  imageAlt?: string;
   summary?: string;
+  verifiedProof?: Partial<GuideData['verifiedProof']>;
   keyTakeaways?: string[];
   officialBaseline?: Array<{ label: string; value: string; detail: string }>;
+  sections?: Array<{ id: string; title: string; content: string }>;
   faqs?: Array<{ q: string; a: string }>;
   affiliateCta?: {
     title?: string;
@@ -18,235 +28,125 @@ export interface LocalizedGuideOverride {
 }
 
 export const guidesTranslations: Partial<Record<SupportedLanguage, Record<string, LocalizedGuideOverride>>> = {
-  de: {
-    'kandy-to-ella-train-sold-out': {
-      title: 'Zug Kandy nach Ella ausverkauft: Echte Alternativen & Gepäck-Trick',
-      headline: 'Was tun, wenn Sri Lanka Railways 30 Tage im Voraus ausgebucht ist: Beobachtungswagen, 12Go-Risiken und perfekte Straße-Schiene-Kombination.',
-      category: 'Bergland & Zugreisen',
-      summary: 'Reservierte Sitzplätze im Zug Kandy–Ella sind online oft in wenigen Minuten vergriffen. Hier ist der bewährte Plan: Gepäcktransport per Fahrer und beste Aussichten auf Teefelder.',
-      keyTakeaways: [
-        'Die offizielle Ticketreservierung öffnet exakt 30 Tage vorher um 09:00 Uhr Ortszeit, doch ausländische Kreditkarten scheitern oft am SMS-OTP-Code.',
-        'Der malerischste Streckenabschnitt liegt zwischen Nanu Oya (Nuwara Eliya) und Demodara (ca. 2,5 Stunden).',
-        'Schleppen Sie keine Koffer in unreservierte Waggons. Lassen Sie Ihr Gepäck im privaten Wagen vorausfahren, während Sie die Aussicht genießen.',
-        'GetYourGuide bietet vorab gesicherte Kontingente lizenzierter Partner mit kostenloser Stornierung bis 24 Stunden vor Abfahrt.'
-      ],
-      faqs: [
-        {
-          q: 'Was tun, wenn alle Tickets von Kandy nach Ella ausverkauft sind?',
-          a: 'Buchen Sie ein GetYourGuide-Kombi-Ticket mit Fahrer oder fahren Sie nur die schönste Teilstrecke ab Nanu Oya. Ihr Fahrer bringt das Gepäck sicher voraus zum Hotel in Ella.'
-        },
-        {
-          q: 'Welche Klasse ist für Fotos am besten geeignet: 1. oder 2. Klasse?',
-          a: 'Die 2. Klasse mit Reservierung ist ideal: Fenster lassen sich öffnen und man kann an den offenen Türen der Waggons spektakuläre Landschaftsfotos aufnehmen.'
-        }
-      ]
-    },
-    'sri-lanka-driver-cost-calculator-without-scams': {
-      title: 'Sri Lanka Fahrer Kostenrechner: Faire Tarife ohne Vermittlertricks (2026–27)',
-      headline: 'Echte Tagespreise für Mietwagen mit Fahrer in Sri Lanka: Benzin, Autobahngebühren, Unterkünfte und Kilometerabrechnung.',
-      category: 'Auto & Fahrer',
-      summary: 'Vermeiden Sie undurchsichtige Angebote und Provisionsfallen bei Gewürzgärten. Unser transparenter Kostenrechner zeigt faire Festpreise für Limousinen und Vans.',
-      keyTakeaways: [
-        'Ein fairer Festpreis für eine moderne Hybrid-Limousine mit Fahrer liegt bei 80 $ pro Tag inklusive Benzin und Maut.',
-        'Buchen Sie Ihre Hotels stets selbst. Wir bieten ausschließlich Fahrzeug und lizenzierten Fahrer ohne Hotelaufschläge an.',
-        'Überprüfen Sie vor Fahrtantritt, ob Fahrerunterkunft und Verpflegung bereits im Angebot enthalten sind.'
-      ],
-      faqs: [
-        {
-          q: 'Muss ich für das Essen und Hotel des Fahrers bezahlen?',
-          a: 'Nein. Bei unseren Festpreisangeboten sind Verpflegung und Übernachtung des Fahrers bereits vollständig im Tagessatz enthalten.'
-        }
-      ]
-    },
-    'yala-national-park-safari-entry-fee-breakdown': {
-      title: 'Yala Nationalpark Safari Eintrittspreise: Gebührenaufstellung (2026–27)',
-      headline: 'Offizielle DWC-Parkgebühren, 4x4-Jeep-Kosten und Steuern: Wie Sie überteuerte Buchungen am Gate vermeiden.',
-      category: 'Wildtiere & Safaris',
-      summary: 'Detaillierte Kostenübersicht für den Yala-Nationalpark inklusive DWC-Genehmigungen, Mehrwertsteuer und privatem 4x4-Jeep mit erfahrenem Fährtenleser.',
-      keyTakeaways: [
-        'Die offizielle DWC-Gebühr (Gazette Nr. 2292/11) beträgt 25 $ pro Erwachsenem (15 $ Kind) plus 10 $ Jeep-Servicegebühr, 300 LKR Fahrzeugeintritt und 18 % Mehrwertsteuer.',
-        'Privat geführte 4x4-Safaris bieten ungestörte Tierbeobachtungen abseits der Massen am Palatupana-Haupttor.'
-      ],
-      faqs: [
-        {
-          q: 'Sind Parkgebühren bei GetYourGuide-Touren enthalten?',
-          a: 'Ja, unsere empfohlenen Touren enthalten bereits alle offiziellen DWC-Genehmigungen und Jeep-Kosten ohne versteckte Nachzahlungen.'
-        }
-      ]
-    },
-    'colombo-airport-transfers-scam-free': {
-      title: 'Flughafentransfer Colombo (CMB): Zuverlässige Festpreise ohne Abzocke',
-      headline: 'Offizielle Autobahngebühren, klimatisierte Abholung und faire Tarife nach Galle, Kandy und Sigiriya.',
-      category: 'Auto & Fahrer',
-      summary: 'Sicherer Flughafentransfer ab Colombo Bandaranaike International Airport (CMB) direkt an die Südküste oder ins Hochland zu garantierten Festpreisen.',
-      keyTakeaways: [
-        'Offizielle Schnellstraßenmaut (E01/E03) sollte immer im Festpreis inbegriffen sein.',
-        'Vermeiden Sie inoffizielle Schalter in der Ankunftshalle und buchen Sie Ihren Transfer mit Namensschild im Voraus.'
-      ],
-      faqs: [
-        {
-          q: 'Wie lange dauert die Fahrt vom Flughafen nach Galle?',
-          a: 'Über den Expressway E01 dauert der Transfer ca. 2 bis 2,5 Stunden bei flüssigem Verkehr.'
-        }
-      ]
-    },
-    'sigiriya-vs-pidurangala': {
-      title: 'Sigiriya oder Pidurangala: Welcher Felsen lohnt sich wirklich?',
-      headline: 'Löwenfelsen gegen Pidurangala: Eintrittspreise, Sonnenaufgangs-Erlebnis und Schwierigkeitsgrad im Vergleich.',
-      category: 'Kultur & Welterbe',
-      summary: 'Sigiriya bietet antike Fresken und Palastruinen für 36 $, während Pidurangala für 3 $ den atemberaubendsten Panoramablick auf den Löwenfelsen bietet.',
-      keyTakeaways: [
-        'Klettern Sie zum Sonnenaufgang auf Pidurangala für den besten Blick auf Sigiriya im ersten Morgenlicht.',
-        'Besuchen Sie Sigiriya am späten Nachmittag, um Hitze und Reisegruppen zu umgehen.'
-      ],
-      faqs: [
-        {
-          q: 'Kann man beide Felsen an einem Tag besteigen?',
-          a: 'Ja. Am besten Pidurangala um 05:30 Uhr morgens und Sigiriya ab 15:30 Uhr nachmittags.'
-        }
-      ]
-    },
-    'yala-vs-udawalawe-safari-guide': {
-      title: 'Yala oder Udawalawe: Welcher Safaripark ist der beste für Sie?',
-      headline: 'Leoparden-Chancen gegen garantierte Elefantenherden: Safari-Vergleich für Sri Lanka (2026–27).',
-      category: 'Wildtiere & Safaris',
-      summary: 'Yala lockt mit der weltweit höchsten Leopardendichte, während Udawalawe ganzjährig Hunderte wilder Elefanten an den Wasserlöchern garantiert.',
-      keyTakeaways: [
-        'Wählen Sie Udawalawe für entspannte, garantierte Elefantensichtungen ohne Gedränge.',
-        'Wählen Sie Yala, wenn Sie bereit sind für eine gezielte Leoparden- und Lippenbärensuche.'
-      ],
-      faqs: [
-        {
-          q: 'Welcher Park eignet sich besser für Kinder?',
-          a: 'Udawalawe ist für Familien ideal, da Elefanten und Vögel binnen weniger Minuten nach Einfahrt sichtbar sind.'
-        }
-      ]
-    }
-  },
+  de: deGuides,
   fr: {
     'kandy-to-ella-train-sold-out': {
-      title: 'Train Kandy-Ella Complet : Alternatives Vérifiées & Astuce Bagages',
-      headline: 'Que faire quand les billets Sri Lanka Railways sont épuisés 30 jours avant : voitures panoramiques et relais bagages par chauffeur.',
-      category: 'Hauts Plateaux & Train',
-      summary: 'Les billets réservés Kandy-Ella se vendent en quelques minutes en ligne. Découvrez notre solution éprouvée avec transport des bagages en voiture privée.',
+      title: 'Train Kandy à Ella Complet : Alternatives & Transfert de Bagages',
+      headline: 'Comment sauver votre voyage si les billets Sri Lanka Railways sont complets : astuce Nanu Oya et relais bagages par chauffeur.',
+      category: 'Train & Hauts Plateaux',
+      summary: 'Les billets réservés Kandy-Ella partent en quelques minutes. Voici comment profiter des plus beaux panoramas sans valises encombrantes.',
       keyTakeaways: [
-        'Les réservations ouvrent 30 jours à l’avance à 09h00, mais les cartes étrangères échouent souvent à la vérification OTP.',
-        'La portion la plus spectaculaire se situe entre Nanu Oya et Demodara (2h30).',
-        'Ne montez pas avec de lourdes valises en 3e classe. Laissez votre chauffeur les transporter directement à votre hôtel à Ella.'
+        'Les réservations ouvrent 30 jours à l\'avance mais les cartes bancaires étrangères échouent souvent à l\'étape 3D-Secure SMS.',
+        'Le tronçon le plus spectaculaire se situe entre Nanu Oya (Nuwara Eliya) et Demodara (environ 2h30).',
+        'Laissez vos lourdes valises dans la voiture climatisée de votre chauffeur pendant votre trajet en train panoramique.'
       ],
       faqs: [
         {
-          q: 'Que faire si les billets de train Kandy–Ella sont introuvables ?',
-          a: 'Prenez une place sur le tronçon Nanu Oya–Ella ou réservez un forfait certifié GetYourGuide avec transfert de bagages inclus.'
+          q: 'Que faire si le train Kandy-Ella est complet ?',
+          a: 'Utilisez le relais routier jusqu\'à la gare de Nanu Oya ou réservez une allocation partenaire sur GetYourGuide avec annulation gratuite.'
         }
       ]
     },
     'sri-lanka-driver-cost-calculator-without-scams': {
-      title: 'Prix Chauffeur Privé Sri Lanka : Tarifs Réels Sans Pièges (2026–27)',
-      headline: 'Simulateur de coût journalier pour voiture avec chauffeur au Sri Lanka : carburant, péages d’autoroute et hébergement inclus.',
+      title: 'Tarif Chauffeur Privé Sri Lanka : Calculateur Sans Arnaque (2026–27)',
+      headline: 'Les vrais prix journaliers d\'une voiture avec chauffeur au Sri Lanka : carburant, péages, logement du chauffeur et zéro commission.',
       category: 'Voiture & Chauffeur',
-      summary: 'Évitez les commissions cachées et les magasins obligatoires. Notre simulateur vous donne les tarifs forfaitaires réels par catégorie de véhicule.',
+      summary: 'Évitez les faux tarifs bas compensés par des arrêts forcés dans les jardins d\'épices. Calculez votre devis transparent berline ou van.',
       keyTakeaways: [
-        'Un tarif juste pour une berline hybride moderne avec chauffeur est de 80 $ par jour tout compris.',
-        'Nous fournissons strictement le véhicule et le chauffeur : vous réservez vos hôtels librement sans majoration.'
+        'Le tarif juste tout compris pour une berline hybride récente est de 80 $ par jour avec carburant et péages.',
+        'Vous réservez vos propres hôtels en toute liberté : nos tarifs couvrent strictement le véhicule et le chauffeur.'
       ],
       faqs: [
         {
-          q: 'Dois-je payer les repas et l’hôtel du chauffeur ?',
-          a: 'Non, tous les frais de bouche et de logement du chauffeur sont compris dans notre forfait journalier.'
+          q: 'Dois-je payer l\'hôtel et les repas du chauffeur ?',
+          a: 'Non. Les repas et l\'hébergement du chauffeur sont intégralement inclus dans nos tarifs journaliers fixes.'
         }
       ]
     },
     'yala-vs-udawalawe-safari-guide': {
-      title: 'Yala ou Udawalawe : Quel Safari Choisir au Sri Lanka (2026–27) ?',
-      headline: 'Léopards rares contre troupeaux d’éléphants garantis : comparatif impartial des parcs nationaux.',
+      title: 'Safari Yala ou Udawalawe : Quel Parc National Choisir ? (2026–27)',
+      headline: 'Léopards et lagunes à Yala contre troupeaux d\'éléphants garantis à Udawalawe : comparaison des foules, coûts et itinéraires.',
       category: 'Faune & Safaris',
-      summary: 'Yala offre la plus grande densité de léopards d’Asie, tandis qu’Udawalawe garantit l’observation de centaines d’éléphants sauvages toute l’année.',
+      summary: 'Choisissez Yala Block 1 pour traquer le léopard du Sri Lanka, ou Udawalawe pour observer des éléphants sauvages en toute tranquillité sur la route de la côte sud.',
       keyTakeaways: [
-        'Udawalawe est parfait pour voir des éléphants en toute tranquillité.',
-        'Yala est idéal pour les passionnés de grands prédateurs et de léopards.'
-      ],
-      faqs: [
-        {
-          q: 'Peut-on faire le safari d’Udawalawe entre Ella et Mirissa ?',
-          a: 'Oui, c’est le trajet le plus intelligent : faites le safari en route pendant que votre chauffeur garde vos bagages au frais.'
-        }
+        'Yala abrite l\'une des plus fortes densités de léopards au monde mais exige un départ dès 05h30 pour éviter la foule.',
+        'Udawalawe garantit l\'observation de grands troupeaux d\'éléphants et s\'intègre idéalement lors du transfert d\'Ella vers Mirissa.'
       ]
     }
   },
   ru: {
     'kandy-to-ella-train-sold-out': {
-      title: 'Поезд Канди — Элла раскуплен: реальные альтернативы и перевозка багажа',
-      headline: 'Что делать, если билеты на поезд раскуплены за 30 дней: обзорные вагоны, надежные маршруты и авто-сопровождение.',
-      category: 'Горы и поезд',
-      summary: 'Билеты на живописный поезд раскупаются ботами за считанные минуты. Узнайте, как проехать самый красивый участок без тяжелых чемоданов.',
+      title: 'Билеты на поезд Канди — Элла раскуплены: решения и лайфхак с багажом',
+      headline: 'Что делать, если билеты Sri Lanka Railways закончились за 30 дней: участок Нану-Ойя и доставка чемоданов водителем.',
+      category: 'Поезда и горы',
+      summary: 'Места с резервацией в поезд Канди — Элла раскупают за минуты. Узнайте, как проехать самый живописный отрезок налегке без тяжелых чемоданов.',
       keyTakeaways: [
-        'Самый красивый участок дороги — между Нану-Ойя (Нувара-Элия) и Эллой (около 2,5 часов).',
-        'Не тащите тяжелый багаж в вагон: личный водитель отвезет вещи в отель на машине, а вы поедете налегке.'
+        'Самый красивый горный участок пути проходит между станциями Нану-Ойя (Нувара-Элия) и Элла.',
+        'Не берите большие чемоданы в переполненные вагоны: ваш водитель отвезет багаж по трассе и встретит вас на перроне.'
       ],
       faqs: [
         {
-          q: 'Что делать, если билетов на поезд Канди — Элла нет в кассах?',
-          a: 'Возьмите билеты на живописный отрезок Нану-Ойя — Элла или закажите подтвержденное бронирование через GetYourGuide.'
+          q: 'Как уехать на поезде в Эллу, если нет билетов онлайн?',
+          a: 'Забронируйте пакет с гарантированной квотой через GetYourGuide или проедьте самый живописный отрезок от Нану-Ойя.'
         }
       ]
     },
     'sri-lanka-driver-cost-calculator-without-scams': {
-      title: 'Сколько стоит водитель на Шри-Ланке: калькулятор честных цен (2026–27)',
-      headline: 'Реальная стоимость аренды авто с водителем: бензин, платные дороги, ночлег водителя и километраж.',
-      category: 'Авто с водителем',
-      summary: 'Прозрачные тарифы без навязанных магазинов и скрытых доплат. Калькулятор стоимости по 4 категориям автомобилей.',
+      title: 'Аренда авто с водителем на Шри-Ланке: честный расчет цены (2026–27)',
+      headline: 'Реальные тарифы на машину и минивэн с водителем: бензин, платные трассы, проживание шофера и защита от навязывания магазинов.',
+      category: 'Авто и водитель',
+      summary: 'Прозрачный калькулятор стоимости авто с водителем без скрытых комиссий и обязательных заездов в сады специй.',
       keyTakeaways: [
-        'Честная цена за комфортный гибридный седан с водителем составляет $80 в день со всем включенным.',
-        'Вы бронируете любые отели самостоятельно: мы предоставляем только застрахованный автомобиль и водителя.'
+        'Честная цена за комфортный гибридный седан — 80 $ в день с бензином, платными дорогами и питанием водителя.',
+        'Мы предоставляем строго транспорт и водителя, отели вы бронируете самостоятельно без наценок.'
       ],
       faqs: [
         {
-          q: 'Нужно ли оплачивать питание и жилье водителю?',
-          a: 'Нет, все расходы водителя на питание и проживание уже включены в фиксированную суточную ставку.'
+          q: 'Нужно ли отдельно оплачивать жилье и еду водителя?',
+          a: 'Нет, питание и ночлег водителя полностью включены в фиксированный дневной тариф.'
         }
       ]
     }
   },
   it: {
     'kandy-to-ella-train-sold-out': {
-      title: 'Treno Kandy-Ella Esaurito: Alternative Verificate & Trucco Bagagli',
-      headline: 'Cosa fare quando i biglietti delle ferrovie sono esauriti 30 giorni prima: carrozze panoramiche e staffetta bagagli con autista.',
-      category: 'Montagne & Treni',
-      summary: 'I posti riservati sul treno panoramico finiscono in pochi minuti. Ecco la guida collaudata per godersi il viaggio senza stress con autista al seguito.',
+      title: 'Treno Kandy - Ella Tutto Esaurito: Alternative Reali e Trucco Bagagli',
+      headline: 'Come organizzare il viaggio panoramico tra le piantagioni di tè se i posti sono esauriti: tratta Nanu Oya e trasporto valigie con autista.',
+      category: 'Treni & Montagne',
+      summary: 'I posti prenotati sul treno Kandy-Ella si esauriscono in pochi minuti. Scopri come goderti il tratto migliore senza trascinare valigie pesanti.',
       keyTakeaways: [
-        'Il tratto più scenografico è tra Nanu Oya ed Ella (circa 2 ore e mezza).',
-        'Non portare valigie ingombranti sul treno: lasciale in auto con il tuo autista privato.'
+        'Il tratto più spettacolare è tra Nanu Oya (Nuwara Eliya) ed Ella (circa 2 ore e mezza).',
+        'Lascia le valigie al sicuro nell\'auto del tuo autista privato che ti attenderà direttamente alla stazione di arrivo.'
       ],
       faqs: [
         {
-          q: 'Cosa fare se i biglietti del treno Kandy-Ella sono tutti esauriti?',
-          a: 'Percorri la tratta Nanu Oya–Ella oppure prenota un tour verificato GetYourGuide con garanzia di cancellazione fino a 24 ore prima.'
+          q: 'Cosa fare se il treno Kandy-Ella è tutto esaurito online?',
+          a: 'Prenota la tratta breve da Nanu Oya oppure scegli un pacchetto con posto garantito su GetYourGuide con cancellazione gratuita.'
         }
       ]
     },
     'sri-lanka-driver-cost-calculator-without-scams': {
-      title: 'Costo Autista Sri Lanka: Tariffe Trasparenti Senza Truffe (2026–27)',
-      headline: 'Quanto costa un autista privato in Sri Lanka: carburante, pedaggi autostradali e alloggio inclusi.',
-      category: 'Auto con Autista',
-      summary: 'Evita fermate commerciali forzate. Calcola il preventivo esatto per auto e minivan con autista privato autorizzato.',
+      title: 'Auto con Autista in Sri Lanka: Calcolatore Prezzi Reali (2026–27)',
+      headline: 'Tariffe trasparenti per noleggio con conducente in Sri Lanka: carburante, autostrade, vitto dell\'autista e zero trappole turistiche.',
+      category: 'Auto & Autista',
+      summary: 'Evita preventivi troppo bassi nascosti da soste forzate nei negozi di spezie e gemme. Calcola il costo reale per berlina o minivan.',
       keyTakeaways: [
-        'La tariffa equa per una berlina ibrida moderna è di $80 al giorno tutto incluso.',
-        'Nessun obbligo di hotel: prenoti i tuoi alloggi liberamente.'
+        'Una tariffa onesta tutto incluso per una berlina ibrida è di 80 $ al giorno, comprensiva di benzina e pedaggi.',
+        'Forniamo esclusivamente veicolo e autista: prenoti i tuoi hotel in totale libertà.'
       ],
       faqs: [
         {
-          q: 'Devo pagare vitto e alloggio all’autista?',
-          a: 'No, vitto e pernottamento dell’autista sono già interamente coperti nella tariffa giornaliera.'
+          q: 'Devo pagare l\'hotel e i pasti per l\'autista?',
+          a: 'No, vitto e alloggio dell\'autista sono già inclusi nella tariffa giornaliera fissa.'
         }
       ]
     }
   },
   es: {
     'kandy-to-ella-train-sold-out': {
-      title: 'Tren Kandy a Ella Agotado: Alternativas y Truco del Equipaje',
-      headline: 'Qué hacer si los billetes de tren en Sri Lanka se agotan con 30 días de antelación: tramos clave y custodia de equipaje.',
-      category: 'Tierras Altas y Tren',
+      title: 'Tren Kandy a Ella Agotado: Alternativas Reales y Truco de Equipaje',
+      headline: 'Qué hacer cuando los asientos de Sri Lanka Railways se agotan 30 días antes: tramo Nanu Oya y traslado de maletas con chófer.',
+      category: 'Trenes y Montaña',
       summary: 'Los billetes reservados del tren Kandy-Ella vuelan en minutos. Conoce cómo hacer el tramo más bonito sin cargar maletas gracias a tu chófer privado.',
       keyTakeaways: [
         'El tramo de mayor belleza paisajística discurre entre Nanu Oya y Demodara (2,5 horas).',
@@ -278,6 +178,56 @@ export const guidesTranslations: Partial<Record<SupportedLanguage, Record<string
   }
 };
 
+const indexableHubSet = new Set<string>(indexableLocales.hubs || []);
+const indexableGuideMap: Record<string, Set<string>> = Object.fromEntries(
+  Object.entries(indexableLocales.guides || {}).map(([lang, slugs]) => [lang, new Set(slugs)])
+);
+
+export function isGuideHubIndexable(lang: SupportedLanguage): boolean {
+  if (lang === 'en') return true;
+  return indexableHubSet.has(lang);
+}
+
+export function isGuideFullyTranslated(slug: string, lang: SupportedLanguage): boolean {
+  if (lang === 'en') return true;
+  const override = guidesTranslations[lang]?.[slug];
+  return Boolean(override?.isFullyTranslated && indexableGuideMap[lang]?.has(slug));
+}
+
+export function getGuideHubHreflangAlternates(): Array<{ lang: string; href: string }> {
+  const langs: SupportedLanguage[] = ['en', ...(indexableLocales.hubs as SupportedLanguage[])];
+  if (langs.length <= 1) return [];
+  return [
+    ...langs.map((l) => ({
+      lang: l,
+      href: l === 'en'
+        ? 'https://lankawayfinder.tours/travel-guide/'
+        : `https://lankawayfinder.tours/${l}/travel-guide/`,
+    })),
+    { lang: 'x-default', href: 'https://lankawayfinder.tours/travel-guide/' },
+  ];
+}
+
+export function getGuideHreflangAlternates(slug: string): Array<{ lang: string; href: string }> {
+  const langs: SupportedLanguage[] = ['en'];
+  for (const [lang, slugSet] of Object.entries(indexableGuideMap)) {
+    const l = lang as SupportedLanguage;
+    if (slugSet.has(slug) && guidesTranslations[l]?.[slug]?.isFullyTranslated) {
+      langs.push(l);
+    }
+  }
+  if (langs.length <= 1) return [];
+  return [
+    ...langs.map((l) => ({
+      lang: l,
+      href: l === 'en'
+        ? `https://lankawayfinder.tours/travel-guide/${slug}/`
+        : `https://lankawayfinder.tours/${l}/travel-guide/${slug}/`,
+    })),
+    { lang: 'x-default', href: `https://lankawayfinder.tours/travel-guide/${slug}/` },
+  ];
+}
+
 export function getLocalizedGuide(guide: GuideData, lang: SupportedLanguage): GuideData {
   if (lang === 'en') return guide;
   const langOverrides = guidesTranslations[lang];
@@ -287,15 +237,25 @@ export function getLocalizedGuide(guide: GuideData, lang: SupportedLanguage): Gu
   return {
     ...guide,
     title: override.title || guide.title,
+    seoTitle: override.seoTitle || guide.seoTitle,
+    seoDescription: override.seoDescription || guide.seoDescription,
+    quickAnswer: override.quickAnswer || guide.quickAnswer,
     headline: override.headline || guide.headline,
     category: override.category || guide.category,
+    readTime: override.readTime || guide.readTime,
+    imageAlt: override.imageAlt || guide.imageAlt,
     summary: override.summary || guide.summary,
+    verifiedProof: {
+      ...guide.verifiedProof,
+      ...(override.verifiedProof || {}),
+    },
     keyTakeaways: override.keyTakeaways || guide.keyTakeaways,
     officialBaseline: override.officialBaseline || guide.officialBaseline,
+    sections: override.sections || guide.sections,
     faqs: override.faqs || guide.faqs,
     affiliateCta: {
       ...guide.affiliateCta,
-      ...(override.affiliateCta || {})
-    }
+      ...(override.affiliateCta || {}),
+    },
   };
 }

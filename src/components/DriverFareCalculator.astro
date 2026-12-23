@@ -20,70 +20,168 @@ const transferBookingHref = getLocalizedUrl(lang, "/getting-around/#uber-map-boo
 const defaultDays = 7;
 const defaultSedanTotal = calculateMultiDayTotalUsd("sedan", defaultDays);
 const defaultIncludedKm = defaultDays * CANONICAL_KM_PER_DAY;
+const isDe = lang === "de";
+const dc = isDe
+  ? {
+      badge: "Nur Fahrzeug & Fahrer",
+      pill: "Hotels buchen Sie selbst • Keine Vermittleraufschläge",
+      title: "Sri Lanka Fahrzeug- & Chauffeur-Kostenrechner 2026–27",
+      subtitle: `Wählen Sie Reisedauer und Fahrzeugklasse für feste Tages- und Rundreisetarife. Inklusive sind ausschließlich Fahrzeug & Fahrer, Benzin (bis ${CANONICAL_KM_PER_DAY} km/Tag gepoolt, 0 % Puffer), Verpflegung & Unterkunft des Fahrers, Autobahnmaut sowie Parkgebühren. Alles andere (Ihre Hotels, Tickets, Mahlzeiten, Safaris) ist nicht enthalten.`,
+      durLegend: "1. Mietdauer auswählen (aufeinanderfolgende Tourtage)",
+      d3Title: "3-Tage Kulturdreieck Express",
+      d3Sub: `CMB → Sigiriya → Kandy (${(3 * CANONICAL_KM_PER_DAY).toLocaleString("de-DE")} km inkl.)`,
+      d5Title: "5-Tage Hochland + Südküste",
+      d5Sub: `Kulturdreieck → Ella → Strandabgabe (${(5 * CANONICAL_KM_PER_DAY).toLocaleString("de-DE")} km)`,
+      d7Title: "7-Tage Klassische Inselrunde",
+      d7Sub: `Sigiriya → Kandy → Ella → Yala → Galle (${(7 * CANONICAL_KM_PER_DAY).toLocaleString("de-DE")} km)`,
+      d10Title: "10-Tage Große Rundreise",
+      d10Sub: `Kultur, Bergland & Safaris komplett (${(10 * CANONICAL_KM_PER_DAY).toLocaleString("de-DE")} km)`,
+      vehLegend: "2. Fahrzeugkategorie & Kapazität wählen",
+      perDaySuffix: "/Tag",
+      breakdownTitle: "Festpreis-Übersicht (Fahrzeug + Fahrer)",
+      selCat: "Gewählte Kategorie",
+      durRow: "Dauer & Inklusivkilometer",
+      daysUnit: "Tage",
+      kmIncluded: "km inklusive",
+      fuelRow: `Benzin (${CANONICAL_KM_PER_DAY} km/Tag gepoolt, 0 % Puffer), Autobahnmaut & Parkgebühren`,
+      included: "Inklusive",
+      driverRow: "Verpflegung & Übernachtung des Fahrers",
+      includedRate: "Im Tagessatz inklusive",
+      excludedRow: "Alles Weitere (Ihre Hotels, Tickets, Mahlzeiten, Safaris, Trinkgeld)",
+      notIncluded: "Nicht enthalten",
+      charterRow: "Null-Provision-Charta (keine Gewürz-/Edelstein-Stopps)",
+      guaranteed: "Schriftlich garantiert",
+      totalLabel: "Gesamtpreis (nur Fahrzeug + Fahrer):",
+      fxNote: "Ausschließlich Fahrzeug & Fahrer • Festpreis vor Ankunft",
+      recBadge: "Direktdisposition Fahrzeug + Fahrer",
+      recTitle: "Verfügbarkeit per WhatsApp prüfen",
+      recText:
+        "Jedes LankaWayfinder-Fahrzeug kommt mit einem englischsprachigen lizenzierten Fahrer unter unserer <strong>Anti-Umweg-Charta</strong> – inklusive Kandy–Ella-Bahnhof-Gepäcktransport und Abend-Transfers.",
+      waBtn: "Verfügbarkeit per WhatsApp anfragen",
+      shareBtn: "Teilbaren Angebots-Link kopieren",
+      transferBtn: "Direkte Kartenbuchung — CMB-Flughafentransfers →",
+      tableSummary: "Sri Lanka Fahrzeugkategorien & Festpreistabelle 2026–27 (nur Fahrzeug + Fahrer)",
+      tableToggle: "Tabelle umschalten ▾",
+      tableCaption: "Sri Lanka Mietwagen und Van mit Fahrer Festpreise 2026–27 nach Fahrzeugkategorie (nur Fahrzeug und Fahrer)",
+      thVeh: "Fahrzeugkategorie & Modelle",
+      thCap: "Kapazität",
+      thDaily: `Tagessatz (${CANONICAL_KM_PER_DAY} km/Tag)`,
+      th5: "5 Tage",
+      th7: "7 Tage",
+      th10: "10 Tage",
+      rateUnit: "/ Tag",
+    }
+  : {
+      badge: "Strictly Vehicle & Driver Only",
+      pill: "You Book Your Own Hotels • Zero Agency Markups",
+      title: "2026 Sri Lanka Vehicle Category & Chauffeur Rate Estimator",
+      subtitle: `Select your trip duration and vehicle category to check fixed daily and circuit rates. The price includes only the vehicle & driver, fuel (up to ${CANONICAL_KM_PER_DAY} km/day pooled, 0% buffer), driver's food & accommodation, expressway tolls, and vehicle parking charges. Anything else (your hotels, meals, tickets, safaris) is not included.`,
+      durLegend: "1. Select Chauffeur Hire Duration (Active Touring Days)",
+      d3Title: "3-Day Triangle Express",
+      d3Sub: `CMB → Sigiriya → Kandy (${(3 * CANONICAL_KM_PER_DAY).toLocaleString()} km incl.)`,
+      d5Title: "5-Day Hills + Beach Drop",
+      d5Sub: `Triangle → Ella → South Coast Drop (${(5 * CANONICAL_KM_PER_DAY).toLocaleString()} km)`,
+      d7Title: "7-Day Classic Island Loop",
+      d7Sub: `Sigiriya → Kandy → Ella → Yala → Galle (${(7 * CANONICAL_KM_PER_DAY).toLocaleString()} km)`,
+      d10Title: "10-Day Grand Circuit",
+      d10Sub: `Complete Island Heritage & Wildlife (${(10 * CANONICAL_KM_PER_DAY).toLocaleString()} km)`,
+      vehLegend: "2. Select Vehicle Category & Capacity",
+      perDaySuffix: "/day",
+      breakdownTitle: "Fixed Vehicle + Driver Breakdown",
+      selCat: "Selected Category",
+      durRow: "Duration & Included Mileage",
+      daysUnit: "Days",
+      kmIncluded: "km Included",
+      fuelRow: `Fuel (${CANONICAL_KM_PER_DAY} km/day pooled, 0% buffer), Expressway Tolls & Vehicle Parking Charges`,
+      included: "Included",
+      driverRow: "Driver's Own Food & Overnight Accommodation",
+      includedRate: "Included in Daily Rate",
+      excludedRow: "Anything Else (Your Hotels, Tickets, Meals, Safaris, Tips)",
+      notIncluded: "Not Included",
+      charterRow: "Zero-Commission Charter (No Spice/Gem Traps)",
+      guaranteed: "Guaranteed in Writing",
+      totalLabel: "All-Inclusive Vehicle + Driver Total:",
+      fxNote: "Strictly vehicle & driver only • Fixed before arrival",
+      recBadge: "Vehicle + Chauffeur Dispatch",
+      recTitle: "Check Vehicle Availability via WhatsApp",
+      recText:
+        "Every LankaWayfinder vehicle comes with an English-speaking driver who signs our <strong>Anti-Detour Code of Ethics</strong>. Includes Kandy–Ella train station luggage relay and evening dinner drop-offs.",
+      waBtn: "Check Vehicle Availability on WhatsApp",
+      shareBtn: "Copy Shareable Quote Link (WhatsApp / Share)",
+      transferBtn: "Instant Map Booking — CMB Airport Transfers →",
+      tableSummary: "2026 Sri Lanka Vehicle Categories & Fixed Chauffeur Rates Matrix (Vehicle + Driver Only)",
+      tableToggle: "Toggle Full Matrix ▾",
+      tableCaption: "2026 Sri Lanka private car and van with driver fixed daily rates by vehicle category (strictly vehicle and driver only)",
+      thVeh: "Vehicle Category & Models",
+      thCap: "Capacity",
+      thDaily: `Daily Rate (${CANONICAL_KM_PER_DAY} km/day)`,
+      th5: "5-Day Total",
+      th7: "7-Day Total",
+      th10: "10-Day Total",
+      rateUnit: "/ day",
+    };
 ---
 
-<div class="driver-calc" id="driver-calc" data-ui>
+<div class="driver-calc" id="driver-calc" data-ui data-lang={lang}>
   <div class="driver-calc__header">
     <div style="display:flex;flex-wrap:wrap;gap:0.5rem;align-items:center;margin-bottom:0.75rem;">
       <div class="driver-calc__badge" style="margin-bottom:0;">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
           <path d="M14 16H9m10 0h3v-3.5a2.5 2.5 0 0 0-2.5-2.5H18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v10h2m0 0a3 3 0 1 0 6 0m8 0a3 3 0 1 0 6 0" />
         </svg>
-        <span>Strictly Vehicle &amp; Driver Only</span>
+        <span>{dc.badge}</span>
       </div>
       <span style="font-size:0.75rem;font-weight:700;color:#0E6A3B;background:#EAF6EE;padding:0.3rem 0.75rem;border-radius:9999px;">
-        You Book Your Own Hotels • Zero Agency Markups
+        {dc.pill}
       </span>
     </div>
-    <h3 class="driver-calc__title">2026 Sri Lanka Vehicle Category &amp; Chauffeur Rate Estimator</h3>
-    <p class="driver-calc__subtitle">
-      Select your trip duration and vehicle category to check fixed daily and circuit rates. The price includes only the vehicle &amp; driver, fuel (up to {CANONICAL_KM_PER_DAY} km/day pooled, 0% buffer), driver's food &amp; accommodation, expressway tolls, and vehicle parking charges. Anything else (your hotels, meals, tickets, safaris) is not included.
-    </p>
+    <h3 class="driver-calc__title">{dc.title}</h3>
+    <p class="driver-calc__subtitle">{dc.subtitle}</p>
   </div>
 
   <form class="driver-calc__form" id="driver-calc-form">
     <fieldset class="driver-calc__fieldset">
-      <legend class="driver-calc__legend">1. Select Chauffeur Hire Duration (Active Touring Days)</legend>
+      <legend class="driver-calc__legend">{dc.durLegend}</legend>
       <div class="driver-calc__radios">
         <label class="driver-calc__radio-label">
           <input type="radio" name="itinerary" value="3day" />
           <span class="driver-calc__radio-box">
-            <strong>3-Day Triangle Express</strong>
-            <small>CMB &rarr; Sigiriya &rarr; Kandy ({(3 * CANONICAL_KM_PER_DAY).toLocaleString()} km incl.)</small>
+            <strong>{dc.d3Title}</strong>
+            <small>{dc.d3Sub}</small>
           </span>
         </label>
         <label class="driver-calc__radio-label">
           <input type="radio" name="itinerary" value="5day" />
           <span class="driver-calc__radio-box">
-            <strong>5-Day Hills + Beach Drop</strong>
-            <small>Triangle &rarr; Ella &rarr; South Coast Drop ({(5 * CANONICAL_KM_PER_DAY).toLocaleString()} km)</small>
+            <strong>{dc.d5Title}</strong>
+            <small>{dc.d5Sub}</small>
           </span>
         </label>
         <label class="driver-calc__radio-label">
           <input type="radio" name="itinerary" value="7day" checked />
           <span class="driver-calc__radio-box">
-            <strong>7-Day Classic Island Loop</strong>
-            <small>Sigiriya &rarr; Kandy &rarr; Ella &rarr; Yala &rarr; Galle ({(7 * CANONICAL_KM_PER_DAY).toLocaleString()} km)</small>
+            <strong>{dc.d7Title}</strong>
+            <small>{dc.d7Sub}</small>
           </span>
         </label>
         <label class="driver-calc__radio-label">
           <input type="radio" name="itinerary" value="10day" />
           <span class="driver-calc__radio-box">
-            <strong>10-Day Grand Circuit</strong>
-            <small>Complete Island Heritage &amp; Wildlife ({(10 * CANONICAL_KM_PER_DAY).toLocaleString()} km)</small>
+            <strong>{dc.d10Title}</strong>
+            <small>{dc.d10Sub}</small>
           </span>
         </label>
       </div>
     </fieldset>
 
     <fieldset class="driver-calc__fieldset" style="margin-bottom:0;">
-      <legend class="driver-calc__legend">2. Select Vehicle Category &amp; Capacity</legend>
+      <legend class="driver-calc__legend">{dc.vehLegend}</legend>
       <div class="driver-calc__radios">
         {FLEET_TIERS.map((tier) => (
           <label class="driver-calc__radio-label">
             <input type="radio" name="vehicle" value={tier.key} checked={tier.key === "sedan"} />
             <span class="driver-calc__radio-box">
-              <strong>{tier.name} (${tier.dailyUsd}/day)</strong>
+              <strong>{tier.name} (${tier.dailyUsd}{dc.perDaySuffix})</strong>
               <small>{tier.shortModels} &bull; {tier.capacityCompact}</small>
             </span>
           </label>
@@ -95,36 +193,36 @@ const defaultIncludedKm = defaultDays * CANONICAL_KM_PER_DAY;
   <!-- Live Output Results Area -->
   <div class="driver-calc__results" aria-live="polite" id="driver-results">
     <div class="driver-calc__breakdown">
-      <h4 class="driver-calc__breakdown-title">Fixed Vehicle + Driver Breakdown</h4>
+      <h4 class="driver-calc__breakdown-title">{dc.breakdownTitle}</h4>
       <div class="driver-calc__row">
-        <span>Selected Category (<span id="out-vehicle-name">{FLEET_TIER_BY_KEY.sedan.name}</span>)</span>
-        <strong id="out-daily-rate">${FLEET_TIER_BY_KEY.sedan.dailyUsd} / day</strong>
+        <span>{dc.selCat} (<span id="out-vehicle-name">{FLEET_TIER_BY_KEY.sedan.name}</span>)</span>
+        <strong id="out-daily-rate">${FLEET_TIER_BY_KEY.sedan.dailyUsd} {dc.rateUnit}</strong>
       </div>
       <div class="driver-calc__row">
-        <span>Duration &amp; Included Mileage (<span id="out-driver-days">{defaultDays}</span> Days)</span>
-        <strong id="out-km-limit">{defaultIncludedKm.toLocaleString()} km Included</strong>
+        <span>{dc.durRow} (<span id="out-driver-days">{defaultDays}</span> {dc.daysUnit})</span>
+        <strong id="out-km-limit">{defaultIncludedKm.toLocaleString()} {dc.kmIncluded}</strong>
       </div>
       <div class="driver-calc__row">
-        <span>Fuel ({CANONICAL_KM_PER_DAY} km/day pooled, 0% buffer), Expressway Tolls &amp; Vehicle Parking Charges</span>
-        <strong style="color:#0E6A3B;">Included</strong>
+        <span>{dc.fuelRow}</span>
+        <strong style="color:#0E6A3B;">{dc.included}</strong>
       </div>
       <div class="driver-calc__row">
-        <span>Driver's Own Food &amp; Overnight Accommodation</span>
-        <strong style="color:#0E6A3B;">Included in Daily Rate</strong>
+        <span>{dc.driverRow}</span>
+        <strong style="color:#0E6A3B;">{dc.includedRate}</strong>
       </div>
       <div class="driver-calc__row">
-        <span>Anything Else (Your Hotels, Tickets, Meals, Safaris, Tips)</span>
-        <strong style="color:#B26A06;">Not Included</strong>
+        <span>{dc.excludedRow}</span>
+        <strong style="color:#B26A06;">{dc.notIncluded}</strong>
       </div>
       <div class="driver-calc__row">
-        <span>Zero-Commission Charter (No Spice/Gem Traps)</span>
-        <strong style="color:#0E6A3B;">Guaranteed in Writing</strong>
+        <span>{dc.charterRow}</span>
+        <strong style="color:#0E6A3B;">{dc.guaranteed}</strong>
       </div>
       <div class="driver-calc__divider"></div>
       <div class="driver-calc__row driver-calc__row--total">
         <div>
-          <strong>All-Inclusive Vehicle + Driver Total:</strong>
-          <span class="driver-calc__fx-rate">Strictly vehicle &amp; driver only • Fixed before arrival</span>
+          <strong>{dc.totalLabel}</strong>
+          <span class="driver-calc__fx-rate">{dc.fxNote}</span>
         </div>
         <div class="driver-calc__total-price" id="out-driver-total">{formatUsd(defaultSedanTotal)} USD</div>
       </div>
@@ -134,12 +232,10 @@ const defaultIncludedKm = defaultDays * CANONICAL_KM_PER_DAY;
     <div class="driver-calc__recommendation">
       <div>
         <div class="driver-calc__rec-header">
-          <span class="driver-calc__rec-badge">Vehicle + Chauffeur Dispatch</span>
-          <h5 class="driver-calc__rec-title">Check Vehicle Availability via WhatsApp</h5>
+          <span class="driver-calc__rec-badge">{dc.recBadge}</span>
+          <h5 class="driver-calc__rec-title">{dc.recTitle}</h5>
         </div>
-        <p class="driver-calc__rec-text">
-          Every LankaWayfinder vehicle comes with an English-speaking driver who signs our <strong>Anti-Detour Code of Ethics</strong>. Includes Kandy–Ella train station luggage relay and evening dinner drop-offs.
-        </p>
+        <p class="driver-calc__rec-text" set:html={dc.recText} />
       </div>
       <div class="driver-calc__rec-actions" style="display:flex;flex-direction:column;gap:0.75rem;">
         <a
@@ -150,7 +246,7 @@ const defaultIncludedKm = defaultDays * CANONICAL_KM_PER_DAY;
           class="btn btn--primary"
           style="width:100%;justify-content:center;"
         >
-          <span>Check Vehicle Availability on WhatsApp</span>
+          <span>{dc.waBtn}</span>
           <span>↗</span>
         </a>
         <button
@@ -164,14 +260,14 @@ const defaultIncludedKm = defaultDays * CANONICAL_KM_PER_DAY;
             <polyline points="16 6 12 2 8 6" />
             <line x1="12" y1="2" x2="12" y2="15" />
           </svg>
-          <span id="driver-share-text">Copy Shareable Quote Link (WhatsApp / Share)</span>
+          <span id="driver-share-text">{dc.shareBtn}</span>
         </button>
         <a
           href={transferBookingHref}
           class="btn btn--secondary"
           style="width:100%;justify-content:center;font-size:0.875rem;"
         >
-          <span>Instant Map Booking — CMB Airport Transfers &rarr;</span>
+          <span>{dc.transferBtn}</span>
         </a>
       </div>
     </div>
@@ -180,20 +276,20 @@ const defaultIncludedKm = defaultDays * CANONICAL_KM_PER_DAY;
   <!-- Static Reference Table for AI Answer Engines & Quick Comparison -->
   <details style="margin-top:1.25rem;background:var(--bg-page);border-radius:var(--radius);border:1px solid var(--border-subtle);padding:1rem 1.25rem;" open>
     <summary style="font-weight:700;font-size:0.9375rem;color:var(--ink-primary);cursor:pointer;display:flex;justify-content:space-between;align-items:center;">
-      <span>2026 Sri Lanka Vehicle Categories &amp; Fixed Chauffeur Rates Matrix (Vehicle + Driver Only)</span>
-      <span style="color:var(--accent-amber);font-size:0.8125rem;font-weight:600;">Toggle Full Matrix ▾</span>
+      <span>{dc.tableSummary}</span>
+      <span style="color:var(--accent-amber);font-size:0.8125rem;font-weight:600;">{dc.tableToggle}</span>
     </summary>
     <div tabindex="0" role="region" aria-labelledby="driver-tariff-caption" class="pricing-table-container" style="margin-top:1rem;overflow-x:auto;">
       <table class="pricing-table" style="font-size:0.875rem;">
-        <caption id="driver-tariff-caption" class="sr-only">2026 Sri Lanka private car and van with driver fixed daily rates by vehicle category (strictly vehicle and driver only)</caption>
+        <caption id="driver-tariff-caption" class="sr-only">{dc.tableCaption}</caption>
         <thead>
           <tr>
-            <th scope="col">Vehicle Category &amp; Models</th>
-            <th scope="col">Capacity</th>
-            <th scope="col">Daily Rate ({CANONICAL_KM_PER_DAY} km/day)</th>
-            <th scope="col">5-Day Total</th>
-            <th scope="col">7-Day Total</th>
-            <th scope="col">10-Day Total</th>
+            <th scope="col">{dc.thVeh}</th>
+            <th scope="col">{dc.thCap}</th>
+            <th scope="col">{dc.thDaily}</th>
+            <th scope="col">{dc.th5}</th>
+            <th scope="col">{dc.th7}</th>
+            <th scope="col">{dc.th10}</th>
           </tr>
         </thead>
         <tbody>
@@ -203,7 +299,7 @@ const defaultIncludedKm = defaultDays * CANONICAL_KM_PER_DAY;
                 {tier.order}. {tier.name} ({tier.models})
               </th>
               <td>{tier.capacityCompact}</td>
-              <td style="font-weight:700;color:#B26A06;">${tier.dailyUsd} / day</td>
+              <td style="font-weight:700;color:#B26A06;">${tier.dailyUsd} {dc.rateUnit}</td>
               <td>{formatUsd(calculateMultiDayTotalUsd(tier.key, 5))}</td>
               <td>{formatUsd(calculateMultiDayTotalUsd(tier.key, 7))}</td>
               <td>{formatUsd(calculateMultiDayTotalUsd(tier.key, 10))}</td>
@@ -263,6 +359,8 @@ const defaultIncludedKm = defaultDays * CANONICAL_KM_PER_DAY;
       // Non-blocking in older contexts
     }
 
+    const isDeClient = form.closest("#driver-calc")?.getAttribute("data-lang") === "de";
+
     function recalculate(updateUrl = false) {
       const itinRadio = form?.querySelector('input[name="itinerary"]:checked') as HTMLInputElement | null;
       const vehRadio = form?.querySelector('input[name="vehicle"]:checked') as HTMLInputElement | null;
@@ -283,8 +381,10 @@ const defaultIncludedKm = defaultDays * CANONICAL_KM_PER_DAY;
 
       outVehicleName.textContent = tier.shortName;
       outDriverDays.textContent = days.toString();
-      outDailyRate.textContent = `$${tier.dailyUsd} / day`;
-      outKmLimit.textContent = `${totalKm.toLocaleString()} km Included`;
+      outDailyRate.textContent = isDeClient ? `$${tier.dailyUsd} / Tag` : `$${tier.dailyUsd} / day`;
+      outKmLimit.textContent = isDeClient
+        ? `${totalKm.toLocaleString("de-DE")} km inklusive`
+        : `${totalKm.toLocaleString()} km Included`;
       outDriverTotal.textContent = `$${total.toLocaleString()} USD`;
 
       if (contactBtn) {
@@ -320,7 +420,9 @@ const defaultIncludedKm = defaultDays * CANONICAL_KM_PER_DAY;
 
           navigator.clipboard.writeText(shareUrl.toString()).then(() => {
             const originalText = shareText.textContent;
-            shareText.textContent = "Quote Link Copied to Clipboard! ✓";
+            shareText.textContent = isDeClient
+              ? "Angebots-Link kopiert! ✓"
+              : "Quote Link Copied to Clipboard! ✓";
             shareBtn.style.borderColor = "#0E6A3B";
             shareBtn.style.color = "#0E6A3B";
             setTimeout(() => {

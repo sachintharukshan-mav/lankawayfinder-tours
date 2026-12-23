@@ -10,6 +10,110 @@ interface Props {
 const { defaultPark = "yala", lang = defaultLang } = Astro.props;
 const langMeta = languages[lang] || languages[defaultLang];
 const localeQuery = lang !== defaultLang ? `&locale=${langMeta.gygLocale}` : "";
+const isDe = lang === "de";
+const copy = isDe
+  ? {
+      badge: "Praxis-Kostenrechner",
+      title: "Sri Lanka Safari-Gesamtkostenrechner (DWC-Gebühren + 4x4-Jeep)",
+      subtitle:
+        "Berechnen Sie die offiziellen DWC-Nationalparkgebühren der Kategorie I (Gazette Nr. 2292/11), 18 % Mehrwertsteuer (IRD seit Jan. 2024) und typische 4x4-Jeep-Mieten vor Ankunft am Parktor.",
+      parkLegend: "1. Nationalpark auswählen",
+      yalaTitle: "Yala-Nationalpark",
+      yalaSub: "Block 1 & 2 (Leoparden, Lippenbären)",
+      udaTitle: "Udawalawe-Nationalpark",
+      udaSub: "Sichere Elefantenherden & offene Savanne",
+      wilTitle: "Wilpattu-Nationalpark",
+      wilSub: "Dichte Wälder & natürliche Seen (Villus)",
+      minTitle: "Minneriya / Kaudulla",
+      minSub: "Korridor der Großen Elefantenversammlung",
+      partyLegend: "2. Gruppengröße (ausländische Gäste)",
+      adultsLabel: "Erwachsene (ab 12 J.)",
+      adultsUnit: "25 $ / Erw.",
+      childrenLabel: "Kinder (6–12 J.)",
+      childrenUnit: "15 $ / Kind",
+      durationLegend: "3. Safari-Dauer & 4x4-Jeep",
+      halfTitle: "Halbtags-Safari (3,5 – 4 Std.)",
+      halfSub: "Morgens (06:00) oder nachmittags (14:30)",
+      fullTitle: "Ganztags-Safari (11 – 12 Std.)",
+      fullSub: "Sonnenauf- bis -untergang mit Mittagspause",
+      breakdownTitle: "Aufgeschlüsselte Gebühren am Parktor (Nicht-SAARC)",
+      adultRow: "Eintritt Erwachsene",
+      childRow: "Eintritt Kinder",
+      serviceRow: "DWC-Servicegebühr (pro Jeep, ausländische Gäste)",
+      vehicleRow: "Fahrzeugeintritt (gesetzlich 300 LKR)",
+      vatRow: "Staatliche MwSt. (18 % auf Tickets, Service & Fahrzeug)",
+      jeepRow: "Typische private 4x4-Jeep-Miete mit Fahrer (separat)",
+      tipRow: "Optionales Trinkgeld für Fährtenleser/Fahrer (bar in LKR)",
+      totalLabel: "Geschätzte Selbstbucher-Gesamtkosten:",
+      fxPrefix: "Ca.",
+      fxNote: "(Genehmigungen = ~71,86 $ inkl. MwSt.)",
+      recBadge: "Praxis-Tipp",
+      recTitle: "Warum vorab gebuchte Komplettpakete Zeit & Nerven sparen",
+      recText:
+        "An den Toren Palatupana (Yala) und Udawalawe entstehen ab 05:45 Uhr oft 30–45 Min. Wartezeit und Kartenterminals verlieren Netz. All-inclusive-Pakete über GetYourGuide enthalten offizielle DWC-Tickets, 4x4-Jeep, lizenzierten Fahrer, Hotelabholung und <strong>kostenlose Stornierung bis 24 Std. vorher</strong>.",
+      recBtn: "All-Inclusive-Safari bei GetYourGuide prüfen",
+      tableSummary: "Offizielle DWC-Tarife Kategorie I & typische 4x4-Jeep-Preise 2026 (Gazette 2292/11)",
+      tableToggle: "Tabelle anzeigen ▾",
+      tableCaption: "Offizielle DWC-Gebühren 2026 nach Gazette 2292/11 plus 18 % MwSt. und typische 4x4-Jeep-Tarife für Yala, Udawalawe, Minneriya/Kaudulla und Wilpattu",
+      thPark: "Nationalpark",
+      thTicket: "Erw. / Kind (6–12)",
+      thTax: "Service, Fahrzeug & Steuer",
+      thJeep: "Jeep Halb- / Ganztag",
+      thEst: "2 Erw. Halbtag (inkl. 10 $ Trinkgeld)",
+      tableNote:
+        "Quelle: DWC Gazette Extraordinary Nr. 2292/11 (unter 6 J. frei; SAARC 20 $/10 $) & IRD 18 % MwSt. (seit 1. Jan. 2024). Hinweis: Der Hurulu Eco Park gehört zum Forest Conservation Department (nicht DWC; ca. 2.060 LKR Erw. / 1.030 LKR Kind / 800 LKR Fahrzeug — vor Ort prüfen).",
+    }
+  : {
+      badge: "Real-World Cost Engine",
+      title: "Sri Lanka Safari Total Gate Cost vs Jeep Calculator",
+      subtitle:
+        "Estimate official Category I Department of Wildlife Conservation (DWC) permits (Gazette No. 2292/11), 18% VAT (IRD effective Jan 2024), and typical standalone 4x4 jeep hire before arriving at the gate.",
+      parkLegend: "1. Select National Park",
+      yalaTitle: "Yala National Park",
+      yalaSub: "Block 1 & 2 (Leopards, Sloth Bears)",
+      udaTitle: "Udawalawe National Park",
+      udaSub: "Guaranteed Wild Elephants & Open Grasslands",
+      wilTitle: "Wilpattu National Park",
+      wilSub: "Dense Teak Forests & Natural Villus",
+      minTitle: "Minneriya / Kaudulla",
+      minSub: "The Great Elephant Gathering Corridor",
+      partyLegend: "2. Party Size (Foreign Visitors)",
+      adultsLabel: "Adults (Age 12+)",
+      adultsUnit: "$25 / adult",
+      childrenLabel: "Children (Age 6–12)",
+      childrenUnit: "$15 / child",
+      durationLegend: "3. Safari Duration & 4x4 Jeep",
+      halfTitle: "Half-Day Safari (3.5 – 4 Hours)",
+      halfSub: "Morning (06:00) or Afternoon (14:30)",
+      fullTitle: "Full-Day Safari (11 – 12 Hours)",
+      fullSub: "Dawn to Dusk with Midday Rest Stop",
+      breakdownTitle: "Itemized Gate Fee Breakdown (Non-SAARC)",
+      adultRow: "Foreign Adult Permits",
+      childRow: "Foreign Child Permits",
+      serviceRow: "DWC Service Charge (per jeep, foreign/SAARC guests)",
+      vehicleRow: "Jeep Vehicle Entry Fee (LKR 300 statutory levy)",
+      vatRow: "Government VAT (18% on permits, service & vehicle fee)",
+      jeepRow: "Typical Private 4x4 Jeep & Driver Hire (standalone)",
+      tipRow: "Optional Tracker / Driver Tip (Cash LKR at exit)",
+      totalLabel: "Total Estimated Self-Booking Cost:",
+      fxPrefix: "Approx.",
+      fxNote: "(permits = ~$71.86 incl. VAT)",
+      recBadge: "Best Practical Value",
+      recTitle: "Why Pre-Clearing on GetYourGuide Saves Money & Time",
+      recText:
+        "At Palatupana (Yala) and Udawalawe gates, self-booking travelers queue 30–45 minutes at 05:45 AM while ticket terminals struggle with card signal. The curated GetYourGuide All-Inclusive package pre-purchases official permits, includes the private 4x4, licensed driver-tracker, hotel pickup, and provides <strong>100% free cancellation up to 24 hours prior</strong>.",
+      recBtn: "View Pre-Cleared All-Inclusive Safari on GetYourGuide",
+      tableSummary: "2026 Official DWC Category I Permit & Typical 4x4 Jeep Tariff Table (Gazette 2292/11)",
+      tableToggle: "View Full Matrix ▾",
+      tableCaption: "2026 Sri Lanka Department of Wildlife Conservation (DWC) Gazette 2292/11 foreign entry fees, 18% VAT, and typical 4x4 safari jeep rates across Yala, Udawalawe, Minneriya/Kaudulla, and Wilpattu",
+      thPark: "National Park",
+      thTicket: "Adult / Child (6–12) Permit",
+      thTax: "Service, Vehicle & Tax",
+      thJeep: "Typical Half / Full-Day Jeep",
+      thEst: "2-Adult Half-Day Est. (incl. $10 tip)",
+      tableNote:
+        "Source: DWC Gazette Extraordinary No. 2292/11 (under 6 free; SAARC $20 adult / $10 child) & IRD 18% VAT (effective Jan 1, 2024). Note: Hurulu Eco Park is managed by the Forest Conservation Department (not DWC; approx. LKR 2,060 adult / LKR 1,030 child / LKR 800 vehicle — verify at gate). Standalone jeep quotes vary by hotel distance and season.",
+    };
 ---
 
 <div class="safari-calc" id="safari-calc" data-ui data-locale-query={localeQuery}>
@@ -18,44 +122,42 @@ const localeQuery = lang !== defaultLang ? `&locale=${langMeta.gygLocale}` : "";
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
         <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
       </svg>
-      <span>Real-World Cost Engine</span>
+      <span>{copy.badge}</span>
     </div>
-    <h3 class="safari-calc__title">Sri Lanka Safari Total Gate Cost vs Jeep Calculator</h3>
-    <p class="safari-calc__subtitle">
-      Estimate official Category I Department of Wildlife Conservation (DWC) permits (Gazette No. 2292/11), 18% VAT (IRD effective Jan 2024), and typical standalone 4x4 jeep hire before arriving at the gate.
-    </p>
+    <h3 class="safari-calc__title">{copy.title}</h3>
+    <p class="safari-calc__subtitle">{copy.subtitle}</p>
   </div>
 
   <form class="safari-calc__form" id="safari-calc-form">
     <fieldset class="safari-calc__fieldset">
-      <legend class="safari-calc__legend">1. Select National Park</legend>
+      <legend class="safari-calc__legend">{copy.parkLegend}</legend>
       <div class="safari-calc__radios">
         <label class="safari-calc__radio-label">
           <input type="radio" name="park" value="yala" checked={defaultPark === "yala"} />
           <span class="safari-calc__radio-box">
-            <strong>Yala National Park</strong>
-            <small>Block 1 &amp; 2 (Leopards, Sloth Bears)</small>
+            <strong>{copy.yalaTitle}</strong>
+            <small>{copy.yalaSub}</small>
           </span>
         </label>
         <label class="safari-calc__radio-label">
           <input type="radio" name="park" value="udawalawe" checked={defaultPark === "udawalawe"} />
           <span class="safari-calc__radio-box">
-            <strong>Udawalawe National Park</strong>
-            <small>Guaranteed Wild Elephants &amp; Open Grasslands</small>
+            <strong>{copy.udaTitle}</strong>
+            <small>{copy.udaSub}</small>
           </span>
         </label>
         <label class="safari-calc__radio-label">
           <input type="radio" name="park" value="wilpattu" checked={defaultPark === "wilpattu"} />
           <span class="safari-calc__radio-box">
-            <strong>Wilpattu National Park</strong>
-            <small>Dense Teak Forests &amp; Natural Villus</small>
+            <strong>{copy.wilTitle}</strong>
+            <small>{copy.wilSub}</small>
           </span>
         </label>
         <label class="safari-calc__radio-label">
           <input type="radio" name="park" value="minneriya" checked={defaultPark === "minneriya"} />
           <span class="safari-calc__radio-box">
-            <strong>Minneriya / Kaudulla</strong>
-            <small>The Great Elephant Gathering Corridor</small>
+            <strong>{copy.minTitle}</strong>
+            <small>{copy.minSub}</small>
           </span>
         </label>
       </div>
@@ -63,40 +165,40 @@ const localeQuery = lang !== defaultLang ? `&locale=${langMeta.gygLocale}` : "";
 
     <div class="safari-calc__grid-2">
       <fieldset class="safari-calc__fieldset">
-        <legend class="safari-calc__legend">2. Party Size (Foreign Visitors)</legend>
+        <legend class="safari-calc__legend">{copy.partyLegend}</legend>
         <div class="safari-calc__counter-group">
           <div class="safari-calc__counter-item">
-            <label for="safari-adults" class="safari-calc__counter-label">Adults (Age 12+)</label>
+            <label for="safari-adults" class="safari-calc__counter-label">{copy.adultsLabel}</label>
             <div class="safari-calc__input-wrap">
               <input type="number" id="safari-adults" name="adults" min="1" max="12" value="2" class="safari-calc__input" />
-              <span class="safari-calc__input-unit">$25 / adult</span>
+              <span class="safari-calc__input-unit">{copy.adultsUnit}</span>
             </div>
           </div>
           <div class="safari-calc__counter-item">
-            <label for="safari-children" class="safari-calc__counter-label">Children (Age 6–12)</label>
+            <label for="safari-children" class="safari-calc__counter-label">{copy.childrenLabel}</label>
             <div class="safari-calc__input-wrap">
               <input type="number" id="safari-children" name="children" min="0" max="8" value="0" class="safari-calc__input" />
-              <span class="safari-calc__input-unit">$15 / child</span>
+              <span class="safari-calc__input-unit">{copy.childrenUnit}</span>
             </div>
           </div>
         </div>
       </fieldset>
 
       <fieldset class="safari-calc__fieldset">
-        <legend class="safari-calc__legend">3. Safari Duration &amp; 4x4 Jeep</legend>
+        <legend class="safari-calc__legend">{copy.durationLegend}</legend>
         <div class="safari-calc__radios">
           <label class="safari-calc__radio-label">
             <input type="radio" name="duration" value="half" checked />
             <span class="safari-calc__radio-box">
-              <strong>Half-Day Safari (3.5 – 4 Hours)</strong>
-              <small>Morning (06:00) or Afternoon (14:30)</small>
+              <strong>{copy.halfTitle}</strong>
+              <small>{copy.halfSub}</small>
             </span>
           </label>
           <label class="safari-calc__radio-label">
             <input type="radio" name="duration" value="full" />
             <span class="safari-calc__radio-box">
-              <strong>Full-Day Safari (11 – 12 Hours)</strong>
-              <small>Dawn to Dusk with Midday Rest Stop</small>
+              <strong>{copy.fullTitle}</strong>
+              <small>{copy.fullSub}</small>
             </span>
           </label>
         </div>
@@ -107,40 +209,40 @@ const localeQuery = lang !== defaultLang ? `&locale=${langMeta.gygLocale}` : "";
   <!-- Live Output Results Area -->
   <div class="safari-calc__results" aria-live="polite" id="safari-results">
     <div class="safari-calc__breakdown">
-      <h4 class="safari-calc__breakdown-title">Itemized Gate Fee Breakdown (Non-SAARC)</h4>
+      <h4 class="safari-calc__breakdown-title">{copy.breakdownTitle}</h4>
       <div class="safari-calc__row">
-        <span>Foreign Adult Permits (<span id="out-adult-count">2</span> &times; $25 USD)</span>
+        <span>{copy.adultRow} (<span id="out-adult-count">2</span> &times; $25 USD)</span>
         <strong id="out-adult-total">$50.00</strong>
       </div>
       <div class="safari-calc__row" id="row-child-permits" style="display:none;">
-        <span>Foreign Child Permits (<span id="out-child-count">0</span> &times; $15 USD)</span>
+        <span>{copy.childRow} (<span id="out-child-count">0</span> &times; $15 USD)</span>
         <strong id="out-child-total">$0.00</strong>
       </div>
       <div class="safari-calc__row">
-        <span>DWC Service Charge (per jeep, foreign/SAARC guests)</span>
+        <span>{copy.serviceRow}</span>
         <strong id="out-service-fee">$10.00</strong>
       </div>
       <div class="safari-calc__row">
-        <span>Jeep Vehicle Entry Fee (LKR 300 statutory levy)</span>
+        <span>{copy.vehicleRow}</span>
         <strong id="out-vehicle-fee">$0.90</strong>
       </div>
       <div class="safari-calc__row">
-        <span>Government VAT (18% on permits, service &amp; vehicle fee)</span>
+        <span>{copy.vatRow}</span>
         <strong id="out-vat-fee">$10.96</strong>
       </div>
       <div class="safari-calc__row">
-        <span>Typical Private 4x4 Jeep &amp; Driver Hire (standalone)</span>
+        <span>{copy.jeepRow}</span>
         <strong id="out-jeep-fee">$65.00</strong>
       </div>
       <div class="safari-calc__row">
-        <span>Optional Tracker / Driver Tip (Cash LKR at exit)</span>
+        <span>{copy.tipRow}</span>
         <strong id="out-tip-fee">$10.00</strong>
       </div>
       <div class="safari-calc__divider"></div>
       <div class="safari-calc__row safari-calc__row--total">
         <div>
-          <strong>Total Estimated Self-Booking Cost:</strong>
-          <span class="safari-calc__fx-rate">Approx. <span id="out-lkr-total">48,847 LKR</span> (permits = ~$71.86 incl. VAT)</span>
+          <strong>{copy.totalLabel}</strong>
+          <span class="safari-calc__fx-rate">{copy.fxPrefix} <span id="out-lkr-total">48,847 LKR</span> {copy.fxNote}</span>
         </div>
         <div class="safari-calc__total-price" id="out-grand-total">$146.86 USD</div>
       </div>
@@ -149,12 +251,10 @@ const localeQuery = lang !== defaultLang ? `&locale=${langMeta.gygLocale}` : "";
     <!-- Smart All-Inclusive Recommendation Box -->
     <div class="safari-calc__recommendation">
       <div class="safari-calc__rec-header">
-        <span class="safari-calc__rec-badge">Best Practical Value</span>
-        <h5 class="safari-calc__rec-title">Why Pre-Clearing on GetYourGuide Saves Money &amp; Time</h5>
+        <span class="safari-calc__rec-badge">{copy.recBadge}</span>
+        <h5 class="safari-calc__rec-title">{copy.recTitle}</h5>
       </div>
-      <p class="safari-calc__rec-text">
-        At Palatupana (Yala) and Udawalawe gates, self-booking travelers queue 30–45 minutes at 05:45 AM while ticket terminals struggle with card signal. The curated GetYourGuide All-Inclusive package pre-purchases official permits, includes the private 4x4, licensed driver-tracker, hotel pickup, and provides <strong>100% free cancellation up to 24 hours prior</strong>.
-      </p>
+      <p class="safari-calc__rec-text" set:html={copy.recText} />
       <div class="safari-calc__rec-actions">
         <a
           id="safari-gyg-btn"
@@ -164,7 +264,7 @@ const localeQuery = lang !== defaultLang ? `&locale=${langMeta.gygLocale}` : "";
           class="btn btn--primary"
           style="width:100%;justify-content:center;"
         >
-          <span>View Pre-Cleared All-Inclusive Safari on GetYourGuide</span>
+          <span>{copy.recBtn}</span>
           <span>→</span>
         </a>
       </div>
@@ -174,19 +274,19 @@ const localeQuery = lang !== defaultLang ? `&locale=${langMeta.gygLocale}` : "";
   <!-- Static Reference Table for AI Answer Engines & Quick Comparison -->
   <details style="margin-top:1.25rem;background:var(--bg-page);border-radius:var(--radius);border:1px solid var(--border-subtle);padding:1rem 1.25rem;">
     <summary style="font-weight:700;font-size:0.9375rem;color:var(--ink-primary);cursor:pointer;display:flex;justify-content:space-between;align-items:center;">
-      <span>2026 Official DWC Category I Permit &amp; Typical 4x4 Jeep Tariff Table (Gazette 2292/11)</span>
-      <span style="color:var(--accent-amber);font-size:0.8125rem;font-weight:600;">View Full Matrix ▾</span>
+      <span>{copy.tableSummary}</span>
+      <span style="color:var(--accent-amber);font-size:0.8125rem;font-weight:600;">{copy.tableToggle}</span>
     </summary>
     <div tabindex="0" role="region" aria-labelledby="safari-tariff-caption" class="pricing-table-container" style="margin-top:1rem;overflow-x:auto;">
       <table class="pricing-table" style="font-size:0.875rem;">
-        <caption id="safari-tariff-caption" class="sr-only">2026 Sri Lanka Department of Wildlife Conservation (DWC) Gazette 2292/11 foreign entry fees, 18% VAT, and typical 4x4 safari jeep rates across Yala, Udawalawe, Minneriya/Kaudulla, and Wilpattu</caption>
+        <caption id="safari-tariff-caption" class="sr-only">{copy.tableCaption}</caption>
         <thead>
           <tr>
-            <th scope="col">National Park</th>
-            <th scope="col">Adult / Child (6–12) Permit</th>
-            <th scope="col">Service, Vehicle &amp; Tax</th>
-            <th scope="col">Typical Half / Full-Day Jeep</th>
-            <th scope="col">2-Adult Half-Day Est. (incl. $10 tip)</th>
+            <th scope="col">{copy.thPark}</th>
+            <th scope="col">{copy.thTicket}</th>
+            <th scope="col">{copy.thTax}</th>
+            <th scope="col">{copy.thJeep}</th>
+            <th scope="col">{copy.thEst}</th>
           </tr>
         </thead>
         <tbody>
@@ -220,9 +320,7 @@ const localeQuery = lang !== defaultLang ? `&locale=${langMeta.gygLocale}` : "";
           </tr>
         </tbody>
       </table>
-      <p style="font-size:0.78rem;color:var(--ink-muted);margin:0.65rem 0 0 0;line-height:1.5;">
-        Source: DWC Gazette Extraordinary No. 2292/11 (under 6 free; SAARC $20 adult / $10 child) &amp; IRD 18% VAT (effective Jan 1, 2024). Note: Hurulu Eco Park is managed by the Forest Conservation Department (not DWC; approx. LKR 2,060 adult / LKR 1,030 child / LKR 800 vehicle — verify at gate). Standalone jeep quotes vary by hotel distance and season.
-      </p>
+      <p style="font-size:0.78rem;color:var(--ink-muted);margin:0.65rem 0 0 0;line-height:1.5;">{copy.tableNote}</p>
     </div>
   </details>
 </div>
