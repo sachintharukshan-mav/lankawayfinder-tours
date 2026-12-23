@@ -207,6 +207,13 @@ for (const file of htmlFiles) {
       }
     }
   }
+
+  // 3b. Never emit dead localized /colombo-airport-* 404 links
+  const deadCmbLinks = [...content.matchAll(/href=["']([^"']*\/(?:de|fr|ru|it|es)\/colombo-airport[^"']*)["']/gi)];
+  for (const m of deadCmbLinks) {
+    console.error(`[FAIL] ${rel}: Dead localized CMB transfer 404 link detected: ${m[1]}`);
+    errors++;
+  }
 }
 
 // 4. Verify sitemap-0.xml includes all indexable localized URLs and excludes all noindex localized URLs

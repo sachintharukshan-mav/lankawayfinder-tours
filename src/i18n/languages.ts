@@ -86,6 +86,12 @@ export function getLocalizedUrl(targetLang: SupportedLanguage, currentPathname: 
   const pathnameOnly = queryIndex !== -1 ? withoutHash.slice(0, queryIndex) : withoutHash;
 
   const cleanPath = getPathWithoutLang(pathnameOnly);
+  if (
+    targetLang !== defaultLang &&
+    (cleanPath.startsWith('/colombo-airport-transfer') || cleanPath.startsWith('/colombo-airport-to-'))
+  ) {
+    return `/${targetLang}/getting-around/#uber-map-booking`;
+  }
   const localizedBase = targetLang === defaultLang
     ? cleanPath
     : (cleanPath === '/' ? `/${targetLang}/` : `/${targetLang}${cleanPath}`);
