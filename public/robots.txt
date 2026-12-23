@@ -5,11 +5,13 @@ User-agent: *
 Allow: /
 Disallow: /booking-confirmation/
 Disallow: /api/
+Disallow: /cdn-cgi/
 
 User-agent: Googlebot
 Allow: /
 Disallow: /booking-confirmation/
 Disallow: /api/
+Disallow: /cdn-cgi/
 
 # Answer Engine Optimization (AEO) Live Search & Citation Crawlers
 User-agent: OAI-SearchBot

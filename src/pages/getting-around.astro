@@ -19,6 +19,11 @@ const { site } = siteData;
 
 const defaultLkrRate = 332.6;
 const formatApproxLkr = (usd: number) => Math.round(usd * defaultLkrRate).toLocaleString("en-US");
+const cmbRouteDetailHref: Record<string, string> = {
+  kandy: "/colombo-airport-to-kandy-transfer/",
+  galle: "/colombo-airport-to-galle-transfer/",
+  sigiriya: "/colombo-airport-to-sigiriya-transfer/",
+};
 
 const gettingAroundFaqs = [
   {
@@ -220,7 +225,15 @@ const fleets = [
           <tbody>
             {CMB_TRANSFER_LEDGER.map((route) => (
               <tr>
-                <th scope="row" style="font-weight:700;color:var(--ink-primary);text-align:left;">{route.label}</th>
+                <th scope="row" style="font-weight:700;color:var(--ink-primary);text-align:left;">
+                  {cmbRouteDetailHref[route.key] ? (
+                    <a href={cmbRouteDetailHref[route.key]} style="color:inherit;text-decoration:underline;text-decoration-color:rgba(220,139,25,0.65);text-underline-offset:3px;">
+                      {route.label}
+                    </a>
+                  ) : (
+                    route.label
+                  )}
+                </th>
                 <td>{route.distanceKm} km • {route.durationText}</td>
                 <td style="color:var(--ink-muted);font-size:0.875rem;">{route.highway}</td>
                 <td style="font-weight:800;color:#B26A06;font-size:1.03rem;white-space:nowrap;">
