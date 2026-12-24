@@ -160,7 +160,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 
           <div class="invoice-box">
             <h2 class="invoice-box__title">2. Pickup, Flight &amp; Chauffeur Handover Details</h2>
-            <div class="invoice-kv" style="background:#FEF3C7;padding:0.35rem 0.55rem;border-radius:6px;margin-bottom:0.35rem;border:1px solid #F59E0B;">
+            <div id="inv-flight-row" class="invoice-kv" style="background:#FEF3C7;padding:0.35rem 0.55rem;border-radius:6px;margin-bottom:0.35rem;border:1px solid #F59E0B;">
               <span style="color:#92400E;font-weight:800;">✈️ Flight Number:</span>
               <strong id="inv-flight-no" style="color:#92400E;font-size:0.95rem;">—</strong>
             </div>
@@ -486,7 +486,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
     const balanceUsd = Math.max(0, state.totalUsd - state.paidUsd);
     const balanceLkr = Math.max(0, state.totalLkr - state.paidLkr);
     const returnInfo =
-      serverVerified && state.isRoundTrip && state.returnDate
+      serverVerified && state.tripMode !== "multiday" && state.isRoundTrip && state.returnDate
         ? `${state.returnDate} at ${state.returnTime || "12:00"} (10% Round-Trip Applied)`
         : "";
 
@@ -754,7 +754,29 @@ import BaseLayout from "../layouts/BaseLayout.astro";
       setText("inv-cust-phone", state.customerPhone);
       setText("inv-cust-pax", state.passengersSummary);
 
-      setText("inv-flight-no", state.flightNumber || "Standard Pickup");
+      const rawFlightNo = (state.flightNumber || "").trim();
+      const rawFlightHotel = (state.flightOrHotel || "").trim();
+      const airportHotelExclRe =
+        /\b(hotel|hotels|resort|resorts|villa|villas|residence|residences|inn|guest|transit|hostel|lodge|apartments|apartment|bungalow|homestay|motel|suites|retreat|beach|negombo|seeduwa|minuwangoda)\b/i;
+      const nonFlightPlaceholderRe =
+        /^(multi-?day\s+tour|hotel\s+pickup\s*\(no\s+flight\)|airport\s+drop-?off\s*\(no\s+flight\)|no\s+flight|standard\s+pickup|not\s+specified|none|n\/a|-|—)$/i;
+      const originIsAirport =
+        !airportHotelExclRe.test(state.originName || "") &&
+        /(?:bandaranaike|\bcmb\b|\bbia\b|colombo\s+(?:int'?l\s+|international\s+)?airport)/i.test(state.originName || "");
+      const detailIsAirport =
+        Boolean(rawFlightHotel) &&
+        !airportHotelExclRe.test(rawFlightHotel) &&
+        /bia\s+arrival\s+lounge|bandaranaike|\bcmb\b\s+(?:international\s+)?arrivals/i.test(rawFlightHotel);
+      const isAirportPickup = originIsAirport || detailIsAirport;
+      const hasRealFlightCode = Boolean(rawFlightNo) && !nonFlightPlaceholderRe.test(rawFlightNo);
+      const flightRowEl = document.getElementById("inv-flight-row");
+      if (flightRowEl) {
+        flightRowEl.hidden = !isAirportPickup && !hasRealFlightCode;
+      }
+      setText(
+        "inv-flight-no",
+        hasRealFlightCode ? rawFlightNo : isAirportPickup ? "Flight TBA (Meet at Arrivals)" : "Hotel Pickup"
+      );
       setText("inv-vehicle-category", displayVehicleName);
       setText(
         "inv-vehicle-spec",
@@ -763,8 +785,6 @@ import BaseLayout from "../layouts/BaseLayout.astro";
           : `${state.passengersSummary} • Private AC Vehicle`
       );
       setText("inv-origin", state.originName);
-      const rawFlightHotel = (state.flightOrHotel || "").trim();
-      const isAirportPickup = /bandaranaike|\bcmb\b|\bbia\b|airport/i.test(`${state.originName} ${rawFlightHotel}`);
       const resolvedTerminalOrHotel =
         !rawFlightHotel || rawFlightHotel.toLowerCase() === state.originName.trim().toLowerCase()
           ? isAirportPickup
@@ -832,7 +852,17 @@ import BaseLayout from "../layouts/BaseLayout.astro";
           ? "This official voucher includes only your private air-conditioned vehicle, licensed driver, fuel up to your exact prepaid mileage limit (110 km/day pooled or mapped route if longer), driver's food & accommodation, expressway tolls, vehicle parking charges, and up to 12 duty hours/day ($5/hr overtime subject to safety rest). Unbooked drop-offs >160 km from Katunayake require dispatch approval and incur odometer excess plus return-to-Katunayake km. Hotels, meals, sightseeing tickets, safaris, and tips are not included. Zero forced shopping detours guaranteed."
           : "This official transfer voucher covers direct point-to-point transport in your private air-conditioned vehicle with licensed English-speaking driver, route fuel, expressway tolls, airport/vehicle parking, one 15-minute refreshment stop, and complimentary wait time (90 min CMB / 30 min hotels). Sightseeing detours, extra stops, and optional tips are excluded."
       );
-      setText("inv-route-desc", `${state.originName} → ${state.destName} (${state.distanceKm} km • ${state.durationText})`);
+      const isMdLoopRoute =
+        isMultiDayMode &&
+        Boolean(state.originName && state.destName) &&
+        state.originName.trim().toLowerCase() === state.destName.trim().toLowerCase() &&
+        /round\s*trip/i.test(`${state.waypointLabel} ${state.dropoffDetail} ${state.specialNotes}`);
+      setText(
+        "inv-route-desc",
+        isMdLoopRoute
+          ? `${state.originName} → ${state.destName} (Round-Trip Loop • ${state.distanceKm} km • ${state.durationText})`
+          : `${state.originName} → ${state.destName} (${state.distanceKm} km • ${state.durationText})`
+      );
       setText(
         "inv-waypoint-desc",
         state.tripMode === "multiday"

@@ -1346,12 +1346,6 @@ export async function onRequestPost(context) {
     const nowIso = new Date().toISOString();
 
     const rawFlight = String(body.flightNumber || body.flightNo || "").trim();
-    const defaultTransferFlightLabel =
-      !isPickupWithin35km && isDestWithin35km ? "Airport Drop-off (No Flight)" : "Hotel Pickup (No Flight)";
-    const flightNumber = (rawFlight || (tripMode === "transfer" ? defaultTransferFlightLabel : "Multi-Day Tour")).slice(
-      0,
-      40
-    );
     const multidayLeadStop = validatedMultidayPickup || validatedMultidayStops[0] || null;
     const effectiveOriginCoords =
       tripMode === "multiday" && multidayLeadStop
@@ -1363,7 +1357,9 @@ export async function onRequestPost(context) {
         : verifiedOriginName;
     const effectiveDestName =
       tripMode === "multiday" && validatedMultidayStops.length > 0
-        ? validatedMultidayStops[validatedMultidayStops.length - 1].name
+        ? multidayRoundTripReturn && multidayLeadStop
+          ? multidayLeadStop.name
+          : validatedMultidayStops[validatedMultidayStops.length - 1].name
         : String(body.destName || "Sigiriya").trim();
 
     const rawPickupDetail = String(body.pickupDetail || body.flightOrHotel || "").trim().slice(0, 120);
@@ -1381,6 +1377,14 @@ export async function onRequestPost(context) {
       }
       return haversineKm(CMB_LAT, CMB_LNG, effectiveOriginCoords.lat, effectiveOriginCoords.lng) <= 1.1;
     })();
+    const defaultTransferFlightLabel =
+      !isPickupWithin35km && isDestWithin35km ? "Airport Drop-off (No Flight)" : "Hotel Pickup (No Flight)";
+    const defaultMultidayFlightLabel = isCmbAirportOrigin
+      ? "Flight TBA (Meet at Arrivals)"
+      : "Hotel Pickup (No Flight)";
+    const flightNumber = (
+      rawFlight || (tripMode === "transfer" ? defaultTransferFlightLabel : defaultMultidayFlightLabel)
+    ).slice(0, 40);
     const isGenericOriginEcho =
       !rawPickupDetail ||
       rawPickupDetail.toLowerCase() === effectiveOriginName.toLowerCase() ||
@@ -1391,10 +1395,14 @@ export async function onRequestPost(context) {
         ? "BIA Arrival Lounge — Meet & Greet (Paging Area)"
         : effectiveOriginName
       : rawPickupDetail;
+    const rawDropoffDetail = String(body.dropoffDetail || "").trim();
     const dropoffDetail =
       tripMode === "multiday" && validatedMultidayStops.length > 0
-        ? String(body.dropoffDetail || effectiveDestName).trim()
-        : String(body.dropoffDetail || body.destName || "Sigiriya").trim();
+        ? rawDropoffDetail ||
+          (multidayRoundTripReturn && multidayLeadStop
+            ? `${effectiveDestName} (Return to Day 1 Pickup)`
+            : effectiveDestName)
+        : rawDropoffDetail || String(body.destName || "Sigiriya").trim();
     const basePaxSummary = `${passengers} Passenger${passengers > 1 ? "s" : ""}`;
     const defaultMdSummary = [
       basePaxSummary,

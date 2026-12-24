@@ -777,6 +777,7 @@ export class MultidayItineraryController {
   private readonly minDays: number;
   private readonly maxDays: number;
   private readonly todayColombo: string;
+  private readonly earliestStartDate: string;
   private readonly defaultStartDate: string;
   private readonly defaultDaysCount: number;
   private readonly defaultIncludeRoundTrip: boolean;
@@ -809,11 +810,12 @@ export class MultidayItineraryController {
   private readonly placeDetailsCache = new Map<string, PlaceDetailsResult>();
   private readonly routeCache = new Map<string, CachedRouteEntry>();
 
-  // Per-row Places autocomplete debounce & session token tracking
+  // Per-row Places autocomplete debounce, session token & reverse-geocode sequence tracking
   private readonly daySessionTokens = new Map<number, string>();
   private readonly dayDebounceTimers = new Map<number, ReturnType<typeof setTimeout>>();
   private readonly dayAbortControllers = new Map<number, AbortController>();
   private readonly daySearchSeq = new Map<number, number>();
+  private readonly slotPinResolveSeq = new Map<number, number>();
 
   // Route debounce & abort control
   private routeDebounceTimer: ReturnType<typeof setTimeout> | null = null;
@@ -838,6 +840,8 @@ export class MultidayItineraryController {
       options.todayColombo && isValidIsoDate(options.todayColombo)
         ? options.todayColombo
         : getColomboTodayStr(0);
+    // Online multi-day bookings require >= 24h lead time, so tomorrow (Colombo) is the earliest selectable start date
+    this.earliestStartDate = addIsoDays(this.todayColombo, 1);
     this.fetcher = options.fetcher ?? ((...args) => fetch(...args));
     this.includeRoundTripReturn = options.includeRoundTripReturn ?? true;
     this.onStateChange = options.onStateChange;
@@ -845,20 +849,20 @@ export class MultidayItineraryController {
 
     const requestedDays = options.initialDaysCount ?? 0;
     const rawInitialStart =
-      options.initialStartDate && isValidIsoDate(options.initialStartDate) && options.initialStartDate >= this.todayColombo
+      options.initialStartDate && isValidIsoDate(options.initialStartDate) && options.initialStartDate >= this.earliestStartDate
         ? options.initialStartDate
         : "";
-    this.minStartDate = this.todayColombo;
-    this.minEndDate = addIsoDays(this.todayColombo, this.minDays - 1);
+    this.minStartDate = this.earliestStartDate;
+    this.minEndDate = addIsoDays(this.earliestStartDate, this.minDays - 1);
 
     const cmbHub = HUB_BY_KEY.get("cmb-airport") || SRI_LANKA_MULTIDAY_HUBS[0];
     this.defaultPickupHub = cmbHub;
 
     if (requestedDays >= this.minDays && requestedDays <= this.maxDays) {
       const initialDays = Math.min(this.maxDays, Math.max(this.minDays, requestedDays));
-      const defaultStart = rawInitialStart || addIsoDays(this.todayColombo, 1);
+      const defaultStart = rawInitialStart || this.earliestStartDate;
       const defaultEnd = addIsoDays(defaultStart, initialDays - 1);
-      const clamped = clampMultidayDates(defaultStart, defaultEnd, this.todayColombo, this.minDays, this.maxDays);
+      const clamped = clampMultidayDates(defaultStart, defaultEnd, this.earliestStartDate, this.minDays, this.maxDays);
       this.startDate = clamped.startDate;
       this.endDate = clamped.endDate;
       this.minEndDate = clamped.minEndDate;
@@ -876,7 +880,7 @@ export class MultidayItineraryController {
       this.endDate = "";
       this.tourDays = 0;
       this.maxStartDate = "";
-      this.minEndDate = addIsoDays(this.startDate || this.todayColombo, this.minDays - 1);
+      this.minEndDate = addIsoDays(this.startDate || this.earliestStartDate, this.minDays - 1);
       this.maxEndDate = this.startDate ? addIsoDays(this.startDate, this.maxDays - 1) : "";
       this.defaultStartDate = this.startDate;
       this.defaultDaysCount = 0;
@@ -937,6 +941,7 @@ export class MultidayItineraryController {
     this.cancelAllDayAutocompletes();
     this.cancelPendingRoute();
     this.daySessionTokens.clear();
+    this.slotPinResolveSeq.clear();
     this.activeRouteSignature = "";
     this.currentRoute = null;
     this.activePresetId = null;
@@ -947,18 +952,18 @@ export class MultidayItineraryController {
     this.includeRoundTripReturn = this.defaultIncludeRoundTrip;
 
     if (this.defaultDaysCount >= this.minDays && this.defaultDaysCount <= this.maxDays) {
-      const baseStart = this.defaultStartDate || addIsoDays(this.todayColombo, 1);
+      const baseStart = this.defaultStartDate || this.earliestStartDate;
       const defaultEnd = addIsoDays(baseStart, this.defaultDaysCount - 1);
       const clamped = clampMultidayDates(
         baseStart,
         defaultEnd,
-        this.todayColombo,
+        this.earliestStartDate,
         this.minDays,
         this.maxDays
       );
       this.startDate = clamped.startDate;
       this.endDate = clamped.endDate;
-      this.minStartDate = this.todayColombo;
+      this.minStartDate = this.earliestStartDate;
       this.maxStartDate = "";
       this.minEndDate = clamped.minEndDate;
       this.maxEndDate = clamped.maxEndDate;
@@ -972,9 +977,9 @@ export class MultidayItineraryController {
       this.startDate = this.defaultStartDate;
       this.endDate = "";
       this.tourDays = 0;
-      this.minStartDate = this.todayColombo;
+      this.minStartDate = this.earliestStartDate;
       this.maxStartDate = "";
-      this.minEndDate = addIsoDays(this.startDate || this.todayColombo, this.minDays - 1);
+      this.minEndDate = addIsoDays(this.startDate || this.earliestStartDate, this.minDays - 1);
       this.maxEndDate = this.startDate ? addIsoDays(this.startDate, this.maxDays - 1) : "";
       this.pickupStop = makeHubDayStop(0, this.startDate, this.defaultPickupHub);
       this.days = [];
@@ -1047,10 +1052,10 @@ export class MultidayItineraryController {
     this.endDate = nextEnd;
 
     if (this.startDate && this.endDate) {
-      const clamped = clampMultidayDates(this.startDate, this.endDate, this.todayColombo, this.minDays, this.maxDays);
+      const clamped = clampMultidayDates(this.startDate, this.endDate, this.earliestStartDate, this.minDays, this.maxDays);
       this.startDate = clamped.startDate;
       this.endDate = clamped.endDate;
-      this.minStartDate = this.todayColombo;
+      this.minStartDate = this.earliestStartDate;
       this.maxStartDate = "";
       this.minEndDate = clamped.minEndDate;
       this.maxEndDate = clamped.maxEndDate;
@@ -1106,20 +1111,20 @@ export class MultidayItineraryController {
       }
       this.pickupStop = { ...this.pickupStop, day: 0, date: this.startDate };
       if (this.startDate) {
-        this.minStartDate = this.todayColombo;
+        this.minStartDate = this.earliestStartDate;
         this.maxStartDate = "";
         this.minEndDate = addIsoDays(this.startDate, this.minDays - 1);
         this.maxEndDate = addIsoDays(this.startDate, this.maxDays - 1);
       } else if (this.endDate) {
         const earliestFromEnd = addIsoDays(this.endDate, -(this.maxDays - 1));
-        this.minStartDate = earliestFromEnd > this.todayColombo ? earliestFromEnd : this.todayColombo;
+        this.minStartDate = earliestFromEnd > this.earliestStartDate ? earliestFromEnd : this.earliestStartDate;
         this.maxStartDate = addIsoDays(this.endDate, -(this.minDays - 1));
-        this.minEndDate = addIsoDays(this.todayColombo, this.minDays - 1);
+        this.minEndDate = addIsoDays(this.earliestStartDate, this.minDays - 1);
         this.maxEndDate = "";
       } else {
-        this.minStartDate = this.todayColombo;
+        this.minStartDate = this.earliestStartDate;
         this.maxStartDate = "";
-        this.minEndDate = addIsoDays(this.todayColombo, this.minDays - 1);
+        this.minEndDate = addIsoDays(this.earliestStartDate, this.minDays - 1);
         this.maxEndDate = "";
       }
     }
@@ -1135,12 +1140,14 @@ export class MultidayItineraryController {
     let candidateStart = hasStartProp ? String(next.startDate ?? "").trim() : this.startDate;
     let candidateEnd = hasEndProp ? String(next.endDate ?? "").trim() : this.endDate;
     let globalMinEndClamped = false;
+    let startMinClamped = false;
 
     if (candidateStart) {
       if (!isValidIsoDate(candidateStart)) {
         candidateStart = "";
-      } else if (candidateStart < this.todayColombo) {
-        candidateStart = this.todayColombo;
+      } else if (candidateStart < this.earliestStartDate) {
+        candidateStart = this.earliestStartDate;
+        startMinClamped = true;
       }
     }
 
@@ -1148,7 +1155,7 @@ export class MultidayItineraryController {
       if (!isValidIsoDate(candidateEnd)) {
         candidateEnd = "";
       } else {
-        const globalMinEnd = addIsoDays(this.todayColombo, this.minDays - 1);
+        const globalMinEnd = addIsoDays(this.earliestStartDate, this.minDays - 1);
         if (candidateEnd < globalMinEnd) {
           candidateEnd = globalMinEnd;
           globalMinEndClamped = true;
@@ -1172,7 +1179,7 @@ export class MultidayItineraryController {
           }
         }
       } else if (diff < this.minDays || diff > this.maxDays) {
-        const clamped = clampMultidayDates(candidateStart, candidateEnd, this.todayColombo, this.minDays, this.maxDays);
+        const clamped = clampMultidayDates(candidateStart, candidateEnd, this.earliestStartDate, this.minDays, this.maxDays);
         candidateStart = clamped.startDate;
         candidateEnd = clamped.endDate;
         this.dateNotice =
@@ -1184,11 +1191,16 @@ export class MultidayItineraryController {
       }
     }
 
+    if (startMinClamped && !this.dateNotice) {
+      this.dateNotice = `Online multi-day tours require at least 24 hours notice — Start Date adjusted to ${formatCompactDayDate(candidateStart)} (or message WhatsApp for same-day availability).`;
+    }
+
     this.applyDateState(candidateStart, candidateEnd);
   }
 
   public applyPreset(presetId: string): void {
     this.cancelAllDayAutocompletes();
+    this.slotPinResolveSeq.clear();
     this.dateNotice = "";
     this.preservedDays = [];
     this.preservedPresetId = null;
@@ -1204,12 +1216,15 @@ export class MultidayItineraryController {
     const preset = MULTIDAY_STARTER_PRESETS.find((p) => p.id === presetId);
     if (!preset) return;
 
-    const baseStart = this.startDate && isValidIsoDate(this.startDate) ? this.startDate : addIsoDays(this.todayColombo, 2);
+    const baseStart =
+      this.startDate && isValidIsoDate(this.startDate) && this.startDate >= this.earliestStartDate
+        ? this.startDate
+        : addIsoDays(this.todayColombo, 2);
     const targetEnd = addIsoDays(baseStart, preset.hubKeys.length - 1);
-    const clamped = clampMultidayDates(baseStart, targetEnd, this.todayColombo, this.minDays, this.maxDays);
+    const clamped = clampMultidayDates(baseStart, targetEnd, this.earliestStartDate, this.minDays, this.maxDays);
     this.startDate = clamped.startDate;
     this.endDate = clamped.endDate;
-    this.minStartDate = this.todayColombo;
+    this.minStartDate = this.earliestStartDate;
     this.maxStartDate = "";
     this.minEndDate = clamped.minEndDate;
     this.maxEndDate = clamped.maxEndDate;
@@ -1277,9 +1292,16 @@ export class MultidayItineraryController {
     this.requestMapPickForSlot(PICKUP_SLOT_INDEX);
   }
 
+  private bumpSlotPinSeq(slotIndex: number): number {
+    const nextSeq = (this.slotPinResolveSeq.get(slotIndex) ?? 0) + 1;
+    this.slotPinResolveSeq.set(slotIndex, nextSeq);
+    return nextSeq;
+  }
+
   public setSlotFromHub(slotIndex: number, hub: SriLankaHub): void {
     if (!this.isValidSlot(slotIndex)) return;
     this.cancelDayAutocomplete(slotIndex);
+    this.bumpSlotPinSeq(slotIndex);
     this.daySessionTokens.delete(slotIndex);
     this.activePresetId = null;
     this.activeDayIndex = slotIndex;
@@ -1304,6 +1326,7 @@ export class MultidayItineraryController {
     if (!prev || prev.lat === null || prev.lng === null) return false;
 
     this.cancelDayAutocomplete(dayIndex);
+    this.bumpSlotPinSeq(dayIndex);
     this.daySessionTokens.delete(dayIndex);
     this.activePresetId = null;
     this.activeDayIndex = dayIndex;
@@ -1328,6 +1351,7 @@ export class MultidayItineraryController {
     if (!Number.isFinite(rawLat) || !Number.isFinite(rawLng)) return;
 
     this.cancelDayAutocomplete(slotIndex);
+    const pinSeq = this.bumpSlotPinSeq(slotIndex);
     this.daySessionTokens.delete(slotIndex);
     this.activePresetId = null;
     this.activeDayIndex = slotIndex;
@@ -1346,6 +1370,50 @@ export class MultidayItineraryController {
       source: "map-pin"
     });
     this.syncRouteAndEmit();
+
+    // Reverse-geocode custom pins >2 km from preset hubs so invoices & driver briefs show real town/hotel names
+    if (!resolved.matchedHub) {
+      void this.resolveMapPinLabel(slotIndex, pinSeq, lat, lng);
+    }
+  }
+
+  private async resolveMapPinLabel(
+    slotIndex: number,
+    pinSeq: number,
+    lat: number,
+    lng: number
+  ): Promise<void> {
+    try {
+      const res = await this.fetcher("/api/places-nearby", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ lat, lng })
+      });
+      if (!res || !res.ok) return;
+      const data = await res.json().catch(() => null);
+      const resolvedName = String(data?.name || "").replace(/\s+/g, " ").trim();
+      if (!resolvedName || /^Map Pin\s*\(/i.test(resolvedName)) return;
+      if (this.slotPinResolveSeq.get(slotIndex) !== pinSeq) return;
+      const latestStop = this.getSlotStop(slotIndex);
+      if (
+        !latestStop ||
+        latestStop.source !== "map-pin" ||
+        latestStop.lat === null ||
+        latestStop.lng === null ||
+        !coordsEqualAtPrecision({ lat: latestStop.lat, lng: latestStop.lng }, { lat, lng }, 4)
+      ) {
+        return;
+      }
+      this.setSlotStop(slotIndex, {
+        ...latestStop,
+        name: resolvedName.slice(0, 140),
+        shortLabel: compactShortLabel(resolvedName),
+        placeId: typeof data?.placeId === "string" && data.placeId ? data.placeId : latestStop.placeId
+      });
+      this.emitSnapshot();
+    } catch {
+      // Non-blocking: keep coordinate fallback label on offline/network failure
+    }
   }
 
   public setDayFromMapCoords(dayIndex: number, rawLat: number, rawLng: number): void {
@@ -1359,6 +1427,7 @@ export class MultidayItineraryController {
   public clearSlot(slotIndex: number): void {
     if (!this.isValidSlot(slotIndex)) return;
     this.cancelDayAutocomplete(slotIndex);
+    this.bumpSlotPinSeq(slotIndex);
     this.daySessionTokens.delete(slotIndex);
     this.activePresetId = null;
     this.activeDayIndex = slotIndex;
@@ -1388,6 +1457,7 @@ export class MultidayItineraryController {
       return;
     }
 
+    this.bumpSlotPinSeq(slotIndex);
     this.activePresetId = null;
     const hadCoords = current.lat !== null || current.lng !== null;
     this.setSlotStop(slotIndex, {
@@ -1431,7 +1501,10 @@ export class MultidayItineraryController {
       return;
     }
 
-    const cacheKey = q.toLowerCase();
+    // Multi-Day allows Day 1 Pickup up to 160 km from Katunayake (Colombo, Bentota, Kandy, Galle, Sigiriya),
+    // so search Sri Lanka-wide (isPickup=false) instead of 35 km CMB airport bias & Negombo re-sorting.
+    const isPickupFlag = "false";
+    const cacheKey = `${isPickupFlag}:${q.toLowerCase()}`;
     const cachedPredictions = getBoundedMap(this.predictionsCache, cacheKey);
     if (cachedPredictions !== undefined) {
       this.apiCallStats.placesCacheHits += 1;
@@ -1472,7 +1545,6 @@ export class MultidayItineraryController {
       this.apiCallStats.placesCalls += 1;
 
       try {
-        const isPickupFlag = slotIndex === PICKUP_SLOT_INDEX ? "true" : "false";
         const res = await this.fetcher(
           `/api/places-autocomplete?q=${encodeURIComponent(q)}&isPickup=${isPickupFlag}&sessionToken=${encodeURIComponent(token)}`,
           { signal: controller.signal }
@@ -1612,6 +1684,7 @@ export class MultidayItineraryController {
     lng: number,
     placeId?: string
   ): void {
+    this.bumpSlotPinSeq(slotIndex);
     this.activePresetId = null;
     this.activeDayIndex = slotIndex;
     const current = this.getSlotStop(slotIndex);

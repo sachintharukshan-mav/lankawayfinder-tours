@@ -385,6 +385,10 @@ const CMB_QUICK_FARE_CHIPS = [
               <input type="date" id="uber-multiday-start-date" class="uber-md-date-input" aria-label="Tour Start Date (Day 1 Pickup)" aria-invalid="false" />
             </div>
             <div class="uber-md-date-field">
+              <label for="uber-multiday-start-time" class="bar-label uber-md-label">Day 1 Pickup Time</label>
+              <input type="time" id="uber-multiday-start-time" class="uber-md-date-input uber-md-time-input" value="10:00" aria-label="Day 1 Pickup Time (Sri Lanka time)" />
+            </div>
+            <div class="uber-md-date-field">
               <label for="uber-multiday-end-date" class="bar-label uber-md-label">Tour End Date</label>
               <input type="date" id="uber-multiday-end-date" class="uber-md-date-input" aria-label="Tour End Date" aria-invalid="false" />
             </div>
@@ -1651,6 +1655,7 @@ const CMB_QUICK_FARE_CHIPS = [
     const multidayPickupDateInline = document.getElementById("uber-md-pickup-date-inline");
     const tourDaysSelect = document.getElementById("uber-tour-days") as HTMLSelectElement;
     const multidayStartDateInput = document.getElementById("uber-multiday-start-date") as HTMLInputElement | null;
+    const multidayStartTimeInput = document.getElementById("uber-multiday-start-time") as HTMLInputElement | null;
     const multidayEndDateInput = document.getElementById("uber-multiday-end-date") as HTMLInputElement | null;
     const multidayDaysBadge = document.getElementById("uber-multiday-days-badge");
     const multidayPresetBtns = document.querySelectorAll<HTMLButtonElement>("[data-multiday-preset]");
@@ -1856,11 +1861,24 @@ const CMB_QUICK_FARE_CHIPS = [
       }
 
       if (mdSnap.hasStartDate && isMultidayShortNotice(mdSnap.startDate, pickupTimeStr)) {
+        const minValidUtcMs = Date.now() + MULTIDAY_MIN_LEAD_HOURS * 60 * 60 * 1000 + 60000;
+        const endOfStartDayUtcMs = Date.parse(`${mdSnap.startDate}T23:59:00+05:30`);
+        const canBookLaterSameDay = Number.isFinite(endOfStartDayUtcMs) && endOfStartDayUtcMs >= minValidUtcMs;
+        let shortNoticeMsg =
+          "Online multi-day checkout requires at least 24 hours notice before Day 1 pickup. Message us on WhatsApp or Email to check immediate driver availability.";
+        if (canBookLaterSameDay) {
+          const earliestColomboTime = new Intl.DateTimeFormat("en-GB", {
+            timeZone: "Asia/Colombo",
+            hour: "2-digit",
+            minute: "2-digit",
+            hour12: false
+          }).format(new Date(minValidUtcMs));
+          shortNoticeMsg = `Online multi-day checkout requires at least 24 hours notice. For ${formatShortIsoDate(mdSnap.startDate)}, set Day 1 Pickup Time above to ${earliestColomboTime} or later — or message WhatsApp for earlier availability.`;
+        }
         return {
           guard: {
             kind: "short_notice",
-            message:
-              "Online multi-day checkout requires at least 24 hours notice before Day 1 pickup. Message us on WhatsApp or Email to check immediate driver availability.",
+            message: shortNoticeMsg,
             ctaLabel: "Confirm Availability on WhatsApp →"
           },
           pendingChecks
@@ -2242,6 +2260,9 @@ const CMB_QUICK_FARE_CHIPS = [
       if (modalPickupTime) modalPickupTime.value = tVal;
       if (mdPickupTimeInput && document.activeElement !== mdPickupTimeInput) {
         mdPickupTimeInput.value = tVal;
+      }
+      if (multidayStartTimeInput && document.activeElement !== multidayStartTimeInput) {
+        multidayStartTimeInput.value = tVal;
       }
       if (returnDateInput && dVal) {
         returnDateInput.min = dVal;
@@ -3389,10 +3410,50 @@ const CMB_QUICK_FARE_CHIPS = [
     nativeTimeInput.addEventListener("input", handleDateOrTimeChange);
 
     modalPickupDate?.addEventListener("change", () => {
+      if (currentTripMode === "multiday") return;
       if (modalPickupDate.value) {
         modalPickupDate.classList.remove("user-invalid-fallback");
         nativeDateInput.value = modalPickupDate.value;
         handleDateOrTimeChange();
+      }
+    });
+
+    const syncPlannerStartTime = () => {
+      if (!multidayStartTimeInput || !multidayStartTimeInput.value) return;
+      nativeTimeInput.value = multidayStartTimeInput.value;
+      if (modalPickupTime) modalPickupTime.value = multidayStartTimeInput.value;
+      if (mdPickupTimeInput && document.activeElement !== mdPickupTimeInput) {
+        mdPickupTimeInput.value = multidayStartTimeInput.value;
+      }
+      handleDateOrTimeChange();
+    };
+    multidayStartTimeInput?.addEventListener("input", syncPlannerStartTime);
+    multidayStartTimeInput?.addEventListener("change", syncPlannerStartTime);
+
+    document.getElementById("bar-seg-from")?.addEventListener("click", () => {
+      if (currentTripMode !== "multiday") return;
+      const pickupInput = document.getElementById("uber-md-pickup-input") as HTMLInputElement | null;
+      if (pickupInput) {
+        pickupInput.scrollIntoView({ behavior: "smooth", block: "center" });
+        setTimeout(() => pickupInput.focus(), 180);
+      }
+    });
+
+    document.getElementById("bar-seg-to")?.addEventListener("click", () => {
+      if (currentTripMode !== "multiday") return;
+      const snap = multidayController?.getSnapshot();
+      const targetEl: HTMLElement | null = !snap?.hasStartDate
+        ? multidayStartDateInput
+        : !snap?.hasEndDate
+        ? multidayEndDateInput
+        : (document.getElementById(
+            `uber-md-day-input-${Math.max(0, (snap.incompleteDayNumber || 1) - 1)}`
+          ) as HTMLElement | null) || multidayBanner;
+      if (targetEl) {
+        targetEl.scrollIntoView({ behavior: "smooth", block: "center" });
+        if ("focus" in targetEl && typeof targetEl.focus === "function") {
+          setTimeout(() => targetEl.focus(), 180);
+        }
       }
     });
 
@@ -3401,6 +3462,7 @@ const CMB_QUICK_FARE_CHIPS = [
         modalPickupTime.classList.remove("user-invalid-fallback");
         nativeTimeInput.value = modalPickupTime.value;
         if (mdPickupTimeInput) mdPickupTimeInput.value = modalPickupTime.value;
+        if (multidayStartTimeInput) multidayStartTimeInput.value = modalPickupTime.value;
         handleDateOrTimeChange();
       }
     });
@@ -3409,25 +3471,55 @@ const CMB_QUICK_FARE_CHIPS = [
       if (!luggageAdvisoryEl) return;
       if (currentTripMode !== "multiday" || !mdLuggageSelect) {
         luggageAdvisoryEl.hidden = true;
-        luggageAdvisoryEl.textContent = "";
+        luggageAdvisoryEl.replaceChildren();
         return;
       }
       const bags = parseInt(mdLuggageSelect.value || "2", 10);
       const spec = VEHICLE_TIERS[selectedVehicleTier] || VEHICLE_TIERS.sedan;
-      const recommendedTier =
-        bags > VEHICLE_TIERS.minivan.maxBags
-          ? VEHICLE_TIERS.hiace.label
-          : bags > VEHICLE_TIERS.sedan.maxBags
-          ? VEHICLE_TIERS.minivan.label
-          : VEHICLE_TIERS.sedan.label;
-      if (Number.isFinite(bags) && bags > spec.maxBags) {
-        luggageAdvisoryEl.textContent =
+      const recommendedTierKey =
+        bags > VEHICLE_TIERS.minivan.maxBags || passengerCount > VEHICLE_TIERS.minivan.maxPax
+          ? "hiace"
+          : bags > VEHICLE_TIERS.sedan.maxBags || passengerCount > VEHICLE_TIERS.sedan.maxPax
+          ? "minivan"
+          : "sedan";
+      const recSpec = VEHICLE_TIERS[recommendedTierKey];
+      if (Number.isFinite(bags) && bags > spec.maxBags && recSpec) {
+        const mdSnap = latestMultidaySnapshot;
+        const activeDays = mdSnap?.hasDates && mdSnap.tourDays >= 3 ? mdSnap.tourDays : 0;
+        const routeKm = multidayServerSyncedKm ?? (mdSnap?.route?.isRoadPolyline ? mdSnap.route.distanceKm : 0);
+        const excessKm = activeDays > 0 && routeKm > 0 ? Math.max(0, routeKm - activeDays * MULTIDAY_INCLUDED_KM_PER_DAY) : 0;
+        const recTotalUsd =
+          activeDays > 0
+            ? Math.round(recSpec.dailyMultiDayUsd * activeDays) + (excessKm > 0 ? Math.round(excessKm * recSpec.extraKmUsd) : 0)
+            : recSpec.dailyMultiDayUsd;
+        const priceTag = activeDays > 0 ? `$${recTotalUsd} USD` : `$${recSpec.dailyMultiDayUsd}/day`;
+
+        const textSpan = createEl(
+          "span",
+          { className: "lwf-luggage-advisory-text" },
           `Trunk capacity limit: ${spec.label} safely holds up to ${spec.maxBags} large suitcase${spec.maxBags === 1 ? "" : "s"}. ` +
-          `With ${bags} large suitcases, please close this modal and select ${recommendedTier} before paying.`;
+            `For ${bags} large suitcases, switch to ${recSpec.label} (fits up to ${recSpec.maxBags} suitcases).`
+        );
+        const upgradeBtn = createEl(
+          "button",
+          { type: "button", className: "lwf-luggage-upgrade-btn" },
+          `Switch to ${recSpec.label} (${priceTag}) →`
+        ) as HTMLButtonElement;
+        upgradeBtn.addEventListener("click", () => {
+          selectVehicleTier(recommendedTierKey);
+          mdLuggageSelect.classList.remove("user-invalid-fallback");
+          mdLuggageSelect.setAttribute("aria-invalid", "false");
+          if (!checkoutAlert.hidden) {
+            checkoutAlert.hidden = true;
+            checkoutAlert.replaceChildren();
+          }
+          updateBookingState(true);
+        });
+        luggageAdvisoryEl.replaceChildren(textSpan, upgradeBtn);
         luggageAdvisoryEl.hidden = false;
       } else {
         luggageAdvisoryEl.hidden = true;
-        luggageAdvisoryEl.textContent = "";
+        luggageAdvisoryEl.replaceChildren();
       }
     }
 
@@ -3439,6 +3531,9 @@ const CMB_QUICK_FARE_CHIPS = [
         mdPickupTimeInput.removeAttribute("aria-describedby");
         nativeTimeInput.value = mdPickupTimeInput.value;
         if (modalPickupTime) modalPickupTime.value = mdPickupTimeInput.value;
+        if (multidayStartTimeInput && document.activeElement !== multidayStartTimeInput) {
+          multidayStartTimeInput.value = mdPickupTimeInput.value;
+        }
         handleDateOrTimeChange();
       }
     };
@@ -4556,12 +4651,15 @@ const CMB_QUICK_FARE_CHIPS = [
         });
 
         multidayBanner.hidden = false;
+        searchWrapper.classList.add("bar-search-wrapper--multiday");
         if (barFromLabel) barFromLabel.textContent = "Day 1 Pickup Point";
         barToLabel.textContent = "Tour End / Circuit";
         if (barDateLabel) barDateLabel.textContent = "Tour Start (Day 1) & Time";
         fromInput.placeholder = "Choose Day 1 Pickup below...";
         fromInput.readOnly = true;
         toInput.readOnly = true;
+        if (nativeDateInput) nativeDateInput.min = tomorrowStr;
+        if (pickupTodayBtn) pickupTodayBtn.hidden = true;
         fromDropdown.hidden = true;
         toDropdown.hidden = true;
         closePickupPopover(false);
@@ -4607,12 +4705,15 @@ const CMB_QUICK_FARE_CHIPS = [
         });
 
         multidayBanner.hidden = true;
+        searchWrapper.classList.remove("bar-search-wrapper--multiday");
         if (barFromLabel) barFromLabel.textContent = "From";
         barToLabel.textContent = "To";
         if (barDateLabel) barDateLabel.textContent = "Pickup date & time";
         fromInput.placeholder = "Address, airport, hotel, ...";
         fromInput.readOnly = false;
         toInput.readOnly = false;
+        if (nativeDateInput) nativeDateInput.min = todayStr;
+        if (pickupTodayBtn) pickupTodayBtn.hidden = false;
 
         const pFromBtn = document.getElementById("map-pick-from-btn");
         const pToBtn = document.getElementById("map-pick-to-btn");
@@ -4966,6 +5067,15 @@ const CMB_QUICK_FARE_CHIPS = [
             !mdSnap.route.routeError &&
             multidayServerSyncedKm === null
         );
+      const isMultidayRouteError =
+        isRouteReady &&
+        tripMode === "multiday" &&
+        Boolean(
+          mdSnap &&
+            mdSnap.collapsedStopCount >= 2 &&
+            mdSnap.route?.routeError &&
+            multidayServerSyncedKm === null
+        );
       const isWaitingForLiveRoad =
         isWaitingForMultidayRoad ||
         (isRouteReady &&
@@ -5043,6 +5153,11 @@ const CMB_QUICK_FARE_CHIPS = [
           if (lkrEl) lkrEl.textContent = "Calculating road fare…";
           return;
         }
+        if (isMultidayRouteError) {
+          if (usdEl) usdEl.textContent = "—";
+          if (lkrEl) lkrEl.textContent = "Retry route to quote";
+          return;
+        }
         let tierUsd = 0;
         let tierExtraKmUsd = 0;
         if (tripMode === "multiday") {
@@ -5104,6 +5219,10 @@ const CMB_QUICK_FARE_CHIPS = [
       }
       if (drawerPickupTimeWrap) {
         drawerPickupTimeWrap.hidden = tripMode === "multiday";
+      }
+      if (modalPickupDate) {
+        modalPickupDate.readOnly = tripMode === "multiday";
+        modalPickupDate.disabled = tripMode === "multiday";
       }
       if (modalPickupTime) {
         modalPickupTime.required = tripMode !== "multiday";
@@ -5356,6 +5475,21 @@ const CMB_QUICK_FARE_CHIPS = [
         summaryUsd.textContent = "…";
         summaryLkr.textContent = "Fetching exact highway distance via Google Maps…";
         payBtnLabel.textContent = "Calculating Live Road Fare…";
+      } else if (isMultidayRouteError) {
+        outDistance.textContent = "Road route unavailable — click Retry";
+        outDuration.textContent = `${tourDays} Days / ${tourDays - 1} Nights`;
+        outCorridor.textContent = "Temporary route lookup error";
+        summaryLabel.textContent = `Selected: ${selectedSpec.label} (${tourDays} Days • Route Unverified)`;
+        summaryUsd.textContent = "Retry";
+        summaryLkr.textContent = "Could not verify exact road km yet — click Retry below before booking";
+        payBtnLabel.textContent = "Retry Road Route Calculation ↻";
+        activeMultidayGuard = null;
+        activeTransferGuard = null;
+        if (mdCheckoutGuardEl) {
+          mdCheckoutGuardEl.textContent =
+            "Could not fetch live road distance for your stops (temporary connection issue). Click 'Retry Road Route Calculation' below to verify exact mileage and fare, or request a quote on WhatsApp/Email.";
+          mdCheckoutGuardEl.hidden = false;
+        }
       } else {
         if (tripMode === "multiday") {
           const includedKm = tourDays * MULTIDAY_INCLUDED_KM_PER_DAY;
@@ -5453,6 +5587,11 @@ const CMB_QUICK_FARE_CHIPS = [
           mobileStickyPrice.textContent = "Calculating…";
           mobileStickyCta.textContent = "Loading…";
           mobileStickyCta.dataset.ready = "false";
+        } else if (isMultidayRouteError) {
+          mobileStickyRoute.textContent = `${tourDays}-Day Chauffeur • ${compactVeh}`;
+          mobileStickyPrice.textContent = "Route Unverified";
+          mobileStickyCta.textContent = "Retry Route ↻";
+          mobileStickyCta.dataset.ready = "true";
         } else if (isRouteReady && totalUsd > 0) {
           const isTransferGeoblocked = tripMode === "transfer" && !isRouteAirportConnected();
           const isMdIncompleteSticky = Boolean(tripMode === "multiday" && mdSnap && !mdSnap.isComplete);
@@ -5964,6 +6103,28 @@ const CMB_QUICK_FARE_CHIPS = [
             multidayBanner.scrollIntoView({ behavior: "smooth", block: "center" });
           }
           return;
+        }
+        if (
+          mdSnap.collapsedStopCount >= 2 &&
+          mdSnap.route?.routeError &&
+          multidayServerSyncedKm === null
+        ) {
+          openCheckoutBtn.dataset.awaitingRoute = "true";
+          openCheckoutBtn.disabled = true;
+          payBtnLabel.textContent = "Retrying Live Road Route…";
+          try {
+            multidayController.retryRouteFetch();
+            await multidayController.waitForPendingRoute(8000);
+          } finally {
+            delete openCheckoutBtn.dataset.awaitingRoute;
+            openCheckoutBtn.disabled = false;
+          }
+          if (currentTripMode !== "multiday") return;
+          updateBookingState(true);
+          mdSnap = multidayController.getSnapshot();
+          if (!mdSnap.isComplete || (mdSnap.route?.routeError && multidayServerSyncedKm === null)) {
+            return;
+          }
         }
         if (
           mdSnap.collapsedStopCount >= 2 &&
@@ -7393,17 +7554,6 @@ const CMB_QUICK_FARE_CHIPS = [
       const chargeLkr = currentState.totalLkr;
 
       const rawFlightVal = flightNumberInput?.value.trim() || "";
-      const cleanFlightNumber = (
-        rawFlightVal
-          ? rawFlightVal
-          : currentState.tripMode === "multiday"
-          ? "Multi-Day Tour"
-          : isCmbAirportTerminalOrigin()
-          ? "Flight TBA (Meet at Arrivals)"
-          : !isOriginWithin35km() && isDestWithin35km()
-          ? "Airport Drop-off (No Flight)"
-          : "Hotel Pickup (No Flight)"
-      ).slice(0, 40);
       const mdOriginStop = mdSubmitSnap?.hasPickup ? mdSubmitSnap.pickupStop : mdSubmitSnap?.days[0];
       const mdDestStop = mdSubmitSnap?.days[mdSubmitSnap.days.length - 1];
       const effectiveSubmitOriginName = mdOriginStop?.name || currentState.originName || originPlaceName;
@@ -7411,12 +7561,32 @@ const CMB_QUICK_FARE_CHIPS = [
         mdOriginStop && mdOriginStop.lat !== null && mdOriginStop.lng !== null
           ? { lat: mdOriginStop.lat, lng: mdOriginStop.lng }
           : originCoords;
-
-      const rawPickupInput = flightHotelInput.value.trim();
       const isAirportPickupOrigin = isCmbAirportTerminalPlace(
         effectiveSubmitOriginName,
         effectiveSubmitOriginCoords
       );
+      const isMdRoundTripSubmit = Boolean(
+        currentState.tripMode === "multiday" &&
+          mdSubmitSnap?.includeRoundTripReturn &&
+          mdOriginStop &&
+          mdOriginStop.lat !== null &&
+          mdOriginStop.lng !== null
+      );
+      const cleanFlightNumber = (
+        rawFlightVal
+          ? rawFlightVal
+          : currentState.tripMode === "multiday"
+          ? isAirportPickupOrigin
+            ? "Flight TBA (Meet at Arrivals)"
+            : "Hotel Pickup (No Flight)"
+          : isCmbAirportTerminalOrigin()
+          ? "Flight TBA (Meet at Arrivals)"
+          : !isOriginWithin35km() && isDestWithin35km()
+          ? "Airport Drop-off (No Flight)"
+          : "Hotel Pickup (No Flight)"
+      ).slice(0, 40);
+
+      const rawPickupInput = flightHotelInput.value.trim();
       const isGenericPickupEcho =
         !rawPickupInput ||
         rawPickupInput.toLowerCase() === effectiveSubmitOriginName.toLowerCase() ||
@@ -7428,7 +7598,16 @@ const CMB_QUICK_FARE_CHIPS = [
           ? "BIA Arrival Lounge — Meet & Greet (Paging Area)"
           : effectiveSubmitOriginName
         : rawPickupInput;
-      const cleanDropoffDetail = dropoffHotelInput.value.trim() || currentState.destName;
+      const effectiveSubmitDestName = isMdRoundTripSubmit
+        ? effectiveSubmitOriginName
+        : mdDestStop?.name || currentState.destName;
+      const effectiveSubmitDestLat = isMdRoundTripSubmit
+        ? effectiveSubmitOriginCoords.lat
+        : mdDestStop?.lat ?? destCoords.lat;
+      const effectiveSubmitDestLng = isMdRoundTripSubmit
+        ? effectiveSubmitOriginCoords.lng
+        : mdDestStop?.lng ?? destCoords.lng;
+      const cleanDropoffDetail = dropoffHotelInput.value.trim() || effectiveSubmitDestName;
       const cleanSpecialNotes = (document.getElementById("special-requests") as HTMLTextAreaElement)?.value.trim() || "";
       const mdLuggageCount =
         currentState.tripMode === "multiday" && mdLuggageSelect
@@ -7463,11 +7642,11 @@ const CMB_QUICK_FARE_CHIPS = [
         originKey: currentState.originKey,
         originName: effectiveSubmitOriginName,
         destKey: currentState.destKey,
-        destName: mdDestStop?.name || currentState.destName,
+        destName: effectiveSubmitDestName,
         pickupLat: effectiveSubmitOriginCoords.lat,
         pickupLng: effectiveSubmitOriginCoords.lng,
-        destLat: mdDestStop?.lat ?? destCoords.lat,
-        destLng: mdDestStop?.lng ?? destCoords.lng,
+        destLat: effectiveSubmitDestLat,
+        destLng: effectiveSubmitDestLng,
         waypointKey: currentState.waypointKey,
         waypointLabel: currentState.waypointLabel,
         vehicleTier: currentState.vehicleTier,
@@ -9699,6 +9878,22 @@ const CMB_QUICK_FARE_CHIPS = [
     transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
   }
 
+  .uber-md-time-input {
+    min-width: 118px;
+  }
+
+  .bar-search-wrapper--multiday .bar-segment--from,
+  .bar-search-wrapper--multiday .bar-segment--to {
+    cursor: pointer;
+    background: #F8FAFC;
+  }
+
+  .bar-search-wrapper--multiday .bar-segment--from .bar-input,
+  .bar-search-wrapper--multiday .bar-segment--to .bar-input {
+    cursor: pointer;
+    color: #334155;
+  }
+
   .uber-md-date-input--next {
     border-color: #F59E0B;
     box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.3);
@@ -11786,7 +11981,7 @@ const CMB_QUICK_FARE_CHIPS = [
 
   .lwf-luggage-advisory {
     margin-top: 0.75rem;
-    padding: 0.6rem 0.8rem;
+    padding: 0.65rem 0.85rem;
     border-radius: 8px;
     border: 1px solid #F59E0B;
     background: #FEF3C7;
@@ -11794,6 +11989,28 @@ const CMB_QUICK_FARE_CHIPS = [
     font-size: 0.8rem;
     font-weight: 600;
     line-height: 1.4;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    align-items: flex-start;
+  }
+
+  .lwf-luggage-advisory :global(.lwf-luggage-upgrade-btn) {
+    appearance: none;
+    background: #16252B;
+    color: #F3B755;
+    border: 1px solid #16252B;
+    border-radius: 7px;
+    padding: 0.45rem 0.8rem;
+    font-size: 0.8rem;
+    font-weight: 800;
+    cursor: pointer;
+    min-height: 36px;
+    transition: background-color 0.15s ease, transform 0.15s ease;
+  }
+
+  .lwf-luggage-advisory :global(.lwf-luggage-upgrade-btn:hover) {
+    background: #0F172A;
   }
 
   @media (max-width: 768px), (pointer: coarse) {

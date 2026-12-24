@@ -471,11 +471,73 @@ function buildCustomerInvoiceUrl(b, siteOrigin, invoiceSig, _hasD1) {
   return `${siteOrigin}/booking-confirmation/?${params.toString()}`;
 }
 
+const NON_FLIGHT_PLACEHOLDER_RE =
+  /^(multi-?day\s+tour|hotel\s+pickup\s*\(no\s+flight\)|airport\s+drop-?off\s*\(no\s+flight\)|no\s+flight|standard\s+pickup|not\s+specified|none|n\/a|-|—)$/i;
+const FLIGHT_TBA_RE = /^flight\s+tba\b/i;
+const AIRPORT_HOTEL_EXCLUSION_RE =
+  /\b(hotel|hotels|resort|resorts|villa|villas|residence|residences|inn|guest|transit|hostel|lodge|apartments|apartment|bungalow|homestay|motel|suites|retreat|beach|negombo|seeduwa|minuwangoda)\b/i;
+
+function isNonFlightPlaceholder(val) {
+  const s = String(val || "").trim();
+  return !s || NON_FLIGHT_PLACEHOLDER_RE.test(s);
+}
+
+function hasTrackableFlightCode(val) {
+  const s = String(val || "").trim();
+  return Boolean(s) && !NON_FLIGHT_PLACEHOLDER_RE.test(s) && !FLIGHT_TBA_RE.test(s);
+}
+
+function isCmbAirportPickupLocation(originName, pickupDetail) {
+  const originStr = String(originName || "").trim();
+  if (originStr && AIRPORT_HOTEL_EXCLUSION_RE.test(originStr)) {
+    return false;
+  }
+  if (/(?:bandaranaike|\bcmb\b|\bbia\b|colombo\s+(?:int'?l\s+|international\s+)?airport)/i.test(originStr)) {
+    return true;
+  }
+  const detailStr = String(pickupDetail || "").trim();
+  if (detailStr && !AIRPORT_HOTEL_EXCLUSION_RE.test(detailStr)) {
+    return /bia\s+arrival\s+lounge|bandaranaike|\bcmb\b\s+(?:international\s+)?arrivals/i.test(detailStr);
+  }
+  return false;
+}
+
+function extractMultidayMapWaypoints(b) {
+  const rawNotes = String(b.specialNotes || "");
+  const stops = [];
+  for (const rawLine of rawNotes.split(/\r?\n/)) {
+    const m = rawLine.trim().match(/^Day\s+\d+\s+\(\d{4}-\d{2}-\d{2}\):\s*(.+)$/i);
+    if (!m) continue;
+    const stop = m[1].trim();
+    if (!stop) continue;
+    if (stops.length === 0 || stops[stops.length - 1].toLowerCase() !== stop.toLowerCase()) {
+      stops.push(stop);
+    }
+  }
+  const originLow = String(b.originName || "").trim().toLowerCase();
+  const destLow = String(b.destName || "").trim().toLowerCase();
+  if (stops.length > 0 && stops[0].toLowerCase() === originLow) {
+    stops.shift();
+  }
+  if (stops.length > 0 && stops[stops.length - 1].toLowerCase() === destLow) {
+    stops.pop();
+  }
+  return stops.slice(0, 9);
+}
+
 function buildAdminDispatchEmailHtml(b, siteOrigin, invoiceSig) {
   const cleanPhoneDigits = String(b.customerPhone || "").replace(/[^\d]/g, "");
-  const flightNo = b.flightNumber || b.flightOrHotel || "Not specified";
+  const rawFlightNo = String(b.flightNumber || "").trim();
+  const flightNo = rawFlightNo || "Not specified";
   const pickupTerminalOrHotel = b.flightOrHotel || b.originName || "BIA Arrival Lounge — Meet & Greet";
-  const isCmbAirportPickup = /bandaranaike|\bcmb\b|\bbia\b|airport/i.test(`${b.originName || ""} ${pickupTerminalOrHotel}`);
+  const isCmbAirportPickup = isCmbAirportPickupLocation(b.originName, pickupTerminalOrHotel);
+  const trackableFlight = hasTrackableFlightCode(rawFlightNo);
+  const showFlightDetails = isCmbAirportPickup || trackableFlight;
+  const displayFlightLabel = isNonFlightPlaceholder(rawFlightNo)
+    ? isCmbAirportPickup
+      ? "Flight TBA (Meet at Arrivals)"
+      : "Hotel / Private Pickup (No Flight)"
+    : rawFlightNo;
   const dropoffHotelOrAddress = b.dropoffDetail || b.destName || "Standard Drop-off";
   const isMultiDay = b.tripMode === "multiday";
   const returnInfo =
@@ -491,23 +553,28 @@ function buildAdminDispatchEmailHtml(b, siteOrigin, invoiceSig) {
 
   const waCustomerLink = `https://wa.me/${cleanPhoneDigits}?text=${encodeURIComponent(
     `Hi ${b.customerName}! Thank you for your confirmed booking (${b.bookingId}) with LankaWayfinder.\n\n` +
-      `✈️ Flight Number: ${flightNo}\n` +
+      (showFlightDetails ? `✈️ Flight Number: ${displayFlightLabel}\n` : "") +
       `📍 Pickup: ${b.originName} (${pickupTerminalOrHotel})\n` +
       `🏁 Drop-off: ${b.destName} (${dropoffHotelOrAddress})\n` +
       `📅 Date & Time: ${b.pickupDate} at ${b.pickupTime}\n` +
       (returnInfo ? `🔁 Return Pickup: ${returnInfo}\n` : tourEndDate ? `🏁 Tour End Date: ${tourEndDate}\n` : "") +
       `🚘 Vehicle: ${b.vehicleLabel} (${b.passengersSummary})\n\n` +
       (isCmbAirportPickup
-        ? `Our licensed chauffeur will track your flight (${flightNo}) and meet and greet you inside the BIA Arrival Lounge with a LankaWayfinder paging board bearing your name.`
+        ? `Our licensed chauffeur will track your flight (${displayFlightLabel}) and meet and greet you inside the BIA Arrival Lounge with a LankaWayfinder paging board bearing your name.`
         : `Our licensed chauffeur will meet you at ${pickupTerminalOrHotel} at ${b.pickupTime}.`)
   )}`;
 
+  const mdWaypoints = isMultiDay ? extractMultidayMapWaypoints(b) : [];
+  const waypointsQuery =
+    mdWaypoints.length > 0
+      ? `&waypoints=${encodeURIComponent(mdWaypoints.map((w) => `${w}, Sri Lanka`).join("|"))}`
+      : "";
   const gmapsRouteUrl = `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(
     b.originName + ", Sri Lanka"
-  )}&destination=${encodeURIComponent(b.destName + ", Sri Lanka")}&travelmode=driving`;
+  )}&destination=${encodeURIComponent(b.destName + ", Sri Lanka")}${waypointsQuery}&travelmode=driving`;
 
-  const flightTrackUrl = `https://www.google.com/search?q=${encodeURIComponent("flight " + flightNo + " live status")}`;
-  const invoiceLink = buildCompactSignedInvoiceUrl(b, siteOrigin, invoiceSig, flightNo);
+  const flightTrackUrl = `https://www.google.com/search?q=${encodeURIComponent("flight " + rawFlightNo + " live status")}`;
+  const invoiceLink = buildCompactSignedInvoiceUrl(b, siteOrigin, invoiceSig, trackableFlight ? rawFlightNo : "");
 
   const balanceUsd = Math.max(0, Number(b.totalUsd) - Number(b.chargeUsd));
   const balanceLkr = Math.max(0, Number(b.totalLkr) - Number(b.chargeLkr));
@@ -522,24 +589,34 @@ function buildAdminDispatchEmailHtml(b, siteOrigin, invoiceSig) {
         New Confirmed Booking: ${escapeHtml(b.bookingId)}
       </h2>
       <p style="margin:4px 0 0 0;font-size:14px;color:#CBD5E1;">
-        Invoice: <strong>${escapeHtml(b.invoiceId)}</strong> • Flight: <strong style="color:#F3B755;">${escapeHtml(flightNo)}</strong> • Gateway Ref: <strong>${escapeHtml(b.genieTransactionId || "VERIFIED")}</strong>
+        Invoice: <strong>${escapeHtml(b.invoiceId)}</strong>${
+          showFlightDetails ? ` • Flight: <strong style="color:#F3B755;">${escapeHtml(displayFlightLabel)}</strong>` : ""
+        } • Gateway Ref: <strong>${escapeHtml(b.genieTransactionId || "VERIFIED")}</strong>
       </p>
     </div>
 
     <div style="padding:24px;">
-      <div style="background:#FEF3C7;border:1.5px solid #F59E0B;border-radius:8px;padding:12px 16px;margin-bottom:16px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
+      ${
+        showFlightDetails
+          ? `<div style="background:#FEF3C7;border:1.5px solid #F59E0B;border-radius:8px;padding:12px 16px;margin-bottom:16px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
         <div>
           <div style="font-size:11px;font-weight:800;color:#92400E;text-transform:uppercase;letter-spacing:0.05em;">
             ✈️ Airport Meet &amp; Greet Flight Tracking
           </div>
           <div style="font-size:18px;font-weight:800;color:#16252B;margin-top:2px;">
-            Flight Number: ${escapeHtml(flightNo)}
+            Flight Number: ${escapeHtml(displayFlightLabel)}
           </div>
         </div>
-        <a href="${flightTrackUrl}" style="background:#16252B;color:#F3B755;text-decoration:none;padding:7px 12px;border-radius:6px;font-size:12px;font-weight:700;">
+        ${
+          trackableFlight
+            ? `<a href="${flightTrackUrl}" style="background:#16252B;color:#F3B755;text-decoration:none;padding:7px 12px;border-radius:6px;font-size:12px;font-weight:700;">
           Track Flight Live &rarr;
-        </a>
-      </div>
+        </a>`
+            : ""
+        }
+      </div>`
+          : ""
+      }
 
       <div style="background:#EAF6EE;border:1px solid #0E6A3B;border-radius:8px;padding:14px 16px;margin-bottom:20px;">
         <div style="font-size:13px;font-weight:800;color:#0E6A3B;text-transform:uppercase;">
@@ -555,20 +632,24 @@ function buildAdminDispatchEmailHtml(b, siteOrigin, invoiceSig) {
       </div>
 
       <h3 style="font-size:15px;text-transform:uppercase;letter-spacing:0.04em;border-bottom:1px solid #E2DFD9;padding-bottom:6px;margin:0 0 12px 0;">
-        1. Customer Contact &amp; Airport Paging Sign
+        1. Customer Contact &amp; ${isCmbAirportPickup ? "Airport Paging Sign" : "Lead Passenger"}
       </h3>
       <table style="width:100%;font-size:14px;border-collapse:collapse;margin-bottom:20px;">
-        <tr><td style="padding:5px 0;color:#5C6B73;width:165px;">Paging Sign Name:</td><td style="padding:5px 0;font-weight:800;font-size:15px;">${escapeHtml(b.customerName)}</td></tr>
+        <tr><td style="padding:5px 0;color:#5C6B73;width:165px;">${isCmbAirportPickup ? "Paging Sign Name:" : "Lead Passenger:"}</td><td style="padding:5px 0;font-weight:800;font-size:15px;">${escapeHtml(b.customerName)}</td></tr>
         <tr><td style="padding:5px 0;color:#5C6B73;">Customer Email:</td><td style="padding:5px 0;"><a href="mailto:${escapeHtml(b.customerEmail)}" style="color:#0B57D0;font-weight:600;">${escapeHtml(b.customerEmail)}</a></td></tr>
         <tr><td style="padding:5px 0;color:#5C6B73;">WhatsApp / Phone:</td><td style="padding:5px 0;font-weight:700;">${escapeHtml(b.customerPhone)} &nbsp; <a href="${waCustomerLink}" style="background:#10B981;color:#FFFFFF;text-decoration:none;padding:4px 10px;border-radius:6px;font-size:12px;font-weight:700;">Open Chat in WhatsApp &rarr;</a></td></tr>
       </table>
 
       <h3 style="font-size:15px;text-transform:uppercase;letter-spacing:0.04em;border-bottom:1px solid #E2DFD9;padding-bottom:6px;margin:0 0 12px 0;">
-        2. Flight, Pickup, Drop-off &amp; Vehicle Details
+        2. ${showFlightDetails ? "Flight, " : ""}Pickup, Drop-off &amp; Vehicle Details
       </h3>
       <table style="width:100%;font-size:14px;border-collapse:collapse;margin-bottom:20px;">
         <tr><td style="padding:5px 0;color:#5C6B73;width:165px;">Service Mode:</td><td style="padding:5px 0;font-weight:700;">${b.tripMode === "multiday" ? `${escapeHtml(b.tourDays)}-Day Private Chauffeur Tour (Vehicle + Driver Only)` : "Point-to-Point Private Airport Transfer"}</td></tr>
-        <tr><td style="padding:5px 0;color:#5C6B73;">✈️ Flight Number:</td><td style="padding:5px 0;font-weight:800;color:#92400E;font-size:15px;">${escapeHtml(flightNo)}</td></tr>
+        ${
+          showFlightDetails
+            ? `<tr><td style="padding:5px 0;color:#5C6B73;">✈️ Flight Number:</td><td style="padding:5px 0;font-weight:800;color:#92400E;font-size:15px;">${escapeHtml(displayFlightLabel)}</td></tr>`
+            : `<tr><td style="padding:5px 0;color:#5C6B73;">Pickup Type:</td><td style="padding:5px 0;font-weight:700;">Hotel / Private Pickup (No Airport Flight)</td></tr>`
+        }
         <tr><td style="padding:5px 0;color:#5C6B73;">Pickup Location:</td><td style="padding:5px 0;font-weight:700;">${escapeHtml(b.originName)}</td></tr>
         <tr><td style="padding:5px 0;color:#5C6B73;">Pickup Terminal / Hotel:</td><td style="padding:5px 0;font-weight:700;">${escapeHtml(pickupTerminalOrHotel)}</td></tr>
         <tr><td style="padding:5px 0;color:#5C6B73;">Drop-off Location:</td><td style="padding:5px 0;font-weight:700;">${escapeHtml(b.destName)}</td></tr>
@@ -606,9 +687,16 @@ function buildAdminDispatchEmailHtml(b, siteOrigin, invoiceSig) {
 function buildCustomerInvoiceEmailHtml(b, siteOrigin, invoiceSig, hasD1) {
   const balanceUsd = Math.max(0, Number(b.totalUsd) - Number(b.chargeUsd));
   const balanceLkr = Math.max(0, Number(b.totalLkr) - Number(b.chargeLkr));
-  const flightNo = b.flightNumber || b.flightOrHotel || "Standard Pickup";
+  const rawFlightNo = String(b.flightNumber || "").trim();
   const pickupTerminalOrHotel = b.flightOrHotel || b.originName || "BIA Arrival Lounge — Meet & Greet";
-  const isCmbAirportPickup = /bandaranaike|\bcmb\b|\bbia\b|airport/i.test(`${b.originName || ""} ${pickupTerminalOrHotel}`);
+  const isCmbAirportPickup = isCmbAirportPickupLocation(b.originName, pickupTerminalOrHotel);
+  const trackableFlight = hasTrackableFlightCode(rawFlightNo);
+  const showFlightDetails = isCmbAirportPickup || trackableFlight;
+  const displayFlightLabel = isNonFlightPlaceholder(rawFlightNo)
+    ? isCmbAirportPickup
+      ? "Flight TBA (Meet at Arrivals)"
+      : "Hotel Pickup"
+    : rawFlightNo;
   const dropoffHotelOrAddress = b.dropoffDetail || b.destName || "Standard Drop-off";
   const isMultiDay = b.tripMode === "multiday";
   const returnInfo =
@@ -643,7 +731,7 @@ function buildCustomerInvoiceEmailHtml(b, siteOrigin, invoiceSig, hasD1) {
     <div style="padding:24px;">
       <p style="margin:0 0 16px 0;font-size:15px;line-height:1.55;color:#364952;">
         Dear <strong>${escapeHtml(b.customerName)}</strong>,<br/>
-        Thank you for booking your private vehicle and licensed chauffeur with <strong>LankaWayfinder</strong>. Below is your official invoice and airport dispatch voucher.
+        Thank you for booking your private vehicle and licensed chauffeur with <strong>LankaWayfinder</strong>. Below is your official invoice and ${isCmbAirportPickup ? "airport dispatch" : "chauffeur dispatch"} voucher.
       </p>
 
       <div style="background:#FAF8F5;border:1px solid #E2DFD9;border-radius:10px;padding:16px;margin-bottom:20px;">
@@ -651,7 +739,11 @@ function buildCustomerInvoiceEmailHtml(b, siteOrigin, invoiceSig, hasD1) {
           <tr><td style="padding:5px 0;color:#5C6B73;width:165px;">Booking Reference:</td><td style="padding:5px 0;font-weight:700;">${escapeHtml(b.bookingId)}</td></tr>
           <tr><td style="padding:5px 0;color:#5C6B73;">Invoice Number:</td><td style="padding:5px 0;font-weight:700;">${escapeHtml(b.invoiceId)}</td></tr>
           <tr><td style="padding:5px 0;color:#5C6B73;">Dialog Genie Reference:</td><td style="padding:5px 0;font-weight:700;">${escapeHtml(b.genieTransactionId || "CONFIRMED")}</td></tr>
-          <tr><td style="padding:5px 0;color:#5C6B73;">✈️ Flight Number:</td><td style="padding:5px 0;font-weight:800;color:#92400E;">${escapeHtml(flightNo)}</td></tr>
+          ${
+            showFlightDetails
+              ? `<tr><td style="padding:5px 0;color:#5C6B73;">✈️ Flight Number:</td><td style="padding:5px 0;font-weight:800;color:#92400E;">${escapeHtml(displayFlightLabel)}</td></tr>`
+              : ""
+          }
           <tr><td style="padding:5px 0;color:#5C6B73;">Pickup Location:</td><td style="padding:5px 0;font-weight:700;">${escapeHtml(b.originName)} (${escapeHtml(pickupTerminalOrHotel)})</td></tr>
           <tr><td style="padding:5px 0;color:#5C6B73;">Drop-off Destination:</td><td style="padding:5px 0;font-weight:700;">${escapeHtml(b.destName)} (${escapeHtml(dropoffHotelOrAddress)})</td></tr>
           <tr><td style="padding:5px 0;color:#5C6B73;">Pickup Date &amp; Time:</td><td style="padding:5px 0;font-weight:800;color:#B26A06;">${escapeHtml(b.pickupDate)} at ${escapeHtml(b.pickupTime)}</td></tr>
@@ -717,7 +809,7 @@ function buildCustomerInvoiceEmailHtml(b, siteOrigin, invoiceSig, hasD1) {
           View / Download Printable PDF Invoice &rarr;
         </a>
         <a href="https://wa.me/94774052202?text=${encodeURIComponent(
-          `Hi LankaWayfinder Dispatch, here is my confirmed booking voucher ${b.bookingId} (Flight: ${flightNo} • ${b.originName} to ${b.destName} on ${b.pickupDate} at ${b.pickupTime}).`
+          `Hi LankaWayfinder Dispatch, here is my confirmed booking voucher ${b.bookingId} (${showFlightDetails ? `Flight: ${displayFlightLabel} • ` : ""}${b.originName} to ${b.destName} on ${b.pickupDate} at ${b.pickupTime}).`
         )}" style="background:#16252B;color:#FFFFFF;text-decoration:none;padding:12px 18px;border-radius:8px;font-weight:700;font-size:14px;">
           WhatsApp Chauffeur Desk (+94 77 405 2202)
         </a>
@@ -772,10 +864,13 @@ async function sendTelegramNotification(env, booking, flightNo, returnInfo, tour
 
   try {
     const cleanPhone = String(booking.customerPhone || "").replace(/[^\d]/g, "");
+    const showTgFlight =
+      hasTrackableFlightCode(flightNo) ||
+      isCmbAirportPickupLocation(booking.originName, booking.flightOrHotel);
     const tgText =
       `✅ <b>CONFIRMED BOOKING ${escapeHtml(booking.bookingId)}</b>\n` +
       `🧾 Invoice: <code>${escapeHtml(booking.invoiceId)}</code>\n` +
-      `✈️ <b>Flight Number: ${escapeHtml(flightNo)}</b>\n` +
+      (showTgFlight ? `✈️ <b>Flight Number: ${escapeHtml(flightNo)}</b>\n` : "") +
       `💳 Paid: <b>LKR ${Number(booking.chargeLkr).toLocaleString()} (~$${escapeHtml(booking.chargeUsd)} USD)</b>\n` +
       `👤 Customer: <b>${escapeHtml(booking.customerName)}</b>\n` +
       `📱 WhatsApp: ${escapeHtml(booking.customerPhone)}` +
@@ -897,13 +992,21 @@ export async function dispatchConfirmedBookingNotifications(
   let customerEmailError = "";
 
   // 1. Primary email channel: Resend
+  const trackableFlight = hasTrackableFlightCode(booking.flightNumber);
+  const adminSubjectTag = trackableFlight
+    ? `✈️ ${booking.flightNumber}`
+    : isMultiDay
+    ? `${booking.tourDays}-Day Tour`
+    : "Private Transfer";
+  const customerSubjectTail = trackableFlight ? ` • Flight ${booking.flightNumber}` : "";
+
   if (env?.RESEND_API_KEY) {
     const adminSend = await sendAdminEmailWithResendFallback({
       apiKey: env.RESEND_API_KEY,
       senderEmail,
       adminEmail,
       replyTo: booking.customerEmail,
-      subject: `✅ CONFIRMED BOOKING ${booking.bookingId} [✈️ ${flightNo}]: ${booking.originName} -> ${booking.destName} (LKR ${Number(
+      subject: `✅ CONFIRMED BOOKING ${booking.bookingId} [${adminSubjectTag}]: ${booking.originName} -> ${booking.destName} (LKR ${Number(
         booking.chargeLkr
       ).toLocaleString()} / $${booking.chargeUsd} USD)`,
       html: buildAdminDispatchEmailHtml(booking, siteOrigin, invoiceSig)
@@ -926,7 +1029,7 @@ export async function dispatchConfirmedBookingNotifications(
         senderEmail,
         adminEmail,
         toEmail: booking.customerEmail,
-        subject: `Your Official Invoice & Chauffeur Voucher (${booking.invoiceId} • Flight ${flightNo}) — LankaWayfinder.tours`,
+        subject: `Your Official Invoice & Chauffeur Voucher (${booking.invoiceId}${customerSubjectTail}) — LankaWayfinder.tours`,
         html: buildCustomerInvoiceEmailHtml(booking, siteOrigin, invoiceSig, Boolean(env?.DB)),
         label: "Customer invoice email"
       });
@@ -950,7 +1053,7 @@ export async function dispatchConfirmedBookingNotifications(
         siteOrigin,
         refererPath: "/booking-confirmation/",
         payload: {
-          _subject: `✅ CONFIRMED BOOKING ${booking.bookingId} [Flight: ${flightNo}] — ${booking.originName} to ${booking.destName}`,
+          _subject: `✅ CONFIRMED BOOKING ${booking.bookingId} [${adminSubjectTag}] — ${booking.originName} to ${booking.destName}`,
           _replyto: booking.customerEmail,
           _template: "table",
           booking_reference: booking.bookingId,
@@ -958,7 +1061,7 @@ export async function dispatchConfirmedBookingNotifications(
           payment_status: `${booking.paymentPlan === "deposit25" ? "25% Deposit Paid" : "100% Paid in Full"} — LKR ${Number(
             booking.chargeLkr
           ).toLocaleString()} (~$${booking.chargeUsd} USD)`,
-          arrival_flight_number: flightNo,
+          arrival_flight_number: trackableFlight ? booking.flightNumber : flightNo,
           pickup_date_and_time: `${booking.pickupDate} at ${booking.pickupTime}`,
           ...(returnInfo ? { return_pickup: returnInfo } : tourEndDate ? { tour_end_date: tourEndDate } : {}),
           pickup_location: `${booking.originName} (${booking.flightOrHotel || "Standard Pickup"})`,
@@ -971,7 +1074,7 @@ export async function dispatchConfirmedBookingNotifications(
           customer_whatsapp_phone: booking.customerPhone,
           customer_email: booking.customerEmail,
           special_instructions: booking.specialNotes || "None",
-          invoice_url: buildCompactSignedInvoiceUrl(booking, siteOrigin, invoiceSig, flightNo)
+          invoice_url: buildCompactSignedInvoiceUrl(booking, siteOrigin, invoiceSig, trackableFlight ? booking.flightNumber : "")
         }
       });
 

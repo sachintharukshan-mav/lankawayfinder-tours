@@ -24,7 +24,7 @@ import * as bookingStatusHandler from "../functions/api/booking-status.js";
 import * as genieWebhookHandler from "../functions/api/genie-webhook.js";
 import * as exchangeRateHandler from "../functions/api/exchange-rate.js";
 import { signBookingToken } from "../functions/api/_lib/booking-token.js";
-import { MultidayItineraryController, addIsoDays } from "../src/scripts/multiday-itinerary.ts";
+import { MultidayItineraryController, PICKUP_SLOT_INDEX, addIsoDays } from "../src/scripts/multiday-itinerary.ts";
 
 const ROOT_DIR = process.cwd();
 const ORIGIN = "https://www.lankawayfinder.tours";
@@ -1386,7 +1386,12 @@ async function runSuite() {
       const validJson = await validRes.json();
       const row = await d1.prepare("SELECT * FROM bookings WHERE booking_id = ?").bind(validJson.bookingId).first();
       assert.equal(row.origin_name, "Bandaranaike Int'l Airport (CMB)");
-      assert.equal(row.dest_name, "Kandy Tooth Relic");
+      assert.equal(
+        row.dest_name,
+        "Bandaranaike Int'l Airport (CMB)",
+        "Round-trip multi-day dest_name must resolve to the return pickup anchor"
+      );
+      assert.equal(row.dropoff_detail, "Bandaranaike Int'l Airport (CMB) (Return to Day 1 Pickup)");
       assert.equal(row.distance_km, 415);
       assert.equal(row.total_usd, 274, "3 days * $80 + round((415 - 330) * 0.40) = $274");
       assert.equal(
@@ -1396,6 +1401,21 @@ async function runSuite() {
       assert.ok(row.special_notes.includes(`Day 1 Pickup (${validPayload.pickupDate} at ${validPayload.pickupTime}): Bandaranaike Int'l Airport (CMB)`));
       assert.ok(row.special_notes.includes(`Day 1 (${validPayload.pickupDate}): Colombo City`));
       assert.ok(row.special_notes.includes("Back to Day 1 Pickup (Bandaranaike Int'l Airport (CMB)) [Round Trip]"));
+
+      // One-way multi-day (roundTripReturnToStart: false) keeps final day stop as dest_name
+      const oneWayPayload = {
+        ...buildMultidayPayload({ tourDays: 3, vehicleTier: "sedan", passengers: 2, stops: overnightStops }),
+        roundTripReturnToStart: false,
+        multidayPickup: pickupStop
+      };
+      const oneWayRes = await createPaymentHandler.onRequestPost({
+        request: makeMapsPostRequest("/api/create-payment", oneWayPayload),
+        env
+      });
+      assert.equal(oneWayRes.status, 200);
+      const oneWayJson = await oneWayRes.json();
+      const oneWayRow = await d1.prepare("SELECT dest_name FROM bookings WHERE booking_id = ?").bind(oneWayJson.bookingId).first();
+      assert.equal(oneWayRow.dest_name, "Kandy Tooth Relic", "One-way multi-day dest_name must remain final day stop");
     });
 
     await test("4.6 GET /api/exchange-rate caches live Frankfurter v2 USD->LKR and falls back safely on upstream failure", async () => {
@@ -1671,8 +1691,15 @@ async function runSuite() {
       assert.equal(s0.tourDays, 0, "Initial tourDays must be 0 rather than forced 7 days");
       assert.equal(s0.days.length, 0, "Daily stop rows must stay empty until dates are selected");
       assert.equal(s0.isComplete, false);
-      assert.equal(s0.minEndDate, addIsoDays(today, 2));
+      assert.equal(s0.minStartDate, addIsoDays(today, 1), "Earliest start date must be tomorrow (24h lead time)");
+      assert.equal(s0.minEndDate, addIsoDays(today, 3), "Earliest end date must be tomorrow + 2 days");
       assert.equal(s0.maxEndDate, "");
+
+      // Selecting today must clamp to tomorrow with a 24h lead-time notice
+      ctrl.setDates({ startDate: today });
+      assert.equal(latestSnap.startDate, addIsoDays(today, 1), "Today startDate must clamp to tomorrow");
+      assert.ok(latestSnap.dateNotice?.includes("24 hours notice"), "Clamping today must emit 24h notice");
+      ctrl.reset();
 
       // Picking Start Date alone updates End Date bounds without inventing a 7-day endDate
       const dStart = addIsoDays(today, 5);
@@ -2657,6 +2684,141 @@ async function runSuite() {
       });
       assert.equal(marathonRes.status, 400, "3-day Jaffna+Trincomalee loop (> 250 km/day) must return 400");
       assert.equal((await marathonRes.json()).code, "MARATHON_ROUTE_MULTIDAY");
+    });
+
+    await test("4.13 Audit fixes: hotel pickup omits fake flight tracking, round-trip maps include waypoints, Day 1 Pickup uses isPickup=false & pins reverse-geocode", async () => {
+      const d1 = createInMemoryD1();
+      const sentEmails = [];
+      globalThis.fetch = async (url, init) => {
+        const u = String(url);
+        if (u === "https://api.resend.com/emails") {
+          sentEmails.push(JSON.parse(init.body));
+          return new Response(JSON.stringify({ id: `email_4_13_${sentEmails.length}` }), { status: 200 });
+        }
+        throw new Error(`Unexpected fetch in Test 4.13: ${u}`);
+      };
+
+      const env = {
+        DB: d1,
+        GENIE_ENV: "sandbox",
+        BOOKING_TOKEN_SECRET: TEST_TOKEN_SECRET,
+        RESEND_API_KEY: "re_test_key",
+        FORMSUBMIT_ENDPOINT: "disabled",
+        DISABLE_LIVE_FX: "1"
+      };
+
+      // 1) Hotel pickup multi-day round-trip with no flight number:
+      //    - dest_name resolves back to hotel pickup
+      //    - flight_number defaults to "Hotel Pickup (No Flight)" (not "Multi-Day Tour")
+      //    - emails omit "Track Flight Live", "Airport Meet & Greet Flight Tracking", and "BIA Arrival Lounge"
+      //    - Admin Google Maps URL carries &waypoints= for the intermediate stops
+      const hotelPickup = {
+        name: "Heritance Negombo",
+        shortLabel: "Heritance Negombo",
+        lat: 7.2329,
+        lng: 79.8407
+      };
+      const hotelRes = await createPaymentHandler.onRequestPost({
+        request: makeMapsPostRequest("/api/create-payment", {
+          ...buildMultidayPayload({
+            tourDays: 3,
+            vehicleTier: "sedan",
+            passengers: 2,
+            stops: [
+              { name: "Sigiriya Lion Rock", lat: 7.957, lng: 80.7603 },
+              { name: "Kandy Tooth Relic", lat: 7.2906, lng: 80.6337 },
+              { name: "Kandy Tooth Relic", lat: 7.2906, lng: 80.6337 }
+            ]
+          }),
+          multidayPickup: hotelPickup,
+          roundTripReturnToStart: true
+        }),
+        env
+      });
+      assert.equal(hotelRes.status, 200);
+      const hotelJson = await hotelRes.json();
+      const hotelRow = await d1.prepare("SELECT * FROM bookings WHERE booking_id = ?").bind(hotelJson.bookingId).first();
+      assert.equal(hotelRow.dest_name, "Heritance Negombo");
+      assert.equal(hotelRow.flight_number, "Hotel Pickup (No Flight)");
+
+      const adminMail = sentEmails.find((e) => e.subject.includes(hotelJson.bookingId));
+      const custMail = sentEmails.find(
+        (e) => e.to?.includes("anura@example.com") && e.subject.includes(hotelJson.invoiceId)
+      );
+      assert.ok(adminMail, "Admin email must be sent");
+      assert.ok(custMail, "Customer email must be sent");
+      assert.ok(!adminMail.subject.includes("Multi-Day Tour"), "Admin subject must not include fake Multi-Day Tour flight");
+      assert.ok(!adminMail.html.includes("Track Flight Live"), "Hotel pickup admin email must not show Track Flight Live");
+      assert.ok(!adminMail.html.includes("Airport Meet &amp; Greet Flight Tracking"), "Hotel pickup must hide airport flight banner");
+      assert.ok(adminMail.html.includes("&waypoints="), "Round-trip multi-day Google Maps link must include waypoints");
+      assert.ok(!custMail.subject.includes("Flight"), "Hotel pickup customer subject must omit fake Flight label");
+      assert.ok(!custMail.html.includes("BIA Arrival Lounge"), "Hotel pickup customer email must hide BIA Arrival Lounge box");
+      assert.ok(!custMail.html.includes("✈️ Flight Number"), "Hotel pickup customer email must hide Flight Number row");
+
+      // 2) MultidayItineraryController Day 1 Pickup autocomplete uses isPickup=false (island-wide up to 160 km)
+      const fetchedUrls = [];
+      let latestSnap = null;
+      const ctrl = new MultidayItineraryController({
+        minDays: 3,
+        maxDays: 14,
+        todayColombo: getColomboDateOffset(0),
+        initialStartDate: getColomboDateOffset(3),
+        initialDaysCount: 3,
+        onStateChange: (s) => {
+          latestSnap = s;
+        },
+        fetcher: async (url, init) => {
+          const u = String(url);
+          fetchedUrls.push({ url: u, method: init?.method || "GET" });
+          if (u.startsWith("/api/places-autocomplete")) {
+            return new Response(
+              JSON.stringify({
+                suggestions: [
+                  {
+                    placeId: "ChIJKandyTest",
+                    mainText: "Kandy City Centre",
+                    secondaryText: "Kandy, Sri Lanka",
+                    fullText: "Kandy City Centre, Kandy, Sri Lanka"
+                  }
+                ]
+              }),
+              { status: 200, headers: { "Content-Type": "application/json" } }
+            );
+          }
+          if (u === "/api/places-nearby") {
+            return new Response(
+              JSON.stringify({
+                placeId: "ChIJAhangamaTest",
+                name: "Ahangama Beach Villa",
+                address: "Ahangama, Southern Province, Sri Lanka",
+                lat: 5.9714,
+                lng: 80.3642
+              }),
+              { status: 200, headers: { "Content-Type": "application/json" } }
+            );
+          }
+          return new Response(JSON.stringify({ ok: true }), { status: 200 });
+        }
+      });
+
+      ctrl.updatePickupQueryText("Kandy");
+      await new Promise((resolve) => {
+        ctrl.searchPlacesForSlot(PICKUP_SLOT_INDEX, "Kandy", (res) => {
+          if (!res.loading && res.predictions.length > 0) resolve();
+        });
+      });
+      const autoCall = fetchedUrls.find((c) => c.url.startsWith("/api/places-autocomplete"));
+      assert.ok(autoCall, "Must call /api/places-autocomplete");
+      assert.ok(autoCall.url.includes("isPickup=false"), "Multi-Day Day 1 Pickup must use isPickup=false for 160 km reach");
+
+      // 3) Dropping a custom map pin >2 km from preset hubs reverse-geocodes asynchronously via /api/places-nearby
+      ctrl.setSlotFromMapCoords(0, 5.9714, 80.3642);
+      assert.ok(latestSnap.days[0].name.startsWith("Map Pin ("), "Immediate pin label starts with coordinate fallback");
+      await new Promise((r) => setTimeout(r, 30));
+      assert.equal(latestSnap.days[0].name, "Ahangama Beach Villa", "Custom map pin must reverse-geocode to place name");
+      assert.equal(latestSnap.days[0].lat, 5.9714, "Exact pinned latitude must be preserved");
+      assert.equal(latestSnap.days[0].lng, 80.3642, "Exact pinned longitude must be preserved");
+      ctrl.destroy();
     });
   } finally {
     globalThis.fetch = originalFetch;

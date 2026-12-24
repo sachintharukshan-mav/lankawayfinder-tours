@@ -17,6 +17,7 @@ const rawLang = Astro.props.lang || (Astro.params?.lang as string | undefined);
 const lang: SupportedLanguage =
   rawLang && rawLang in languages ? (rawLang as SupportedLanguage) : "en";
 const transferBookingHref = getLocalizedUrl(lang, "/getting-around/#uber-map-booking");
+const multidayBookingBaseHref = getLocalizedUrl(lang, "/getting-around/");
 const defaultDays = 7;
 const defaultSedanTotal = calculateMultiDayTotalUsd("sedan", defaultDays);
 const defaultIncludedKm = defaultDays * CANONICAL_KM_PER_DAY;
@@ -52,11 +53,12 @@ const dc = isDe
       charterRow: "Null-Provision-Charta (keine Gewürz-/Edelstein-Stopps)",
       guaranteed: "Schriftlich garantiert",
       totalLabel: "Gesamtpreis (nur Fahrzeug + Fahrer):",
-      fxNote: "Ausschließlich Fahrzeug & Fahrer • Festpreis vor Ankunft",
+      fxNote: "Ausschließlich Fahrzeug & Fahrer • Längere Routen (>110 km/Tag) werden im Kartenplaner automatisch berechnet",
       recBadge: "Direktdisposition Fahrzeug + Fahrer",
-      recTitle: "Verfügbarkeit per WhatsApp prüfen",
+      recTitle: "Route online planen oder per WhatsApp anfragen",
       recText:
         "Jedes LankaWayfinder-Fahrzeug kommt mit einem englischsprachigen lizenzierten Fahrer unter unserer <strong>Anti-Umweg-Charta</strong> – inklusive Kandy–Ella-Bahnhof-Gepäcktransport und Abend-Transfers.",
+      bookOnlineBtn: "Exakte Route planen & online buchen →",
       waBtn: "Verfügbarkeit per WhatsApp anfragen",
       shareBtn: "Teilbaren Angebots-Link kopieren",
       transferBtn: "Direkte Kartenbuchung — CMB-Flughafentransfers →",
@@ -101,11 +103,12 @@ const dc = isDe
       charterRow: "Zero-Commission Charter (No Spice/Gem Traps)",
       guaranteed: "Guaranteed in Writing",
       totalLabel: "All-Inclusive Vehicle + Driver Total:",
-      fxNote: "Strictly vehicle & driver only • Fixed before arrival",
+      fxNote: "Base daily fare (110 km/day pooled) • Longer custom routes priced upfront in the live map planner",
       recBadge: "Vehicle + Chauffeur Dispatch",
-      recTitle: "Check Vehicle Availability via WhatsApp",
+      recTitle: "Plan Your Exact Route or Message WhatsApp",
       recText:
         "Every LankaWayfinder vehicle comes with an English-speaking driver who signs our <strong>Anti-Detour Code of Ethics</strong>. Includes Kandy–Ella train station luggage relay and evening dinner drop-offs.",
+      bookOnlineBtn: "Plan Exact Route & Book Online →",
       waBtn: "Check Vehicle Availability on WhatsApp",
       shareBtn: "Copy Shareable Quote Link (WhatsApp / Share)",
       transferBtn: "Instant Map Booking — CMB Airport Transfers →",
@@ -239,6 +242,15 @@ const dc = isDe
       </div>
       <div class="driver-calc__rec-actions" style="display:flex;flex-direction:column;gap:0.75rem;">
         <a
+          id="driver-book-online-btn"
+          href={`${multidayBookingBaseHref}?mode=multiday&tier=sedan#uber-map-booking`}
+          data-multiday-base={multidayBookingBaseHref}
+          class="btn btn--amber"
+          style="width:100%;justify-content:center;"
+        >
+          <span>{dc.bookOnlineBtn}</span>
+        </a>
+        <a
           id="driver-contact-btn"
           href={`https://wa.me/94774052202?text=${encodeURIComponent(`Hi LankaWayfinder, I would like to check availability for a ${defaultDays}-Day ${FLEET_TIER_BY_KEY.sedan.name} with Driver (${formatUsd(defaultSedanTotal)} USD, Vehicle + Driver only).`)}`}
           target="_blank"
@@ -325,6 +337,7 @@ const dc = isDe
     form.dataset.bound = "1";
     form.addEventListener("submit", (e) => e.preventDefault());
 
+    const bookOnlineBtn = document.getElementById("driver-book-online-btn") as HTMLAnchorElement | null;
     const contactBtn = document.getElementById("driver-contact-btn") as HTMLAnchorElement | null;
     const shareBtn = document.getElementById("driver-share-btn") as HTMLButtonElement | null;
     const shareText = document.getElementById("driver-share-text") as HTMLElement | null;
@@ -387,6 +400,11 @@ const dc = isDe
         : `${totalKm.toLocaleString()} km Included`;
       outDriverTotal.textContent = `$${total.toLocaleString()} USD`;
 
+      if (bookOnlineBtn) {
+        const basePath = bookOnlineBtn.dataset.multidayBase || "/getting-around/";
+        bookOnlineBtn.href = `${basePath}?mode=multiday&tier=${encodeURIComponent(tier.key)}#uber-map-booking`;
+      }
+
       if (contactBtn) {
         const msg = encodeURIComponent(
           `Hi LankaWayfinder, I would like to check availability for a ${days}-Day ${tier.shortName} with Driver ($${total.toLocaleString()} USD estimate, Strictly Vehicle + Driver only).`
@@ -436,6 +454,15 @@ const dc = isDe
         }
       });
     }
+
+    bookOnlineBtn?.addEventListener("click", (e) => {
+      const bookingEngineEl = document.getElementById("uber-map-booking");
+      if (!bookingEngineEl) return;
+      e.preventDefault();
+      const vehRadio = form?.querySelector('input[name="vehicle"]:checked') as HTMLInputElement | null;
+      const tierKey = vehRadio ? vehRadio.value : "sedan";
+      window.dispatchEvent(new CustomEvent("lwf:open-multiday-tier", { detail: { tier: tierKey } }));
+    });
 
     form.addEventListener("change", () => recalculate(true));
     recalculate(false);
