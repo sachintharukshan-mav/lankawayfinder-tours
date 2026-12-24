@@ -15,6 +15,7 @@
 
   --ink-primary: #16252B;
   --ink-body: #16252B;
+  --ink-secondary: #3D4E56;
   --ink-muted: #3D4E56;
   --ink-soft: #596D76;
   --ink-on-dark: #FDF9F2;
@@ -22,8 +23,12 @@
 
   --accent-amber: #DC8B19;
   --accent-amber-hover: #C5790F;
+  --accent-gold: #B26A06;
   --accent-teal: #16252B;
   --accent-teal-hover: #223740;
+  --teal-primary: #16252B;
+  --teal-accent: #0E6A3B;
+  --cream-soft: #F5EFE4;
 
   --maxw: 1240px;
   --radius-sm: 6px;

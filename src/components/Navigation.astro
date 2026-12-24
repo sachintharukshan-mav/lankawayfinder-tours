@@ -6,9 +6,10 @@ import { useTranslations } from "../i18n/ui";
 interface Props {
   currentPath?: string;
   currentLang?: SupportedLanguage;
+  hideLanguagePicker?: boolean;
 }
 
-const { currentPath = "/", currentLang = defaultLang } = Astro.props;
+const { currentPath = "/", currentLang = defaultLang, hideLanguagePicker = false } = Astro.props;
 const t = useTranslations(currentLang);
 
 const whatsappDirectUrl =
@@ -202,7 +203,7 @@ const ctaLabel = isTransportPage ? t("nav.cta_whatsapp") : t("nav.cta");
 
     <!-- Header Actions (Language Picker + Smart Context-Aware Amber CTA Button + Mobile Toggle) -->
     <div class="header-actions">
-      <LanguagePicker currentLang={currentLang} currentPath={currentPath} />
+      {!hideLanguagePicker && <LanguagePicker currentLang={currentLang} currentPath={currentPath} />}
 
       <a
         href={ctaHref}
@@ -271,9 +272,11 @@ const ctaLabel = isTransportPage ? t("nav.cta_whatsapp") : t("nav.cta");
       </li>
     </ul>
 
-    <div style="margin-bottom:1rem;">
-      <LanguagePicker currentLang={currentLang} currentPath={currentPath} isMobile={true} />
-    </div>
+    {!hideLanguagePicker && (
+      <div style="margin-bottom:1rem;">
+        <LanguagePicker currentLang={currentLang} currentPath={currentPath} isMobile={true} />
+      </div>
+    )}
 
     <a
       href={ctaHref}
@@ -292,15 +295,20 @@ const ctaLabel = isTransportPage ? t("nav.cta_whatsapp") : t("nav.cta");
   const openIcon = toggleBtn?.querySelector(".menu-open-icon") as HTMLElement;
   const closeIcon = toggleBtn?.querySelector(".menu-close-icon") as HTMLElement;
 
+  const closeMobileDrawer = () => {
+    if (!toggleBtn || !drawer || !drawer.classList.contains("open")) return;
+    drawer.classList.remove("open");
+    drawer.setAttribute("aria-hidden", "true");
+    toggleBtn.setAttribute("aria-expanded", "false");
+    if (openIcon) openIcon.style.display = "block";
+    if (closeIcon) closeIcon.style.display = "none";
+  };
+
   if (toggleBtn && drawer) {
     toggleBtn.addEventListener("click", () => {
       const isOpen = drawer.classList.contains("open");
       if (isOpen) {
-        drawer.classList.remove("open");
-        drawer.setAttribute("aria-hidden", "true");
-        toggleBtn.setAttribute("aria-expanded", "false");
-        if (openIcon) openIcon.style.display = "block";
-        if (closeIcon) closeIcon.style.display = "none";
+        closeMobileDrawer();
       } else {
         drawer.classList.add("open");
         drawer.setAttribute("aria-hidden", "false");
@@ -308,6 +316,12 @@ const ctaLabel = isTransportPage ? t("nav.cta_whatsapp") : t("nav.cta");
         if (openIcon) openIcon.style.display = "none";
         if (closeIcon) closeIcon.style.display = "block";
       }
+    });
+
+    drawer.querySelectorAll("a[href]").forEach((link) => {
+      link.addEventListener("click", () => {
+        closeMobileDrawer();
+      });
     });
   }
 
@@ -350,9 +364,14 @@ const ctaLabel = isTransportPage ? t("nav.cta_whatsapp") : t("nav.cta");
     });
   }
 
-  // Global Escape key dismissal for both Car & Driver dropdown and Language Picker (WCAG 1.4.13)
+  // Global Escape key dismissal for Mobile Drawer, Car & Driver dropdown, and Language Picker (WCAG 1.4.13)
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape") {
+      const wasDrawerOpen = Boolean(drawer?.classList.contains("open"));
+      closeMobileDrawer();
+      if (wasDrawerOpen && toggleBtn) {
+        toggleBtn.focus();
+      }
       if (driverWrap && driverToggle) {
         driverWrap.classList.remove("is-open");
         driverWrap.classList.add("is-dismissed");

@@ -186,11 +186,12 @@ const allFaqs: RouteFaq[] = [
                 </th>
                 <td>{v.capacityCompact}</td>
                 <td style="font-weight:800;color:#B26A06;font-size:1.05rem;white-space:nowrap;">${v.usd} USD</td>
-                <td style="font-weight:600;color:var(--ink-body);white-space:nowrap;">LKR {v.lkr}</td>
+                <td style="font-weight:600;color:var(--ink-body);white-space:nowrap;" data-usd-lkr={v.usd} data-lkr-prefix="" data-lkr-suffix="">LKR {v.lkr}</td>
                 <td>
                   <div class="cmb-row-actions">
                     <a
                       href={`#uber-map-booking?tier=${v.key}`}
+                      data-select-transfer-tier={v.key}
                       class="lwf-quick-route-btn"
                       style="text-decoration:none;"
                     >

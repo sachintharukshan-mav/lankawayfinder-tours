@@ -46,4 +46,4 @@ exclude: /booking-confirmation/
 exclude: /api/*
 
 [metadata]
-last_updated: 2026-12-23
+last_updated: 2026-12-24

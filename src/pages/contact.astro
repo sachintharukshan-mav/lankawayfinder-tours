@@ -11,7 +11,7 @@ const sampleTours = tours.slice(0, 3);
   title="Contact Dispatch Desk (+94 77 405 2202) | LankaWayfinder"
   description="Contact LankaWayfinder Katunayake dispatch for private car & driver quotes, CMB airport transfers, route updates, or GetYourGuide partner tour support."
   currentPath="/contact/"
-  disableAnalytics={true}
+  disablePostHog={true}
 >
   <!-- Page Header -->
   <section class="section" style="padding-top:clamp(3.5rem, 6vw, 5rem);padding-bottom:clamp(2.5rem, 4vw, 3.5rem);">
@@ -252,7 +252,7 @@ const sampleTours = tours.slice(0, 3);
           <p>
             Explore top-rated wildlife and cultural excursions curated by our route concierges:
           </p>
-          <div class="tours-grid" style="margin-top:1rem;">
+          <div class="grid-3" style="margin-top:1rem;">
             {sampleTours.map((tour) => (
               <div class="animate-enter">
                 <TourCard tour={tour} />

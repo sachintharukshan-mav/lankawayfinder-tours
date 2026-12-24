@@ -4903,9 +4903,25 @@ const CMB_QUICK_FARE_CHIPS = [
     document.addEventListener("click", (e) => {
       const target = e.target as HTMLElement | null;
       const funnelTrigger = target?.closest<HTMLElement>("[data-load-multiday-tier]");
-      if (!funnelTrigger) return;
-      e.preventDefault();
-      openMultidayWithTier(funnelTrigger.dataset.loadMultidayTier, true);
+      if (funnelTrigger) {
+        e.preventDefault();
+        openMultidayWithTier(funnelTrigger.dataset.loadMultidayTier, true);
+        return;
+      }
+      const transferTierTrigger = target?.closest<HTMLElement>("[data-select-transfer-tier]");
+      if (transferTierTrigger) {
+        e.preventDefault();
+        const tierKey = transferTierTrigger.dataset.selectTransferTier;
+        if (currentTripMode !== "transfer") {
+          setTripMode("transfer");
+        }
+        if (tierKey && VEHICLE_TIERS[tierKey]) {
+          handleVehicleTierAttempt(tierKey, undefined, true);
+          history.replaceState(null, "", `#uber-map-booking?tier=${encodeURIComponent(tierKey)}`);
+        }
+        const bookingSection = document.getElementById("uber-map-booking");
+        bookingSection?.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
     });
 
     document.querySelectorAll<HTMLAnchorElement>('a[href$="#uber-map-booking"]').forEach((link) => {
@@ -6145,7 +6161,7 @@ const CMB_QUICK_FARE_CHIPS = [
           if (currentTripMode !== "multiday") return;
           updateBookingState(true);
           mdSnap = multidayController.getSnapshot();
-          if (!mdSnap.isComplete) return;
+          if (!mdSnap.isComplete || (mdSnap.route?.routeError && multidayServerSyncedKm === null)) return;
         }
         // Await any pending borderline Katunayake road-km check before opening checkout
         const currentVerifiedMdKm =
@@ -7432,7 +7448,7 @@ const CMB_QUICK_FARE_CHIPS = [
             updateLuggageAdvisory();
             if (!firstInvalidEl) {
               firstInvalidEl = mdLuggageSelect;
-              validationMessage = `Selected vehicle (${tierSpec.label}) holds at most ${tierSpec.maxBags} large suitcases. Close this dialog to switch to ${upgradeLabel}, or reduce large suitcase count.`;
+              validationMessage = `Selected vehicle (${tierSpec.label}) holds at most ${tierSpec.maxBags} large suitcases. Tap the 1-click upgrade button above to switch to ${upgradeLabel}, or reduce large suitcase count.`;
             }
           } else {
             mdLuggageSelect.classList.remove("user-invalid-fallback");

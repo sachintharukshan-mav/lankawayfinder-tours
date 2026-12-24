@@ -1377,8 +1377,11 @@ export async function onRequestPost(context) {
       }
       return haversineKm(CMB_LAT, CMB_LNG, effectiveOriginCoords.lat, effectiveOriginCoords.lng) <= 1.1;
     })();
-    const defaultTransferFlightLabel =
-      !isPickupWithin35km && isDestWithin35km ? "Airport Drop-off (No Flight)" : "Hotel Pickup (No Flight)";
+    const defaultTransferFlightLabel = isCmbAirportOrigin
+      ? "Flight TBA (Meet at Arrivals)"
+      : !isPickupWithin35km && isDestWithin35km
+      ? "Airport Drop-off (No Flight)"
+      : "Hotel Pickup (No Flight)";
     const defaultMultidayFlightLabel = isCmbAirportOrigin
       ? "Flight TBA (Meet at Arrivals)"
       : "Hotel Pickup (No Flight)";

@@ -116,7 +116,7 @@ const copy = isDe
     };
 ---
 
-<div class="safari-calc" id="safari-calc" data-ui data-locale-query={localeQuery}>
+<div class="safari-calc" id="safari-calc" data-ui data-lang={lang} data-locale-query={localeQuery}>
   <div class="safari-calc__header">
     <div class="safari-calc__badge">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -242,7 +242,7 @@ const copy = isDe
       <div class="safari-calc__row safari-calc__row--total">
         <div>
           <strong>{copy.totalLabel}</strong>
-          <span class="safari-calc__fx-rate">{copy.fxPrefix} <span id="out-lkr-total">48,847 LKR</span> {copy.fxNote}</span>
+          <span class="safari-calc__fx-rate">{copy.fxPrefix} <span id="out-lkr-total">48,847 LKR</span> <span id="out-permits-note">{copy.fxNote}</span></span>
         </div>
         <div class="safari-calc__total-price" id="out-grand-total">$146.86 USD</div>
       </div>
@@ -350,6 +350,8 @@ const copy = isDe
     const outTipFee = document.getElementById("out-tip-fee")!;
     const outGrandTotal = document.getElementById("out-grand-total")!;
     const outLkrTotal = document.getElementById("out-lkr-total")!;
+    const outPermitsNote = document.getElementById("out-permits-note");
+    const isDeClient = form.closest("#safari-calc")?.getAttribute("data-lang") === "de";
 
     let usdToLkr = DEFAULT_USD_TO_LKR; // Live Frankfurter v2 benchmark rate with safe fallback
 
@@ -392,7 +394,8 @@ const copy = isDe
       const subtotalGovernment = totalAdultPermits + totalChildPermits + serviceChargeUsd + vehicleEntryFeeUsd;
       const vatAmount = subtotalGovernment * 0.18; // 18% VAT (effective Jan 1, 2024)
 
-      const grandTotal = subtotalGovernment + vatAmount + jeepRate + trackerTip;
+      const permitsInclVat = subtotalGovernment + vatAmount;
+      const grandTotal = permitsInclVat + jeepRate + trackerTip;
       const lkrAmount = Math.round(grandTotal * usdToLkr);
 
       // Update DOM
@@ -414,6 +417,11 @@ const copy = isDe
       outTipFee.textContent = `$${trackerTip.toFixed(2)}`;
       outGrandTotal.textContent = `$${grandTotal.toFixed(2)} USD`;
       outLkrTotal.textContent = `${lkrAmount.toLocaleString()} LKR`;
+      if (outPermitsNote) {
+        outPermitsNote.textContent = isDeClient
+          ? `(Genehmigungen = ~${permitsInclVat.toFixed(2).replace(".", ",")} $ inkl. MwSt.)`
+          : `(permits = ~$${permitsInclVat.toFixed(2)} incl. VAT)`;
+      }
 
       if (gygBtn && gygLinks[park]) {
         const localeQuery = form.closest("#safari-calc")?.getAttribute("data-locale-query") || "";

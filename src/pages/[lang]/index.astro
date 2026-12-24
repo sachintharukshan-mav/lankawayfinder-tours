@@ -362,17 +362,28 @@ const faqs = [
       <div class="grid-3">
         {featuredGuides.map((guide) => (
           <article class="guide-card" data-ui>
-            <span class="guide-card__cat">{guide.category}</span>
-            <h3 class="guide-card__title">
-              <a href={getLocalizedUrl(lang, `/travel-guide/${guide.slug}/`)}>
-                {guide.title}
-              </a>
-            </h3>
-            <p class="guide-card__summary">{guide.summary}</p>
-            <div class="guide-card__footer">
-              <span class="guide-card__read">{guide.readTime}</span>
-              <a href={getLocalizedUrl(lang, `/travel-guide/${guide.slug}/`)} class="guide-card__link">
-                <span>Read Dossier</span>
+            <div class="guide-card__media">
+              <img
+                src={guide.image}
+                alt={guide.title}
+                loading="lazy"
+                width="600"
+                height="340"
+              />
+            </div>
+            <div class="guide-card__body">
+              <div class="guide-card__meta">
+                <span>{guide.category}</span>
+                <span style="color:var(--ink-muted);font-weight:500;">{guide.readTime}</span>
+              </div>
+              <h3 class="guide-card__title" style="font-size:1.15rem;">
+                <a href={getLocalizedUrl(lang, `/travel-guide/${guide.slug}/`)} style="color:inherit;text-decoration:none;">
+                  {guide.title}
+                </a>
+              </h3>
+              <p class="guide-card__desc" style="font-size:0.875rem;">{guide.summary}</p>
+              <a href={getLocalizedUrl(lang, `/travel-guide/${guide.slug}/`)} class="guide-card__cta">
+                <span>Read field dossier</span>
                 <span>→</span>
               </a>
             </div>

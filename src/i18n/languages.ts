@@ -86,6 +86,12 @@ export function getLocalizedUrl(targetLang: SupportedLanguage, currentPathname: 
   const pathnameOnly = queryIndex !== -1 ? withoutHash.slice(0, queryIndex) : withoutHash;
 
   const cleanPath = getPathWithoutLang(pathnameOnly);
+  if (cleanPath === '/404/') {
+    return targetLang === defaultLang ? '/' : `/${targetLang}/`;
+  }
+  if (cleanPath.startsWith('/booking-confirmation')) {
+    return `/booking-confirmation/${query}${hash}`;
+  }
   if (
     targetLang !== defaultLang &&
     (cleanPath.startsWith('/colombo-airport-transfer') || cleanPath.startsWith('/colombo-airport-to-'))

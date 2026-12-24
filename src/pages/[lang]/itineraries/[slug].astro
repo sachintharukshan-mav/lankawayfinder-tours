@@ -156,9 +156,9 @@ const waBookingUrl = `https://wa.me/94774052202?text=${encodeURIComponent(
 
   <!-- Main Content Layout -->
   <div class="section" style="padding-top:2.5rem;">
-    <div class="container" style="display:grid;grid-template-columns:repeat(auto-fit, minmax(320px, 1fr));gap:2.5rem;align-items:start;">
+    <div class="container itin-detail-layout">
       <!-- Left Column: Day-by-Day Timeline -->
-      <div style="grid-column: span 2;">
+      <div class="itin-detail-main">
         <div style="margin-bottom:2rem;">
           <h2 style="font-size:1.65rem;color:var(--ink-primary);margin-bottom:0.5rem;">Day-by-Day Route &amp; Travel Blueprint</h2>
           <p style="color:var(--ink-muted);font-size:0.95rem;line-height:1.6;margin:0;">
@@ -235,7 +235,7 @@ const waBookingUrl = `https://wa.me/94774052202?text=${encodeURIComponent(
       </div>
 
       <!-- Right Column: Vehicle Pricing & Booking Box -->
-      <aside style="display:flex;flex-direction:column;gap:1.75rem;">
+      <aside class="itin-detail-aside">
         <div style="background:#FFFFFF;border:1px solid var(--border-subtle);border-radius:var(--radius-lg);padding:1.75rem;box-shadow:0 4px 20px rgba(22, 37, 43, 0.05);position:sticky;top:90px;">
           <span style="font-size:0.75rem;font-weight:700;color:#0E6A3B;background:#EAF6EE;padding:0.3rem 0.7rem;border-radius:9999px;">
             {t("nav.driver_eyebrow")}
@@ -314,3 +314,29 @@ const waBookingUrl = `https://wa.me/94774052202?text=${encodeURIComponent(
     </div>
   </section>
 </BaseLayout>
+
+<style>
+  .itin-detail-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.5rem;
+    align-items: start;
+  }
+
+  .itin-detail-main,
+  .itin-detail-aside {
+    min-width: 0;
+  }
+
+  .itin-detail-aside {
+    display: flex;
+    flex-direction: column;
+    gap: 1.75rem;
+  }
+
+  @media (min-width: 960px) {
+    .itin-detail-layout {
+      grid-template-columns: minmax(0, 1fr) 360px;
+    }
+  }
+</style>

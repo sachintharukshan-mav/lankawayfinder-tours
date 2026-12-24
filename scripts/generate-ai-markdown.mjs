@@ -339,7 +339,7 @@ ${routePricing.map((r) => `- **${r.from} ↔ ${r.to}:** ${r.price} (${r.duration
 - [CMB Airport to Sigiriya Transfer Cost](${SITE_URL}/travel-guide/colombo-airport-to-sigiriya-transfer-cost/) ([MD](${SITE_URL}/travel-guide/colombo-airport-to-sigiriya-transfer-cost.md)): $82 Sedan / $93 Van, 148 km, ~3h 15m via E04.
 - [Sri Lanka Private Driver Cost Guide](${SITE_URL}/travel-guide/sri-lanka-driver-cost-calculator-without-scams/) ([MD](${SITE_URL}/travel-guide/sri-lanka-driver-cost-calculator-without-scams.md)): $60–$130/day rates, 110 km/day rules & anti-detour charter.
 - [Kandy to Ella Train Sold Out Fixes](${SITE_URL}/travel-guide/kandy-to-ella-train-sold-out/) ([MD](${SITE_URL}/travel-guide/kandy-to-ella-train-sold-out.md)): 30-day tickets, Nanu Oya hack & chauffeur luggage relay.
-- [Yala Safari Entry Fee Breakdown](${SITE_URL}/travel-guide/yala-national-park-safari-entry-fee-breakdown/) ([MD](${SITE_URL}/travel-guide/yala-national-park-safari-entry-fee-breakdown.md)): $35 DWC adult permit, 15% VAT & jeep fees (~$142 for 2).
+- [Yala Safari Entry Fee Breakdown](${SITE_URL}/travel-guide/yala-national-park-safari-entry-fee-breakdown/) ([MD](${SITE_URL}/travel-guide/yala-national-park-safari-entry-fee-breakdown.md)): Gazette 2292/11 $25 adult / $15 child permit + $10/jeep + LKR 300 + 18% VAT & jeep fees (~$147 for 2).
 - [All 15 Travel Guides & Cost Calculators](${SITE_URL}/travel-guide/) ([MD](${SITE_URL}/travel-guide.md)): Monsoon calendar, Sigiriya vs Pidurangala, whale watching & park comparisons.
 
 ## Machine-Readable Discovery & Policies

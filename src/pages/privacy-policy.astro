@@ -56,7 +56,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
             Privacy at a Glance
           </strong>
           <p style="margin:0;font-size:var(--step-body);color:var(--ink-body);line-height:1.65;">
-            We do not require user accounts or sell visitor profiles. Chauffeur booking details are used solely to dispatch your driver and send your receipt. Card details are entered exclusively on Dialog Genie's hosted checkout page, never on LankaWayfinder servers. Analytics omit session replay and autocapture, and are disabled completely on Contact and Booking Confirmation pages.
+            We do not require user accounts or sell visitor profiles. Chauffeur booking details are used solely to dispatch your driver and send your receipt. Card details are entered exclusively on Dialog Genie's hosted checkout page, never on LankaWayfinder servers. PostHog analytics omit session replay and autocapture, and both PostHog telemetry and affiliate partner widgets are disabled completely on Contact and Booking Confirmation pages (minimal ad-conversion pings on those pages strip all private URL parameters and never transmit personal data).
           </p>
         </div>
 
@@ -105,7 +105,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
               <strong>Privacy-first PostHog configuration:</strong> Public guide and planning pages load PostHog telemetry with <code>autocapture: false</code>, <code>disable_session_recording: true</code>, and <code>person_profiles: "identified_only"</code>. Recorded outbound partner clicks strip all URL query strings before transmission.
             </li>
             <li>
-              <strong>No analytics on sensitive pages:</strong> Both analytics scripts and affiliate partner widget scripts are completely disabled on <code>/contact/</code> and <code>/booking-confirmation/</code>.
+              <strong>No behavioral analytics on sensitive pages:</strong> PostHog behavioral telemetry and affiliate partner widget scripts are completely disabled on <code>/contact/</code> and <code>/booking-confirmation/</code>. Privacy-sanitized Google Ads conversion pings on those pages disable automatic confirmation page-view tracking, strip all private query parameters (<code>sig</code>, <code>id</code>, <code>inv</code>), and never transmit customer names, emails, or phone numbers.
             </li>
             <li>
               <strong>Server-proxied route lookup:</strong> Destination search and road-distance estimation inside the booking map proxy queries through our Cloudflare Workers endpoint (validated to Sri Lanka service bounds) rather than exposing unrestricted client mapping credentials.

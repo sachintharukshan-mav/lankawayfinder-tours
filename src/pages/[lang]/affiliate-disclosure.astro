@@ -164,3 +164,95 @@ const meta = titles[lang] || titles.en;
     </div>
   </section>
 </BaseLayout>
+
+<style>
+  .disclosure-content {
+    display: flex;
+    flex-direction: column;
+    gap: 3rem;
+  }
+
+  .summary-box {
+    background-color: #FFFFFF;
+    border: 1px solid var(--border-subtle);
+    border-left: 4px solid var(--accent-amber);
+    padding: clamp(1.5rem, 3.5vw, 2.25rem);
+    border-radius: var(--radius-lg);
+  }
+
+  .disclosure-block {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .disclosure-block h2 {
+    font-size: clamp(1.6rem, 1.4rem + 1vw, 2.1rem);
+    margin: 0;
+  }
+
+  .partners-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    margin-top: 0.5rem;
+  }
+
+  .partner-card {
+    background-color: #FFFFFF;
+    border: 1px solid var(--border-subtle);
+    padding: 1.75rem;
+    border-radius: var(--radius-lg);
+  }
+
+  .partner-card__title {
+    font-family: var(--font-serif);
+    font-size: 1.25rem;
+    color: var(--ink-primary);
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+  }
+
+  .partner-card p {
+    margin: 0;
+    font-size: var(--step-body);
+    color: var(--ink-body);
+    line-height: 1.6;
+  }
+
+  .rules-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+    margin-top: 0.5rem;
+  }
+
+  @media (min-width: 640px) {
+    .rules-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  .rule-card {
+    background-color: #FFFFFF;
+    border: 1px solid var(--border-subtle);
+    padding: 1.5rem;
+    border-radius: var(--radius-lg);
+  }
+
+  .rule-card strong {
+    display: block;
+    font-family: var(--font-serif);
+    font-size: 1.15rem;
+    color: var(--accent-amber);
+    margin-bottom: 0.4rem;
+    font-weight: 600;
+  }
+
+  .rule-card p {
+    margin: 0;
+    font-size: var(--step-body);
+    color: var(--ink-body);
+    line-height: 1.55;
+  }
+</style>

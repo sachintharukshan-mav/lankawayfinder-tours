@@ -85,7 +85,7 @@ const t = useTranslations(currentLang);
     <div class="container">
       <div style="display:flex;flex-direction:column;gap:2.5rem;">
         {itinerariesData.map((itin) => (
-          <article class="itin-card" style="background:#FFFFFF;border-radius:var(--radius-lg);border:1px solid var(--border-subtle);overflow:hidden;box-shadow:0 6px 24px rgba(22, 37, 43, 0.05);display:grid;grid-template-columns:repeat(auto-fit, minmax(320px, 1fr));gap:0;">
+          <article class="itin-card" style="background:#FFFFFF;border-radius:var(--radius-lg);border:1px solid var(--border-subtle);overflow:hidden;box-shadow:0 6px 24px rgba(22, 37, 43, 0.05);display:grid;grid-template-columns:repeat(auto-fit, minmax(min(320px, 100%), 1fr));gap:0;">
             <!-- Left Image & Quick Stats -->
             <div style="position:relative;min-height:260px;background:#16252B;">
               <img
@@ -115,7 +115,7 @@ const t = useTranslations(currentLang);
                 </p>
 
                 <!-- Highlights Bullet List -->
-                <ul style="list-style:none;padding:0;margin:0 0 1.5rem 0;display:grid;grid-template-columns:repeat(auto-fit, minmax(220px, 1fr));gap:0.5rem;font-size:0.875rem;color:var(--ink-muted);">
+                <ul style="list-style:none;padding:0;margin:0 0 1.5rem 0;display:grid;grid-template-columns:repeat(auto-fit, minmax(min(220px, 100%), 1fr));gap:0.5rem;font-size:0.875rem;color:var(--ink-muted);">
                   {itin.highlights.slice(0, 4).map((h) => (
                     <li style="display:flex;align-items:flex-start;gap:0.45rem;">
                       <span style="color:#0E6A3B;font-weight:700;">✓</span>

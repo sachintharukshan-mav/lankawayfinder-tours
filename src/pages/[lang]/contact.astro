@@ -42,7 +42,196 @@ const titles: Record<SupportedLanguage, { title: string; desc: string }> = {
   }
 };
 
+const formCopyByLang: Record<
+  SupportedLanguage,
+  {
+    heading: string;
+    intro: string;
+    nameLabel: string;
+    namePlaceholder: string;
+    emailLabel: string;
+    emailPlaceholder: string;
+    topicLabel: string;
+    topics: Array<{ value: string; label: string }>;
+    msgLabel: string;
+    msgPlaceholder: string;
+    submitLabel: string;
+    sendingLabel: string;
+    encNote: string;
+    errName: string;
+    errEmail: string;
+    errMsg: string;
+    loadingText: string;
+    successText: string;
+    failFallback: string;
+  }
+> = {
+  en: {
+    heading: "Direct Dispatch Form",
+    intro: "Messages are received by our Katunayake / Colombo dispatch desk and answered within 1 business day (UTC+5:30).",
+    nameLabel: "Your Name",
+    namePlaceholder: "e.g. Alex Taylor",
+    emailLabel: "Your Email",
+    emailPlaceholder: "name@example.com",
+    topicLabel: "Inquiry Topic",
+    topics: [
+      { value: "chauffeur-booking", label: "Private chauffeur road transfer / multi-day quote" },
+      { value: "safari-advice", label: "Wildlife safari route question" },
+      { value: "gate-correction", label: "On-the-ground gate / price correction" },
+      { value: "partnership", label: "Press, media or partnership inquiry" },
+      { value: "other", label: "Other general dispatch query" }
+    ],
+    msgLabel: "Your Message",
+    msgPlaceholder: "Include travel dates, passenger count, route cities, or pickup details...",
+    submitLabel: "Send to Dispatch Desk",
+    sendingLabel: "Sending Dispatch...",
+    encNote: "Encrypted & delivered directly to lankawayfinder@gmail.com",
+    errName: "Please enter your name before sending.",
+    errEmail: "Please enter a valid email address so our dispatch desk can reply.",
+    errMsg: "Please enter your message before sending.",
+    loadingText: "Sending your dispatch message to our Colombo desk...",
+    successText: "Thank you for your dispatch. Our Colombo team has received your message and will reply via email within 1 business day (UTC+5:30).",
+    failFallback: "Could not send your message right now. Please try again or message WhatsApp +94 77 405 2202."
+  },
+  de: {
+    heading: "Direktes Kontaktformular",
+    intro: "Nachrichten gehen direkt an unsere Disposition in Katunayake / Colombo (Antwort innerhalb von 1 Werktag, UTC+5:30).",
+    nameLabel: "Ihr Name",
+    namePlaceholder: "z. B. Lukas Weber",
+    emailLabel: "Ihre E-Mail-Adresse",
+    emailPlaceholder: "name@beispiel.de",
+    topicLabel: "Thema der Anfrage",
+    topics: [
+      { value: "chauffeur-booking", label: "Privater Fahrer / Flughafentransfer oder Rundreise" },
+      { value: "safari-advice", label: "Frage zu Safari-Route & Nationalparks" },
+      { value: "gate-correction", label: "Hinweis zu Eintrittspreisen oder Öffnungszeiten" },
+      { value: "partnership", label: "Presse, Medien oder Partnerschaft" },
+      { value: "other", label: "Sonstige Anfrage" }
+    ],
+    msgLabel: "Ihre Nachricht",
+    msgPlaceholder: "Nennen Sie Reisedaten, Personenanzahl, Start-/Zielorte oder besondere Wünsche...",
+    submitLabel: "Nachricht absenden",
+    sendingLabel: "Wird gesendet...",
+    encNote: "Verschlüsselt & direkt an lankawayfinder@gmail.com übermittelt",
+    errName: "Bitte geben Sie Ihren Namen ein.",
+    errEmail: "Bitte geben Sie eine gültige E-Mail-Adresse ein.",
+    errMsg: "Bitte schreiben Sie eine Nachricht.",
+    loadingText: "Ihre Nachricht wird an unser Team in Colombo gesendet...",
+    successText: "Vielen Dank! Unser Team in Colombo hat Ihre Nachricht erhalten und antwortet innerhalb von 1 Werktag per E-Mail.",
+    failFallback: "Senden fehlgeschlagen. Bitte versuchen Sie es erneut oder schreiben Sie per WhatsApp (+94 77 405 2202)."
+  },
+  fr: {
+    heading: "Formulaire de Contact Direct",
+    intro: "Votre message est transmis directement à notre bureau de Katunayake / Colombo (réponse sous 1 jour ouvré, UTC+5:30).",
+    nameLabel: "Votre Nom",
+    namePlaceholder: "ex. Camille Laurent",
+    emailLabel: "Votre E-mail",
+    emailPlaceholder: "nom@exemple.fr",
+    topicLabel: "Objet de la demande",
+    topics: [
+      { value: "chauffeur-booking", label: "Chauffeur privé / transfert aéroport ou circuit" },
+      { value: "safari-advice", label: "Question sur les safaris et parcs nationaux" },
+      { value: "gate-correction", label: "Correction tarifaire ou horaire sur place" },
+      { value: "partnership", label: "Presse, médias ou partenariat" },
+      { value: "other", label: "Autre demande générale" }
+    ],
+    msgLabel: "Votre Message",
+    msgPlaceholder: "Indiquez vos dates, le nombre de voyageurs, vos étapes ou besoins spécifiques...",
+    submitLabel: "Envoyer au bureau de dispatch",
+    sendingLabel: "Envoi en cours...",
+    encNote: "Chiffré et transmis directement à lankawayfinder@gmail.com",
+    errName: "Veuillez indiquer votre nom.",
+    errEmail: "Veuillez saisir une adresse e-mail valide.",
+    errMsg: "Veuillez écrire votre message.",
+    loadingText: "Envoi de votre message à notre équipe de Colombo...",
+    successText: "Merci ! Notre équipe à Colombo a bien reçu votre message et vous répondra sous 1 jour ouvré par e-mail.",
+    failFallback: "Impossible d'envoyer le message pour le moment. Réessayez ou contactez-nous sur WhatsApp (+94 77 405 2202)."
+  },
+  ru: {
+    heading: "Форма прямой связи",
+    intro: "Сообщения поступают напрямую в наш диспетчерский центр в Катунаяке / Коломбо (ответ в течение 1 рабочего дня, UTC+5:30).",
+    nameLabel: "Ваше имя",
+    namePlaceholder: "Например, Алексей Иванов",
+    emailLabel: "Ваш Email",
+    emailPlaceholder: "name@example.com",
+    topicLabel: "Тема обращения",
+    topics: [
+      { value: "chauffeur-booking", label: "Частный водитель / трансфер из аэропорта или тур" },
+      { value: "safari-advice", label: "Вопрос по сафари-маршруту" },
+      { value: "gate-correction", label: "Уточнение цен или расписания на месте" },
+      { value: "partnership", label: "Сотрудничество и пресса" },
+      { value: "other", label: "Другой общий вопрос" }
+    ],
+    msgLabel: "Ваше сообщение",
+    msgPlaceholder: "Укажите даты поездки, число пассажиров, маршрут и пожелания...",
+    submitLabel: "Отправить сообщение",
+    sendingLabel: "Отправка...",
+    encNote: "Защищенная доставка напрямую на lankawayfinder@gmail.com",
+    errName: "Пожалуйста, укажите ваше имя.",
+    errEmail: "Пожалуйста, введите корректный адрес электронной почты.",
+    errMsg: "Пожалуйста, введите текст сообщения.",
+    loadingText: "Отправляем ваше сообщение в офис в Коломбо...",
+    successText: "Спасибо! Наша команда в Коломбо получила ваше сообщение и ответит на email в течение 1 рабочего дня.",
+    failFallback: "Не удалось отправить сообщение. Попробуйте снова или напишите в WhatsApp (+94 77 405 2202)."
+  },
+  it: {
+    heading: "Modulo di Contatto Diretto",
+    intro: "I messaggi arrivano direttamente al nostro desk operativo a Katunayake / Colombo (risposta entro 1 giorno lavorativo, UTC+5:30).",
+    nameLabel: "Il tuo Nome",
+    namePlaceholder: "es. Marco Rossi",
+    emailLabel: "La tua Email",
+    emailPlaceholder: "nome@esempio.it",
+    topicLabel: "Argomento",
+    topics: [
+      { value: "chauffeur-booking", label: "Autista privato / transfer aeroporto o tour" },
+      { value: "safari-advice", label: "Domanda su safari e parchi nazionali" },
+      { value: "gate-correction", label: "Segnalazione prezzi o orari locali" },
+      { value: "partnership", label: "Stampa, media o partnership" },
+      { value: "other", label: "Altra richiesta generale" }
+    ],
+    msgLabel: "Il tuo Messaggio",
+    msgPlaceholder: "Indica date, numero di passeggeri, città dell'itinerario o richieste speciali...",
+    submitLabel: "Invia al Dispatch Desk",
+    sendingLabel: "Invio in corso...",
+    encNote: "Cifrato e consegnato direttamente a lankawayfinder@gmail.com",
+    errName: "Inserisci il tuo nome prima di inviare.",
+    errEmail: "Inserisci un indirizzo email valido per ricevere risposta.",
+    errMsg: "Inserisci il tuo messaggio prima di inviare.",
+    loadingText: "Invio del messaggio al nostro team di Colombo...",
+    successText: "Grazie! Il nostro team di Colombo ha ricevuto il messaggio e risponderà via email entro 1 giorno lavorativo.",
+    failFallback: "Impossibile inviare il messaggio ora. Riprova o scrivici su WhatsApp (+94 77 405 2202)."
+  },
+  es: {
+    heading: "Formulario de Contacto Directo",
+    intro: "Los mensajes llegan directamente a nuestra oficina en Katunayake / Colombo (respuesta en 1 día laborable, UTC+5:30).",
+    nameLabel: "Tu Nombre",
+    namePlaceholder: "ej. Carlos García",
+    emailLabel: "Tu Correo Electrónico",
+    emailPlaceholder: "nombre@ejemplo.es",
+    topicLabel: "Asunto de la consulta",
+    topics: [
+      { value: "chauffeur-booking", label: "Chófer privado / traslado aeropuerto o circuito" },
+      { value: "safari-advice", label: "Consulta sobre safaris y parques nacionales" },
+      { value: "gate-correction", label: "Corrección de tarifas u horarios locales" },
+      { value: "partnership", label: "Prensa, medios o colaboración" },
+      { value: "other", label: "Otra consulta general" }
+    ],
+    msgLabel: "Tu Mensaje",
+    msgPlaceholder: "Incluye fechas de viaje, número de pasajeros, ciudades o detalles de recogida...",
+    submitLabel: "Enviar a Despacho",
+    sendingLabel: "Enviando...",
+    encNote: "Cifrado y enviado directamente a lankawayfinder@gmail.com",
+    errName: "Por favor, escribe tu nombre antes de enviar.",
+    errEmail: "Por favor, introduce un correo electrónico válido.",
+    errMsg: "Por favor, escribe tu mensaje antes de enviar.",
+    loadingText: "Enviando tu mensaje a nuestro equipo en Colombo...",
+    successText: "¡Gracias! Nuestro equipo en Colombo ha recibido tu mensaje y responderá por correo en 1 día laborable.",
+    failFallback: "No pudimos enviar tu mensaje ahora. Inténtalo de nuevo o escríbenos por WhatsApp (+94 77 405 2202)."
+  }
+};
+
 const meta = titles[lang] || titles.en;
+const fc = formCopyByLang[lang] || formCopyByLang.en;
 ---
 
 <BaseLayout
@@ -51,7 +240,7 @@ const meta = titles[lang] || titles.en;
   currentPath={`/${lang}/contact/`}
   lang={lang}
   noindex={true}
-  disableAnalytics={true}
+  disablePostHog={true}
 >
   <section class="section" style="padding-top:clamp(3.5rem, 6vw, 5rem);padding-bottom:clamp(2.5rem, 4vw, 3.5rem);">
     <div class="container" style="max-width:960px;">
@@ -182,6 +371,63 @@ const meta = titles[lang] || titles.en;
         </div>
       </div>
 
+      <!-- Localized Contact Form -->
+      <div class="guidance-block animate-enter" style="margin-top:0.5rem;" data-ui>
+        <h2>{fc.heading}</h2>
+        <p style="color:var(--ink-muted);font-size:0.95rem;margin:0 0 0.75rem 0;">{fc.intro}</p>
+        <form
+          id="contact-dispatch-form"
+          class="contact-form"
+          method="post"
+          action="/api/contact"
+          novalidate
+          data-err-name={fc.errName}
+          data-err-email={fc.errEmail}
+          data-err-msg={fc.errMsg}
+          data-sending-label={fc.sendingLabel}
+          data-loading-text={fc.loadingText}
+          data-success-text={fc.successText}
+          data-fail-fallback={fc.failFallback}
+        >
+          <div class="form-row">
+            <div class="form-group">
+              <label for="contact-name">{fc.nameLabel}</label>
+              <input type="text" id="contact-name" name="name" required placeholder={fc.namePlaceholder} />
+            </div>
+            <div class="form-group">
+              <label for="contact-email">{fc.emailLabel}</label>
+              <input type="email" id="contact-email" name="email" required placeholder={fc.emailPlaceholder} />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="contact-topic">{fc.topicLabel}</label>
+            <select id="contact-topic" name="topic">
+              {fc.topics.map((opt) => (
+                <option value={opt.value}>{opt.label}</option>
+              ))}
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="contact-message">{fc.msgLabel}</label>
+            <textarea id="contact-message" name="message" rows="5" required placeholder={fc.msgPlaceholder}></textarea>
+          </div>
+
+          <div id="contact-form-status" class="contact-status" role="status" aria-live="polite" hidden></div>
+
+          <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;">
+            <button type="submit" id="contact-submit-btn" class="btn btn--primary">
+              <span id="contact-submit-label">{fc.submitLabel}</span>
+              <span>→</span>
+            </button>
+            <span style="font-size:var(--step-small);color:var(--ink-muted);">
+              {fc.encNote}
+            </span>
+          </div>
+        </form>
+      </div>
+
       <!-- Corridor Links -->
       <div style="margin-top:3rem;background:#FFFFFF;border-radius:var(--radius-lg);padding:2rem;border:1px solid var(--border-subtle);">
         <h2 style="font-size:1.35rem;margin-bottom:0.75rem;">Explore Regional Travel Corridors</h2>
@@ -204,3 +450,242 @@ const meta = titles[lang] || titles.en;
     </div>
   </section>
 </BaseLayout>
+
+<style>
+  .channels-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    margin-bottom: 3rem;
+  }
+
+  @media (min-width: 768px) {
+    .channels-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  .channel-card {
+    background-color: #FFFFFF;
+    border: 1px solid var(--border-subtle);
+    padding: 1.75rem;
+    border-radius: var(--radius-lg);
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    transition: transform 0.2s ease;
+  }
+
+  .channel-card:hover {
+    transform: translateY(-2px);
+  }
+
+  .channel-card--highlight {
+    background-color: #FFFFFF;
+    border: 2px solid var(--accent-amber);
+  }
+
+  .channel-icon {
+    color: var(--ink-soft);
+    display: flex;
+    align-items: center;
+    margin-bottom: 0.25rem;
+  }
+
+  .channel-card h3 {
+    font-size: 1.25rem;
+    margin: 0;
+    font-weight: 500;
+  }
+
+  .channel-card p {
+    font-size: var(--step-body);
+    color: var(--ink-muted);
+    line-height: 1.55;
+    margin: 0 0 1.25rem 0;
+  }
+
+  .guidance-block {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .guidance-block h2 {
+    font-size: clamp(1.5rem, 1.35rem + 0.8vw, 2rem);
+    margin: 0;
+  }
+
+  .contact-form {
+    background-color: #FFFFFF;
+    border: 1px solid var(--border-subtle);
+    padding: clamp(1.5rem, 4vw, 2.25rem);
+    border-radius: var(--radius-lg);
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+
+  @media (min-width: 600px) {
+    .form-row {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+  }
+
+  .form-group label {
+    font-size: var(--step-small);
+    color: var(--ink-primary);
+    font-weight: 600;
+  }
+
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    background-color: #FFFFFF;
+    color: var(--ink-primary);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius);
+    padding: 0.85rem 1rem;
+    font-family: inherit;
+    font-size: var(--step-body);
+  }
+
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus {
+    outline: 2px solid var(--accent-amber);
+    outline-offset: 1px;
+    border-color: var(--accent-amber);
+  }
+
+  .form-group textarea {
+    resize: vertical;
+    min-height: 120px;
+  }
+
+  .contact-status {
+    border-radius: var(--radius);
+    padding: 0.9rem 1.1rem;
+    font-size: 0.92rem;
+    line-height: 1.5;
+    font-weight: 500;
+  }
+
+  .contact-status[hidden] {
+    display: none !important;
+  }
+
+  .contact-status--loading {
+    background-color: #FFFBEB;
+    border: 1px solid #F59E0B;
+    color: #92400E;
+  }
+
+  .contact-status--success {
+    background-color: #EAF6EE;
+    border: 1px solid #0E6A3B;
+    color: #0E6A3B;
+  }
+
+  .contact-status--error {
+    background-color: #FEF2F2;
+    border: 1px solid #DC2626;
+    color: #991B1B;
+  }
+</style>
+
+<script>
+  function initLocalizedContactForm() {
+    const form = document.getElementById("contact-dispatch-form") as HTMLFormElement | null;
+    if (!form || form.dataset.bound === "1") return;
+    form.dataset.bound = "1";
+
+    const submitBtn = document.getElementById("contact-submit-btn") as HTMLButtonElement | null;
+    const submitLabel = document.getElementById("contact-submit-label");
+    const statusBox = document.getElementById("contact-form-status");
+
+    function setStatus(kind: "loading" | "success" | "error", text: string) {
+      if (!statusBox) return;
+      statusBox.hidden = false;
+      statusBox.className = `contact-status contact-status--${kind}`;
+      statusBox.textContent = text;
+    }
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const nameInput = document.getElementById("contact-name") as HTMLInputElement | null;
+      const emailInput = document.getElementById("contact-email") as HTMLInputElement | null;
+      const topicSelect = document.getElementById("contact-topic") as HTMLSelectElement | null;
+      const messageInput = document.getElementById("contact-message") as HTMLTextAreaElement | null;
+      if (!nameInput || !emailInput || !topicSelect || !messageInput) return;
+
+      const name = nameInput.value.trim();
+      const email = emailInput.value.trim();
+      const topic = topicSelect.value.trim();
+      const message = messageInput.value.trim();
+
+      if (!name) {
+        setStatus("error", form.dataset.errName || "Please enter your name.");
+        nameInput.focus();
+        return;
+      }
+      if (!email || !/^\S+@\S+\.\S+$/.test(email)) {
+        setStatus("error", form.dataset.errEmail || "Please enter a valid email address.");
+        emailInput.focus();
+        return;
+      }
+      if (!message) {
+        setStatus("error", form.dataset.errMsg || "Please enter your message.");
+        messageInput.focus();
+        return;
+      }
+
+      const origLabel = submitLabel?.textContent || "Send";
+      if (submitBtn) submitBtn.disabled = true;
+      if (submitLabel) submitLabel.textContent = form.dataset.sendingLabel || "Sending...";
+      setStatus("loading", form.dataset.loadingText || "Sending...");
+
+      try {
+        const res = await fetch("/api/contact", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ name, email, topic, message })
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || !data.ok) {
+          throw new Error(data.error || form.dataset.failFallback || `HTTP ${res.status}`);
+        }
+        const adsTracker = (window as any).lwfTrackAds;
+        if (adsTracker && typeof adsTracker.trackQuoteFormSubmit === "function") {
+          adsTracker.trackQuoteFormSubmit({ topic });
+        }
+        setStatus("success", form.dataset.successText || "Thank you!");
+        form.reset();
+      } catch (err: any) {
+        setStatus("error", err?.message || form.dataset.failFallback || "Could not send message.");
+      } finally {
+        if (submitBtn) submitBtn.disabled = false;
+        if (submitLabel) submitLabel.textContent = origLabel;
+      }
+    });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initLocalizedContactForm);
+  } else {
+    initLocalizedContactForm();
+  }
+  document.addEventListener("astro:page-load", initLocalizedContactForm);
+</script>

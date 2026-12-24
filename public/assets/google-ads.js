@@ -204,10 +204,18 @@
     return true;
   }
 
-  function isWhatsAppUrl(rawHref) {
+  var LWF_WHATSAPP_DIGITS = "94774052202";
+
+  function isLwfWhatsAppUrl(rawHref) {
     try {
-      var host = new URL(rawHref, window.location.origin).hostname.toLowerCase();
-      return host === "wa.me" || host === "whatsapp.com" || host === "api.whatsapp.com" || host.slice(-13) === ".whatsapp.com";
+      var u = new URL(rawHref, window.location.origin);
+      var host = u.hostname.toLowerCase();
+      var isWaHost =
+        host === "wa.me" || host === "whatsapp.com" || host === "api.whatsapp.com" || host.slice(-13) === ".whatsapp.com";
+      if (!isWaHost) return false;
+      var pathDigits = u.pathname.replace(/[^\d]/g, "");
+      var phoneParamDigits = (u.searchParams.get("phone") || "").replace(/[^\d]/g, "");
+      return pathDigits === LWF_WHATSAPP_DIGITS || phoneParamDigits === LWF_WHATSAPP_DIGITS;
     } catch (e) {
       return false;
     }
@@ -217,7 +225,7 @@
     document.addEventListener("click", function (e) {
       var target = e.target && e.target.closest ? e.target.closest("a[href]") : null;
       if (!target || !target.href) return;
-      if (isWhatsAppUrl(target.href)) {
+      if (isLwfWhatsAppUrl(target.href)) {
         trackWhatsAppLead();
       }
     });
